@@ -48,6 +48,7 @@ const Schema = Joi.object<ThemeConfig>({
     }),
     apiKey: Joi.string().required(),
     // Single-index shorthand, normalized to `indices` below
+    // TODO Docusaurus v5: consider removing it, DocSearch v5 only has `indices`
     indexName: Joi.string(),
     searchParameters: SearchParametersSchema,
     indices: Joi.array()
