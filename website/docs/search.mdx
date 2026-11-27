@@ -128,7 +128,7 @@ export default {
       insights: false,
 
       // Optional: whether you want to use the new Ask AI feature (undefined by default)
-      askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+      askAi: 'YOUR_ALGOLIA_AGENT_ID',
 
       //... other Algolia params
     },
@@ -239,14 +239,13 @@ export default {
     // ...
     algolia: {
       // highlight-start
-      askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+      askAi: 'YOUR_ALGOLIA_AGENT_ID',
       // highlight-end
 
       // highlight-start
       // OR with custom parameters
       askAi: {
-        assistantId: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
-        indexName: 'YOUR_ALGOLIA_INDEX_NAME',
+        agentId: 'YOUR_ALGOLIA_AGENT_ID',
         apiKey: 'YOUR_ALGOLIA_API_KEY',
         appId: 'YOUR_ALGOLIA_APP_ID',
         suggestedQuestions: true, // Optional: enable suggested questions (default: false)
@@ -261,7 +260,7 @@ export default {
 
 :::info
 
-To use Ask AI, you need to have an Algolia index with the Ask AI assistant enabled. Learn more about [how to setup Ask AI](https://docsearch.algolia.com/docs/v4/askai).
+To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to setup Ask AI](https://docsearch.algolia.com/docs/agent-studio/getting-started).
 
 :::
 
