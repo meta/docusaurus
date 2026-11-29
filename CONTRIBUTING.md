@@ -77,9 +77,7 @@ If you intend to make any non-trivial changes to existing implementations, we re
 
 We have a list of [beginner-friendly issues](https://github.com/meta/docusaurus/labels/good%20first%20issue) to help you get your feet wet in the Docusaurus codebase and familiar with our contribution process. This is a great place to get started.
 
-Apart from the `good first issue`, the following labels are also worth looking at:
-
-- [`difficulty: starter`](https://github.com/meta/docusaurus/issues?q=is%3Aissue+state%3Aopen+label%3A%22difficulty%3A+starter%22): address issues that require minimal tweaking and have clear test plans for you to follow.
+Apart from the `good first issue`, it's worth looking at the [`difficulty: starter`](https://github.com/meta/docusaurus/issues?q=is%3Aissue+state%3Aopen+label%3A%22difficulty%3A+starter%22) label to address issues that require minimal tweaking and have clear test plans for you to follow.
 
 If you want to work on any of these issues, just drop a message saying "I am working on this". **You do not need to ask for assignment to work on any issue explicitly marked as welcoming external contributions.** However, don't "cookie lick", or squat on an issue without actually sending a PR. You are automatically considered as giving up if you don't **send a PR within seven days after your comment**, and the issue automatically becomes up for grabs again.
 
