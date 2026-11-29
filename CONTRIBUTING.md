@@ -79,7 +79,7 @@ We have a list of [beginner-friendly issues](https://github.com/meta/docusaurus/
 
 Apart from the `good first issue`, the following labels are also worth looking at:
 
-- [`help wanted`](https://github.com/meta/docusaurus/labels/help%20wanted): if you have specific knowledge in one domain, working on these issues can make your expertise shine.
+- [`difficulty: starter`](https://github.com/meta/docusaurus/issues?q=is%3Aissue+state%3Aopen+label%3A%22difficulty%3A+starter%22): address issues that require minimal tweaking and have clear test plans for you to follow.
 - [`status: accepting pr`](https://github.com/meta/docusaurus/labels/status%3A%20accepting%20pr): community contributors can feel free to claim any of these.
 
 If you want to work on any of these issues, just drop a message saying "I am working on this". **You do not need to ask for assignment to work on any issue explicitly marked as welcoming external contributions.** However, don't "cookie lick", or squat on an issue without actually sending a PR. You are automatically considered as giving up if you don't **send a PR within seven days after your comment**, and the issue automatically becomes up for grabs again.
