@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
 import {getCopyPlugin} from '@docusaurus/bundler';
+import {fs, pathExists} from '@docusaurus/fs';
 import type {Props} from '@docusaurus/types';
 import type {WebpackPluginInstance} from 'webpack';
 
@@ -21,7 +21,6 @@ export async function createStaticDirectoriesCopyPlugin({
   });
 
   const {
-    outDir,
     siteDir,
     siteConfig: {staticDirectories: staticDirectoriesOption},
   } = props;
@@ -35,7 +34,7 @@ export async function createStaticDirectoriesCopyPlugin({
       staticDirectoriesOption.map(async (dir) => {
         const staticDir = path.resolve(siteDir, dir);
         if (
-          (await fs.pathExists(staticDir)) &&
+          (await pathExists(staticDir)) &&
           (await fs.readdir(staticDir)).length > 0
         ) {
           return staticDir;
@@ -49,14 +48,19 @@ export async function createStaticDirectoriesCopyPlugin({
     return undefined;
   }
 
+  // Webpack's built-in CopyPlugin lets the last pattern win, whereas Rspack
+  // and copy-webpack-plugin keep the first. Preserve the directory priority.
+  if (props.currentBundler.name === 'webpack') {
+    staticDirectories.reverse();
+  }
+
   return new CopyPlugin({
     patterns: staticDirectories.map((dir) => ({
       from: dir,
-      to: outDir,
-      toType: 'dir',
+      to: '.',
       info: {
         // Prevents Webpack from minimizing static files (js/css)
-        // see https://github.com/facebook/docusaurus/pull/10658
+        // see https://github.com/meta/docusaurus/pull/10658
         // see https://github.com/webpack-contrib/copy-webpack-plugin#skip-running-javascript-files-through-a-minimizer
         minimized: true,
       },

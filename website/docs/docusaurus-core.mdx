@@ -193,7 +193,7 @@ Use it for integrating with code that can't run in Node.js, because the `window`
 #### Props {/* #browseronly-props */}
 
 - `children`: render function prop returning browser-only JSX. Will not be executed in Node.js
-- `fallback` (optional): JSX to render on the server (Node.js) and until React hydration completes.
+- `fallback` (optional): JSX to render on the server (Node.js) and until React hydration completes. It is also displayed while the `children` are suspended, because `<BrowserOnly>` renders its own `<Suspense>` boundary.
 
 #### Example with code {/* #browseronly-example-code */}
 
@@ -336,7 +336,7 @@ You can even omit the children prop and specify a translation string in your `co
 
 :::info
 
-The `<Translate>` component supports interpolation. You can also implement [string pluralization](https://github.com/facebook/docusaurus/pull/i18n/i18n-tutorial.mdx#pluralization) through some custom code and the [`translate` imperative API](#translate-imperative).
+The `<Translate>` component supports interpolation. You can also implement [string pluralization](https://github.com/meta/docusaurus/pull/i18n/i18n-tutorial.mdx#pluralization) through some custom code and the [`translate` imperative API](#translate-imperative).
 
 :::
 
@@ -487,7 +487,7 @@ In most cases, you don't need `useBaseUrl`.
 Prefer a `require()` call for [assets](./guides/markdown-features/markdown-features-assets.mdx):
 
 ```jsx
-<img src={require('@site/static/img/myImage.png').default} />
+<img src={require('@site/static/img/myImage.png')} />
 ```
 
 :::

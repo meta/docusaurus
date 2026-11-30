@@ -5,7 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {
+import {
+  useCallback,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -64,7 +65,7 @@ function Link({
   // pathname:// is a special "protocol" we use to tell Docusaurus link
   // that a link is not "internal" and that we shouldn't use history.push()
   // this is not ideal but a good enough escape hatch for now
-  // see https://github.com/facebook/docusaurus/issues/3309
+  // see https://github.com/meta/docusaurus/issues/3309
   // note: we want baseUrl to be appended (see issue for details)
   // TODO read routes and automatically detect internal/external links?
   const targetLinkWithoutPathnameProtocol = targetLinkUnprefixed?.replace(
@@ -99,30 +100,39 @@ function Link({
 
   const ioRef = useRef<IntersectionObserver>(undefined);
 
-  const handleRef = (el: HTMLAnchorElement | null) => {
-    innerRef.current = el;
+  const handleRef = useCallback(
+    (el: HTMLAnchorElement | null) => {
+      innerRef.current = el;
+      ioRef.current?.disconnect();
+      ioRef.current = undefined;
 
-    if (IOSupported && el && isInternal) {
-      // If IO supported and element reference found, set up Observer.
-      ioRef.current = new window.IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (el === entry.target) {
-            // If element is in viewport, stop observing and run callback.
-            // https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
-            if (entry.isIntersecting || entry.intersectionRatio > 0) {
-              ioRef.current!.unobserve(el);
-              ioRef.current!.disconnect();
-              if (targetLink != null) {
-                window.docusaurus.prefetch(targetLink);
+      if (IOSupported && el && isInternal) {
+        // If IO supported and element reference found, set up Observer.
+        const observer = new window.IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (el === entry.target) {
+              // If element is in viewport, stop observing and run callback.
+              // https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+              if (entry.isIntersecting || entry.intersectionRatio > 0) {
+                observer.unobserve(el);
+                observer.disconnect();
+                if (ioRef.current === observer) {
+                  ioRef.current = undefined;
+                }
+                if (targetLink != null) {
+                  window.docusaurus.prefetch(targetLink);
+                }
               }
             }
-          }
+          });
         });
-      });
-      // Add element to the observer.
-      ioRef.current.observe(el);
-    }
-  };
+        // Add element to the observer.
+        ioRef.current = observer;
+        observer.observe(el);
+      }
+    },
+    [IOSupported, isInternal, targetLink],
+  );
 
   const onInteractionEnter = () => {
     if (!preloaded.current && targetLink != null) {
@@ -138,14 +148,7 @@ function Link({
         window.docusaurus.prefetch(targetLink);
       }
     }
-
-    // When unmounting, stop intersection observer from watching.
-    return () => {
-      if (IOSupported && ioRef.current) {
-        ioRef.current.disconnect();
-      }
-    };
-  }, [ioRef, targetLink, IOSupported, isInternal]);
+  }, [targetLink, IOSupported, isInternal]);
 
   // It is simple local anchor link targeting current page?
   const isAnchorLink = targetLink?.startsWith('#') ?? false;
@@ -162,7 +165,7 @@ function Link({
     // When using the hash router, we can't use the regular <a> link for anchors
     // We need to use React Router to navigate to /#/pathname/#anchor
     // And not /#anchor
-    // See also https://github.com/facebook/docusaurus/pull/10311
+    // See also https://github.com/meta/docusaurus/pull/10311
     (isAnchorLink && router !== 'hash');
 
   if (!noBrokenLinkCheck && (isAnchorLink || !isRegularHtmlLink)) {

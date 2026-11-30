@@ -5,6 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {toString} from 'mdast-util-to-string';
+import {valueToEstree} from 'estree-util-value-to-estree';
 import escapeHtml from 'escape-html';
 import type {Node, Parent} from 'unist';
 import type {
@@ -43,7 +45,7 @@ export function findDefaultImportName(
   )?.local.name;
 }
 
-export function findNamedImportSpecifier(
+function findNamedImportSpecifier(
   importDeclaration: ImportDeclaration,
   localName: string,
 ): ImportSpecifier | undefined {
@@ -105,13 +107,13 @@ export function isNamedExport(
   return id.name === exportName;
 }
 
-export async function createTOCExportNodeAST({
+export function createTOCExportNodeAST({
   tocExportName,
   tocItems,
 }: {
   tocExportName: string;
   tocItems: TOCItems;
-}): Promise<MdxjsEsm> {
+}): MdxjsEsm {
   function createTOCSliceAST(tocSlice: TOCSlice): SpreadElement {
     return {
       type: 'SpreadElement',
@@ -119,18 +121,16 @@ export async function createTOCExportNodeAST({
     };
   }
 
-  async function createTOCHeadingAST({heading}: TOCHeading) {
-    const {toString} = await import('mdast-util-to-string');
-    const {valueToEstree} = await import('estree-util-value-to-estree');
+  function createTOCHeadingAST({heading}: TOCHeading) {
     const value: TOCItem = {
-      value: toHeadingHTMLValue(heading, toString),
+      value: toHeadingHTMLValue(heading),
       id: heading.data!.id!,
       level: heading.depth,
     };
     return valueToEstree(value);
   }
 
-  async function createTOCItemAST(tocItem: TOCItems[number]) {
+  function createTOCItemAST(tocItem: TOCItems[number]) {
     switch (tocItem.type) {
       case 'slice':
         return createTOCSliceAST(tocItem);
@@ -144,7 +144,7 @@ export async function createTOCExportNodeAST({
 
   return {
     type: 'mdxjsEsm',
-    value: '', // See https://github.com/facebook/docusaurus/pull/9684#discussion_r1457595181
+    value: '', // See https://github.com/meta/docusaurus/pull/9684#discussion_r1457595181
     data: {
       estree: {
         type: 'Program',
@@ -163,7 +163,7 @@ export async function createTOCExportNodeAST({
                   },
                   init: {
                     type: 'ArrayExpression',
-                    elements: await Promise.all(tocItems.map(createTOCItemAST)),
+                    elements: tocItems.map(createTOCItemAST),
                   },
                 },
               ],
@@ -179,12 +179,9 @@ export async function createTOCExportNodeAST({
   };
 }
 
-function stringifyChildren(
-  node: Parent,
-  toString: (param: unknown) => string, // TODO temporary, due to ESM
-): string {
+function stringifyChildren(node: Parent): string {
   return (node.children as PhrasingContent[])
-    .map((item) => toHeadingHTMLValue(item, toString))
+    .map(toHeadingHTMLValue)
     .join('')
     .trim();
 }
@@ -192,13 +189,10 @@ function stringifyChildren(
 // TODO This is really a workaround, and not super reliable
 // For now we only support serializing tagName, className and content
 // Can we implement the TOC with real JSX nodes instead of html strings later?
-function mdxJsxTextElementToHtml(
-  element: MdxJsxTextElement,
-  toString: (param: unknown) => string, // TODO temporary, due to ESM
-): string {
+function mdxJsxTextElementToHtml(element: MdxJsxTextElement): string {
   const tag = element.name;
 
-  // See https://github.com/facebook/docusaurus/issues/11003#issuecomment-2733925363
+  // See https://github.com/meta/docusaurus/issues/11003#issuecomment-2733925363
   if (tag === 'img') {
     return '';
   }
@@ -217,33 +211,32 @@ function mdxJsxTextElementToHtml(
 
   const allAttributes = classAttributeString ? ` ${classAttributeString}` : '';
 
-  const content = stringifyChildren(element, toString);
+  const content = stringifyChildren(element);
 
   return `<${tag}${allAttributes}>${content}</${tag}>`;
 }
 
 export function toHeadingHTMLValue(
   node: PhrasingContent | Heading | MdxJsxTextElement,
-  toString: (param: unknown) => string, // TODO temporary, due to ESM
 ): string {
   switch (node.type) {
     case 'mdxJsxTextElement': {
-      return mdxJsxTextElementToHtml(node as MdxJsxTextElement, toString);
+      return mdxJsxTextElementToHtml(node as MdxJsxTextElement);
     }
     case 'text':
       return escapeHtml(node.value);
     case 'heading':
-      return stringifyChildren(node, toString);
+      return stringifyChildren(node);
     case 'inlineCode':
       return `<code>${escapeHtml(node.value)}</code>`;
     case 'emphasis':
-      return `<em>${stringifyChildren(node, toString)}</em>`;
+      return `<em>${stringifyChildren(node)}</em>`;
     case 'strong':
-      return `<strong>${stringifyChildren(node, toString)}</strong>`;
+      return `<strong>${stringifyChildren(node)}</strong>`;
     case 'delete':
-      return `<del>${stringifyChildren(node, toString)}</del>`;
+      return `<del>${stringifyChildren(node)}</del>`;
     case 'link':
-      return stringifyChildren(node, toString);
+      return stringifyChildren(node);
     default:
       return toString(node);
   }

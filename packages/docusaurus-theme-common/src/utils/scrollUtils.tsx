@@ -9,13 +9,13 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   type ReactNode,
 } from 'react';
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import useIsBrowser from '@docusaurus/useIsBrowser';
-import useIsomorphicLayoutEffect from '@docusaurus/useIsomorphicLayoutEffect';
 import {useEvent, ReactContextError} from './reactUtils';
 
 type ScrollController = {
@@ -54,11 +54,7 @@ export function ScrollControllerProvider({
   children: ReactNode;
 }): ReactNode {
   const value = useScrollControllerContextValue();
-  return (
-    <ScrollMonitorContext.Provider value={value}>
-      {children}
-    </ScrollMonitorContext.Provider>
-  );
+  return <ScrollMonitorContext value={value}>{children}</ScrollMonitorContext>;
 }
 
 /**
@@ -66,9 +62,9 @@ export function ScrollControllerProvider({
  * so as not to toggle Navbar/BackToTop visibility.
  *
  * This API permits to temporarily disable/ignore scroll events. Motivated by
- * https://github.com/facebook/docusaurus/pull/5618
+ * https://github.com/meta/docusaurus/pull/5618
  */
-export function useScrollController(): ScrollController {
+function useScrollController(): ScrollController {
   const context = useContext(ScrollMonitorContext);
   if (context == null) {
     throw new ReactContextError('ScrollControllerProvider');
@@ -180,7 +176,7 @@ function useScrollPositionSaver(): UseScrollPositionSaver {
  * the same group upper in the tree, yet to avoid a bad UX, the clicked tab must
  * remain under the user mouse.
  *
- * @see https://github.com/facebook/docusaurus/pull/5618
+ * @see https://github.com/meta/docusaurus/pull/5618
  */
 export function useScrollPositionBlocker(): {
   /**
@@ -221,10 +217,10 @@ export function useScrollPositionBlocker(): {
     [scrollController, scrollPositionSaver],
   );
 
-  useIsomorphicLayoutEffect(() => {
+  useLayoutEffect(() => {
     // Queuing permits to restore scroll position after all useLayoutEffect
     // have run, and yet preserve the sync nature of the scroll restoration
-    // See https://github.com/facebook/docusaurus/issues/8625
+    // See https://github.com/meta/docusaurus/issues/8625
     queueMicrotask(() => nextLayoutEffectCallbackRef.current?.());
   });
 

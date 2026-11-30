@@ -6,10 +6,11 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import * as path from 'path';
+import * as path from 'node:path';
 import {normalizePluginOptions} from '@docusaurus/utils-validation';
 import {posixPath, getLocaleConfig, TEST_VCS} from '@docusaurus/utils';
 import {DEFAULT_FUTURE_CONFIG} from '@docusaurus/core/src/server/configValidation';
+import {fromPartial} from '@total-typescript/shoehorn';
 import pluginContentBlog from '../index';
 import {validateOptions} from '../options';
 import type {
@@ -28,10 +29,10 @@ import type {
 } from '@docusaurus/plugin-content-blog';
 
 async function getFileCreationDate(filePath: string): Promise<Date> {
-  return new Date((await TEST_VCS.getFileCreationInfo(filePath)).timestamp);
+  return new Date((await TEST_VCS.getFileCreationInfo(filePath))!.timestamp);
 }
 
-const markdown: MarkdownConfig = {
+const markdown = {
   format: 'mdx',
   mermaid: true,
   mdx1Compat: {
@@ -48,7 +49,7 @@ const markdown: MarkdownConfig = {
     return result;
   },
   remarkRehypeOptions: undefined,
-};
+} as MarkdownConfig;
 
 function findByTitle(
   blogPosts: BlogPost[],
@@ -85,6 +86,8 @@ function getI18n(
         direction: 'ltr',
         path: locale,
         translate: true,
+        url: 'https://docusaurus.io',
+        baseUrl: '/',
         ...localeConfigOptions,
       },
     },
@@ -109,14 +112,15 @@ const getPlugin = async (
     i18n.path,
     getLocaleConfig(i18n).path,
   );
-  const siteConfig = {
+  const siteConfig: DocusaurusConfig = fromPartial({
     title: 'Hello',
     baseUrl: '/',
     url: 'https://docusaurus.io',
     markdown,
+    vcs: TEST_VCS,
     future: DEFAULT_FUTURE_CONFIG,
     staticDirectories: ['static'],
-  } as DocusaurusConfig;
+  });
   return pluginContentBlog(
     {
       siteDir,
@@ -207,7 +211,7 @@ describe('blog plugin', () => {
       authors: [],
       date: new Date('2019-01-01'),
       frontMatter: {
-        date: new Date('2019-01-01'),
+        date: '2019-01-01',
         tags: ['date'],
       },
       prevItem: undefined,
@@ -349,6 +353,7 @@ describe('blog plugin', () => {
           title: 'Docusaurus maintainer',
           url: 'https://sebastienlorber.com',
           imageURL: undefined,
+          socials: {},
           page: null,
           key: null,
         },
@@ -360,10 +365,14 @@ describe('blog plugin', () => {
       },
       date: new Date('2020-08-15'),
       frontMatter: {
-        author: 'Sébastien Lorber',
-        author_title: 'Docusaurus maintainer',
-        author_url: 'https://sebastienlorber.com',
-        date: new Date('2020-08-15'),
+        authors: [
+          {
+            name: 'Sébastien Lorber',
+            title: 'Docusaurus maintainer',
+            url: 'https://sebastienlorber.com',
+          },
+        ],
+        date: '2020-08-15',
         slug: '/simple/slug',
         title: 'Simple Slug',
       },
@@ -385,7 +394,7 @@ describe('blog plugin', () => {
       authors: [],
       date: new Date('2019-01-02'),
       frontMatter: {
-        date: new Date('2019-01-02'),
+        date: '2019-01-02',
       },
       prevItem: undefined,
       tags: [],
@@ -444,6 +453,19 @@ describe('blog plugin', () => {
         ]
       `);
     });
+  });
+
+  it('loads the blog posts of a folder named like a Markdown file', async () => {
+    const siteDir = path.join(
+      __dirname,
+      '__fixtures__',
+      'website-with-folder-named-like-post',
+    );
+    const blogPosts = await getBlogPosts(siteDir);
+
+    expect(blogPosts.map((post) => post.metadata.source).sort()).toEqual([
+      '@site/blog/folder.md/post.md',
+    ]);
   });
 
   it('handles edit URL with editLocalizedBlogs: true', async () => {
@@ -668,7 +690,7 @@ describe('last update', () => {
     );
     const {blogPosts} = (await plugin.loadContent!())!;
 
-    const TestLastUpdate = await TEST_VCS.getFileLastUpdateInfo('any path');
+    const TestLastUpdate = TEST_VCS.LAST_UPDATE_INFO;
 
     expect(blogPosts[0]?.metadata.lastUpdatedBy).toBe('seb');
     expect(blogPosts[0]?.metadata.lastUpdatedAt).toBe(
@@ -698,7 +720,7 @@ describe('last update', () => {
     );
     const {blogPosts} = (await plugin.loadContent!())!;
 
-    const TestLastUpdate = await TEST_VCS.getFileLastUpdateInfo('any path');
+    const TestLastUpdate = TEST_VCS.LAST_UPDATE_INFO;
 
     expect(blogPosts[0]?.metadata.title).toBe('Both');
     expect(blogPosts[0]?.metadata.lastUpdatedBy).toBeUndefined();
@@ -732,7 +754,7 @@ describe('last update', () => {
     );
     const {blogPosts} = (await plugin.loadContent!())!;
 
-    const TestLastUpdate = await TEST_VCS.getFileLastUpdateInfo('any path');
+    const TestLastUpdate = TEST_VCS.LAST_UPDATE_INFO;
 
     expect(blogPosts[0]?.metadata.lastUpdatedBy).toBe('seb');
     expect(blogPosts[0]?.metadata.lastUpdatedAt).toBeUndefined();

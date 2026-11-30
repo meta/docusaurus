@@ -28,8 +28,11 @@ function layerFor(...params: string[]) {
 }
 
 // Object order matters, it defines the layer order
-export const DEFAULT_LAYERS: PluginOptions['layers'] = {
-  'docusaurus.infima': layerFor('node_modules/infima/dist'),
+const DEFAULT_LAYERS: PluginOptions['layers'] = {
+  'docusaurus.infima': layerFor(
+    'packages/docusaurus-infima/dist',
+    'node_modules/@docusaurus/infima/dist',
+  ),
   'docusaurus.theme-common': layerFor(
     'packages/docusaurus-theme-common/lib',
     'node_modules/@docusaurus/theme-common/lib',
@@ -80,7 +83,7 @@ const pluginOptionsSchema = Joi.object<PluginOptions>({
       }),
       Joi.function().arity(1).required(),
     )
-    .default(DEFAULT_LAYERS),
+    .default(DEFAULT_OPTIONS.layers),
 });
 
 export function validateOptions({

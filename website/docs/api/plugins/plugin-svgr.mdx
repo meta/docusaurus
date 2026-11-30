@@ -33,7 +33,7 @@ Accepted fields:
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `svgrConfig` | `object` | `{}` | The [SVGR config options](https://react-svgr.com/docs/options/), forwarded as is |
+| `svgrConfig` | `object` | `{}` | The [SVGR config options](https://react-svgr.com/docs/options/), shallow-merged over the [default SVGR config](#default-config) |
 
 ```mdx-code-block
 </APITable>
@@ -48,8 +48,56 @@ You can configure this plugin through plugin options.
 // Plugin Options: @docusaurus/plugin-svgr
 
 const config = {
-  svgrConfig: {
-    /* SVGR config */
+  svgrConfig: {/* SVGR config */},
+};
+```
+
+## Default config {/* #default-config */}
+
+The `svgrConfig` option is shallow-merged over the following default SVGR config:
+
+```js
+const defaultSvgrConfig = {
+  prettier: false,
+  svgo: true,
+  titleProp: true,
+  svgoConfig: {
+    plugins: [
+      {
+        name: 'preset-default',
+        params: {
+          overrides: {
+            removeTitle: false,
+            removeViewBox: false,
+            mergePaths: {
+              noSpaceAfterFlags: true,
+            },
+          },
+        },
+      },
+      {
+        name: 'prefixIds',
+        params: {
+          delim: '',
+          // Short hash of the SVG file path, relative to the site directory
+          prefix: (node, info) => `svg-${hash(info.path)}-`,
+          prefixClassNames: false,
+        },
+      },
+      {
+        name: 'removeXlink',
+        params: {
+          includeLegacy: true,
+        },
+      },
+      'removeXMLNS',
+    ],
   },
 };
 ```
+
+The `prefixIds` plugin prefixes SVG ids (for example, `id="a"` becomes `id="svg-3f2a1c-a"`) to avoid clashes between multiple SVGs inlined in the same page. Class names are not prefixed.
+
+The `removeXlink` and `removeXMLNS` plugins remove the XML namespaces (`xmlns`, `xlink:href`…) that browsers ignore in SVGs inlined in HTML.
+
+Providing `svgoConfig` replaces the default [SVGO](https://svgo.dev/) config entirely. Use `svgoConfig: undefined` to read your own [`svgo.config.js` file](https://svgo.dev/docs/introduction/#configuration) instead.

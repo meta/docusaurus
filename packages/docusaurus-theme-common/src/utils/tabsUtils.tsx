@@ -8,6 +8,7 @@
 import React, {
   isValidElement,
   useCallback,
+  useLayoutEffect,
   useState,
   useMemo,
   createContext,
@@ -15,7 +16,6 @@ import React, {
   type ReactElement,
 } from 'react';
 import {useHistory} from '@docusaurus/router';
-import useIsomorphicLayoutEffect from '@docusaurus/useIsomorphicLayoutEffect';
 import {useQueryStringValue} from '@docusaurus/theme-common/internal';
 import {duplicates, useStorageSlot} from '../index';
 
@@ -32,7 +32,6 @@ export interface TabValue {
 
 export interface TabsProps {
   readonly lazy?: boolean;
-  readonly block?: boolean;
   readonly children: ReactNode;
   readonly defaultValue?: string | null;
   readonly values?: readonly TabValue[];
@@ -229,10 +228,6 @@ type TabsContextValue = {
   selectValue: (value: string) => void;
   tabValues: readonly TabValue[];
   lazy: boolean;
-  // TODO Docusaurus v4: remove this "block" concept?
-  //  TIL about it, and afaik we never used nor documented it
-  //  See https://infima.dev/docs/components/tabs#block
-  block: boolean;
 };
 
 export function useTabsContextValue(props: TabsProps): TabsContextValue {
@@ -261,8 +256,8 @@ export function useTabsContextValue(props: TabsProps): TabsContextValue {
     return value;
   })();
   // Sync in a layout/sync effect is important, for useScrollPositionBlocker
-  // See https://github.com/facebook/docusaurus/issues/8625
-  useIsomorphicLayoutEffect(() => {
+  // See https://github.com/meta/docusaurus/issues/8625
+  useLayoutEffect(() => {
     if (valueToSync) {
       setSelectedValue(valueToSync);
     }
@@ -285,7 +280,6 @@ export function useTabsContextValue(props: TabsProps): TabsContextValue {
     selectValue,
     tabValues,
     lazy: props.lazy ?? false,
-    block: props.block ?? false,
   };
 }
 
@@ -303,9 +297,5 @@ export function TabsProvider(props: {
   children: ReactNode;
   value: TabsContextValue;
 }): ReactNode {
-  return (
-    <TabsContext.Provider value={props.value}>
-      {props.children}
-    </TabsContext.Provider>
-  );
+  return <TabsContext value={props.value}>{props.children}</TabsContext>;
 }

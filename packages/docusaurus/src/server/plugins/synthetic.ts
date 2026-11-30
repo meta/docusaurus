@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import {createMDXLoaderItem} from '@docusaurus/mdx-loader';
 import type {RuleSetRule} from 'webpack';
 import type {
@@ -80,7 +80,6 @@ export async function createMDXFallbackPlugin({
   siteConfig,
 }: LoadContext): Promise<InitializedPlugin> {
   const mdxLoaderItem = await createMDXLoaderItem({
-    useCrossCompilerCache: siteConfig.future.faster.mdxCrossCompilerCache,
     admonitions: true,
     staticDirs: siteConfig.staticDirectories.map((dir) =>
       path.resolve(siteDir, dir),
@@ -120,6 +119,7 @@ export async function createMDXFallbackPlugin({
             {
               test: /\.mdx?$/i,
               exclude: getMDXFallbackExcludedPaths(),
+              with: {type: {not: 'text'}},
               use: [mdxLoaderItem],
             },
           ],

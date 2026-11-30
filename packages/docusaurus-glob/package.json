@@ -1,0 +1,33 @@
+{
+  "name": "@docusaurus/glob",
+  "version": "4.0.0",
+  "description": "File globbing, glob matching and file watching utilities for Docusaurus packages.",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meta/docusaurus.git",
+    "directory": "packages/docusaurus-glob"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@docusaurus/fs": "workspace:*",
+    "chokidar": "catalog:",
+    "picomatch": "catalog:",
+    "tinyglobby": "catalog:",
+    "tslib": "catalog:"
+  },
+  "engines": {
+    "node": ">=26.13"
+  },
+  "devDependencies": {
+    "@types/picomatch": "catalog:dev"
+  }
+}

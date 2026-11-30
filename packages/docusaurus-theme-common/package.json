@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/theme-common",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Common code for Docusaurus themes.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -14,10 +14,10 @@
     "./Details": "./lib/components/Details/index.js"
   },
   "scripts": {
-    "build": "tsc && node ../../admin/scripts/copyUntypedFiles.js",
+    "build": "tsc && copy-untyped-files",
     "watch": "run-p -c copy:watch build:watch",
     "build:watch": "tsc --watch",
-    "copy:watch": "node ../../admin/scripts/copyUntypedFiles.js --watch",
+    "copy:watch": "copy-untyped-files --watch",
     "removeThemeInternalReexport": "node removeThemeInternalReexport.mjs"
   },
   "publishConfig": {
@@ -25,36 +25,37 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-theme-common"
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/mdx-loader": "3.10.1",
-    "@docusaurus/module-type-aliases": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "@docusaurus/utils-common": "3.10.1",
-    "@types/history": "^4.7.11",
-    "@types/react": "19.2.14",
-    "@types/react-router-config": "*",
-    "clsx": "^2.0.0",
-    "parse-numeric-range": "^1.3.0",
-    "prism-react-renderer": "^2.4.1",
-    "tslib": "^2.6.0",
-    "utility-types": "^3.10.0"
+    "@docusaurus/mdx-loader": "workspace:*",
+    "@docusaurus/module-type-aliases": "workspace:*",
+    "@docusaurus/utils": "workspace:*",
+    "@docusaurus/utils-common": "workspace:*",
+    "@types/history": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-router-config": "catalog:",
+    "clsx": "catalog:",
+    "parse-numeric-range": "catalog:",
+    "prism-react-renderer": "catalog:",
+    "tslib": "catalog:",
+    "utility-types": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@total-typescript/shoehorn": "^0.1.2",
-    "fs-extra": "^11.2.0",
-    "lodash": "^4.17.21"
+    "@docusaurus/core": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "@total-typescript/shoehorn": "catalog:dev",
+    "@types/react-router-dom": "catalog:",
+    "lodash": "catalog:",
+    "react-router-dom": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

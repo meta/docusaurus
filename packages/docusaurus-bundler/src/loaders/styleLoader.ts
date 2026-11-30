@@ -6,6 +6,7 @@
  */
 
 import {getCSSExtractPlugin} from '../currentBundler';
+import {getClientQueries} from '../browserslist';
 import type {ConfigureWebpackUtils, CurrentBundler} from '@docusaurus/types';
 
 export async function createStyleLoadersFactory({
@@ -22,7 +23,7 @@ export async function createStyleLoadersFactory({
     } = {},
   ) {
     const cssOptions: {[key: string]: unknown} = {
-      // TODO turn esModule on later, see https://github.com/facebook/docusaurus/pull/6424
+      // TODO turn esModule on later, see https://github.com/meta/docusaurus/pull/6424
       esModule: false,
       ...cssOptionsArg,
     };
@@ -38,7 +39,7 @@ export async function createStyleLoadersFactory({
             },
           ]
         : // Ignore regular CSS files
-          [{loader: require.resolve('null-loader')}];
+          [{loader: require.resolve('./nullLoader')}];
     }
 
     return [
@@ -72,8 +73,10 @@ export async function createStyleLoadersFactory({
               [
                 require.resolve('postcss-preset-env'),
                 {
-                  // Keeping this empty options object on purpose
-                  // It could be more convenient for configurePostCss() usage
+                  // Otherwise, preset-env ignores the Docusaurus default
+                  // queries, and Autoprefixer reads the config of each CSS
+                  // file's path
+                  browsers: getClientQueries(),
                 },
               ],
             ],

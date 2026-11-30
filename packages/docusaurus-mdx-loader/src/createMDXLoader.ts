@@ -6,16 +6,15 @@
  */
 
 import {createProcessors} from './processor';
-import type {Options} from './options';
+import type {CrossCompilerCache, Options} from './options';
 import type {RuleSetRule, RuleSetUseItem} from 'webpack';
 
-type CreateOptions = {
-  useCrossCompilerCache?: boolean;
-};
+// Escape hatch to disable the MDX cross-compiler cache, just in case
+// TODO Docusaurus v5: remove this escape hatch env variable
+const DisableCrossCompilerCache =
+  process.env.DOCUSAURUS_NO_MDX_CROSS_COMPILER_CACHE === 'true';
 
-async function normalizeOptions(
-  optionsInput: Options & CreateOptions,
-): Promise<Options> {
+function normalizeOptions(optionsInput: Options): Options {
   // Skip eager processor creation in tests
   if (process.env.NODE_ENV === 'test' || process.env.VITEST) {
     return optionsInput;
@@ -26,42 +25,42 @@ async function normalizeOptions(
   // We create the processor earlier here, to avoid the lazy processor creating
   // Lazy creation messes-up with Rsdoctor ability to measure mdx-loader perf
   if (!options.processors) {
-    options = {...options, processors: await createProcessors({options})};
+    options = {...options, processors: createProcessors({options})};
   }
 
   // Cross-compiler cache permits to compile client/server MDX only once
   // We don't want to cache in dev mode (docusaurus start)
   // We only have multiple compilers in production mode (docusaurus build)
   // TODO wrong but good enough for now (example: "docusaurus build --dev")
-  if (options.useCrossCompilerCache && process.env.NODE_ENV === 'production') {
+  if (!DisableCrossCompilerCache && process.env.NODE_ENV === 'production') {
+    const crossCompilerCache: CrossCompilerCache = new Map();
     options = {
       ...options,
-      crossCompilerCache: new Map(),
+      getCrossCompilerCache: () => crossCompilerCache,
     };
   }
 
   return options;
 }
 
-export async function createMDXLoaderItem(
-  options: Options & CreateOptions,
-): Promise<RuleSetUseItem> {
+export function createMDXLoaderItem(options: Options): RuleSetUseItem {
   return {
     loader: require.resolve('./index'),
-    options: await normalizeOptions(options),
+    options: normalizeOptions(options),
   };
 }
 
-export async function createMDXLoaderRule({
+export function createMDXLoaderRule({
   include,
   options,
 }: {
   include: RuleSetRule['include'];
-  options: Options & CreateOptions;
-}): Promise<RuleSetRule> {
+  options: Options;
+}): RuleSetRule {
   return {
     test: /\.mdx?$/i,
     include,
-    use: [await createMDXLoaderItem(options)],
+    with: {type: {not: 'text'}},
+    use: [createMDXLoaderItem(options)],
   };
 }

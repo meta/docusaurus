@@ -10,13 +10,19 @@ on:
     paths:
       - packages/**
       - .github/workflows/build-hash-router.yml
+      - .github/actions/**
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
+
+# ⚠️ No GitHub Actions cache on purpose, enforced by GitHub for every step
+# This workflow can write to the repository (GitHub Pages deployment)
+# See https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax#cache-mode
+cache-mode: none
 
 jobs:
   build:
@@ -25,16 +31,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - name: Install pnpm
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
-      - name: Set up Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: lts/*
-          cache: pnpm
-      - name: Installation
-        run: pnpm install --frozen-lockfile || pnpm install --frozen-lockfile || pnpm install --frozen-lockfile
+          persist-credentials: false
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
+        with:
+          # Security: prevents cache poisoning, as this workflow can write to the repository (GitHub Pages deployment)
+          cache: false
 
       - name: Build Hash Router
         run: pnpm build:website:fast
@@ -42,11 +46,11 @@ jobs:
           DOCUSAURUS_PERF_LOGGER: 'true'
           DOCUSAURUS_ROUTER: 'hash'
           # Note: hash router + baseUrl do not play well together
-          # This would host at https://facebook.github.io/docusaurus/#/docusaurus/
+          # This would host at https://meta.github.io/docusaurus/#/docusaurus/
           # BASE_URL: '/docusaurus/' # hash router +
 
       - name: Upload Website artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: website-hash-router-archive
           path: website/build
@@ -56,9 +60,24 @@ jobs:
       #  with:
       #    path: website/build
 
-      # Deploy to https://facebook.github.io/docusaurus/
+  # Separate job: npm dependencies never run with the write token
+  deploy:
+    name: Deploy Hash Router
+    if: ${{ github.event_name != 'pull_request' && github.ref_name == 'main' }}
+    needs: build
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # for peaceiris/actions-gh-pages to push to the gh-pages branch
+    steps:
+      - name: Download Website artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: website-hash-router-archive
+          path: website/build
+
+      # Deploy to https://meta.github.io/docusaurus/
       - name: Deploy to GitHub Pages
-        if: ${{ github.event_name != 'pull_request' && github.ref_name == 'main' }}
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -66,7 +85,7 @@ jobs:
 
   ## TODO we should be able to use this new deploy-pages action
   ## However this requires a Meta admin to configure it here
-  ## https://github.com/facebook/docusaurus/settings/pages
+  ## https://github.com/meta/docusaurus/settings/pages
   ## So for now we keep using the former method
   ## See https://docusaurus.io/docs/deployment#triggering-deployment-with-github-actions
   #deploy:

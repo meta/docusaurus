@@ -21,17 +21,15 @@ import {
 import logger from '@docusaurus/logger';
 import type {
   DocusaurusConfig,
-  FasterConfig,
   FutureConfig,
-  FutureV4Config,
   I18nConfig,
   I18nLocaleConfig,
-  MDX1CompatOptions,
   MarkdownConfig,
   MarkdownHooks,
   StorageConfig,
   VcsConfig,
   VcsPreset,
+  WebpackConfig,
 } from '@docusaurus/types';
 
 const DEFAULT_I18N_LOCALE = 'en';
@@ -70,78 +68,33 @@ export const DEFAULT_I18N_CONFIG: I18nConfig = {
 
 export const DEFAULT_STORAGE_CONFIG: StorageConfig = {
   type: 'localStorage',
-  namespace: false,
-};
-
-export const DEFAULT_FASTER_CONFIG: FasterConfig = {
-  swcJsLoader: false,
-  swcJsMinimizer: false,
-  swcHtmlMinimizer: false,
-  lightningCssMinimizer: false,
-  mdxCrossCompilerCache: false,
-  rspackBundler: false,
-  rspackPersistentCache: false,
-  ssgWorkerThreads: false,
-  gitEagerVcs: false,
-};
-
-// When using the "faster: true" shortcut
-export const DEFAULT_FASTER_CONFIG_TRUE: FasterConfig = {
-  swcJsLoader: true,
-  swcJsMinimizer: true,
-  swcHtmlMinimizer: true,
-  lightningCssMinimizer: true,
-  mdxCrossCompilerCache: true,
-  rspackBundler: true,
-  rspackPersistentCache: true,
-  ssgWorkerThreads: true,
-  gitEagerVcs: true,
-};
-
-export const DEFAULT_FUTURE_V4_CONFIG: FutureV4Config = {
-  useCssCascadeLayers: false,
-  siteStorageNamespacing: false,
-  fasterByDefault: false,
-  mdx1CompatDisabledByDefault: false,
-};
-
-// When using the "v4: true" shortcut
-export const DEFAULT_FUTURE_V4_CONFIG_TRUE: FutureV4Config = {
-  useCssCascadeLayers: true,
-  siteStorageNamespacing: true,
-  fasterByDefault: true,
-  mdx1CompatDisabledByDefault: true,
+  namespace: true,
 };
 
 export const DEFAULT_FUTURE_CONFIG: FutureConfig = {
-  v4: DEFAULT_FUTURE_V4_CONFIG,
-  faster: DEFAULT_FASTER_CONFIG,
-  experimental_vcs: getVcsPreset('default-v1'),
   experimental_router: 'browser',
 };
 
-export const DEFAULT_MARKDOWN_HOOKS: MarkdownHooks = {
+const DEFAULT_MARKDOWN_HOOKS: MarkdownHooks = {
   onBrokenMarkdownLinks: 'warn',
   onBrokenMarkdownImages: 'throw',
   onUnusedMarkdownDirectives: 'warn',
 };
 
-export const DEFAULT_MARKDOWN_MDX1COMPAT: MDX1CompatOptions = {
-  comments: true,
-  admonitions: true,
-  headingIds: true,
-};
-
-export const DEFAULT_MARKDOWN_CONFIG: MarkdownConfig = {
+const DEFAULT_MARKDOWN_CONFIG: MarkdownConfig = {
   // TODO Docusaurus v5: change this to "detect"?
   //  we probably need stable CommonMark support first
-  //  see https://github.com/facebook/docusaurus/issues/9092
+  //  see https://github.com/meta/docusaurus/issues/9092
   format: 'mdx',
   mermaid: false,
   emoji: true,
   preprocessor: undefined,
   parseFrontMatter: DEFAULT_PARSE_FRONT_MATTER,
-  mdx1Compat: DEFAULT_MARKDOWN_MDX1COMPAT,
+  mdx1Compat: {
+    comments: false,
+    admonitions: false,
+    headingIds: false,
+  },
   anchors: {
     maintainCase: false,
   },
@@ -153,10 +106,10 @@ export const DEFAULT_CONFIG: Pick<
   DocusaurusConfig,
   | 'i18n'
   | 'storage'
+  | 'vcs'
   | 'future'
   | 'onBrokenLinks'
   | 'onBrokenAnchors'
-  | 'onBrokenMarkdownLinks'
   | 'onDuplicateRoutes'
   | 'plugins'
   | 'themes'
@@ -176,10 +129,10 @@ export const DEFAULT_CONFIG: Pick<
 > = {
   i18n: DEFAULT_I18N_CONFIG,
   storage: DEFAULT_STORAGE_CONFIG,
+  vcs: getVcsPreset('default'),
   future: DEFAULT_FUTURE_CONFIG,
   onBrokenLinks: 'throw',
-  onBrokenAnchors: 'warn', // TODO Docusaurus v4: change to throw
-  onBrokenMarkdownLinks: undefined,
+  onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'warn',
   plugins: [],
   themes: [],
@@ -287,66 +240,16 @@ const I18N_CONFIG_SCHEMA = Joi.object<I18nConfig>({
   .optional()
   .default(DEFAULT_I18N_CONFIG);
 
-// Individual boolean defaults are not set here on purpose
-// They are resolved in postProcessDocusaurusConfig based on
-// the future.v4.fasterByDefault flag
-const FASTER_CONFIG_SCHEMA = Joi.alternatives()
-  .try(
-    Joi.object<FasterConfig>({
-      swcJsLoader: Joi.boolean(),
-      swcJsMinimizer: Joi.boolean(),
-      swcHtmlMinimizer: Joi.boolean(),
-      lightningCssMinimizer: Joi.boolean(),
-      mdxCrossCompilerCache: Joi.boolean(),
-      rspackBundler: Joi.boolean(),
-      rspackPersistentCache: Joi.boolean(),
-      ssgWorkerThreads: Joi.boolean(),
-      gitEagerVcs: Joi.boolean(),
-    }),
-    Joi.boolean()
-      .required()
-      .custom((bool) =>
-        bool ? DEFAULT_FASTER_CONFIG_TRUE : DEFAULT_FASTER_CONFIG,
-      ),
-  )
-  .optional();
-
-const FUTURE_V4_SCHEMA = Joi.alternatives()
-  .try(
-    Joi.object<FutureV4Config>({
-      useCssCascadeLayers: Joi.boolean().default(
-        DEFAULT_FUTURE_V4_CONFIG.useCssCascadeLayers,
-      ),
-      siteStorageNamespacing: Joi.boolean().default(
-        DEFAULT_FUTURE_V4_CONFIG.siteStorageNamespacing,
-      ),
-      fasterByDefault: Joi.boolean().default(
-        DEFAULT_FUTURE_V4_CONFIG.fasterByDefault,
-      ),
-      mdx1CompatDisabledByDefault: Joi.boolean().default(
-        DEFAULT_FUTURE_V4_CONFIG.mdx1CompatDisabledByDefault,
-      ),
-    }),
-    Joi.boolean()
-      .required()
-      .custom((bool) =>
-        bool ? DEFAULT_FUTURE_V4_CONFIG_TRUE : DEFAULT_FUTURE_V4_CONFIG,
-      ),
-  )
-  .optional()
-  .default(DEFAULT_FUTURE_V4_CONFIG);
-
 const STORAGE_CONFIG_SCHEMA = Joi.object({
   type: Joi.string()
     .equal('localStorage', 'sessionStorage')
     .default(DEFAULT_STORAGE_CONFIG.type),
-  // namespace default is not set here on purpose
-  // It is resolved in postProcessDocusaurusConfig based on
-  // the future.v4.siteStorageNamespacing flag
-  namespace: Joi.alternatives().try(Joi.string(), Joi.boolean()),
+  namespace: Joi.alternatives()
+    .try(Joi.string(), Joi.boolean())
+    .default(DEFAULT_STORAGE_CONFIG.namespace),
 })
   .optional()
-  .default({type: DEFAULT_STORAGE_CONFIG.type});
+  .default(DEFAULT_STORAGE_CONFIG);
 
 const VCS_CONFIG_OBJECT_SCHEMA = Joi.object<VcsConfig>({
   // All the fields are required on purpose
@@ -365,28 +268,88 @@ const VCS_CONFIG_SCHEMA = Joi.custom((input) => {
     return getVcsPreset(presetName);
   }
   if (typeof input === 'boolean') {
-    // We return the boolean on purpose
-    // We'll normalize it to a real VcsConfig later
-    // This is annoying, but we have to read the future flag to switch to the
-    // new "default-v2" config (not easy to do it here)
-    return input;
+    return input ? getVcsPreset('default') : getVcsPreset('disabled');
   }
   const {error, value} = VCS_CONFIG_OBJECT_SCHEMA.validate(input);
   if (error) {
     throw error;
   }
   return value;
-}).default(true);
+}).default(() => DEFAULT_CONFIG.vcs);
 
+// TODO Docusaurus v5: remove this migration error for legacy template variables
+const LegacySSGTemplateVariables: {[name: string]: string} = {
+  appHtml: logger.code('it.body.appHtml'),
+  htmlAttributes: logger.code('it.html.attributes'),
+  bodyAttributes: logger.code('it.body.attributes'),
+  metaAttributes: `${logger.code('it.head.pageTags')} (a string)`,
+  headTags: logger.code('it.head.pluginTags'),
+  preBodyTags: logger.code('it.body.preTags'),
+  postBodyTags: logger.code('it.body.postTags'),
+  stylesheets: `${logger.code('it.assets.stylesheets')} (URLs including the baseUrl)`,
+  scripts: `${logger.code('it.assets.scripts')} (URLs including the baseUrl)`,
+  noIndex: `removed: the ${logger.code('<meta name="robots">')} tag is part of ${logger.code('it.head.pageTags')}`,
+};
+
+function getLegacySSGTemplateVariablesMessage(
+  template: string,
+): string | undefined {
+  const usedLegacyVariables = Object.keys(LegacySSGTemplateVariables).filter(
+    (name) => new RegExp(String.raw`\bit\.${name}\b`).test(template),
+  );
+  if (usedLegacyVariables.length === 0) {
+    return undefined;
+  }
+  return usedLegacyVariables
+    .map(
+      (name) =>
+        `- ${logger.code(`it.${name}`)} => ${LegacySSGTemplateVariables[name]}`,
+    )
+    .join('\n');
+}
+
+const SSG_TEMPLATE_SCHEMA = Joi.string()
+  // TODO Docusaurus v5: remove this migration error
+  .custom((template: string, helpers) => {
+    const legacyVariablesMessage =
+      getLegacySSGTemplateVariablesMessage(template);
+    if (legacyVariablesMessage) {
+      return helpers.error('docusaurus.legacyVariables', {
+        legacyVariablesMessage,
+      });
+    }
+    return template;
+  })
+  .messages({
+    'docusaurus.legacyVariables': `The Docusaurus config ${logger.code(
+      'siteConfig.ssgTemplate',
+    )} uses template variables that have been renamed or removed:
+{#legacyVariablesMessage}
+Please update your template.`,
+  });
+
+// TODO Docusaurus v5: remove these never types for removed/renamed options
 const FUTURE_CONFIG_SCHEMA = Joi.object<
-  FutureConfig & {experimental_storage: never; experimental_faster: never}
+  FutureConfig & {
+    experimental_storage: never;
+    experimental_faster: never;
+    faster: never;
+  }
 >({
-  v4: FUTURE_V4_SCHEMA,
-  faster: FASTER_CONFIG_SCHEMA,
-  experimental_vcs: VCS_CONFIG_SCHEMA,
+  // TODO Docusaurus v5: remove this migration error
+  faster: Joi.any()
+    .forbidden()
+    .messages({
+      'any.unknown': `The Docusaurus config ${logger.code(
+        'future.faster',
+      )} has been removed. Docusaurus now uses Rspack by default. To keep using Webpack and Babel (deprecated), use ${logger.code(
+        'siteConfig.webpack: true',
+      )}.`,
+    }),
   experimental_router: Joi.string()
     .equal('browser', 'hash')
     .default(DEFAULT_FUTURE_CONFIG.experimental_router),
+  // TODO Docusaurus v5: remove this migration error
   experimental_storage: Joi.any()
     .forbidden()
     .messages({
@@ -396,21 +359,25 @@ const FUTURE_CONFIG_SCHEMA = Joi.object<
         'storage',
       )} config attribute. Please move your storage config to the top level.`,
     }),
+  // TODO Docusaurus v5: remove this migration error
   experimental_faster: Joi.any()
     .forbidden()
     .messages({
       'any.unknown': `The Docusaurus config ${logger.code(
         'future.experimental_faster',
-      )} has been renamed to ${logger.code(
-        'future.faster',
-      )}. Please update your Docusaurus config.`,
+      )} has been removed. Docusaurus now uses Rspack by default. To keep using Webpack and Babel (deprecated), use ${logger.code(
+        'siteConfig.webpack: true',
+      )}.`,
     }),
 })
   .optional()
   .default(DEFAULT_FUTURE_CONFIG);
 
 // TODO move to @docusaurus/utils-validation
-export const ConfigSchema = Joi.object<DocusaurusConfig>({
+// TODO Docusaurus v5: remove these never types for removed/renamed options
+export const ConfigSchema = Joi.object<
+  DocusaurusConfig & {onBrokenMarkdownLinks: never; ssrTemplate: never}
+>({
   url: SiteUrlSchema.required(),
   baseUrl: BaseUrlSchema.required(),
   baseUrlIssueBanner: Joi.boolean().default(DEFAULT_CONFIG.baseUrlIssueBanner),
@@ -419,6 +386,7 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
   trailingSlash: Joi.boolean(), // No default value! undefined = retrocompatible legacy behavior!
   i18n: I18N_CONFIG_SCHEMA,
   storage: STORAGE_CONFIG_SCHEMA,
+  vcs: VCS_CONFIG_SCHEMA,
   future: FUTURE_CONFIG_SCHEMA,
   onBrokenLinks: Joi.string()
     .equal('ignore', 'log', 'warn', 'throw')
@@ -426,9 +394,16 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
   onBrokenAnchors: Joi.string()
     .equal('ignore', 'log', 'warn', 'throw')
     .default(DEFAULT_CONFIG.onBrokenAnchors),
-  onBrokenMarkdownLinks: Joi.string()
-    .equal('ignore', 'log', 'warn', 'throw')
-    .default(() => DEFAULT_CONFIG.onBrokenMarkdownLinks),
+  // TODO Docusaurus v5: remove this migration error
+  onBrokenMarkdownLinks: Joi.any()
+    .forbidden()
+    .messages({
+      'any.unknown': `The Docusaurus config ${logger.code(
+        'siteConfig.onBrokenMarkdownLinks',
+      )} has been removed. Please move this option to ${logger.code(
+        'siteConfig.markdown.hooks.onBrokenMarkdownLinks',
+      )} instead.`,
+    }),
   onDuplicateRoutes: Joi.string()
     .equal('ignore', 'log', 'warn', 'throw')
     .default(DEFAULT_CONFIG.onDuplicateRoutes),
@@ -453,7 +428,7 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
         async: Joi.bool(),
         defer: Joi.bool(),
       })
-        // See https://github.com/facebook/docusaurus/issues/3378
+        // See https://github.com/meta/docusaurus/issues/3378
         .unknown(),
     )
     .messages({
@@ -461,7 +436,17 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
         '{#label} is invalid. A script must be a plain string (the src), or an object with at least a "src" property.',
     })
     .default(DEFAULT_CONFIG.scripts),
-  ssrTemplate: Joi.string(),
+  ssgTemplate: SSG_TEMPLATE_SCHEMA,
+  // TODO Docusaurus v5: remove this migration error
+  ssrTemplate: Joi.any()
+    .forbidden()
+    .messages({
+      'any.unknown': `The Docusaurus config ${logger.code(
+        'siteConfig.ssrTemplate',
+      )} has been renamed to ${logger.code(
+        'siteConfig.ssgTemplate',
+      )}. Please rename it in your site config.`,
+    }),
   headTags: Joi.array()
     .items(
       Joi.object({
@@ -503,11 +488,17 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
   tagline: Joi.string().allow('').default(DEFAULT_CONFIG.tagline),
   titleDelimiter: Joi.string().default(DEFAULT_CONFIG.titleDelimiter),
   noIndex: Joi.bool().default(DEFAULT_CONFIG.noIndex),
-  webpack: Joi.object({
-    jsLoader: Joi.alternatives()
-      .try(Joi.string().equal('babel'), Joi.function())
-      .optional(),
-  }).optional(),
+  // Normalized in postProcessDocusaurusConfig
+  webpack: Joi.alternatives()
+    .try(
+      Joi.boolean(),
+      Joi.object<WebpackConfig>({
+        jsLoader: Joi.alternatives()
+          .try(Joi.string().equal('babel'), Joi.function())
+          .optional(),
+      }),
+    )
+    .optional(),
   markdown: Joi.object({
     format: Joi.string()
       .equal('mdx', 'md', 'detect')
@@ -521,14 +512,17 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
       .arity(1)
       .optional()
       .default(() => DEFAULT_CONFIG.markdown.preprocessor),
-    // Individual boolean defaults are not set here on purpose
-    // They are resolved in postProcessDocusaurusConfig based on
-    // the future.v4.mdx1CompatDisabledByDefault flag
     mdx1Compat: Joi.object({
-      comments: Joi.boolean(),
-      admonitions: Joi.boolean(),
-      headingIds: Joi.boolean(),
-    }).default({}),
+      comments: Joi.boolean().default(
+        DEFAULT_CONFIG.markdown.mdx1Compat.comments,
+      ),
+      admonitions: Joi.boolean().default(
+        DEFAULT_CONFIG.markdown.mdx1Compat.admonitions,
+      ),
+      headingIds: Joi.boolean().default(
+        DEFAULT_CONFIG.markdown.mdx1Compat.headingIds,
+      ),
+    }).default(DEFAULT_CONFIG.markdown.mdx1Compat),
     remarkRehypeOptions:
       // add proper external options validation?
       // Not sure if it's a good idea, validation is likely to become stale
@@ -559,12 +553,7 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
         )
         .default(DEFAULT_CONFIG.markdown.hooks.onUnusedMarkdownDirectives),
     }).default(DEFAULT_CONFIG.markdown.hooks),
-  }).default({
-    ...DEFAULT_CONFIG.markdown,
-    mdx1Compat: {
-      // erased on purpose, filled using postprocessing
-    },
-  }),
+  }).default(DEFAULT_CONFIG.markdown),
 }).messages({
   'docusaurus.configValidationWarning':
     'Docusaurus config validation warning. Field {#label}: {#warningMessage}',
@@ -573,68 +562,12 @@ export const ConfigSchema = Joi.object<DocusaurusConfig>({
 // Expressing this kind of logic in Joi is a pain
 // We also want to decouple logic from Joi: easier to remove it later!
 function postProcessDocusaurusConfig(config: DocusaurusConfig) {
-  // Resolve storage.namespace based on the v4 future flag
-  // undefined means "not explicitly set by user"
-  if (config.storage.namespace === undefined) {
-    config.storage.namespace = config.future.v4.siteStorageNamespacing;
-  }
-
-  // Resolve faster config based on the v4.fasterByDefault flag
-  // undefined means "not explicitly set by user"
-  if (config.future.faster === undefined) {
-    config.future.faster = {} as FasterConfig;
-  }
-  const fasterDefault = config.future.v4.fasterByDefault;
-  const fasterKeys = Object.keys(
-    DEFAULT_FASTER_CONFIG,
-  ) as (keyof FasterConfig)[];
-  for (const key of fasterKeys) {
-    if (config.future.faster[key] === undefined) {
-      config.future.faster[key] = fasterDefault;
-    }
-  }
-
-  // Resolve mdx1Compat config based on the v4.mdx1CompatDisabledByDefault flag
-  // undefined means "not explicitly set by user"
-  const mdx1CompatDefault = !config.future.v4.mdx1CompatDisabledByDefault;
-  const mdx1CompatKeys = Object.keys(
-    DEFAULT_MARKDOWN_MDX1COMPAT,
-  ) as (keyof MDX1CompatOptions)[];
-  for (const key of mdx1CompatKeys) {
-    config.markdown.mdx1Compat[key] ??= mdx1CompatDefault;
-  }
-
-  if (config.onBrokenMarkdownLinks) {
-    logger.warn`The code=${'siteConfig.onBrokenMarkdownLinks'} config option is deprecated and will be removed in Docusaurus v4.
-Please migrate and move this option to code=${'siteConfig.markdown.hooks.onBrokenMarkdownLinks'} instead.`;
-    // For v3 retro compatibility we use the old attribute over the new one
-    config.markdown.hooks.onBrokenMarkdownLinks = config.onBrokenMarkdownLinks;
-    // We erase the former one to ensure we don't use it anywhere
-    config.onBrokenMarkdownLinks = undefined;
-  }
-
-  // We normalize the VCS config when using a boolean value
-  if (typeof config.future.experimental_vcs === 'boolean') {
-    const vcsConfig = config.future.experimental_vcs
-      ? config.future.faster.gitEagerVcs
-        ? getVcsPreset('default-v2')
-        : getVcsPreset('default-v1')
-      : getVcsPreset('disabled');
-
-    config.future.experimental_vcs = vcsConfig;
-  }
-
-  if (
-    config.future.faster.rspackPersistentCache &&
-    !config.future.faster.rspackBundler
-  ) {
-    throw new Error(
-      `Docusaurus config flag ${logger.code(
-        'future.faster.rspackPersistentCache',
-      )} requires the flag ${logger.code(
-        'future.faster.rspackBundler',
-      )} to be turned on.`,
-    );
+  // Resolve webpack config: true => {}, false => undefined (Rspack)
+  const webpack = config.webpack as boolean | WebpackConfig | undefined;
+  if (webpack === true) {
+    config.webpack = {};
+  } else if (webpack === false) {
+    delete config.webpack;
   }
 }
 

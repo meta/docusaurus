@@ -7,12 +7,13 @@
 
 import {translate} from '@docusaurus/Translate';
 import {sortBy} from '@site/src/utils/jsUtils';
+import type {Props as IdealImageProps} from '@theme/IdealImage';
 
 /*
  * ADD YOUR SITE TO THE DOCUSAURUS SHOWCASE
  *
  * Please don't submit a PR yourself: use the Github Discussion instead:
- * https://github.com/facebook/docusaurus/discussions/7826
+ * https://github.com/meta/docusaurus/discussions/7826
  *
  * Instructions for maintainers:
  * - Add the site in the json array below
@@ -29,7 +30,7 @@ import {sortBy} from '@site/src/utils/jsUtils';
  * - Run optimizt manually (see resize image script comment)
  * - Open a PR and check for reported CI errors
  *
- * Example PR: https://github.com/facebook/docusaurus/pull/7620
+ * Example PR: https://github.com/meta/docusaurus/pull/7620
  */
 
 // LIST OF AVAILABLE TAGS
@@ -2386,7 +2387,7 @@ const Users: User[] = [
 export type User = {
   title: string;
   description: string;
-  preview: string | null; // null = use our serverless screenshot service
+  preview: IdealImageProps['img'] | string | null; // null = use our serverless screenshot service
   website: string;
   source: string | null;
   tags: TagType[];

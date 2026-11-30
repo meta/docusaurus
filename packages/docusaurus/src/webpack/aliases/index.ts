@@ -5,16 +5,16 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'fs-extra';
-import path from 'path';
+import path from 'node:path';
 import _ from 'lodash';
 import {
   THEME_PATH,
   fileToPath,
   posixPath,
   normalizeUrl,
-  Globby,
 } from '@docusaurus/utils';
+import {glob} from '@docusaurus/glob';
+import {fs, pathExists} from '@docusaurus/fs';
 import type {LoadedPlugin} from '@docusaurus/types';
 
 /**
@@ -29,8 +29,8 @@ const ThemeFallbackDir = path.join(__dirname, '../../client/theme-fallback');
  * This ensures `@theme/NavbarItem` alias is after
  * `@theme/NavbarItem/LocaleDropdown`.
  *
- * @see https://github.com/facebook/docusaurus/pull/3922
- * @see https://github.com/facebook/docusaurus/issues/5382
+ * @see https://github.com/meta/docusaurus/pull/3922
+ * @see https://github.com/meta/docusaurus/issues/5382
  */
 export function sortAliases(aliases: ThemeAliases): ThemeAliases {
   // Alphabetical order by default
@@ -47,11 +47,11 @@ export async function createAliasesForTheme(
   themePath: string,
   addOriginalAlias: boolean,
 ): Promise<ThemeAliases> {
-  if (!(await fs.pathExists(themePath))) {
+  if (!(await pathExists(themePath))) {
     return {};
   }
 
-  const themeComponentFiles = await Globby(['**/*.{js,jsx,ts,tsx}'], {
+  const themeComponentFiles = await glob(['**/*.{js,jsx,ts,tsx}'], {
     cwd: themePath,
     ignore: [
       // Ignore co-located test files

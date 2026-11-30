@@ -5,10 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import {type Configuration} from 'webpack';
 import {
   compile,
+  createJsLoaderFactory,
   getProgressBarPlugin,
   getMinimizers,
 } from '@docusaurus/bundler';
@@ -16,31 +17,12 @@ import {injectManifest} from 'workbox-build';
 import {normalizeUrl} from '@docusaurus/utils';
 import logger from '@docusaurus/logger';
 import {readDefaultCodeTranslationMessages} from '@docusaurus/theme-translations';
+import {getGlobPatterns} from './globPatterns';
+import {injectManifestFIPS, isMD5Available} from './injectManifestFIPS';
 import type {HtmlTags, LoadContext, Plugin} from '@docusaurus/types';
 import type {PluginOptions} from '@docusaurus/plugin-pwa';
 
 const PluginName = 'docusaurus-plugin-pwa';
-
-function getSWBabelLoader() {
-  return {
-    loader: 'babel-loader',
-    options: {
-      babelrc: false,
-      configFile: false,
-      presets: [
-        [
-          require.resolve('@babel/preset-env'),
-          {
-            useBuiltIns: 'entry',
-            corejs: '3',
-            // See https://x.com/jeffposnick/status/1280223070876315649
-            targets: 'chrome >= 56',
-          },
-        ],
-      ],
-    },
-  };
-}
 
 export default function pluginPWA(
   context: LoadContext,
@@ -140,6 +122,12 @@ export default function pluginPWA(
         currentBundler: props.currentBundler,
       });
 
+      // Rspack: builtin:swc-loader, Webpack (deprecated): babel-loader
+      const getJSLoader = await createJsLoaderFactory({
+        siteDir: props.siteDir,
+        siteConfig: props.siteConfig,
+      });
+
       const swWebpackConfig: Configuration = {
         entry: require.resolve('./sw.js'),
         output: {
@@ -157,7 +145,6 @@ export default function pluginPWA(
           minimizer: debug
             ? []
             : await getMinimizers({
-                faster: props.siteConfig.future.faster,
                 currentBundler: props.currentBundler,
               }),
         },
@@ -176,7 +163,7 @@ export default function pluginPWA(
             {
               test: swSourceFileTest,
               exclude: /node_modules/,
-              use: getSWBabelLoader(),
+              use: getJSLoader({isServer: false}),
             },
           ],
         },
@@ -189,15 +176,11 @@ export default function pluginPWA(
 
       const swDest = path.resolve(props.outDir, 'sw.js');
 
-      await injectManifest({
+      const inject = isMD5Available() ? injectManifest : injectManifestFIPS;
+
+      await inject({
         ...injectManifestConfig,
-        globPatterns: [
-          '**/*.{js,json,css,html}',
-          '**/*.{png,jpg,jpeg,gif,svg,ico}',
-          '**/*.{woff,woff2,eot,ttf,otf}',
-          // @ts-expect-error: internal API?
-          ...((injectManifest.globPatterns as string[] | undefined) ?? []),
-        ],
+        globPatterns: getGlobPatterns(injectManifestConfig),
         // Those attributes are not overrideable
         swDest,
         swSrc: swDest,

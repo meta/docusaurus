@@ -1,9 +1,9 @@
 {
-  "version": "3.10.1",
+  "version": "4.0.0",
   "npmClient": "pnpm",
   "useNx": false,
   "changelog": {
-    "repo": "facebook/docusaurus",
+    "repo": "meta/docusaurus",
     "labels": {
       "pr: breaking change": ":boom: Breaking Change",
       "pr: new feature": ":rocket: New Feature",

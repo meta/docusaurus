@@ -16,25 +16,36 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
+# Explicitly no token permissions by default, instead of the repository default ones
+# See https://docs.zizmor.sh/audits/#excessive-permissions
+permissions: {}
+
 jobs:
   analyze:
     name: Analyze
-    if: github.repository == 'facebook/docusaurus'
+    if: github.repository == 'meta/docusaurus'
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
       security-events: write
 
+    # ⚠️ No GitHub Actions cache on purpose, enforced by GitHub for every step
+    # This job can write security alerts, a poisoned cache could hide some
+    # See https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax#cache-mode
+    cache-mode: none
+
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@7188fc363630916deb702c7fdcf4e481b751f97a # 4.37.1
+        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
         with:
           languages: javascript-typescript
           config-file: ./.github/codeql/codeql-config.yml
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@7188fc363630916deb702c7fdcf4e481b751f97a # 4.37.1
+        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3

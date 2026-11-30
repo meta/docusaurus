@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {createRequire} from 'module';
-import path from 'path';
+import {createRequire} from 'node:module';
+import path from 'node:path';
 import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
 import {
   normalizePluginOptions,
@@ -144,7 +144,7 @@ export async function initPluginsConfigs(
 
     // Returning null has been explicitly allowed
     // It's a way for plugins to self-disable depending on context
-    // See https://github.com/facebook/docusaurus/pull/10286
+    // See https://github.com/meta/docusaurus/pull/10286
     if (pluginInstance === null) {
       return {config: normalizedPluginConfig, plugin: null};
     }

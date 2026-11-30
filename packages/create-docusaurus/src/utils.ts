@@ -5,16 +5,16 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import {logger} from '@docusaurus/logger';
+import {fs} from '@docusaurus/fs';
 import {type PackageManager} from './constants.js';
 
 /**
  * We use a simple kebab-case-like conversion
  * It's not perfect, but good enough
  * We don't want to depend on lodash in this package
- * See https://github.com/facebook/docusaurus/pull/11653
+ * See https://github.com/meta/docusaurus/pull/11653
  * @param siteName
  */
 export function siteNameToPackageName(siteName: string): string {
@@ -38,14 +38,6 @@ export async function updatePkg(
 
   await fs.mkdir(path.dirname(pkgPath), {recursive: true});
   await fs.writeFile(pkgPath, `${JSON.stringify(newPkg, null, 2)}\n`);
-}
-
-// No need for fs-extra dependency
-export async function pathExists(filePath: string): Promise<boolean> {
-  return fs
-    .access(filePath, fs.constants.F_OK)
-    .then(() => true)
-    .catch(() => false);
 }
 
 export function printPackageManagerHelp({

@@ -6,10 +6,9 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import fs from 'fs-extra';
-import {mkdtempDisposable, realpath} from 'node:fs/promises';
+import {mkdtempDisposable, realpath, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import path from 'node:path';
 import {getBabelOptions} from '../utils';
 import {extractSourceCodeFileTranslations} from '../babelTranslationsExtractor';
 
@@ -19,10 +18,10 @@ const TestBabelOptions = getBabelOptions({
 
 async function tmpFile(name: string) {
   const dir = await mkdtempDisposable(
-    join(await realpath(tmpdir()), 'docusaurus-tmp-'),
+    path.join(await realpath(tmpdir()), 'docusaurus-tmp-'),
   );
   return {
-    path: join(dir.path, name),
+    path: path.join(dir.path, name),
     [Symbol.asyncDispose]: dir[Symbol.asyncDispose],
   };
 }
@@ -35,7 +34,7 @@ async function tmpSourceCodeFile({
   content: string;
 }) {
   const file = await tmpFile(`sourceCode.${extension}`);
-  await fs.writeFile(file.path, content);
+  await writeFile(file.path, content);
   return {
     path: file.path,
     [Symbol.asyncDispose]: file[Symbol.asyncDispose],

@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/plugin-css-cascade-layers",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "CSS Cascade Layer plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -13,18 +13,22 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-plugin-css-cascade-layers"
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "@docusaurus/utils-validation": "3.10.1",
-    "tslib": "^2.6.0"
+    "@docusaurus/core": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "@docusaurus/utils": "workspace:*",
+    "@docusaurus/utils-validation": "workspace:*",
+    "tslib": "catalog:"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "workspace:*",
+    "postcss": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

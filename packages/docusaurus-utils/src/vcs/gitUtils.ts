@@ -5,16 +5,16 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
-import os from 'os';
+import path from 'node:path';
+import os from 'node:os';
 import _ from 'lodash';
-import execa from 'execa';
+import {execa, execaSync} from 'execa';
 import PQueue from 'p-queue';
 import logger from '@docusaurus/logger';
+import {fs, pathExists} from '@docusaurus/fs';
 
 // Quite high/conservative concurrency value (it was previously "Infinity")
-// See https://github.com/facebook/docusaurus/pull/10915
+// See https://github.com/meta/docusaurus/pull/10915
 const DefaultGitCommandConcurrency = os.availableParallelism() * 4;
 
 const GitCommandConcurrencyEnv = process.env.DOCUSAURUS_GIT_COMMAND_CONCURRENCY
@@ -27,14 +27,14 @@ const GitCommandConcurrency =
     : DefaultGitCommandConcurrency;
 
 // We use a queue to avoid running too many concurrent Git commands at once
-// See https://github.com/facebook/docusaurus/issues/10348
+// See https://github.com/meta/docusaurus/issues/10348
 const GitCommandQueue = new PQueue({
   concurrency: GitCommandConcurrency,
 });
 
 const realHasGitFn = () => {
   try {
-    return execa.sync('git', ['--version']).exitCode === 0;
+    return execaSync('git', ['--version']).exitCode === 0;
   } catch {
     return false;
   }
@@ -45,25 +45,15 @@ const realHasGitFn = () => {
 const hasGit =
   process.env.NODE_ENV === 'test' ? realHasGitFn : _.memoize(realHasGitFn);
 
-// TODO Docusaurus v4: remove this
-//  Exceptions are not made for control flow logic
-/** Custom error thrown when git is not found in `PATH`. */
-export class GitNotFoundError extends Error {}
-
-// TODO Docusaurus v4: remove this, only kept for retro-compatibility
-//  Exceptions are not made for control flow logic
-/** Custom error thrown when the current file is not tracked by git. */
-export class FileNotTrackedError extends Error {}
-
 /**
  * Fetches the git history of a file and returns a relevant commit date.
  * It gets the commit date instead of author date so that amended commits
  * can have their dates updated.
  *
- * @throws {@link GitNotFoundError} If git is not found in `PATH`.
- * @throws {@link FileNotTrackedError} If the current file is not tracked by git.
- * @throws Also throws when `git log` exited with non-zero, or when it outputs
- * unexpected text.
+ * Returns `null` if the file is not tracked by git.
+ *
+ * @throws If git is not found in `PATH`, if the file does not exist, if
+ * `git log` exited with non-zero, or if it outputs unexpected text.
  */
 export async function getFileCommitDate(
   /** Absolute path to the file. */
@@ -82,16 +72,16 @@ export async function getFileCommitDate(
   date: Date; // TODO duplicate data, not really useful?
   /** Timestamp returned from git, converted to **milliseconds**. */
   timestamp: number;
-}>;
+} | null>;
 /**
  * Fetches the git history of a file and returns a relevant commit date.
  * It gets the commit date instead of author date so that amended commits
  * can have their dates updated.
  *
- * @throws {@link GitNotFoundError} If git is not found in `PATH`.
- * @throws {@link FileNotTrackedError} If the current file is not tracked by git.
- * @throws Also throws when `git log` exited with non-zero, or when it outputs
- * unexpected text.
+ * Returns `null` if the file is not tracked by git.
+ *
+ * @throws If git is not found in `PATH`, if the file does not exist, if
+ * `git log` exited with non-zero, or if it outputs unexpected text.
  */
 export async function getFileCommitDate(
   /** Absolute path to the file. */
@@ -111,7 +101,7 @@ export async function getFileCommitDate(
   timestamp: number;
   /** The author's name, as returned from git. */
   author: string;
-}>;
+} | null>;
 
 export async function getFileCommitDate(
   file: string,
@@ -126,29 +116,29 @@ export async function getFileCommitDate(
   date: Date;
   timestamp: number;
   author?: string;
-}> {
+} | null> {
   if (!hasGit()) {
-    throw new GitNotFoundError(
+    throw new Error(
       `Failed to retrieve git history for "${file}" because git is not installed.`,
     );
   }
 
-  if (!(await fs.pathExists(file))) {
+  if (!(await pathExists(file))) {
     throw new Error(
       `Failed to retrieve git history for "${file}" because the file does not exist.`,
     );
   }
 
   // We add a "RESULT:" prefix to make parsing easier
-  // See why: https://github.com/facebook/docusaurus/pull/10022
+  // See why: https://github.com/meta/docusaurus/pull/10022
   const resultFormat = includeAuthor ? 'RESULT:%ct,%an' : 'RESULT:%ct';
 
-  const result = (await GitCommandQueue.add(() => {
+  const result = await GitCommandQueue.add(() => {
     return execa(
       'git',
       [
         // Do not include GPG signature in the log output
-        // See https://github.com/facebook/docusaurus/pull/10022
+        // See https://github.com/meta/docusaurus/pull/10022
         '-c',
         'log.showSignature=false',
         'log',
@@ -162,26 +152,19 @@ export async function getFileCommitDate(
         cwd: path.dirname(file),
       },
     );
-  }))!;
-
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `Failed to retrieve the git history for file "${file}" with exit code ${result.exitCode}: ${result.stderr}`,
-    );
-  }
+  });
 
   // We only parse the output line starting with our "RESULT:" prefix
-  // See why https://github.com/facebook/docusaurus/pull/10022
+  // See why https://github.com/meta/docusaurus/pull/10022
   const regex = includeAuthor
     ? /(?:^|\n)RESULT:(?<timestamp>\d+),(?<author>.+)(?:$|\n)/
     : /(?:^|\n)RESULT:(?<timestamp>\d+)(?:$|\n)/;
 
   const output = result.stdout.trim();
 
+  // No output: the file is not tracked by git
   if (!output) {
-    throw new FileNotTrackedError(
-      `Failed to retrieve the git history for file "${file}" because the file is not tracked by git.`,
-    );
+    return null;
   }
 
   const match = output.match(regex);
@@ -202,8 +185,8 @@ export async function getFileCommitDate(
   return {date, timestamp};
 }
 
-let showedGitRequirementError = false;
-let showedFileNotTrackedError = false;
+let showedGitRequirementWarning = false;
+let showedFileNotTrackedWarning = false;
 
 type GitCommitInfo = {timestamp: number; author: string};
 
@@ -214,38 +197,34 @@ async function getGitCommitInfo(
   if (!filePath) {
     return null;
   }
-  // Wrap in try/catch in case the shell commands fail
-  // (e.g. project doesn't use Git, etc).
-  try {
-    const result = await getFileCommitDate(filePath, {
-      age,
-      includeAuthor: true,
-    });
-    return {timestamp: result.timestamp, author: result.author};
-  } catch (err) {
-    // TODO legacy perf issue: do not use exceptions for control flow!
-    if (err instanceof GitNotFoundError) {
-      if (!showedGitRequirementError) {
-        logger.warn('Sorry, the last update options require Git.');
-        showedGitRequirementError = true;
-      }
-    } else if (err instanceof FileNotTrackedError) {
-      if (!showedFileNotTrackedError) {
-        logger.warn(
-          'Cannot infer the update date for some files, as they are not tracked by git.',
-        );
-        showedFileNotTrackedError = true;
-      }
-    } else {
-      throw new Error(
-        `An error occurred when trying to get the file ${
-          age === 'oldest' ? 'creation' : 'last update'
-        } date from Git`,
-        {cause: err},
-      );
+  if (!hasGit()) {
+    if (!showedGitRequirementWarning) {
+      logger.warn('Sorry, the last update options require Git.');
+      showedGitRequirementWarning = true;
     }
     return null;
   }
+  const result = await getFileCommitDate(filePath, {
+    age,
+    includeAuthor: true,
+  }).catch((err) => {
+    throw new Error(
+      `An error occurred when trying to get the file ${
+        age === 'oldest' ? 'creation' : 'last update'
+      } date from Git`,
+      {cause: err},
+    );
+  });
+  if (!result) {
+    if (!showedFileNotTrackedWarning) {
+      logger.warn(
+        'Cannot infer the update date for some files, as they are not tracked by git.',
+      );
+      showedFileNotTrackedWarning = true;
+    }
+    return null;
+  }
+  return {timestamp: result.timestamp, author: result.author};
 }
 
 export async function getGitLastUpdate(
@@ -276,34 +255,21 @@ export async function isGitInsideWorktree(cwd: string): Promise<boolean> {
 }
 
 export async function getGitRepoRoot(cwd: string): Promise<string> {
-  const createErrorMessageBase = () => {
-    return `Couldn't find the git repository root directory
-Failure while running ${logger.code(
-      'git rev-parse --show-toplevel',
-    )} from cwd=${logger.path(cwd)}`;
-  };
-
   const result = await execa('git', ['rev-parse', '--show-toplevel'], {
     cwd,
   }).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
     throw new Error(
-      `${createErrorMessageBase()}
+      `Couldn't find the git repository root directory
+Failure while running ${logger.code(
+        'git rev-parse --show-toplevel',
+      )} from cwd=${logger.path(cwd)}
 The command executed throws an error: ${error.message}`,
       {cause: error},
     );
   });
 
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `${createErrorMessageBase()}
-The command returned exit code ${logger.code(result.exitCode)}: ${logger.subdue(
-        result.stderr,
-      )}`,
-    );
-  }
-
-  return fs.realpath.native(result.stdout.trim());
+  return fs.realpath(result.stdout.trim());
 }
 
 // A Git "superproject" is a Git repository that contains submodules
@@ -312,13 +278,6 @@ The command returned exit code ${logger.code(result.exitCode)}: ${logger.subdue(
 export async function getGitSuperProjectRoot(
   cwd: string,
 ): Promise<string | null> {
-  const createErrorMessageBase = () => {
-    return `Couldn't find the git superproject root directory
-Failure while running ${logger.code(
-      'git rev-parse --show-superproject-working-tree',
-    )} from cwd=${logger.path(cwd)}`;
-  };
-
   const result = await execa(
     'git',
     ['rev-parse', '--show-superproject-working-tree'],
@@ -328,58 +287,39 @@ Failure while running ${logger.code(
   ).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
     throw new Error(
-      `${createErrorMessageBase()}
+      `Couldn't find the git superproject root directory
+Failure while running ${logger.code(
+        'git rev-parse --show-superproject-working-tree',
+      )} from cwd=${logger.path(cwd)}
 The command executed throws an error: ${error.message}`,
       {cause: error},
     );
   });
 
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `${createErrorMessageBase()}
-The command returned exit code ${logger.code(result.exitCode)}: ${logger.subdue(
-        result.stderr,
-      )}`,
-    );
-  }
-
   const output = result.stdout.trim();
   // this command only works when inside submodules
   // otherwise it doesn't return anything when we are inside the main repo
   if (output) {
-    return fs.realpath.native(output);
+    return fs.realpath(output);
   }
   return getGitRepoRoot(cwd);
 }
 
 // See https://git-scm.com/book/en/v2/Git-Tools-Submodules
 export async function getGitSubmodulePaths(cwd: string): Promise<string[]> {
-  const createErrorMessageBase = () => {
-    return `Couldn't read the list of git submodules
-Failure while running ${logger.code(
-      'git submodule status',
-    )} from cwd=${logger.path(cwd)}`;
-  };
-
   const result = await execa('git', ['submodule', 'status'], {
     cwd,
   }).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
     throw new Error(
-      `${createErrorMessageBase()}
+      `Couldn't read the list of git submodules
+Failure while running ${logger.code(
+        'git submodule status',
+      )} from cwd=${logger.path(cwd)}
 The command executed throws an error: ${error.message}`,
       {cause: error},
     );
   });
-
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `${createErrorMessageBase()}
-The command returned exit code ${logger.code(result.exitCode)}: ${logger.subdue(
-        result.stderr,
-      )}`,
-    );
-  }
 
   const output = result.stdout.trim();
 
@@ -414,7 +354,7 @@ export async function getGitAllRepoRoots(cwd: string): Promise<string[]> {
     let submodulePaths = await getGitSubmodulePaths(superProjectRoot);
     submodulePaths = await Promise.all(
       submodulePaths.map((submodulePath) =>
-        fs.realpath.native(path.resolve(superProjectRoot, submodulePath)),
+        fs.realpath(path.resolve(superProjectRoot, submodulePath)),
       ),
     );
     return [superProjectRoot, ...submodulePaths];
@@ -447,7 +387,7 @@ export async function getGitRepositoryFilesInfo(
     [
       '--no-pager',
       // Do not include GPG signature in the log output
-      // See https://github.com/facebook/docusaurus/pull/10022
+      // See https://github.com/meta/docusaurus/pull/10022
       '-c',
       'log.showSignature=false',
       // The git command we want to run
@@ -461,19 +401,11 @@ export async function getGitRepositoryFilesInfo(
     ],
     {
       cwd,
-      encoding: 'utf-8',
       // TODO use streaming to avoid a large buffer
       // See https://github.com/withastro/starlight/issues/3154
       maxBuffer: 20 * 1024 * 1024,
     },
   );
-
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `Docusaurus failed to run the 'git log' to retrieve tracked files last update date/author.
-The command exited with code ${result.exitCode}: ${result.stderr}`,
-    );
-  }
 
   const logLines = result.stdout.split('\n');
 

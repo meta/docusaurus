@@ -6,7 +6,8 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import * as path from 'path';
+import * as path from 'node:path';
+import {fromPartial} from '@total-typescript/shoehorn';
 import {loadContext} from '@docusaurus/core/src/server/site';
 import {
   createSlugger,
@@ -249,32 +250,30 @@ describe('simple site', () => {
   it('readVersionDocs', async () => {
     const {options, currentVersion} = await loadSite();
     const docs = await readVersionDocs(currentVersion, options);
-    expect(docs.map((doc) => doc.source).sort()).toEqual(
-      [
-        'hello.md',
-        'ipsum.md',
-        'lorem.md',
-        'rootAbsoluteSlug.md',
-        'rootRelativeSlug.md',
-        'rootResolvedSlug.md',
-        'rootTryToEscapeSlug.md',
-        'headingAsTitle.md',
-        'doc with space.md',
-        'doc-draft.md',
-        'doc-unlisted.md',
-        'customLastUpdate.md',
-        'lastUpdateAuthorOnly.md',
-        'lastUpdateDateOnly.md',
-        'foo/bar.md',
-        'foo/baz.md',
-        'slugs/absoluteSlug.md',
-        'slugs/relativeSlug.md',
-        'slugs/resolvedSlug.md',
-        'slugs/tryToEscapeSlug.md',
-        'unlisted-category/index.md',
-        'unlisted-category/unlisted-category-doc.md',
-      ].sort(),
-    );
+    expect(docs.map((doc) => doc.source)).toEqual([
+      'customLastUpdate.md',
+      'doc with space.md',
+      'doc-draft.md',
+      'doc-unlisted.md',
+      'foo/bar.md',
+      'foo/baz.md',
+      'headingAsTitle.md',
+      'hello.md',
+      'ipsum.md',
+      'lastUpdateAuthorOnly.md',
+      'lastUpdateDateOnly.md',
+      'lorem.md',
+      'rootAbsoluteSlug.md',
+      'rootRelativeSlug.md',
+      'rootResolvedSlug.md',
+      'rootTryToEscapeSlug.md',
+      'slugs/absoluteSlug.md',
+      'slugs/relativeSlug.md',
+      'slugs/resolvedSlug.md',
+      'slugs/tryToEscapeSlug.md',
+      'unlisted-category/index.md',
+      'unlisted-category/unlisted-category-doc.md',
+    ]);
   });
 
   it('normal docs', async () => {
@@ -362,12 +361,7 @@ describe('simple site', () => {
         slug: 'bazSlug.html',
         title: 'baz',
         pagination_label: 'baz pagination_label',
-        tags: [
-          'tag 1',
-          'globalTag1',
-          'tag-1',
-          {label: 'tag 2', permalink: 'tag2-custom-permalink'},
-        ],
+        tags: ['tag 1', 'globalTag1', 'tag-1', 'tag 2'],
       },
       tags: [
         {
@@ -392,7 +386,7 @@ describe('simple site', () => {
           label: 'tag 2',
           description: undefined,
           inline: true,
-          permalink: '/docs/tags/tag2-custom-permalink',
+          permalink: '/docs/tags/tag-2',
         },
       ],
       unlisted: false,
@@ -454,12 +448,7 @@ describe('simple site', () => {
         slug: 'bazSlug.html',
         title: 'baz',
         pagination_label: 'baz pagination_label',
-        tags: [
-          'tag 1',
-          'globalTag1',
-          'tag-1',
-          {label: 'tag 2', permalink: 'tag2-custom-permalink'},
-        ],
+        tags: ['tag 1', 'globalTag1', 'tag-1', 'tag 2'],
       },
       tags: [
         {
@@ -484,7 +473,7 @@ describe('simple site', () => {
           description: undefined,
           inline: true,
           label: 'tag 2',
-          permalink: '/docs/tags/tag2-custom-permalink',
+          permalink: '/docs/tags/tag-2',
         },
       ],
       unlisted: false,
@@ -803,7 +792,7 @@ describe('simple site', () => {
       `"Can't process doc metadata for doc at path path=some/fake/path in version name=current"`,
     );
     expect(error.cause).toBeDefined();
-    expect(error.cause!.message).toMatchInlineSnapshot(
+    expect((error.cause as Error).message).toMatchInlineSnapshot(
       `"Document id "Hello/world" cannot include slash."`,
     );
   });
@@ -930,14 +919,7 @@ describe('versioned site', () => {
       sidebarPosition: undefined,
       frontMatter: {
         slug: 'barSlug',
-        tags: [
-          'barTag 1',
-          'barTag-2',
-          {
-            label: 'barTag 3',
-            permalink: 'barTag-3-permalink',
-          },
-        ],
+        tags: ['barTag 1', 'barTag-2', 'barTag 3'],
       },
       tags: [
         {
@@ -955,7 +937,7 @@ describe('versioned site', () => {
         {
           label: 'barTag 3',
           inline: true,
-          permalink: '/docs/next/tags/barTag-3-permalink',
+          permalink: '/docs/next/tags/bar-tag-3',
           description: undefined,
         },
       ],
@@ -1542,5 +1524,21 @@ describe('isConventionalDocIndex', () => {
         extension: '',
       }),
     ).toBe(false);
+  });
+});
+
+describe('readVersionDocs', () => {
+  it('reads the docs of a folder named like a Markdown file', async () => {
+    const contentPath = path.join(
+      __dirname,
+      '__fixtures__',
+      'site-with-folder-named-like-doc',
+      'docs',
+    );
+    const docs = await readVersionDocs(
+      fromPartial({contentPath}),
+      DEFAULT_OPTIONS,
+    );
+    expect(docs.map((doc) => doc.source)).toEqual(['folder.md/doc.md']);
   });
 });

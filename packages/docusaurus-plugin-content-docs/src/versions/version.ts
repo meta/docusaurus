@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import {getContentPathList, normalizeUrl, posixPath} from '@docusaurus/utils';
 import {CURRENT_VERSION_NAME} from '../constants';
 import {validateVersionsOptions} from './validation';
@@ -16,6 +16,7 @@ import {
 } from './files';
 import {createSidebarsUtils} from '../sidebars/utils';
 import {getCategoryGeneratedIndexMetadataList} from '../categoryGeneratedIndex';
+import {addDocNavigation} from '../docs';
 import type {FullVersion} from '../types';
 import type {LoadContext} from '@docusaurus/types';
 import type {
@@ -135,7 +136,7 @@ export function getVersionBadge({
 }: VersionContext): VersionMetadata['badge'] {
   // If site is not versioned or only one version is included
   // we don't show the version badge by default
-  // See https://github.com/facebook/docusaurus/issues/3362
+  // See https://github.com/meta/docusaurus/issues/3362
   const defaultVersionBadge = versionNames.length !== 1;
   return options.versions[versionName]?.badge ?? defaultVersionBadge;
 }
@@ -274,6 +275,8 @@ export function toFullVersion(version: LoadedVersion): FullVersion {
   const sidebarsUtils = createSidebarsUtils(version.sidebars);
   return {
     ...version,
+    // Computed after translateContent, from the translated sidebar labels
+    docs: addDocNavigation({docs: version.docs, sidebarsUtils}),
     sidebarsUtils,
     categoryGeneratedIndices: getCategoryGeneratedIndexMetadataList({
       docs: version.docs,

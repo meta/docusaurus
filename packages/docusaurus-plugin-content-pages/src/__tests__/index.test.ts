@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import path from 'path';
+import path from 'node:path';
 import {loadContext} from '@docusaurus/core/src/server/site';
 import {normalizePluginOptions} from '@docusaurus/utils-validation';
 
@@ -51,7 +51,7 @@ describe('docusaurus-plugin-content-pages', () => {
   it('loads simple pages with french translations (translate: false)', async () => {
     const siteDir = path.join(__dirname, '__fixtures__', 'website');
     const context = await loadContext({siteDir, locale: 'fr'});
-    context.i18n.localeConfigs.fr.translate = false;
+    context.i18n.localeConfigs.fr!.translate = false;
 
     const plugin = await pluginContentPages(
       context,
@@ -85,5 +85,28 @@ describe('docusaurus-plugin-content-pages', () => {
     const pagesMetadata = await plugin.loadContent!();
 
     expect(pagesMetadata).toMatchSnapshot();
+  });
+
+  it('loads the pages of a folder named like a Markdown file', async () => {
+    const siteDir = path.join(
+      __dirname,
+      '__fixtures__',
+      'website-with-folder-named-like-page',
+    );
+    const context = await loadContext({siteDir});
+    const plugin = await pluginContentPages(
+      context,
+      validateOptions({
+        validate: normalizePluginOptions,
+        options: {
+          path: 'src/pages',
+        },
+      }),
+    );
+    const pagesMetadata = await plugin.loadContent!();
+
+    expect(pagesMetadata!.map((page) => page.source)).toEqual([
+      '@site/src/pages/folder.md/page.md',
+    ]);
   });
 });

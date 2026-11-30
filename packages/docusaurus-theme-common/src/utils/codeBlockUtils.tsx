@@ -274,7 +274,7 @@ function parseCodeLinesFromContent(
       .filter((d) => d.block)
       .map(({className, block}) => [block!.end, className]),
   );
-  for (let lineNumber = 0; lineNumber < lines.length; ) {
+  for (let lineNumber = 0; lineNumber < lines.length;) {
     const line = lines[lineNumber]!;
     const match = line.match(directiveRegex);
     if (!match) {
@@ -350,7 +350,7 @@ export function parseClassNameLanguage(
 
 // Prism languages are always lowercase
 // We want to fail-safe and allow both "php" and "PHP"
-// See https://github.com/facebook/docusaurus/issues/9012
+// See https://github.com/meta/docusaurus/issues/9012
 function normalizeLanguage(language: string | undefined): string | undefined {
   return language?.toLowerCase();
 }
@@ -482,11 +482,7 @@ export function CodeBlockContextProvider({
   const value: CodeBlockContextValue = useMemo(() => {
     return {metadata, wordWrap};
   }, [metadata, wordWrap]);
-  return (
-    <CodeBlockContext.Provider value={value}>
-      {children}
-    </CodeBlockContext.Provider>
-  );
+  return <CodeBlockContext value={value}>{children}</CodeBlockContext>;
 }
 
 export function useCodeBlockContext(): CodeBlockContextValue {

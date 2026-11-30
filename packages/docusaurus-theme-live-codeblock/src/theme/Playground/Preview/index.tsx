@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import {LiveError, LivePreview} from 'react-live';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import {ErrorBoundaryErrorMessageFallback} from '@docusaurus/theme-common';
@@ -23,7 +23,7 @@ function Loader() {
 
 function PlaygroundLivePreview(): ReactNode {
   // No SSR for the live preview
-  // See https://github.com/facebook/docusaurus/issues/5747
+  // See https://github.com/meta/docusaurus/issues/5747
   return (
     <BrowserOnly fallback={<Loader />}>
       {() => (

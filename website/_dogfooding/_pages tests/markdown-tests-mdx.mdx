@@ -85,19 +85,19 @@ import MyComponent from './myComponent';
 
 </BrowserWindow>
 
-But you can also display its source code directly in MDX, thanks to [Webpack raw-loader](https://webpack.js.org/loaders/raw-loader/)
+But you can also display its source code directly in MDX, thanks to [import attributes](https://github.com/tc39/proposal-import-attributes)
 
 ```jsx title="myMarkdownFile.mdx"
 import CodeBlock from '@theme/CodeBlock';
 
-import MyComponentSource from '!!raw-loader!./myComponent';
+import MyComponentSource from './myComponent.js' with {type: 'text'};
 
 <CodeBlock className="language-jsx">{MyComponentSource}</CodeBlock>;
 ```
 
 import CodeBlock from '@theme/CodeBlock';
 
-import MyComponentSource from '!!raw-loader!@site/src/pages/examples/_myComponent';
+import MyComponentSource from '@site/src/pages/examples/_myComponent.tsx' with {type: 'text'};
 
 <BrowserWindow>
 
@@ -284,12 +284,6 @@ Admonition body
 
 :::
 
-:::important
-
-Admonition alias `:::important` should have Important title
-
-:::
-
 :::::note title
 
 Some **content** with _Markdown_ `syntax`.
@@ -354,7 +348,7 @@ This is a test page to see if Docusaurus Markdown features are working properly
 
 ### Linking to assets
 
-See [#3337](https://github.com/facebook/docusaurus/issues/3337)
+See [#3337](https://github.com/meta/docusaurus/issues/3337)
 
 - [/someFile.pdf](/someFile.pdf)
 - [/someFile.xyz](/someFile.xyz)
@@ -365,7 +359,7 @@ See [#3337](https://github.com/facebook/docusaurus/issues/3337)
 
 ### Linking to non-SPA page hosted within website
 
-See [#3309](https://github.com/facebook/docusaurus/issues/3309)
+See [#3309](https://github.com/meta/docusaurus/issues/3309)
 
 - [pathname:///dogfooding/javadoc](pathname:///dogfooding/javadoc)
 - [pathname:///dogfooding/javadoc/index.html](pathname:///dogfooding/javadoc/index.html)
@@ -380,7 +374,7 @@ See [#3309](https://github.com/facebook/docusaurus/issues/3309)
 
 ### Linking to non-SPA page with Link component
 
-See [#9758](https://github.com/facebook/docusaurus/issues/9758), these external urls should not be reported by the broken links checker:
+See [#9758](https://github.com/meta/docusaurus/issues/9758), these external urls should not be reported by the broken links checker:
 
 ```mdx-code-block
 import Link from '@docusaurus/Link';

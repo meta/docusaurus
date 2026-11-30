@@ -14,30 +14,30 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
+# ⚠️ No GitHub Actions cache on purpose, enforced by GitHub for every step
+# A poisoned cache increases the chance of a compromised release being published
+# See https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax#cache-mode
+cache-mode: none
+
 jobs:
   release:
     name: Continuous Releases
-    if: github.repository == 'facebook/docusaurus'
+    if: github.repository == 'meta/docusaurus'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
-
-      - name: Set up Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: lts/*
+          persist-credentials: false
+
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
+        with:
           #  ⚠️ Do not use any cache on purpose
           # It increases the chance of a compromised release being publish
           # See https://github.com/actions/setup-node/issues/1445#issuecomment-4040130833
-          # cache: pnpm
-
-      - name: Installation
-        run: pnpm install --frozen-lockfile || pnpm install --frozen-lockfile || pnpm install --frozen-lockfile
+          cache: false
 
       - name: Build packages
         run: pnpm build:packages
@@ -48,4 +48,5 @@ jobs:
           node ./packages/create-docusaurus/bin/index.js template/docusaurus-classic-ts classic --typescript -p npm
 
       - name: Release
-        run: pnpm pkg-pr-new publish './packages/*' --template './template/*' --compact --comment=off
+        # --pnpm: use pnpm pack, which replaces the catalog: protocol with versions
+        run: pnpm pkg-pr-new publish './packages/*' --template './template/*' --compact --comment=off --pnpm # zizmor: ignore[use-trusted-publishing] pkg.pr.new authenticates the workflow run

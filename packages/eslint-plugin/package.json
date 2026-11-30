@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/eslint-plugin",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "ESLint plugin to enforce best Docusaurus practices.",
   "main": "lib/index.js",
   "keywords": [
@@ -10,7 +10,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/eslint-plugin"
   },
   "publishConfig": {
@@ -22,17 +22,17 @@
     "watch": "tsc --watch"
   },
   "dependencies": {
-    "@typescript-eslint/utils": "^8.59.3",
-    "@typescript-eslint/types": "^8.59.3",
-    "tslib": "^2.6.0"
+    "@typescript-eslint/types": "catalog:",
+    "@typescript-eslint/utils": "catalog:",
+    "tslib": "catalog:"
   },
   "devDependencies": {
-    "@typescript-eslint/rule-tester": "^8.59.3"
+    "@typescript-eslint/rule-tester": "catalog:dev"
   },
   "peerDependencies": {
     "eslint": ">=8.57.0"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

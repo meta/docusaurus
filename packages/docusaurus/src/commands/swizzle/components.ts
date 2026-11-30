@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'fs-extra';
-import path from 'path';
+import path from 'node:path';
 import _ from 'lodash';
 import logger from '@docusaurus/logger';
 import {posixPath} from '@docusaurus/utils';
+import {fs, pathExists} from '@docusaurus/fs';
 import {askComponentName} from './prompts';
 import {findClosestValue, findStringIgnoringCase} from './common';
 import {helpTables, themeComponentsTable} from './tables';
@@ -46,7 +46,7 @@ function sortComponentNames(componentNames: string[]): string[] {
  * Expand a list of components to include and return parent folders.
  * If a folder is not directly a component (no Folder/index.tsx file),
  * we still want to be able to swizzle --eject that folder.
- * See https://github.com/facebook/docusaurus/pull/7175#issuecomment-1103757218
+ * See https://github.com/meta/docusaurus/pull/7175#issuecomment-1103757218
  *
  * @param componentNames the original list of component names
  */
@@ -58,13 +58,13 @@ export function getMissingIntermediateComponentFolderNames(
     return _.range(1, paths.length + 1).map((i) => paths.slice(0, i).join('/'));
   }
 
-  const expandedComponentNames = _.uniq(
+  const expandedComponentNames = new Set(
     componentNames.flatMap((componentName) =>
       getAllIntermediatePaths(componentName),
     ),
   );
 
-  return _.difference(expandedComponentNames, componentNames);
+  return [...expandedComponentNames.difference(new Set(componentNames))];
 }
 
 const skipReadDirNames = ['__test__', '__tests__', '__mocks__', '__fixtures__'];
@@ -73,7 +73,7 @@ export async function readComponentNames(themePath: string): Promise<string[]> {
   type File = {file: string; fullPath: string; isDir: boolean};
   type ComponentFile = File & {componentName: string};
 
-  if (!(await fs.pathExists(themePath))) {
+  if (!(await pathExists(themePath))) {
     return [];
   }
 
@@ -120,7 +120,7 @@ export async function readComponentNames(themePath: string): Promise<string[]> {
   return sortComponentNames(componentNames);
 }
 
-export function listComponentNames(themeComponents: ThemeComponents): string {
+function listComponentNames(themeComponents: ThemeComponents): string {
   if (themeComponents.all.length === 0) {
     return 'No component to swizzle.';
   }
@@ -262,8 +262,8 @@ function handleInvalidComponentNameParam({
   const suggestion = findClosestValue(componentNameParam, themeComponents.all);
   if (suggestion) {
     logger.info`Did you mean name=${suggestion}? ${
-      themeComponents.hasAnySafeAction(suggestion)
-        ? `Note: this component is an unsafe internal component and can only be swizzled with code=${'--danger'} or explicit confirmation.`
+      !themeComponents.hasAnySafeAction(suggestion)
+        ? `Note: this component is an unsafe internal component and can only be swizzled with ${logger.code('--danger')} or explicit confirmation.`
         : ''
     }`;
   } else {

@@ -5,13 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import IframeWindow from '@site/src/components/BrowserWindow/IframeWindow';
 import PagePartial from './_pagePartial.mdx';
 
-// See https://github.com/facebook/docusaurus/issues/8672
+// See https://github.com/meta/docusaurus/issues/8672
 export default function Embeds(): ReactNode {
   return (
     <Layout>

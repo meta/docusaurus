@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/theme-search-algolia",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Algolia search component for Docusaurus.",
   "main": "lib/index.js",
   "sideEffects": [
@@ -22,45 +22,45 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-theme-search-algolia"
   },
   "license": "MIT",
   "scripts": {
-    "build": "tsc --build && node ../../admin/scripts/copyUntypedFiles.js && oxfmt \"lib/theme/**/*.js\"",
+    "build": "tsc --build && copy-untyped-files && format-gitignored-files \"lib/theme/**/*.js\"",
     "watch": "run-p -c copy:watch build:watch",
     "build:watch": "tsc --build --watch",
-    "copy:watch": "node ../../admin/scripts/copyUntypedFiles.js --watch"
+    "copy:watch": "copy-untyped-files --watch"
   },
   "dependencies": {
-    "@algolia/autocomplete-core": "^1.19.8",
-    "@docsearch/react": "^4.6.3",
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/logger": "3.10.1",
-    "@docusaurus/plugin-content-docs": "3.10.1",
-    "@docusaurus/theme-classic": "3.10.1",
-    "@docusaurus/theme-common": "3.10.1",
-    "@docusaurus/theme-translations": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "@docusaurus/utils-validation": "3.10.1",
-    "algoliasearch": "^5.51.0",
-    "algoliasearch-helper": "^3.28.2",
-    "clsx": "^2.0.0",
-    "eta": "^2.2.0",
-    "fs-extra": "^11.2.0",
-    "lodash": "^4.17.21",
-    "tslib": "^2.6.0",
-    "utility-types": "^3.10.0"
+    "@algolia/autocomplete-core": "catalog:",
+    "@docsearch/react": "catalog:",
+    "@docusaurus/core": "workspace:*",
+    "@docusaurus/fs": "workspace:*",
+    "@docusaurus/plugin-content-docs": "workspace:*",
+    "@docusaurus/theme-classic": "workspace:*",
+    "@docusaurus/theme-common": "workspace:*",
+    "@docusaurus/theme-translations": "workspace:*",
+    "@docusaurus/utils": "workspace:*",
+    "@docusaurus/utils-validation": "workspace:*",
+    "algoliasearch": "catalog:",
+    "algoliasearch-helper": "catalog:",
+    "clsx": "catalog:",
+    "eta": "catalog:",
+    "lodash": "catalog:",
+    "tslib": "catalog:",
+    "utility-types": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.10.1",
-    "@docusaurus/types": "3.10.1"
+    "@docusaurus/module-type-aliases": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "@types/react-dom": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

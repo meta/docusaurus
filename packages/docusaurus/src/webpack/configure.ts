@@ -25,17 +25,20 @@ import type {
 
 /**
  * Creates convenient utils to inject into the configureWebpack() lifecycle
- * @param config the Docusaurus config
+ * @param siteDir the site directory
+ * @param siteConfig the Docusaurus config
  */
 export async function createConfigureWebpackUtils({
+  siteDir,
   siteConfig,
 }: {
+  siteDir: string;
   siteConfig: Parameters<typeof createJsLoaderFactory>[0]['siteConfig'] &
     Parameters<typeof getCurrentBundler>[0]['siteConfig'];
 }): Promise<ConfigureWebpackUtils> {
   const currentBundler = await getCurrentBundler({siteConfig});
   const getStyleLoaders = await createStyleLoadersFactory({currentBundler});
-  const getJSLoader = await createJsLoaderFactory({siteConfig});
+  const getJSLoader = await createJsLoaderFactory({siteDir, siteConfig});
   return {
     currentBundler,
     getStyleLoaders,
@@ -168,7 +171,7 @@ export function executePluginsConfigureWebpack({
   // Step2 - For client code, configure PostCSS
   // The order matters! We want to configure PostCSS on loaders
   // that were potentially added by configureWebpack
-  // See https://github.com/facebook/docusaurus/issues/10106
+  // See https://github.com/meta/docusaurus/issues/10106
   // Note: it's useless to configure postCSS for the server
   if (!isServer) {
     config = executePluginsConfigurePostCss({

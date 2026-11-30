@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {type ComponentProps, type ReactNode, useRef} from 'react';
+import {type ComponentProps, type ReactNode, useRef} from 'react';
 import clsx from 'clsx';
 
 import Link from '@docusaurus/Link';
@@ -34,7 +34,7 @@ function SiteSlide({index, site}: {index: number; site: Site}) {
 }
 
 // Inspired by: https://community.appsmith.com/content/blog/ditch-bloat-building-swipeable-carousel-only-css
-export default function ShowcaseCarousel({
+function ShowcaseCarousel({
   sites,
   aspectRatio,
 }: {

@@ -52,7 +52,7 @@ export async function readLastUpdateData(
   // This also ensures unit tests keep working without extra setup
   // We still want to ensure type safety by requiring the VCS param
   // TODO Docusaurus v4: refactor all these Git read APIs
-  const vcs = vcsParam ?? getVcsPreset('default-v1');
+  const vcs = vcsParam ?? getVcsPreset('default-v3');
 
   const {showLastUpdateAuthor, showLastUpdateTime} = options;
 
@@ -73,7 +73,7 @@ export async function readLastUpdateData(
   );
   const getLastUpdateBy = () =>
     getLastUpdateMemoized().then((update) => {
-      // Important, see https://github.com/facebook/docusaurus/pull/11211
+      // Important, see https://github.com/meta/docusaurus/pull/11211
       if (update === null) {
         return null;
       }
@@ -81,7 +81,7 @@ export async function readLastUpdateData(
     });
   const getLastUpdateAt = () =>
     getLastUpdateMemoized().then((update) => {
-      // Important, see https://github.com/facebook/docusaurus/pull/11211
+      // Important, see https://github.com/meta/docusaurus/pull/11211
       if (update === null) {
         return null;
       }

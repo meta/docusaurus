@@ -22,7 +22,7 @@ Refer to the **[Crowdin documentation](https://support.crowdin.com/)** and **[Cr
 
 :::tip
 
-Use this **[community-driven GitHub discussion](https://github.com/facebook/docusaurus/discussions/4052)** to discuss anything related to Docusaurus + Crowdin.
+Use this **[community-driven GitHub discussion](https://github.com/meta/docusaurus/discussions/4052)** to discuss anything related to Docusaurus + Crowdin.
 
 :::
 
@@ -181,12 +181,12 @@ You should **not commit** it, and it may be a good idea to create a dedicated **
 
 ### Install the Crowdin CLI {/* #install-the-crowdin-cli */}
 
-This tutorial uses the CLI version `3.5.2`, but we expect `3.x` releases to keep working.
+This tutorial uses the CLI version `v5`, but newer versions should keep working.
 
 Install the Crowdin CLI as an npm package to your Docusaurus site:
 
 ```bash npm2yarn
-npm install @crowdin/cli@3
+npm install @crowdin/cli@5
 ```
 
 Add a `crowdin` script:
@@ -473,7 +473,7 @@ export default {
               return `https://crowdin.com/project/docusaurus-v2/${locale}`;
             }
             // Link to GitHub for English docs
-            return `https://github.com/facebook/docusaurus/edit/main/website/${versionDocsDirPath}/${docPath}`;
+            return `https://github.com/meta/docusaurus/edit/main/website/${versionDocsDirPath}/${docPath}`;
           },
           // highlight-end
         },
@@ -483,7 +483,7 @@ export default {
             if (locale !== DefaultLocale) {
               return `https://crowdin.com/project/docusaurus-v2/${locale}`;
             }
-            return `https://github.com/facebook/docusaurus/edit/main/website/${blogDirPath}/${blogPath}`;
+            return `https://github.com/meta/docusaurus/edit/main/website/${blogDirPath}/${blogPath}`;
           },
           // highlight-start
         },
@@ -504,7 +504,7 @@ It is currently **not possible to link to a specific file** in Crowdin.
 The **Docusaurus configuration file** is a good example of using versioning and multi-instance:
 
 ```mdx-code-block
-import CrowdinConfigV2 from '!!raw-loader!@site/../crowdin-v2.yaml';
+import CrowdinConfigV2 from '@site/../crowdin-v2.yaml' with {type: 'text'};
 import CodeBlock from '@theme/CodeBlock';
 
 <CodeBlock className="language-yaml" title="crowdin.yml">

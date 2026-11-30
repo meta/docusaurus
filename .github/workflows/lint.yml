@@ -20,23 +20,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - name: Install pnpm
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
-      - name: Set up Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: lts/*
-          cache: pnpm
-      - name: Installation
-        run: pnpm install --frozen-lockfile || pnpm install --frozen-lockfile || pnpm install --frozen-lockfile
+          persist-credentials: false
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
+        with:
+          cache: true
       - name: Check immutable pnpm-lock.yaml
         run: git diff --exit-code
 
-      - name: Lint
-        run: |
-          echo "::add-matcher::.github/workflows/cspell-problem-matcher.json"
-          pnpm lint:ci
+      - name: Add CSpell problem matcher
+        run: echo "::add-matcher::.github/workflows/cspell-problem-matcher.json"
 
-      - name: Check Formatting
-        run: pnpm format:diff
+      # Independent read-only checks: run them concurrently
+      # A failing check doesn't hide the results of the other ones
+      # Keep in sync with the "lint" script of package.json
+      # See https://github.blog/changelog/2026-06-25-actions-steps-can-now-be-run-in-parallel/
+      - parallel:
+          - name: ESLint
+            run: pnpm lint:js --quiet
+          - name: Stylelint
+            run: pnpm lint:style
+          - name: Spelling
+            run: pnpm lint:spelling
+          - name: Syncpack
+            run: pnpm lint:syncpack
+          - name: Catalogs
+            run: pnpm lint:catalogs
+          - name: Check deduped pnpm-lock.yaml
+            run: pnpm lint:deps
+          - name: Knip
+            run: pnpm lint:knip
+          - name: Knip production
+            run: pnpm lint:knip:production
+          - name: Check Formatting
+            run: pnpm format:diff

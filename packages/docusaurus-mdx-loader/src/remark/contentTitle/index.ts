@@ -4,6 +4,8 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+import {toString} from 'mdast-util-to-string';
+import {visit, EXIT} from 'unist-util-visit';
 import type {Transformer, Plugin} from 'unified';
 import type {Heading, Parent, Root} from 'mdast';
 import type {MdxJsxFlowElement} from 'mdast-util-mdx';
@@ -37,16 +39,12 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
   // content title is
   const removeContentTitle = options.removeContentTitle ?? false;
 
-  return async (root, vfile) => {
-    const {toString} = await import('mdast-util-to-string');
-    const {visit, EXIT} = await import('unist-util-visit');
+  return (root, vfile) => {
     visit(root, ['heading', 'thematicBreak'], (node, index, parent) => {
       if (!parent || index === undefined) {
         return undefined;
       }
       if (node.type === 'heading') {
-        // console.log('headingNode:', headingNode);
-
         if (node.depth === 1) {
           vfile.data.contentTitle = toString(node);
           if (removeContentTitle) {
@@ -54,7 +52,7 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
           } else {
             // TODO in the future it might be better to export contentTitle as
             // as JSX node to keep this logic a theme concern?
-            // See https://github.com/facebook/docusaurus/pull/10335#issuecomment-2250187371
+            // See https://github.com/meta/docusaurus/pull/10335#issuecomment-2250187371
             wrapHeadingInJsxHeader(node, parent, index);
           }
           return EXIT; // We only handle the very first heading

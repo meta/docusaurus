@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import * as fs from 'fs';
+import * as fs from 'node:fs';
 import {test} from '@playwright/test';
 import {argosScreenshot} from '@argos-ci/playwright';
 import * as cheerio from 'cheerio';
@@ -52,14 +52,11 @@ function isBlacklisted(pathname: string) {
     // Console errors
     '/tests/pages/diagrams',
     '/tests/pages/markdown-tests-md',
-    '/tests/pages/react-18',
+    '/tests/pages/suspense-tests',
     // Flaky because of hydration error
     '/tests/blog/archive',
     '/tests/pages/code-block-tests',
     '/tests/pages/embeds',
-    // Flaky because of hydration error with docusaurus serve + .html
-    '/tests/blog/x/y/z.html',
-    '/tests/docs/dummy.html',
     // Cause weird docusaurus serve errors:
     '/tests/docs/tests/ascii/%C3%A6%C3%B8%C3%A5',
     '/tests/docs/tests/ascii/folder/%C3%A6%C3%B8%C3%A5',
@@ -82,9 +79,16 @@ function isBlacklisted(pathname: string) {
   );
 }
 
+// Static hosts like Netlify also serve pages at their .html URL
+// See https://github.com/meta/docusaurus/pull/10059
+const ExtraPathnames = ['/tests.html'];
+
 function getPathnames(): string[] {
   const urls = extractSitemapUrls();
-  const pathnamesUnfiltered = urls.map((url) => new URL(url).pathname);
+  const pathnamesUnfiltered = [
+    ...urls.map((url) => new URL(url).pathname),
+    ...ExtraPathnames,
+  ];
   const pathnames = pathnamesUnfiltered.filter(
     (pathname) => !isBlacklisted(pathname),
   );
@@ -116,7 +120,7 @@ function pathnameToArgosName(pathname: string): string {
   return pathname;
 }
 
-// See https://github.com/facebook/docusaurus/pull/9256
+// See https://github.com/meta/docusaurus/pull/9256
 // Docusaurus adds a <html data-has-hydrated="true">
 function waitForDocusaurusHydration() {
   return document.documentElement.dataset.hasHydrated === 'true';
@@ -133,10 +137,6 @@ function throwOnConsole(page: Page) {
     // TODO this fetch error message is unexpected and should be fixed
     //  it's already happening in main branch
     'Failed to load resource: the server responded with a status of 404 (Not Found)',
-
-    // Warning because react-live not supporting React automatic JSX runtime
-    // See https://github.com/FormidableLabs/react-live/issues/405
-    'Your app (or one of its dependencies) is using an outdated JSX transform. Update to the modern JSX transform for faster performance',
 
     // TODO weird problem related to KaTeX fonts refusing to decode?
     //  on /docs/markdown-features/math-equations
@@ -169,7 +169,9 @@ function createPathnameTest(pathname: string) {
     await page.waitForFunction(waitForDocusaurusHydration);
     await page.addStyleTag({content: stylesheet});
     // await expect(page).toHaveScreenshot({ fullPage: true, ...options });
-    await argosScreenshot(page, pathnameToArgosName(pathname));
+    await argosScreenshot(page, pathnameToArgosName(pathname), {
+      ariaSnapshot: true,
+    });
   });
 }
 

@@ -5,9 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {
+import type React from 'react';
+import {
   useState,
   useEffect,
+  useLayoutEffect,
   useRef,
   useCallback,
   type RefObject,
@@ -15,7 +17,6 @@ import React, {
   type SetStateAction,
   type ReactNode,
 } from 'react';
-import useIsomorphicLayoutEffect from '@docusaurus/useIsomorphicLayoutEffect';
 import {prefersReducedMotion} from '../../utils/accessibilityUtils';
 
 const DefaultAnimationEasing = 'ease-in-out';
@@ -74,7 +75,7 @@ https://github.com/mui-org/material-ui/blob/e724d98eba018e55e1a684236a2037e24bcf
 function getAutoHeightDuration(height: number) {
   if (prefersReducedMotion()) {
     // Not using 0 because it prevents onTransitionEnd to fire and bubble up :/
-    // See https://github.com/facebook/docusaurus/pull/8906
+    // See https://github.com/meta/docusaurus/pull/8906
     return 1;
   }
   const constant = height / 36;
@@ -211,13 +212,13 @@ function CollapsibleLazy({collapsed, ...props}: CollapsibleBaseProps) {
   // Updated in effect so that first expansion transition can work
   const [lazyCollapsed, setLazyCollapsed] = useState(collapsed);
 
-  useIsomorphicLayoutEffect(() => {
+  useLayoutEffect(() => {
     if (!collapsed) {
       setMounted(true);
     }
   }, [collapsed]);
 
-  useIsomorphicLayoutEffect(() => {
+  useLayoutEffect(() => {
     if (mounted) {
       setLazyCollapsed(collapsed);
     }
@@ -233,7 +234,7 @@ type CollapsibleProps = CollapsibleBaseProps & {
    * Delay rendering of the content till first expansion. Marked as required to
    * force us to think if content should be server-rendered or not. This has
    * perf impact since it reduces html file sizes, but could undermine SEO.
-   * @see https://github.com/facebook/docusaurus/issues/4753
+   * @see https://github.com/meta/docusaurus/issues/4753
    */
   lazy: boolean;
 };

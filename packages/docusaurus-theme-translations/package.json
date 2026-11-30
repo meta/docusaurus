@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/theme-translations",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Docusaurus theme translations.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-theme-translations"
   },
   "license": "MIT",
@@ -19,18 +19,17 @@
     "update": "node ./update.mjs"
   },
   "dependencies": {
-    "fs-extra": "^11.2.0",
-    "tslib": "^2.6.0"
+    "@docusaurus/fs": "workspace:*",
+    "tslib": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/babel": "3.10.1",
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/logger": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "lodash": "^4.17.21"
+    "@docusaurus/babel": "workspace:*",
+    "@docusaurus/glob": "workspace:*",
+    "@docusaurus/logger": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "lodash": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

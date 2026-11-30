@@ -8,7 +8,7 @@
 import type {CodeTranslations, TranslationFile} from './i18n';
 import type {RuleSetRule, Configuration as WebpackConfiguration} from 'webpack';
 import type {CustomizeRuleString} from 'webpack-merge/dist/types';
-import type {CommanderStatic} from 'commander';
+import type {Command} from 'commander';
 import type Joi from 'joi';
 import type {ThemeConfig} from './config';
 import type {LoadContext, Props} from './context';
@@ -59,12 +59,7 @@ export type ConfigureWebpackUtils = {
     isServer: boolean,
     cssOptions: {[key: string]: unknown},
   ) => RuleSetRule[];
-  getJSLoader: (options: {
-    isServer: boolean;
-    // TODO Docusaurus v4 remove?
-    //  not ideal because JS Loader might not use Babel...
-    babelOptions?: string | {[key: string]: unknown};
-  }) => RuleSetRule;
+  getJSLoader: (options: {isServer: boolean}) => RuleSetRule;
 };
 
 export type AllContent = {
@@ -153,7 +148,7 @@ export type Plugin<Content = unknown> = {
   getTypeScriptThemePath?: () => string;
   getPathsToWatch?: () => string[];
   getClientModules?: () => string[];
-  extendCli?: (cli: CommanderStatic) => void;
+  extendCli?: (cli: Command) => void;
   injectHtmlTags?: (args: {content: Content}) => {
     headTags?: HtmlTags;
     preBodyTags?: HtmlTags;
@@ -211,7 +206,11 @@ export type PluginModule<Content = unknown> = {
   validateOptions?: <T, U>(data: OptionValidationContext<T, U>) => U;
   validateThemeConfig?: <T>(data: ThemeConfigValidationContext<T>) => T;
 
-  getSwizzleComponentList?: () => string[] | undefined; // TODO deprecate this one later
+  // TODO Docusaurus v5: remove the deprecated getSwizzleComponentList() API
+  /**
+   * @deprecated Use `getSwizzleConfig` instead.
+   */
+  getSwizzleComponentList?: () => string[] | undefined;
   getSwizzleConfig?: () => SwizzleConfig | undefined;
 };
 

@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/plugin-rsdoctor",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Rsdoctor plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -13,23 +13,26 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-plugin-rsdoctor"
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@docusaurus/utils-validation": "3.10.1",
-    "@rsdoctor/rspack-plugin": "^1.5.17",
-    "@rsdoctor/webpack-plugin": "^1.5.17",
-    "tslib": "^2.6.0"
+    "@docusaurus/core": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "@docusaurus/utils-validation": "workspace:*",
+    "@rsdoctor/core": "catalog:",
+    "@rsdoctor/webpack-plugin": "catalog:",
+    "tslib": "catalog:"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "workspace:*"
   },
   "peerDependencies": {
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

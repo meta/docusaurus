@@ -21,7 +21,7 @@ export {
   CODE_TRANSLATIONS_FILE_NAME,
   DEFAULT_PORT,
   DEFAULT_PLUGIN_ID,
-  WEBPACK_URL_LOADER_LIMIT,
+  ASSET_INLINE_MAX_SIZE,
 } from './constants';
 export {generate, readOutputHTMLFile} from './emitUtils';
 export {
@@ -55,7 +55,6 @@ export {
   type TagMetadata,
   type TagsListItem,
   type TagModule,
-  type FrontMatterTag,
   type TagsPluginOptions,
   groupTaggedItems,
   getTagVisibility,
@@ -91,18 +90,14 @@ export {
   escapePath,
   addTrailingPathSeparator,
 } from './pathUtils';
-export {md5Hash, simpleHash, docuHash} from './hashUtils';
+// No md5Hash export: FIPS mode forbids MD5, see https://github.com/meta/docusaurus/pull/13007
+export {hashString, simpleHash, docuHash} from './hashUtils';
 export {
-  Globby,
-  GlobExcludeDefault,
-  safeGlobby,
-  globTranslatableSourceFiles,
-  createMatcher,
-  createAbsoluteFilePathMatcher,
-} from './globUtils';
-export {
-  getFileLoaderUtils,
+  getAssetRuleUtils,
+  findAssetRule,
+  createAssetRequest,
   getWebpackLoaderCompilerName,
+  type AssetRequestType,
   type WebpackCompilerName,
 } from './webpackUtils';
 export {loadFreshModule} from './moduleUtils';

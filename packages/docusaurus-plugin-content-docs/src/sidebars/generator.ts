@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import _ from 'lodash';
 import logger from '@docusaurus/logger';
 import {addTrailingSlash} from '@docusaurus/utils-common';
@@ -23,10 +23,9 @@ const BreadcrumbSeparator = '/';
 
 // Just an alias to the make code more explicit
 function getLocalDocId(docId: string): string {
-  return _.last(docId.split('/'))!;
+  return docId.split('/').at(-1)!;
 }
 
-export const CategoryMetadataFilenameBase = '_category_';
 export const CategoryMetadataFilenamePattern = '_category_.{json,yml,yaml}';
 
 type WithPosition<T> = T & {
@@ -45,7 +44,7 @@ type Dir = {
   [item: string]: Dir | string;
 };
 
-// Comment for this feature: https://github.com/facebook/docusaurus/issues/3464#issuecomment-818670449
+// Comment for this feature: https://github.com/meta/docusaurus/issues/3464#issuecomment-818670449
 export const DefaultSidebarItemsGenerator: SidebarItemsGenerator = ({
   numberPrefixParser,
   isCategoryIndex,

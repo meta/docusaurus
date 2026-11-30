@@ -5,9 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import nodePath from 'path';
+import nodePath from 'node:path';
 import logger from '@docusaurus/logger';
-import {globTranslatableSourceFiles, SRC_DIR_NAME} from '@docusaurus/utils';
+import {SRC_DIR_NAME} from '@docusaurus/utils';
+import {globTranslatableSourceFiles} from '@docusaurus/glob';
 import {
   getBabelOptions,
   getCustomBabelConfigFilePath,
@@ -66,7 +67,7 @@ export async function extractSiteSourceCodeTranslations({
 }): Promise<TranslationFileContent> {
   const babelOptions = getBabelOptions({
     isServer: true,
-    babelOptions: await getCustomBabelConfigFilePath(siteDir),
+    configFile: await getCustomBabelConfigFilePath(siteDir),
   });
 
   // Should we warn here if the same translation "key" is found in multiple

@@ -6,7 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import path from 'path';
+import path from 'node:path';
 import {loadSiteFixture} from './testUtils';
 
 describe('loadSite', () => {
@@ -140,7 +140,7 @@ describe('loadSite', () => {
             baseUrl: '/zh-Hans/',
           }),
           siteStorage: {
-            namespace: '',
+            namespace: '-3c3',
             type: 'localStorage',
           },
           plugins: site.props.plugins,

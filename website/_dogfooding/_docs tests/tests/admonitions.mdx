@@ -14,6 +14,46 @@
 
 :::
 
+## Rich titles
+
+:::tip[**Rich** title with `code`, a [link](/docs/markdown-features/admonitions), and :smile:]
+
+The title formatting should match the formatting in the body: **bold**, `code`, a [link](/docs/markdown-features/admonitions), and :smile:.
+
+:::
+
+:::info[JSX title: <span style={{color: 'red'}}>red</span> and {1 + 1}]
+
+JSX and expressions also work in the title.
+
+:::
+
+:::note[**Title only**]
+
+:::
+
+:::note[]
+
+An empty label keeps the default title.
+
+:::
+
+::::info[**Outer title**]
+
+:::warning[*Nested title*]
+
+Nested admonitions keep their own titles.
+
+:::
+
+::::
+
+## Rich titles in CommonMark
+
+import AdmonitionsCommonMark from './_admonitions-md.md';
+
+<AdmonitionsCommonMark />
+
 ## Large font icon
 
 import Admonition from '@theme/Admonition';
@@ -123,7 +163,7 @@ Multiple classes and ids: `{.shadow #info-4 .blue #info-3}`.
 
 ## Indented admonitions
 
-See admonition title v2 compat syntax bug: https://github.com/facebook/docusaurus/issues/9507
+See admonition title v2 compat syntax bug: https://github.com/meta/docusaurus/issues/9507
 
 1. Item 1
 
@@ -135,7 +175,7 @@ See admonition title v2 compat syntax bug: https://github.com/facebook/docusauru
 
 - **Scale-up cluster**
 
-  :::caution Warning
+  :::warning Warning
 
   Scaling up a cluster may cause several minutes of downtime. Please exercise caution.
 
@@ -143,13 +183,13 @@ See admonition title v2 compat syntax bug: https://github.com/facebook/docusauru
 
 ## Quoted admonitions
 
-> :::caution There be dragons
+> :::warning There be dragons
 >
 > This is the admonition content
 >
 > :::
 >
-> > :::caution There be dragons
+> > :::warning There be dragons
 > >
 > > This is the admonition content
 > >
@@ -186,31 +226,5 @@ warning
 :::danger
 
 danger
-
-:::
-
-## Legacy admonitions
-
-:::secondary
-
-secondary
-
-:::
-
-:::important
-
-important
-
-:::
-
-:::success
-
-success
-
-:::
-
-:::caution
-
-caution
 
 :::

@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/plugin-content-blog",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Blog plugin for Docusaurus.",
   "main": "lib/index.js",
   "types": "src/plugin-content-blog.d.ts",
@@ -23,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-plugin-content-blog"
   },
   "publishConfig": {
@@ -31,36 +31,42 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/logger": "3.10.1",
-    "@docusaurus/mdx-loader": "3.10.1",
-    "@docusaurus/module-type-aliases": "3.10.1",
-    "@docusaurus/theme-common": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "@docusaurus/utils-common": "3.10.1",
-    "@docusaurus/utils-validation": "3.10.1",
-    "cheerio": "^1.2.0",
-    "combine-promises": "^1.1.0",
-    "feed": "^5.2.1",
-    "fs-extra": "^11.2.0",
-    "lodash": "^4.17.21",
-    "schema-dts": "^1.1.2",
-    "srcset": "^5.0.3",
-    "tslib": "^2.6.0",
-    "unist-util-visit": "^5.1.0",
-    "utility-types": "^3.10.0",
-    "webpack": "^5.106.2"
+    "@docusaurus/core": "workspace:*",
+    "@docusaurus/fs": "workspace:*",
+    "@docusaurus/glob": "workspace:*",
+    "@docusaurus/logger": "workspace:*",
+    "@docusaurus/mdx-loader": "workspace:*",
+    "@docusaurus/module-type-aliases": "workspace:*",
+    "@docusaurus/theme-common": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "@docusaurus/utils": "workspace:*",
+    "@docusaurus/utils-common": "workspace:*",
+    "@docusaurus/utils-validation": "workspace:*",
+    "cheerio": "catalog:",
+    "combine-promises": "catalog:",
+    "feed": "catalog:",
+    "lodash": "catalog:",
+    "schema-dts": "catalog:",
+    "srcset": "catalog:",
+    "tslib": "catalog:",
+    "unist-util-visit": "catalog:",
+    "utility-types": "catalog:",
+    "webpack": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   },
   "devDependencies": {
-    "@total-typescript/shoehorn": "^0.1.2",
-    "tree-node-cli": "^3.0.0"
+    "@mdx-js/mdx": "catalog:",
+    "@total-typescript/shoehorn": "catalog:dev",
+    "@types/mdast": "catalog:",
+    "remark-gfm": "catalog:",
+    "to-vfile": "catalog:dev",
+    "tree-node-cli": "catalog:dev",
+    "unified": "catalog:"
   }
 }

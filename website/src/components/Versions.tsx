@@ -56,7 +56,7 @@ export function VersionsProvider({children}: {children: ReactNode}): ReactNode {
         },
       );
   }, []);
-  return <Context.Provider value={canaryVersion}>{children}</Context.Provider>;
+  return <Context value={canaryVersion}>{children}</Context>;
 }
 
 function useStableVersion(): string {
@@ -97,13 +97,9 @@ export function StableVersion(): ReactNode {
   return <span>{currentVersion}</span>;
 }
 
-export function StableMajorVersion(): ReactNode {
-  return <span>{CurrentMajorVersionNumber}</span>;
-}
-
 function GitBranchLink({branch}: {branch: string}): ReactNode {
   return (
-    <Link to={`https://github.com/facebook/docusaurus/tree/${branch}`}>
+    <Link to={`https://github.com/meta/docusaurus/tree/${branch}`}>
       <code>{branch}</code>
     </Link>
   );

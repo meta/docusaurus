@@ -6,18 +6,17 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import path from 'path';
+import path from 'node:path';
+import {remark} from 'remark';
+import directives from 'remark-directive';
 import remark2rehype from 'remark-rehype';
 import stringify from 'rehype-stringify';
-import vfile from 'to-vfile';
+import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '../index';
 import admonition from '../../admonitions';
 import type {WebpackCompilerName} from '@docusaurus/utils';
 
-const getProcessor = async (options?: Partial<PluginOptions>) => {
-  const {remark} = await import('remark');
-  const {default: directives} = await import('remark-directive');
-
+const getProcessor = (options?: Partial<PluginOptions>) => {
   return remark()
     .use(directives)
     .use(admonition)
@@ -34,10 +33,10 @@ const processFixture = async (
   {compilerName}: {compilerName: WebpackCompilerName},
   options?: Partial<PluginOptions>,
 ) => {
-  const processor = await getProcessor(options);
+  const processor = getProcessor(options);
 
   const filePath = path.join(__dirname, '__fixtures__', `${name}.md`);
-  const file = await vfile.read(filePath);
+  const file = await read(filePath);
   file.data.compilerName = compilerName;
 
   const result = await processor.process(file);
@@ -80,7 +79,7 @@ describe('directives remark plugin - client compiler', () => {
           .rejects.toThrowErrorMatchingInlineSnapshot(`
           [Error: Docusaurus found 1 unused Markdown directives in file "packages/docusaurus-mdx-loader/src/remark/unusedDirectives/__tests__/__fixtures__/containerDirectives.md"
           - :::unusedDirective (7:1)
-          Your content might render in an unexpected way. Visit https://github.com/facebook/docusaurus/pull/9394 to find out why and how to fix it.
+          Your content might render in an unexpected way. Visit https://github.com/meta/docusaurus/pull/9394 to find out why and how to fix it.
           To ignore this error, use the \`siteConfig.markdown.hooks.onUnusedMarkdownDirectives\` option.]
         `);
       });
@@ -89,7 +88,7 @@ describe('directives remark plugin - client compiler', () => {
           .rejects.toThrowErrorMatchingInlineSnapshot(`
           [Error: Docusaurus found 1 unused Markdown directives in file "packages/docusaurus-mdx-loader/src/remark/unusedDirectives/__tests__/__fixtures__/leafDirectives.md"
           - ::unusedLeafDirective (1:1)
-          Your content might render in an unexpected way. Visit https://github.com/facebook/docusaurus/pull/9394 to find out why and how to fix it.
+          Your content might render in an unexpected way. Visit https://github.com/meta/docusaurus/pull/9394 to find out why and how to fix it.
           To ignore this error, use the \`siteConfig.markdown.hooks.onUnusedMarkdownDirectives\` option.]
         `);
       });
@@ -99,7 +98,28 @@ describe('directives remark plugin - client compiler', () => {
           [Error: Docusaurus found 2 unused Markdown directives in file "packages/docusaurus-mdx-loader/src/remark/unusedDirectives/__tests__/__fixtures__/textDirectives.md"
           - :textDirective3 (9:7)
           - :textDirective4 (11:7)
-          Your content might render in an unexpected way. Visit https://github.com/facebook/docusaurus/pull/9394 to find out why and how to fix it.
+          Your content might render in an unexpected way. Visit https://github.com/meta/docusaurus/pull/9394 to find out why and how to fix it.
+          To ignore this error, use the \`siteConfig.markdown.hooks.onUnusedMarkdownDirectives\` option.]
+        `);
+      });
+      it('if file contains removed caution admonition, with hint', async () => {
+        await expect(processFixture('cautionAdmonition', fileData, options))
+          .rejects.toThrowErrorMatchingInlineSnapshot(`
+          [Error: Docusaurus found 1 unused Markdown directives in file "packages/docusaurus-mdx-loader/src/remark/unusedDirectives/__tests__/__fixtures__/cautionAdmonition.md"
+          - :::caution (7:1) - the :::caution admonition has been removed in Docusaurus v4, use :::warning instead
+          Your content might render in an unexpected way. Visit https://github.com/meta/docusaurus/pull/9394 to find out why and how to fix it.
+          To ignore this error, use the \`siteConfig.markdown.hooks.onUnusedMarkdownDirectives\` option.]
+        `);
+      });
+      it('if file contains removed legacy admonition aliases, with hints', async () => {
+        await expect(
+          processFixture('legacyAdmonitionAliases', fileData, options),
+        ).rejects.toThrowErrorMatchingInlineSnapshot(`
+          [Error: Docusaurus found 3 unused Markdown directives in file "packages/docusaurus-mdx-loader/src/remark/unusedDirectives/__tests__/__fixtures__/legacyAdmonitionAliases.md"
+          - :::secondary (7:1) - the :::secondary admonition has been removed in Docusaurus v4, use :::note instead
+          - :::success (13:1) - the :::success admonition has been removed in Docusaurus v4, use :::tip instead
+          - :::important (19:1) - the :::important admonition has been removed in Docusaurus v4, use :::info instead
+          Your content might render in an unexpected way. Visit https://github.com/meta/docusaurus/pull/9394 to find out why and how to fix it.
           To ignore this error, use the \`siteConfig.markdown.hooks.onUnusedMarkdownDirectives\` option.]
         `);
       });

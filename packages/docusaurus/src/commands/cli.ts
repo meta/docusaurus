@@ -6,18 +6,21 @@
  */
 
 import {logger} from '@docusaurus/logger';
-import Commander, {type CommanderStatic} from 'commander';
+import {Command, Option} from 'commander';
 import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
 
 import {build} from './build/build';
-import {clear} from './clear';
-import {deploy} from './deploy';
-import {externalCommand} from './external';
-import {serve} from './serve';
+import {clear} from './clear/clear';
+import {deploy} from './deploy/deploy';
+import {externalCommand} from './external/external';
+import {serve} from './serve/serve';
 import {start} from './start/start';
-import {swizzle} from './swizzle';
-import {writeHeadingIds} from './writeHeadingIds';
-import {writeTranslations} from './writeTranslations';
+import {swizzle} from './swizzle/swizzle';
+import {
+  writeHeadingIds,
+  HeadingIdSyntaxes,
+} from './writeHeadingIds/writeHeadingIds';
+import {writeTranslations} from './writeTranslations/writeTranslations';
 
 function concatLocaleOptions(locale: string, locales: string[] = []): string[] {
   return locales.concat(locale);
@@ -39,9 +42,6 @@ function isInternalCommand(command: string | undefined) {
   );
 }
 
-// TODO Docusaurus v4: use Command instead of CommanderStatic here
-type CLIProgram = CommanderStatic;
-
 // Something like ['../node','../docusaurus.mjs','<command>',...rest]
 type CLIArgs = [string, string, ...string[]];
 
@@ -49,15 +49,15 @@ type CLIArgs = [string, string, ...string[]];
 //  no way to know the siteDir/config yet.
 //  The individual CLI commands can declare/read siteDir on their own
 //  The env variable is an escape hatch
-//  See https://github.com/facebook/docusaurus/issues/8903
+//  See https://github.com/meta/docusaurus/issues/8903
 const DEFAULT_SITE_DIR = process.env.DOCUSAURUS_CLI_SITE_DIR ?? '.';
 // Similarly we give an env escape hatch for config
-// See https://github.com/facebook/docusaurus/issues/8903
+// See https://github.com/meta/docusaurus/issues/8903
 const DEFAULT_CONFIG = process.env.DOCUSAURUS_CLI_CONFIG ?? undefined;
 
 export async function runCLI(cliArgs: CLIArgs): Promise<void> {
   const program = await createCLIProgram({
-    cli: Commander,
+    cli: new Command(),
     cliArgs,
     siteDir: DEFAULT_SITE_DIR,
     config: DEFAULT_CONFIG,
@@ -71,12 +71,18 @@ export async function createCLIProgram({
   siteDir,
   config,
 }: {
-  cli: CLIProgram;
+  cli: Command;
   cliArgs: CLIArgs;
   siteDir: string;
   config: string | undefined;
-}): Promise<CLIProgram> {
+}): Promise<Command> {
   const command = cliArgs[2];
+
+  // Preserve Commander 5 behavior for plugins using extendCli: options remain
+  // properties of the command passed to action handlers, and commands may read
+  // undeclared positional arguments from command.args. Subcommands created with
+  // .command() inherit these settings, including nested plugin commands.
+  cli.storeOptionsAsProperties(true).allowExcessArguments(true);
 
   cli.version(DOCUSAURUS_VERSION).usage('<command> [options]');
 
@@ -86,10 +92,6 @@ export async function createCLIProgram({
     .option(
       '--dev',
       'Builds the website in dev mode, including full React error messages.',
-    )
-    .option(
-      '--bundle-analyzer',
-      'visualize size of webpack output files with an interactive zoomable tree map (default: false)',
     )
     .option(
       '--out-dir <dir>',
@@ -205,15 +207,15 @@ export async function createCLIProgram({
     )
     .option(
       '--https',
-      'serve the dev site over HTTPS using a self-signed cert (default: false). Preferred over the HTTPS=true env var. Implied when both --ssl-cert and --ssl-key are provided.',
+      'serve the dev site over HTTPS using a self-signed cert (default: false). Implied when both --ssl-cert and --ssl-key are provided. Takes precedence over the DOCUSAURUS_HTTPS env var.',
     )
     .option(
       '--ssl-cert <path>',
-      'path to a TLS certificate file (implies HTTPS). Preferred over the SSL_CRT_FILE env var; CLI takes precedence if both are set.',
+      'path to a TLS certificate file (implies HTTPS). Takes precedence over the DOCUSAURUS_SSL_CRT_FILE env var.',
     )
     .option(
       '--ssl-key <path>',
-      'path to a TLS private key file (implies HTTPS). Preferred over the SSL_KEY_FILE env var; CLI takes precedence if both are set.',
+      'path to a TLS private key file (implies HTTPS). Takes precedence over the DOCUSAURUS_SSL_KEY_FILE env var.',
     )
     .action(start);
 
@@ -266,9 +268,11 @@ export async function createCLIProgram({
   cli
     .command('write-heading-ids [siteDir] [files...]')
     .description('Generate heading ids in Markdown content.')
-    .option(
-      '--syntax <syntax>',
-      'heading ID syntax: "classic" ({#id}) or "mdx-comment" ({/* #id */}) (default: "classic")',
+    .addOption(
+      new Option(
+        '--syntax <syntax>',
+        'heading ID syntax: "classic" ({#id}) or "mdx-comment" ({/* #id */}) (default: "classic" for files compiled as CommonMark, "mdx-comment" for files compiled as MDX)',
+      ).choices(HeadingIdSyntaxes),
     )
     .option(
       '--migrate',
@@ -284,7 +288,7 @@ export async function createCLIProgram({
     )
     .action(writeHeadingIds);
 
-  cli.arguments('<command>').action((cmd) => {
+  cli.arguments('[command]').action((cmd) => {
     cli.outputHelp();
     if (!cmd) {
       throw new Error(logger.interpolate`Missing Docusaurus CLI command.`);

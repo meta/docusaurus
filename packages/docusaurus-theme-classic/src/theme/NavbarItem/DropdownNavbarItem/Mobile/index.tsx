@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {useEffect, type ReactNode, type ComponentProps} from 'react';
+import {useState, type ReactNode, type ComponentProps} from 'react';
 import clsx from 'clsx';
 import {
   isRegexpStringMatch,
@@ -80,11 +80,14 @@ function useItemCollapsible({active}: {active: boolean}) {
   });
 
   // Expand if any item active after a navigation
-  useEffect(() => {
+  // See https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+  const [wasActive, setWasActive] = useState(active);
+  if (active !== wasActive) {
+    setWasActive(active);
     if (active) {
       setCollapsed(false);
     }
-  }, [active, setCollapsed]);
+  }
 
   return {
     collapsed,
@@ -108,7 +111,7 @@ export default function DropdownNavbarItemMobile({
   });
 
   // # hash permits to make the <a> tag focusable in case no link target
-  // See https://github.com/facebook/docusaurus/pull/6003
+  // See https://github.com/meta/docusaurus/pull/6003
   // There's probably a better solution though...
   const href = props.to ? undefined : '#';
 

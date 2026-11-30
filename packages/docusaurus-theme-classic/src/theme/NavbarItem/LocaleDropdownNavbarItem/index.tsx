@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useAlternatePageUtils} from '@docusaurus/theme-common/internal';
 import {translate} from '@docusaurus/Translate';
@@ -58,7 +58,7 @@ function useLocaleDropdownUtils() {
       // We have 2 query strings because
       // - there's the current one
       // - there's one user can provide through navbar config
-      // see https://github.com/facebook/docusaurus/pull/8915
+      // see https://github.com/meta/docusaurus/pull/8915
       const finalSearch = mergeSearchStrings(
         [search, options.queryString],
         'append',

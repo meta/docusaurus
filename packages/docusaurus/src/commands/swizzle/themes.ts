@@ -5,14 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import _ from 'lodash';
 import logger from '@docusaurus/logger';
 import leven from 'leven';
 import {askThemeName} from './prompts';
 import {findStringIgnoringCase, type SwizzlePlugin} from './common';
 
-export function pluginToThemeName(plugin: SwizzlePlugin): string | undefined {
+function pluginToThemeName(plugin: SwizzlePlugin): string | undefined {
   if (plugin.instance.getThemePath) {
     return (
       (plugin.instance.version as {name?: string}).name ?? plugin.instance.name
@@ -33,13 +33,15 @@ export function getPluginByThemeName(
 }
 
 export function getThemeNames(plugins: SwizzlePlugin[]): string[] {
-  const themeNames = _.uniq(
-    // The fact that getThemePath is attached to the plugin instance makes
-    // this code impossible to optimize. If this is a static method, we don't
-    // need to initialize all plugins just to filter which are themes
-    // Benchmark: loadContext-58ms; initPlugins-323ms
-    plugins.map((plugin) => pluginToThemeName(plugin)).filter(Boolean),
-  ) as string[];
+  const themeNames = [
+    ...new Set(
+      // The fact that getThemePath is attached to the plugin instance makes
+      // this code impossible to optimize. If this is a static method, we don't
+      // need to initialize all plugins just to filter which are themes
+      // Benchmark: loadContext-58ms; initPlugins-323ms
+      plugins.map((plugin) => pluginToThemeName(plugin)).filter(Boolean),
+    ),
+  ] as string[];
 
   // Opinionated ordering: user is most likely to swizzle:
   // - the classic theme

@@ -6,7 +6,6 @@
  */
 // @vitest-environment jsdom
 import {describe, expect, it, vi} from 'vitest';
-import React from 'react';
 import {renderHook} from '@testing-library/react';
 import {Context} from '@docusaurus/core/src/client/docusaurusContext';
 import {usePluralForm} from '../usePluralForm';
@@ -15,9 +14,7 @@ import type {DocusaurusContext} from '@docusaurus/types';
 describe('usePluralForm', () => {
   const createUsePluralFormMock = (context: DocusaurusContext) => () =>
     renderHook(() => usePluralForm(), {
-      wrapper: ({children}) => (
-        <Context.Provider value={context}>{children}</Context.Provider>
-      ),
+      wrapper: ({children}) => <Context value={context}>{children}</Context>,
     }).result.current;
 
   it('returns the right plural', () => {

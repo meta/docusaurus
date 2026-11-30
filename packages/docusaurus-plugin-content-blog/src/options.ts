@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import {
   Joi,
   RemarkPluginsSchema,
@@ -15,7 +15,8 @@ import {
   RouteBasePathSchema,
   URISchema,
 } from '@docusaurus/utils-validation';
-import {DEFAULT_PLUGIN_ID, GlobExcludeDefault} from '@docusaurus/utils';
+import {DEFAULT_PLUGIN_ID} from '@docusaurus/utils';
+import {GlobExcludeDefault} from '@docusaurus/glob';
 import type {
   PluginOptions,
   Options,

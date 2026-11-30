@@ -5,42 +5,35 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import merge from 'webpack-merge';
-import {BundleAnalyzerPlugin} from 'webpack-bundle-analyzer';
 import ReactLoadableSSRAddon from 'react-loadable-ssr-addon-v5-slorber';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
 import {getProgressBarPlugin} from '@docusaurus/bundler';
 import {getLocaleConfig} from '@docusaurus/utils';
 import {createBaseConfig} from './base';
 import ChunkAssetPlugin from './plugins/ChunkAssetPlugin';
 import ForceTerminatePlugin from './plugins/ForceTerminatePlugin';
+import DevHtmlPlugin from './plugins/DevHtmlPlugin';
 import {createStaticDirectoriesCopyPlugin} from './plugins/StaticDirectoriesCopyPlugin';
-import type {
-  ConfigureWebpackUtils,
-  FasterConfig,
-  Props,
-} from '@docusaurus/types';
+import {renderDevHtml} from './templates/dev.html.template';
+import type {ConfigureWebpackUtils, Props} from '@docusaurus/types';
 import type {Configuration} from 'webpack';
 
 async function createBaseClientConfig({
   props,
   hydrate,
   minify,
-  faster,
   configureWebpackUtils,
 }: {
   props: Props;
   hydrate: boolean;
   minify: boolean;
-  faster: FasterConfig;
   configureWebpackUtils: ConfigureWebpackUtils;
 }): Promise<Configuration> {
   const baseConfig = await createBaseConfig({
     props,
     isServer: false,
     minify,
-    faster,
     configureWebpackUtils,
   });
 
@@ -79,13 +72,11 @@ export async function createStartClientConfig({
   props,
   minify,
   poll,
-  faster,
   configureWebpackUtils,
 }: {
   props: Props;
   minify: boolean;
   poll: number | boolean | undefined;
-  faster: FasterConfig;
   configureWebpackUtils: ConfigureWebpackUtils;
 }): Promise<{clientConfig: Configuration}> {
   const {siteConfig, headTags, preBodyTags, postBodyTags} = props;
@@ -95,7 +86,6 @@ export async function createStartClientConfig({
       props,
       minify,
       hydrate: false,
-      faster,
       configureWebpackUtils,
     }),
     {
@@ -104,21 +94,22 @@ export async function createStartClientConfig({
         poll,
       },
       infrastructureLogging: {
-        // Reduce log verbosity, see https://github.com/facebook/docusaurus/pull/5420#issuecomment-906613105
+        // Reduce log verbosity, see https://github.com/meta/docusaurus/pull/5420#issuecomment-906613105
         level: 'warn',
       },
       plugins: [
         // Generates an `index.html` file with the <script> injected.
-        new HtmlWebpackPlugin({
-          template: path.join(__dirname, './templates/dev.html.template.ejs'),
-          // So we can define the position where the scripts are injected.
-          inject: false,
+        new DevHtmlPlugin({
           filename: 'index.html',
-          title: siteConfig.title,
-          headTags,
-          preBodyTags,
-          postBodyTags,
-          lang: getLocaleConfig(props.i18n).htmlLang,
+          render: (assets) =>
+            renderDevHtml({
+              ...assets,
+              title: siteConfig.title,
+              headTags,
+              preBodyTags,
+              postBodyTags,
+              lang: getLocaleConfig(props.i18n).htmlLang,
+            }),
         }),
       ],
     },
@@ -131,15 +122,11 @@ export async function createStartClientConfig({
 export async function createBuildClientConfig({
   props,
   minify,
-  faster,
   configureWebpackUtils,
-  bundleAnalyzer,
 }: {
   props: Props;
   minify: boolean;
-  faster: FasterConfig;
   configureWebpackUtils: ConfigureWebpackUtils;
-  bundleAnalyzer: boolean;
 }): Promise<{config: Configuration; clientManifestPath: string}> {
   // Apply user webpack config.
   const {generatedFilesDir, siteConfig} = props;
@@ -158,16 +145,12 @@ export async function createBuildClientConfig({
     await createBaseClientConfig({
       props,
       minify,
-      faster,
       configureWebpackUtils,
       hydrate,
     }),
     {
       plugins: [
         new ForceTerminatePlugin(),
-        // Visualize size of webpack output files with an interactive zoomable
-        // tree map.
-        bundleAnalyzer && new BundleAnalyzerPlugin(),
         // Generate client manifests file that will be used for server bundle.
         new ReactLoadableSSRAddon({
           filename: clientManifestPath,

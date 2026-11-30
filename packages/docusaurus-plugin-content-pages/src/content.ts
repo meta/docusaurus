@@ -5,14 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'fs-extra';
-import path from 'path';
+import path from 'node:path';
 import {
   encodePath,
   fileToPath,
   aliasedSitePath,
   getFolderContainingFile,
-  Globby,
   normalizeUrl,
   parseMarkdownFile,
   isUnlisted,
@@ -25,6 +23,8 @@ import {
   getLocaleConfig,
   type ContentPaths,
 } from '@docusaurus/utils';
+import {glob} from '@docusaurus/glob';
+import {fs} from '@docusaurus/fs';
 import {validatePageFrontMatter} from './frontMatter';
 import type {LoadContext} from '@docusaurus/types';
 import type {
@@ -69,7 +69,7 @@ export async function loadPagesContent(
 ): Promise<LoadedContent> {
   const {options} = params;
 
-  const pagesFiles = await Globby(params.options.include, {
+  const pagesFiles = await glob(params.options.include, {
     cwd: params.contentPaths.contentPath,
     ignore: options.exclude,
   });
@@ -98,7 +98,7 @@ async function processPageSourceFile(
 ): Promise<Metadata | undefined> {
   const {context, options, contentPaths} = params;
   const {siteConfig, baseUrl, siteDir, i18n} = context;
-  const vcs = siteConfig.future.experimental_vcs;
+  const {vcs} = siteConfig;
   const {editUrl} = options;
 
   // Lookup in localized folder in priority

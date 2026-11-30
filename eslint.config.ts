@@ -10,6 +10,7 @@ import globals from 'globals';
 import js from '@eslint/js';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
+import reactYouMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need-an-effect';
 // @ts-expect-error: no types provided
 import header from 'eslint-plugin-header';
 import importPlugin from 'eslint-plugin-import';
@@ -27,6 +28,7 @@ const plugins = defineConfig([
   tseslint.configs.recommended,
   react.configs.flat.recommended,
   reactHooks.configs.flat.recommended,
+  reactYouMightNotNeedAnEffect.configs.recommended,
   importPlugin.flatConfigs.recommended,
   vitest.configs.recommended,
   jsxA11y.flatConfigs.recommended,
@@ -35,7 +37,7 @@ const plugins = defineConfig([
   docusaurus.configs.flat.all,
 
   // TODO replace by maintained plugin?
-  // See https://github.com/facebook/docusaurus/pull/11803
+  // See https://github.com/meta/docusaurus/pull/11803
   // This adapts the legacy plugin to flat config
   {
     plugins: {
@@ -56,10 +58,11 @@ const ignores = globalIgnores([
   '.codex',
   '**/dist/**',
   '**/lib/**',
-  '**/build/**',
+  // Not '**/build/**', it would ignore packages/docusaurus/src/commands/build
+  'website/build',
+  'test-website*/build',
   '**/.docusaurus/**',
   '**/__fixtures__/**',
-  '__mocks__',
   'node_modules',
   '.yarn',
   '.history',
@@ -71,7 +74,6 @@ const ignores = globalIgnores([
   'packages/eslint-plugin/lib/',
   'packages/stylelint-copyright/lib/',
   'packages/create-docusaurus/lib/*',
-  'packages/create-docusaurus/templates/facebook',
   'website/i18n',
   'website/_dogfooding/_swizzle_theme_tests',
   'website/_dogfooding/_asset-tests/badSyntax.js',
@@ -90,6 +92,9 @@ export default defineConfig(plugins, rules, ignores, {
     },
     parserOptions: {
       // projectService: true,
+      // JSX runtime is automatic: JSX doesn't use the in-scope "React" variable
+      // This lets @typescript-eslint/no-unused-vars report useless React imports
+      jsxPragma: null,
     },
   },
 

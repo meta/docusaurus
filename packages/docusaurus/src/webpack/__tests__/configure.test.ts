@@ -6,24 +6,17 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import * as path from 'path';
+import * as path from 'node:path';
 import * as webpack from 'webpack';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {
   applyConfigureWebpack,
   applyConfigurePostCss,
   executePluginsConfigureWebpack,
-  createConfigureWebpackUtils,
 } from '../configure';
-import {DEFAULT_FUTURE_CONFIG} from '../../server/configValidation';
+import {createTestConfigureWebpackUtils} from './testUtils';
 import type {Configuration} from 'webpack';
 import type {LoadedPlugin, Plugin} from '@docusaurus/types';
-
-function createTestConfigureWebpackUtils() {
-  return createConfigureWebpackUtils({
-    siteConfig: {webpack: {jsLoader: 'babel'}, future: DEFAULT_FUTURE_CONFIG},
-  });
-}
 
 const isServer = false;
 
@@ -39,7 +32,6 @@ describe('extending generated webpack config', () => {
       },
     };
 
-    // @ts-expect-error: Testing an edge-case that we did not write types for
     const configureWebpack: NonNullable<Plugin['configureWebpack']> = (
       generatedConfig,
       isServerParam,
@@ -432,8 +424,8 @@ describe('executePluginsConfigureWebpack', () => {
       ],
     });
 
-    expect(config.module.rules).toHaveLength(3);
-    expect(config.module.rules[0]).toMatchInlineSnapshot(`
+    expect(config.module!.rules!).toHaveLength(3);
+    expect(config.module!.rules![0]).toMatchInlineSnapshot(`
       {
         "options": {
           "postcssOptions": {
@@ -449,7 +441,7 @@ describe('executePluginsConfigureWebpack', () => {
         "use": "some-loader",
       }
     `);
-    expect(config.module.rules[1]).toMatchInlineSnapshot(`
+    expect(config.module!.rules![1]).toMatchInlineSnapshot(`
       {
         "test": /\\\\\\.module\\.scss\\$/,
         "use": [
@@ -469,7 +461,7 @@ describe('executePluginsConfigureWebpack', () => {
         ],
       }
     `);
-    expect(config.module.rules[2]).toMatchInlineSnapshot(`
+    expect(config.module!.rules![2]).toMatchInlineSnapshot(`
       {
         "oneOf": [
           {

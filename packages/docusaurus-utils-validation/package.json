@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/utils-validation",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Node validation utility functions for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -13,24 +13,21 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-utils-validation"
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/logger": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "@docusaurus/utils-common": "3.10.1",
-    "fs-extra": "^11.2.0",
-    "joi": "^18.1.2",
-    "js-yaml": "^4.1.0",
-    "lodash": "^4.17.21",
-    "tslib": "^2.6.0"
-  },
-  "devDependencies": {
-    "@types/js-yaml": "^4.0.9"
+    "@docusaurus/fs": "workspace:*",
+    "@docusaurus/logger": "workspace:*",
+    "@docusaurus/utils": "workspace:*",
+    "@docusaurus/utils-common": "workspace:*",
+    "joi": "catalog:",
+    "js-yaml": "catalog:",
+    "lodash": "catalog:",
+    "tslib": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

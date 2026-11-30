@@ -44,7 +44,7 @@ export {
   useDocSidebarItemsExpandedState,
 } from './docSidebarItemsExpandedState';
 
-export {DocsVersionProvider, useDocsVersion} from './docsVersion';
+export {useDocsVersion} from './docsVersion';
 
 export {DocsSidebarProvider, useDocsSidebar} from './docsSidebar';
 
@@ -61,6 +61,8 @@ export {
 } from './docsSearch';
 
 export {useBreadcrumbsStructuredData} from './structuredDataUtils';
+
+export {useDocCardDescriptionCategoryItemsPlural} from './docsTranslations';
 
 export type ActivePlugin = {
   pluginId: string;
@@ -116,7 +118,7 @@ export type DocVersionSuggestions = {
 };
 
 // Important to use a constant object to avoid React useEffect executions etc.
-// see https://github.com/facebook/docusaurus/issues/5089
+// see https://github.com/meta/docusaurus/issues/5089
 const StableEmptyObject = {};
 
 // In blog-only mode, docs hooks are still used by the theme. We need a fail-

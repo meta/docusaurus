@@ -7,13 +7,7 @@
 
 /* eslint-disable jsx-a11y/no-autofocus */
 
-import React, {
-  type ReactNode,
-  useEffect,
-  useReducer,
-  useRef,
-  useState,
-} from 'react';
+import {type ReactNode, useEffect, useReducer, useRef, useState} from 'react';
 import clsx from 'clsx';
 
 import algoliaSearchHelper from 'algoliasearch-helper';
@@ -446,7 +440,7 @@ function SearchPageContent(): ReactNode {
       <Head>
         {/*
          We should not index search pages
-          See https://github.com/facebook/docusaurus/pull/3233
+          See https://github.com/meta/docusaurus/pull/3233
         */}
         <meta property="robots" content="noindex, follow" />
       </Head>

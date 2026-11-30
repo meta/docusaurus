@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -38,7 +38,7 @@ function LogoThemedImage({
   );
 
   // Is this extra div really necessary?
-  // introduced in https://github.com/facebook/docusaurus/pull/5666
+  // introduced in https://github.com/meta/docusaurus/pull/5666
   return imageClassName ? (
     <div className={imageClassName}>{themedImage}</div>
   ) : (

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import {
   DEFAULT_BUILD_DIR_NAME,
   GENERATED_FILES_DIR_NAME,
@@ -107,7 +107,7 @@ export async function loadContext(
   // VCS initialization can be slow for large repos, and we don't want to block
   // VCS integrations should be carefully designed to avoid blocking
   PerfLogger.async('VCS init', () => {
-    return initialSiteConfig.future.experimental_vcs.initialize({siteDir});
+    return initialSiteConfig.vcs.initialize({siteDir});
   });
 
   const currentBundler = await getCurrentBundler({
@@ -133,7 +133,7 @@ export async function loadContext(
   // The site baseUrl should be 100% decoupled from the file system output shape
   // We added this logic to restore v3 retro-compatibility, because by default
   // Docusaurus always wrote to ./build for sites having a baseUrl
-  // See also https://github.com/facebook/docusaurus/issues/11433
+  // See also https://github.com/meta/docusaurus/issues/11433
   // This logic assumes the locale baseUrl will start with the site baseUrl
   // which is the case if an explicit locale baseUrl is not provided
   // but in practice a custom locale baseUrl could be anything now

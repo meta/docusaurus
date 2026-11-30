@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/types",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Common types for Docusaurus packages.",
   "types": "./src/index.d.ts",
   "publishConfig": {
@@ -8,24 +8,24 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-types"
   },
   "license": "MIT",
   "dependencies": {
-    "@mdx-js/mdx": "^3.1.1",
-    "@types/history": "^4.7.11",
-    "@types/mdast": "^4.0.2",
-    "@types/react": "19.2.14",
-    "commander": "^5.1.0",
-    "joi": "^18.1.2",
-    "react-helmet-async": "npm:@slorber/react-helmet-async@1.3.0",
-    "utility-types": "^3.10.0",
-    "webpack": "^5.106.2",
-    "webpack-merge": "^6.0.1"
+    "@mdx-js/mdx": "catalog:",
+    "@types/history": "catalog:",
+    "@types/mdast": "catalog:",
+    "@types/react": "catalog:",
+    "commander": "catalog:",
+    "joi": "catalog:",
+    "mdast-util-directive": "catalog:",
+    "utility-types": "catalog:",
+    "webpack": "catalog:",
+    "webpack-merge": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   }
 }

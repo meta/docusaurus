@@ -5,15 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {minify as terserHtmlMinifier} from 'html-minifier-terser';
-import {importSwcHtmlMinifier} from './importFaster';
-
 // Historical env variable
 const SkipHtmlMinification = process.env.SKIP_HTML_MINIFICATION === 'true';
 
-export type HtmlMinifierType = 'swc' | 'terser';
-
-export type HtmlMinifierResult = {
+type HtmlMinifierResult = {
   code: string;
   warnings: string[];
 };
@@ -26,54 +21,22 @@ const NoopMinifier: HtmlMinifier = {
   minify: async (html: string) => ({code: html, warnings: []}),
 };
 
-export async function getHtmlMinifier({
-  type,
-}: {
-  type: HtmlMinifierType;
-}): Promise<HtmlMinifier> {
+export async function getHtmlMinifier(): Promise<HtmlMinifier> {
   if (SkipHtmlMinification) {
     return NoopMinifier;
   }
-  if (type === 'swc') {
-    return getSwcMinifier();
-  } else {
-    return getTerserMinifier();
-  }
-}
-
-// Minify html with https://github.com/DanielRuf/html-minifier-terser
-async function getTerserMinifier(): Promise<HtmlMinifier> {
-  return {
-    minify: async function minifyHtmlWithTerser(html) {
-      try {
-        const code = await terserHtmlMinifier(html, {
-          // When enabled => React hydration errors
-          removeComments: false,
-          removeRedundantAttributes: false,
-          removeEmptyAttributes: false,
-          sortAttributes: false,
-          sortClassName: false,
-
-          removeScriptTypeAttributes: true,
-          removeStyleLinkTypeAttributes: true,
-          useShortDoctype: true,
-          minifyJS: true,
-        });
-        return {code, warnings: []};
-      } catch (err) {
-        throw new Error(`HTML minification failed (Terser)`, {
-          cause: err,
-        });
-      }
-    },
-  };
+  return getSwcMinifier();
 }
 
 // Minify html with @swc/html
 // Not well-documented but fast!
 // See https://github.com/swc-project/swc/discussions/9616
 async function getSwcMinifier(): Promise<HtmlMinifier> {
-  const swcHtmlMinifier = await importSwcHtmlMinifier();
+  // Import it lazily: not need for the dev server, more performant
+  // This also temporarily fix our StackBlitz playground
+  // See https://github.com/meta/docusaurus/issues/12008
+  // See https://github.com/swc-project/swc/issues/11833
+  const {minify: swcHtmlMinifier} = await import('@swc/html');
   return {
     minify: async function minifyHtmlWithSwc(html) {
       try {
@@ -87,6 +50,11 @@ async function getSwcMinifier(): Promise<HtmlMinifier> {
           // Keep <head> tag: important for social image crawlers like LinkedIn
           // See https://github.com/swc-project/swc/issues/10994
           tagOmission: 'keep-head-and-body',
+
+          // Keep attribute quotes. WhatsApp and some RDFa parsers ignore
+          // og:image when the minifier emits property=og:image without quotes.
+          // See https://github.com/meta/docusaurus/issues/12368
+          quotes: true,
 
           // Sorting these attributes (class) can lead to React hydration errors
           sortSpaceSeparatedAttributeValues: false,

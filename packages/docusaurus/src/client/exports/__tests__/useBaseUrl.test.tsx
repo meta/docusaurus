@@ -6,7 +6,6 @@
  */
 // @vitest-environment jsdom
 import {describe, expect, it} from 'vitest';
-import React from 'react';
 import {renderHook} from '@testing-library/react';
 import {fromPartial} from '@total-typescript/shoehorn';
 import useBaseUrl, {addBaseUrl, useBaseUrlUtils} from '../useBaseUrl';
@@ -228,9 +227,7 @@ describe('useBaseUrl', () => {
   const createUseBaseUrlMock =
     (context: DocusaurusContext) => (url: string, options?: BaseUrlOptions) =>
       renderHook(() => useBaseUrl(url, options), {
-        wrapper: ({children}) => (
-          <Context.Provider value={context}>{children}</Context.Provider>
-        ),
+        wrapper: ({children}) => <Context value={context}>{children}</Context>,
       }).result.current;
   it('works with empty base URL', () => {
     const mockUseBaseUrl = createUseBaseUrlMock({
@@ -299,9 +296,7 @@ describe('useBaseUrl', () => {
 describe('useBaseUrlUtils().withBaseUrl()', () => {
   const mockUseBaseUrlUtils = (context: DocusaurusContext) =>
     renderHook(() => useBaseUrlUtils(), {
-      wrapper: ({children}) => (
-        <Context.Provider value={context}>{children}</Context.Provider>
-      ),
+      wrapper: ({children}) => <Context value={context}>{children}</Context>,
     }).result.current;
   it('empty base URL', () => {
     const {withBaseUrl} = mockUseBaseUrlUtils({

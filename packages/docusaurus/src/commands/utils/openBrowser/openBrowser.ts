@@ -7,13 +7,13 @@
 
 // This code was initially in CRA/react-dev-utils (deprecated in 2025)
 // We copied and refactored it
-// See https://github.com/facebook/docusaurus/pull/10956
+// See https://github.com/meta/docusaurus/pull/10956
 // See https://github.com/facebook/create-react-app/blob/main/packages/react-dev-utils/openBrowser.js
 
 /* eslint-disable */
 
-import {exec} from 'child_process';
-import {promisify} from 'util';
+import {exec} from 'node:child_process';
+import {promisify} from 'node:util';
 import open, {openApp, apps, App, AppName} from 'open';
 import {PerfLogger} from '@docusaurus/logger';
 
@@ -72,16 +72,13 @@ async function tryOpenWithAppleScript({
         '|',
       )})$"`;
 
-      const result = await Promise
-        // TODO Docusaurus v4: use Promise.try()
-        // See why here https://github.com/facebook/docusaurus/issues/11204#issuecomment-3073480330
-        .resolve()
-        .then(() => execPromise(command))
-        .catch(() => {
-          // Ignore all errors
-          // In particular grep errors when macOS user has no Chromium-based browser open
-          // See https://github.com/facebook/docusaurus/issues/11204
-        });
+      // Promise.try() also catches errors thrown synchronously
+      // See https://github.com/meta/docusaurus/issues/11204#issuecomment-3073480330
+      const result = await Promise.try(() => execPromise(command)).catch(() => {
+        // Ignore all errors
+        // In particular grep errors when macOS user has no Chromium-based browser open
+        // See https://github.com/meta/docusaurus/issues/11204
+      });
       if (!result) {
         return [];
       }

@@ -27,9 +27,9 @@ Accepted fields:
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `defaultMode` | <code>'light' \| 'dark'</code> | `'light'` | The color mode when user first visits the site. |
+| `defaultMode` | <code>'light' \| 'dark'</code> | `'light'` | The color mode when user first visits the site, if `respectPrefersColorScheme` is `false`. |
 | `disableSwitch` | `boolean` | `false` | Hides the switch in the navbar. Useful if you want to support a single color mode. |
-| `respectPrefersColorScheme` | `boolean` | `false` | Whether to use the `prefers-color-scheme` media-query, using user system preferences, instead of the hardcoded `defaultMode`. |
+| `respectPrefersColorScheme` | `boolean` | `true` | Whether to use the `prefers-color-scheme` media-query, using user system preferences, instead of the hardcoded `defaultMode`. |
 
 ```mdx-code-block
 </APITable>
@@ -44,7 +44,7 @@ export default {
     colorMode: {
       defaultMode: 'light',
       disableSwitch: false,
-      respectPrefersColorScheme: false,
+      respectPrefersColorScheme: true,
     },
     // highlight-end
   },
@@ -53,9 +53,9 @@ export default {
 
 :::warning
 
-With `respectPrefersColorScheme: true`, the `defaultMode` is overridden by user system preferences.
+By default, the `defaultMode` is overridden by user system preferences.
 
-If you only want to support one color mode, you likely want to ignore user system preferences.
+If you only want to support one color mode, you likely want to ignore user system preferences with `respectPrefersColorScheme: false`.
 
 :::
 
@@ -325,7 +325,7 @@ export default {
           position: 'right',
         },
         {
-          href: 'https://github.com/facebook/docusaurus',
+          href: 'https://github.com/meta/docusaurus',
           position: 'right',
           className: 'header-github-link',
           'aria-label': 'GitHub repository',
@@ -820,7 +820,7 @@ export default {
 
 You can set the static Navbar style without disabling the theme switching ability. The selected style will always apply no matter which theme user have selected.
 
-Currently, there are two possible style options: `dark` and `primary` (based on the `--ifm-color-primary` color). You can see the styles preview in the [Infima documentation](https://infima.dev/docs/components/navbar/).
+Currently, there are two possible style options: `dark` and `primary` (based on the `--ifm-color-primary` color). You can see the styles preview in the [Infima documentation](/infima/components/navbar).
 
 ```js title="docusaurus.config.js"
 export default {

@@ -6,7 +6,6 @@
  */
 
 import {Joi} from '@docusaurus/utils-validation';
-import {docSearchV3} from './docSearchVersion';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 import type {
   ThemeConfig,
@@ -15,7 +14,7 @@ import type {
 
 export const DEFAULT_CONFIG = {
   // Enabled by default, as it makes sense in most cases
-  // see also https://github.com/facebook/docusaurus/issues/5880
+  // see also https://github.com/meta/docusaurus/issues/5880
   contextualSearch: true,
   searchParameters: {},
   searchPagePath: 'search',
@@ -25,7 +24,7 @@ const FacetFiltersSchema = Joi.array().items(
   Joi.alternatives().try(Joi.string(), Joi.array().items(Joi.string())),
 );
 
-export const Schema = Joi.object<ThemeConfig>({
+const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
     // Docusaurus attributes
     contextualSearch: Joi.boolean().default(DEFAULT_CONFIG.contextualSearch),
@@ -129,23 +128,11 @@ export const Schema = Joi.object<ThemeConfig>({
     .unknown(),
 });
 
-// TODO Docusaurus v4: remove this check when we drop DocSearch v3
-function ensureAskAISupported(themeConfig: ThemeConfig) {
-  // enforce DocsSearch v4 requirement when AskAI is configured
-  if (themeConfig.algolia.askAi && docSearchV3) {
-    throw new Error(
-      'The askAi feature is only supported in DocSearch v4. ' +
-        'Please upgrade to DocSearch v4 by installing "@docsearch/react": "^4.0.0" ' +
-        'or remove the askAi configuration from your theme config.',
-    );
-  }
-}
-
 export function validateThemeConfig({
   validate,
   themeConfig: themeConfigInput,
 }: ThemeConfigValidationContext<ThemeConfig>): ThemeConfig {
   const themeConfig = validate(Schema, themeConfigInput);
-  ensureAskAISupported(themeConfig);
+
   return themeConfig;
 }

@@ -124,6 +124,7 @@ exports[`blog plugin > process blog posts load content 2`] = `
           "key": null,
           "name": "Sébastien Lorber",
           "page": null,
+          "socials": {},
           "title": "Docusaurus maintainer",
           "url": "https://sebastienlorber.com",
         },
@@ -132,10 +133,14 @@ exports[`blog plugin > process blog posts load content 2`] = `
       "description": "simple url slug",
       "editUrl": "https://baseEditUrl.com/edit/blog/another-simple-slug-with-tags.md",
       "frontMatter": {
-        "author": "Sébastien Lorber",
-        "author_title": "Docusaurus maintainer",
-        "author_url": "https://sebastienlorber.com",
-        "date": 2020-08-15T00:00:00.000Z,
+        "authors": [
+          {
+            "name": "Sébastien Lorber",
+            "title": "Docusaurus maintainer",
+            "url": "https://sebastienlorber.com",
+          },
+        ],
+        "date": "2020-08-15",
         "slug": "/simple/slug/another",
         "tags": [
           "tag1",
@@ -173,7 +178,7 @@ exports[`blog plugin > process blog posts load content 2`] = `
       "description": "with tag",
       "editUrl": "https://baseEditUrl.com/edit/blog/another-with-tags.md",
       "frontMatter": {
-        "date": 2020-08-15T00:00:00.000Z,
+        "date": "2020-08-15",
         "slug": "/another/tags",
         "tags": [
           "tag1",
@@ -222,7 +227,7 @@ exports[`blog plugin > process blog posts load content 2`] = `
       "description": "with tag",
       "editUrl": "https://baseEditUrl.com/edit/blog/another-with-tags2.md",
       "frontMatter": {
-        "date": 2020-08-15T00:00:00.000Z,
+        "date": "2020-08-15",
         "slug": "/another/tags2",
         "tags": [
           "tag1",

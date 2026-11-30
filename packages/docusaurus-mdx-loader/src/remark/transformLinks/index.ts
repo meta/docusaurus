@@ -5,19 +5,19 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
+import {visit} from 'unist-util-visit';
 import {
   toMessageRelativeFilePath,
   posixPath,
   escapePath,
   findAsyncSequential,
-  getFileLoaderUtils,
+  createAssetRequest,
   parseURLOrPath,
   parseLocalURLPath,
 } from '@docusaurus/utils';
-import escapeHtml from 'escape-html';
 import logger from '@docusaurus/logger';
+import {fs} from '@docusaurus/fs';
 import {
   assetRequireAttributeValue,
   formatNodePositionExtraMessage,
@@ -43,7 +43,6 @@ type Context = PluginOptions & {
   siteDir: string;
   onBrokenMarkdownLinks: OnBrokenMarkdownLinksFunction;
   filePath: string;
-  inlineMarkdownLinkFileLoader: string;
 };
 
 type Target = [node: Link, index: number, parent: Parent];
@@ -86,12 +85,12 @@ Make sure it references a local Markdown file that exists within the current plu
 /**
  * Transforms the link node to a JSX `<a>` element with a `require()` call.
  */
-async function toAssetRequireNode(
+function toAssetRequireNode(
   [node]: Target,
   assetPath: string,
   context: Context,
 ) {
-  // MdxJsxTextElement => see https://github.com/facebook/docusaurus/pull/8288#discussion_r1125871405
+  // MdxJsxTextElement => see https://github.com/meta/docusaurus/pull/8288#discussion_r1125871405
   const jsxNode = node as unknown as MdxJsxTextElement;
   const attributes: MdxJsxTextElement['attributes'] = [];
 
@@ -104,14 +103,11 @@ async function toAssetRequireNode(
   const hash = parsedUrl.hash ?? '';
   const search = parsedUrl.search ?? '';
 
-  const requireString = `${
-    // A hack to stop Webpack from using its built-in loader to parse JSON
-    path.extname(relativeAssetPath) === '.json'
-      ? `${relativeAssetPath.replace('.json', '.raw')}!=`
-      : ''
-  }${context.inlineMarkdownLinkFileLoader}${
-    escapePath(relativeAssetPath) + search
-  }`;
+  const requireString = createAssetRequest({
+    assetPath: escapePath(relativeAssetPath),
+    search,
+    type: 'file',
+  });
 
   attributes.push({
     type: 'mdxJsxAttribute',
@@ -157,7 +153,7 @@ async function toAssetRequireNode(
     attributes.push({
       type: 'mdxJsxAttribute',
       name: 'title',
-      value: escapeHtml(node.title),
+      value: node.title,
     });
   }
 
@@ -241,7 +237,7 @@ async function processLinkNode(target: Target, context: Context) {
   );
 
   if (localFilePath) {
-    await toAssetRequireNode(target, localFilePath, context);
+    toAssetRequireNode(target, localFilePath, context);
   } else {
     // The @site alias is the only way to believe that the user wants an asset.
     if (hasSiteAlias) {
@@ -265,17 +261,9 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
   const onBrokenMarkdownLinks = asFunction(options.onBrokenMarkdownLinks);
 
   return async (root, vfile) => {
-    const {visit} = await import('unist-util-visit');
-
-    const fileLoaderUtils = getFileLoaderUtils(
-      vfile.data.compilerName === 'server',
-    );
-
     const context: Context = {
       ...options,
       filePath: vfile.path!,
-      inlineMarkdownLinkFileLoader:
-        fileLoaderUtils.loaders.inlineMarkdownLinkFileLoader,
       onBrokenMarkdownLinks,
     };
 

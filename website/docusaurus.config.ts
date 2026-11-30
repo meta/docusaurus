@@ -4,8 +4,8 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import path from 'path';
-// eslint-disable-next-line import/default
+import path from 'node:path';
+
 import npm2yarn from '@docusaurus/remark-plugin-npm2yarn';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -18,7 +18,6 @@ import {
   dogfoodingThemeInstances,
   dogfoodingRedirects,
   dogfoodingTransformFrontMatter,
-  isArgosBuild,
 } from './_dogfooding/dogfooding.config';
 
 import ConfigLocalized from './docusaurus.config.localized.json';
@@ -26,6 +25,7 @@ import ConfigLocalized from './docusaurus.config.localized.json';
 import PrismLight from './src/utils/prismLight';
 import PrismDark from './src/utils/prismDark';
 
+import {isArgosBuild, argosBuildPlugin} from './_dogfooding/argosBuild';
 import type {Config, DocusaurusConfig, VcsPreset} from '@docusaurus/types';
 
 import type * as Preset from '@docusaurus/preset-classic';
@@ -165,7 +165,7 @@ function getLocalizedConfigValue(key: keyof typeof ConfigLocalized) {
 
 // By default, we don't want to run "git log" commands on i18n sites
 // This makes localized sites build much slower on Netlify
-// See also https://github.com/facebook/docusaurus/issues/11208
+// See also https://github.com/meta/docusaurus/issues/11208
 // const showLastUpdate = process.env.DOCUSAURUS_CURRENT_LOCALE === defaultLocale;
 const showLastUpdate = true;
 
@@ -173,28 +173,15 @@ export default async function createConfigAsync() {
   return {
     title: 'Docusaurus',
     tagline: getLocalizedConfigValue('tagline'),
-    organizationName: 'facebook',
+    organizationName: 'meta',
     projectName: 'docusaurus',
     baseUrl,
     baseUrlIssueBanner: true,
     url: 'https://docusaurus.io',
+    vcs,
+    // Deprecated: dogfood the Webpack/Babel opt-out for benchmarking
+    webpack: isSlower,
     future: {
-      v4: !isSlower, // Not accurate, but good enough
-      faster: isSlower
-        ? false
-        : {
-            // Verbose object: easier to independently test single attributes
-            swcJsLoader: true,
-            swcJsMinimizer: true,
-            swcHtmlMinimizer: true,
-            lightningCssMinimizer: true,
-            mdxCrossCompilerCache: true,
-            rspackBundler: true,
-            rspackPersistentCache: true,
-            ssgWorkerThreads: true,
-            gitEagerVcs: true,
-          },
-      experimental_vcs: vcs,
       experimental_router: router,
     },
     // Dogfood both settings:
@@ -236,7 +223,7 @@ export default async function createConfigAsync() {
       },
       mdx1Compat: {
         // Needed for us until Crowdin improves support
-        // See https://github.com/facebook/docusaurus/pull/11847#issuecomment-4183213345
+        // See https://github.com/meta/docusaurus/pull/11847#issuecomment-4183213345
         admonitions: true,
       },
       remarkRehypeOptions: {
@@ -253,7 +240,7 @@ export default async function createConfigAsync() {
         let result = fileContent;
 
         // This fixes Crowdin bug altering MDX comments on i18n sites...
-        // https://github.com/facebook/docusaurus/pull/9220
+        // https://github.com/meta/docusaurus/pull/9220
         result = result.replaceAll('{/_', '{/*');
         result = result.replaceAll('_/}', '*/}');
 
@@ -307,7 +294,7 @@ export default async function createConfigAsync() {
           configureWebpack(_config, isServer) {
             // This optimization is expensive and only reduces by 3% the JS
             // Let's skip it for local and deploy preview builds
-            // See also https://github.com/facebook/docusaurus/discussions/11199
+            // See also https://github.com/meta/docusaurus/discussions/11199
             return {
               optimization: {
                 concatenateModules: isProductionDeployment ? !isServer : false,
@@ -320,13 +307,8 @@ export default async function createConfigAsync() {
         'rsdoctor',
         {
           rsdoctorOptions: {
-            disableTOSUpload: true,
-            supports: {
-              // https://rsdoctor.dev/config/options/options#generatetilegraph
-              generateTileGraph: true,
-            },
             linter: {
-              // See https://rsdoctor.dev/guide/usage/rule-config
+              // See https://rsdoctor.rs/guide/usage/rule-config
               rules: {
                 'ecma-version-check': 'off',
                 'duplicate-package': 'off',
@@ -373,7 +355,7 @@ export default async function createConfigAsync() {
             if (locale !== defaultLocale) {
               return `https://crowdin.com/project/docusaurus-v2/${locale}`;
             }
-            return `https://github.com/facebook/docusaurus/edit/main/website/${versionDocsDirPath}/${docPath}`;
+            return `https://github.com/meta/docusaurus/edit/main/website/${versionDocsDirPath}/${docPath}`;
           },
           remarkPlugins: [npm2yarn],
           editCurrentVersion: true,
@@ -382,38 +364,39 @@ export default async function createConfigAsync() {
           showLastUpdateTime: showLastUpdate,
         } satisfies DocsOptions,
       ],
-      !process.env.DOCUSAURUS_SKIP_BUNDLING && [
-        'client-redirects',
-        {
-          fromExtensions: ['html'],
-          createRedirects(routePath) {
-            // Redirect to /docs from /docs/introduction (now docs root doc)
-            if (routePath === '/docs' || routePath === '/docs/') {
-              return [`${routePath}/introduction`];
-            }
-            return [];
-          },
-          redirects: [
-            {
-              from: ['/docs/support', '/docs/next/support'],
-              to: '/community/support',
+      !process.env.DOCUSAURUS_SKIP_BUNDLING &&
+        !isArgosBuild && [
+          'client-redirects',
+          {
+            fromExtensions: ['html'],
+            createRedirects(routePath) {
+              // Redirect to /docs from /docs/introduction (now docs root doc)
+              if (routePath === '/docs' || routePath === '/docs/') {
+                return [`${routePath}/introduction`];
+              }
+              return [];
             },
-            {
-              from: ['/docs/team', '/docs/next/team'],
-              to: '/community/team',
-            },
-            {
-              from: ['/docs/resources', '/docs/next/resources'],
-              to: '/community/resources',
-            },
-            {
-              from: '/docs/api/misc/docusaurus-init',
-              to: '/docs/api/misc/create-docusaurus',
-            },
-            ...dogfoodingRedirects,
-          ],
-        } satisfies ClientRedirectsOptions,
-      ],
+            redirects: [
+              {
+                from: ['/docs/support', '/docs/next/support'],
+                to: '/community/support',
+              },
+              {
+                from: ['/docs/team', '/docs/next/team'],
+                to: '/community/team',
+              },
+              {
+                from: ['/docs/resources', '/docs/next/resources'],
+                to: '/community/resources',
+              },
+              {
+                from: '/docs/api/misc/docusaurus-init',
+                to: '/docs/api/misc/create-docusaurus',
+              },
+              ...dogfoodingRedirects,
+            ],
+          } satisfies ClientRedirectsOptions,
+        ],
       [
         'ideal-image',
         {
@@ -454,7 +437,7 @@ export default async function createConfigAsync() {
             },
             {
               tagName: 'meta',
-              name: 'apple-mobile-web-app-capable',
+              name: 'mobile-web-app-capable',
               content: 'yes',
             },
             {
@@ -489,6 +472,7 @@ export default async function createConfigAsync() {
       '@docusaurus/theme-mermaid',
       './src/plugins/featureRequests/FeatureRequestsPlugin.js',
       ...dogfoodingPluginInstances,
+      argosBuildPlugin,
     ],
     presets: [
       [
@@ -508,7 +492,7 @@ export default async function createConfigAsync() {
               // We want users to submit updates to the upstream/next version!
               // Otherwise we risk losing the update on the next release.
               const nextVersionDocsDirPath = 'docs';
-              return `https://github.com/facebook/docusaurus/edit/main/website/${nextVersionDocsDirPath}/${docPath}`;
+              return `https://github.com/meta/docusaurus/edit/main/website/${nextVersionDocsDirPath}/${docPath}`;
             },
             admonitions: {
               keywords: ['my-custom-admonition'],
@@ -553,7 +537,7 @@ export default async function createConfigAsync() {
               if (locale !== defaultLocale) {
                 return `https://crowdin.com/project/docusaurus-v2/${locale}`;
               }
-              return `https://github.com/facebook/docusaurus/edit/main/website/${blogDirPath}/${blogPath}`;
+              return `https://github.com/meta/docusaurus/edit/main/website/${blogDirPath}/${blogPath}`;
             },
             remarkPlugins: [npm2yarn],
             postsPerPage: 5,
@@ -583,7 +567,7 @@ export default async function createConfigAsync() {
               if (locale !== defaultLocale) {
                 return `https://crowdin.com/project/docusaurus-v2/${locale}`;
               }
-              return `https://github.com/facebook/docusaurus/edit/main/website/src/pages/${pagesPath}`;
+              return `https://github.com/meta/docusaurus/edit/main/website/src/pages/${pagesPath}`;
             },
             showLastUpdateAuthor: showLastUpdate,
             showLastUpdateTime: showLastUpdate,
@@ -606,13 +590,6 @@ export default async function createConfigAsync() {
               : // Note: /tests/docs already has noIndex: true
                 ['/tests/{blog,pages}/**'],
             lastmod: showLastUpdate ? 'date' : null,
-            priority: null,
-            changefreq: null,
-          },
-          svgr: {
-            svgrConfig: {
-              svgoConfig: undefined, // Use .svgo.config.js
-            },
           },
         } satisfies Preset.Options,
       ],
@@ -635,7 +612,7 @@ export default async function createConfigAsync() {
       },
       announcementBar: {
         id: `announcementBar-v${announcedVersion}`,
-        // content: `⭐️ If you like Docusaurus, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/facebook/docusaurus">GitHub</a> and follow us on <a target="_blank" rel="noopener noreferrer" href="https://x.com/docusaurus">X ${TwitterSvg}</a>`,
+        // content: `⭐️ If you like Docusaurus, give it a star on <a target="_blank" rel="noopener noreferrer" href="https://github.com/meta/docusaurus">GitHub</a> and follow us on <a target="_blank" rel="noopener noreferrer" href="https://x.com/docusaurus">X ${TwitterSvg}</a>`,
         content: `🎉️ <b><a target="_blank" href="https://docusaurus.io/blog/releases/${announcedVersion}">Docusaurus v${announcedVersion}</a> is out!</b> 🥳️`,
       },
       prism: {
@@ -672,19 +649,12 @@ export default async function createConfigAsync() {
         apiKey: 'bf7211c161e8205da2f933a02534105a',
         indexName: 'docusaurus-2',
 
-        // TODO Docusaurus v4: remove after we drop DocSearch v3
-        //  temporary, for DocSearch v3/v4 conditional Ask AI integration
-        //  see https://github.com/facebook/docusaurus/pull/11327
-        ...(require('@docsearch/react').version.startsWith('4.')
-          ? {
-              askAi: {
-                // cSpell:ignore IMYF
-                assistantId: 'RgIMYFUmTfrN',
-                indexName: 'docusaurus-markdown',
-                suggestedQuestions: true,
-              },
-            }
-          : {}),
+        askAi: {
+          // cSpell:ignore IMYF
+          assistantId: 'RgIMYFUmTfrN',
+          indexName: 'docusaurus-markdown',
+          suggestedQuestions: true,
+        },
 
         replaceSearchResultPathname:
           isDev || isDeployPreview
@@ -782,13 +752,13 @@ export default async function createConfigAsync() {
                 value: '<hr style="margin: 0.3rem 0;">',
               },
               {
-                href: 'https://github.com/facebook/docusaurus/issues/3526',
+                href: 'https://github.com/meta/docusaurus/issues/3526',
                 label: 'Help Us Translate',
               },
             ],
           },
           {
-            href: 'https://github.com/facebook/docusaurus',
+            href: 'https://github.com/meta/docusaurus',
             position: 'right',
             className: 'header-github-link',
             'aria-label': 'GitHub repository',
@@ -814,7 +784,7 @@ export default async function createConfigAsync() {
                 to: 'docs/installation',
               },
               {
-                label: 'Migration from v1 to v2',
+                label: 'Upgrading',
                 to: 'docs/migration',
               },
             ],
@@ -853,7 +823,7 @@ export default async function createConfigAsync() {
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/meta/docusaurus',
               },
               {
                 label: 'X',
@@ -900,6 +870,8 @@ export default async function createConfigAsync() {
           alt: 'Meta Open Source Logo',
           src: '/img/meta_opensource_logo_negative.svg',
           href: 'https://opensource.fb.com',
+          width: 480,
+          height: 103,
         },
         copyright: `Copyright © ${new Date().getFullYear()} Meta Platforms, Inc. Built with Docusaurus.`,
       },

@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import {rm} from 'fs/promises';
+import path from 'node:path';
 import {PerfLogger} from '@docusaurus/logger';
+import {fs} from '@docusaurus/fs';
 
 /**
  * @param pathToClear
@@ -16,7 +16,7 @@ export default async function clearPath(pathToClear: string): Promise<void> {
   return PerfLogger.async(
     `clearPath ${path.relative(process.cwd(), pathToClear)}`,
     async () => {
-      await rm(pathToClear, {recursive: true, force: true});
+      await fs.rm(pathToClear, {recursive: true, force: true});
     },
   );
 }

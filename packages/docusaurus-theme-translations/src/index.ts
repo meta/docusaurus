@@ -5,8 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
+import {pathExists, readJSON} from '@docusaurus/fs';
 import type {CodeTranslations} from '@docusaurus/types';
 
 function getDefaultLocalesDirPath(): string {
@@ -18,7 +18,7 @@ export function codeTranslationLocalesToTry(locale: string): string[] {
   const intlLocale = new Intl.Locale(locale);
   // If locale is just a simple language like "pt", we want to fallback to
   // "pt-BR" (not "pt-PT"!)
-  // See https://github.com/facebook/docusaurus/pull/4536#issuecomment-810088783
+  // See https://github.com/meta/docusaurus/pull/4536#issuecomment-810088783
   const maximizedLocale = intlLocale.maximize(); // "pt-Latn-BR"
   return [
     // May be "zh", "zh-CN", "zh-Hans", "zh-cn", or anything: very likely to be
@@ -50,8 +50,8 @@ export async function readDefaultCodeTranslationMessages({
   for (const localeToTry of localesToTry) {
     const filePath = path.resolve(dirPath, localeToTry, `${name}.json`);
 
-    if (await fs.pathExists(filePath)) {
-      return fs.readJSON(filePath) as Promise<CodeTranslations>;
+    if (await pathExists(filePath)) {
+      return readJSON(filePath) as Promise<CodeTranslations>;
     }
   }
 

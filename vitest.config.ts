@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {fileURLToPath} from 'url';
+import {fileURLToPath} from 'node:url';
 import {defineConfig, type ViteUserConfig} from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
@@ -13,6 +13,9 @@ import {transformWithOxc} from 'vite';
 
 // Force UTC so snapshots involving dates are stable across local & CI runs.
 process.env.TZ = 'UTC';
+// Force English Git error messages in snapshots, without changing the locale
+// like LC_ALL would: LANGUAGE only selects the gettext translations.
+process.env.LANGUAGE = 'en';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 
@@ -34,7 +37,6 @@ const ignorePatterns = [
   '**/packages/docusaurus-plugin-content-pages/lib/**',
   '**/packages/docusaurus-theme-classic/lib/**',
   '**/packages/docusaurus-theme-common/lib/**',
-  '**/packages/docusaurus-migrate/lib/**',
   '**/test/**',
   '**/argos/**',
 ];
@@ -77,6 +79,16 @@ const resolveAliases: AliasOptions = [
   {
     find: /^@docusaurus\/utils$/,
     replacement: `${rootDir}packages/docusaurus-utils/src/index.ts`,
+  },
+  // Resolve @docusaurus/glob to src instead of lib.
+  {
+    find: /^@docusaurus\/glob$/,
+    replacement: `${rootDir}packages/docusaurus-glob/src/index.ts`,
+  },
+  // Resolve @docusaurus/fs to src instead of lib.
+  {
+    find: /^@docusaurus\/fs$/,
+    replacement: `${rootDir}packages/docusaurus-fs/src/index.ts`,
   },
   // Resolve @docusaurus/utils-validation to src instead of lib.
   {
@@ -122,12 +134,15 @@ export default defineConfig({
       },
     },
     // Default 5s timeout often fails on Windows runners.
-    // See https://github.com/facebook/docusaurus/pull/8259
+    // See https://github.com/meta/docusaurus/pull/8259
     testTimeout: 25000,
+    include: [
+      // Vitest default
+      '**/*.{test,spec}.?(c|m)[jt]s?(x)',
+      // Legacy code, forked from react-ideal-image
+      'packages/docusaurus-plugin-ideal-image/src/theme/IdealImageLegacy/__tests__/*.js',
+    ],
     exclude: ignorePatterns,
-    snapshotFormat: {
-      // Vitest defaults are fine
-    },
     snapshotSerializers: [
       // TOP: applied last
       // Capture Error.cause in snapshots, see https://github.com/vitest-dev/vitest/issues/10339
@@ -140,8 +155,5 @@ export default defineConfig({
       'jest-serializer-react-helmet-async',
       // BOTTOM: applied first
     ],
-    reporters: process.env.GITHUB_ACTIONS
-      ? ['default', 'github-actions']
-      : ['default'],
   },
 });

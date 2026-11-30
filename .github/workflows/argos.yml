@@ -27,33 +27,48 @@ jobs:
     # We only want to trigger Argos on PRs with the 'Argos' label
     # See https://stackoverflow.com/questions/62325286/run-github-actions-when-pull-requests-have-a-specific-label
     if: |
-      github.repository == 'facebook/docusaurus' &&
+      github.repository == 'meta/docusaurus' &&
       (
         (github.event_name != 'pull_request' && github.ref_name == 'main') ||
         (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'Argos'))
       )
-    runs-on: ubuntu-latest
+    # runs-on: ubuntu-latest
+    runs-on: 8-core-ubuntu
     steps:
       - name: Check out repository code
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
-
-      - name: Use Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: lts/*
-          cache: pnpm
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile || pnpm install --frozen-lockfile || pnpm install --frozen-lockfile
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
+        with:
+          cache: true
 
+      # Playwright is a dependency of the argos workspace package
+      # With the pnpm isolated nodeLinker, its binary isn't available at the root
+      # Installed in the background, concurrently with the website build
       - name: Install Playwright browsers
-        run: pnpm playwright install --with-deps chromium
+        id: playwright-install
+        run: pnpm --filter argos exec playwright install --with-deps chromium
+        background: true
 
-      - name: Build website fast
+      - name: Build website for screenshots
         run: pnpm argos:build
-
-      - name: Take Argos screenshots
+      - name: Wait for Playwright browsers
+        wait: playwright-install
+      - name: Take and upload Argos screenshots
         run: pnpm argos:screenshot
+
+        # We rebuild the site with unminified assets
+        # This makes it easier to review text snapshots on Argos
+      - name: Build website for text snapshots
+        run: pnpm argos:build:text-snapshots
+      - name: Format HTML for easier Argos diffs
+        run: pnpm argos:format:text-snapshots
+      - name: Upload Argos text snapshots
+        run: pnpm argos:upload:text-snapshots
+
+        # pnpm install builds the Infima CSS files
+      - name: Upload Argos Infima CSS snapshots
+        run: pnpm argos:upload:infima

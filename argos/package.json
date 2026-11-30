@@ -1,17 +1,22 @@
 {
   "name": "argos",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Argos visual diff tests",
   "license": "MIT",
   "private": true,
   "scripts": {
     "screenshot": "playwright test",
-    "upload": "pnpm dlx @argos-ci/cli upload ./screenshots/chromium",
+    "upload": "pnpm exec -- argos upload ./screenshots/chromium",
+    "upload-text-snapshots": "pnpm exec -- argos upload \"../website/build\" --build-name text-snapshots --files styles.css --files \"docs/**/*.html\" --files \"blog/**/*.html\" --files \"**/rss.xml\" --files \"**/atom.xml\" --files \"**/feed.json\" --files sitemap.xml",
+    "upload-infima": "pnpm exec -- argos upload ../packages/docusaurus-infima/dist --build-name infima --files \"*.css\"",
     "report": "playwright show-report"
   },
   "dependencies": {
-    "@argos-ci/playwright": "^7.0.6",
-    "@playwright/test": "^1.60.0",
-    "cheerio": "^1.2.0"
+    "@argos-ci/cli": "catalog:",
+    "@argos-ci/playwright": "catalog:",
+    "@playwright/test": "catalog:",
+    "cheerio": "catalog:",
+    "oxfmt": "catalog:",
+    "xml-formatter": "catalog:"
   }
 }

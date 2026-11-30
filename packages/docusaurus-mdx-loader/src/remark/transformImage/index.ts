@@ -5,20 +5,20 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
+import {visit} from 'unist-util-visit';
 import {
   toMessageRelativeFilePath,
   posixPath,
   escapePath,
   findAsyncSequential,
-  getFileLoaderUtils,
+  createAssetRequest,
   parseURLOrPath,
   parseLocalURLPath,
 } from '@docusaurus/utils';
-import escapeHtml from 'escape-html';
 import {imageSizeFromFile} from 'image-size/fromFile';
 import logger from '@docusaurus/logger';
+import {pathExists} from '@docusaurus/fs';
 import {
   assetRequireAttributeValue,
   formatNodePositionExtraMessage,
@@ -44,7 +44,6 @@ type Context = {
   siteDir: PluginOptions['siteDir'];
   onBrokenMarkdownImages: OnBrokenMarkdownImagesFunction;
   filePath: string;
-  inlineMarkdownImageFileLoader: string;
 };
 
 function asFunction(
@@ -87,7 +86,7 @@ async function toImageRequireNode(
   imagePath: string,
   context: Context,
 ) {
-  // MdxJsxTextElement => see https://github.com/facebook/docusaurus/pull/8288#discussion_r1125871405
+  // MdxJsxTextElement => see https://github.com/meta/docusaurus/pull/8288#discussion_r1125871405
   const jsxNode = node as unknown as MdxJsxTextElement;
   const attributes: MdxJsxTextElement['attributes'] = [];
 
@@ -99,14 +98,16 @@ async function toImageRequireNode(
   const parsedUrl = parseURLOrPath(node.url);
   const hash = parsedUrl.hash ?? '';
   const search = parsedUrl.search ?? '';
-  const requireString = `${context.inlineMarkdownImageFileLoader}${
-    escapePath(relativeImagePath) + search
-  }`;
+  const requireString = createAssetRequest({
+    assetPath: escapePath(relativeImagePath),
+    search,
+    type: 'image',
+  });
   if (node.alt) {
     attributes.push({
       type: 'mdxJsxAttribute',
       name: 'alt',
-      value: escapeHtml(node.alt),
+      value: node.alt,
     });
   }
 
@@ -120,7 +121,7 @@ async function toImageRequireNode(
     attributes.push({
       type: 'mdxJsxAttribute',
       name: 'title',
-      value: escapeHtml(node.title),
+      value: node.title,
     });
   }
 
@@ -167,7 +168,7 @@ async function getLocalImageAbsolutePath(
       siteDir,
       originalImagePath.replace('@site/', ''),
     );
-    if (!(await fs.pathExists(imageFilePath))) {
+    if (!(await pathExists(imageFilePath))) {
       return null;
     }
     return imageFilePath;
@@ -176,10 +177,7 @@ async function getLocalImageAbsolutePath(
     const possiblePaths = staticDirs.map((dir) =>
       path.join(dir, originalImagePath),
     );
-    const imageFilePath = await findAsyncSequential(
-      possiblePaths,
-      fs.pathExists,
-    );
+    const imageFilePath = await findAsyncSequential(possiblePaths, pathExists);
     if (!imageFilePath) {
       return null;
     }
@@ -187,7 +185,7 @@ async function getLocalImageAbsolutePath(
   } else {
     // relative paths are resolved against the source file's folder
     const imageFilePath = path.join(path.dirname(filePath), originalImagePath);
-    if (!(await fs.pathExists(imageFilePath))) {
+    if (!(await pathExists(imageFilePath))) {
       return null;
     }
     return imageFilePath;
@@ -219,7 +217,7 @@ async function processImageNode(target: Target, context: Context) {
 
   // We decode it first because Node Url.pathname is always encoded
   // while the image file-system path are not.
-  // See https://github.com/facebook/docusaurus/discussions/10720
+  // See https://github.com/meta/docusaurus/discussions/10720
   const decodedPathname = decodeURIComponent(localUrlPath.pathname);
 
   // We try to convert image urls without protocol to images with require calls
@@ -246,16 +244,9 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
   const onBrokenMarkdownImages = asFunction(options.onBrokenMarkdownImages);
 
   return async (root, vfile) => {
-    const {visit} = await import('unist-util-visit');
-
-    const fileLoaderUtils = getFileLoaderUtils(
-      vfile.data.compilerName === 'server',
-    );
     const context: Context = {
       ...options,
       filePath: vfile.path!,
-      inlineMarkdownImageFileLoader:
-        fileLoaderUtils.loaders.inlineMarkdownImageFileLoader,
       onBrokenMarkdownImages,
     };
 

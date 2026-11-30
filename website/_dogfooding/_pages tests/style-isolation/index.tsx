@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, {type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
@@ -157,11 +157,9 @@ export default function StyleIsolation(): ReactNode {
 
         <p>
           This shows how to isolate your components from Docusaurus global
-          styles. A workaround for{' '}
-          <Link
-            target="_blank"
-            href="https://github.com/facebook/docusaurus/issues/6032">
-            this issue
+          styles by reverting CSS Cascade Layers, the solution{' '}
+          <Link target="_blank" to="/docs/styling-layout#reverting-layers">
+            recommended in our docs
           </Link>
           .
         </p>

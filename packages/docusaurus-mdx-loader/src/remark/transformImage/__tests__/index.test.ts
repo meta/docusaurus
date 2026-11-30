@@ -6,8 +6,10 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import * as path from 'path';
-import vfile from 'to-vfile';
+import * as path from 'node:path';
+import {remark} from 'remark';
+import mdx from 'remark-mdx';
+import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '../index';
 
 const siteDir = path.join(__dirname, '__fixtures__');
@@ -17,9 +19,7 @@ const staticDirs = [
   path.join(__dirname, '__fixtures__/static2'),
 ];
 
-const getProcessor = async (options?: Partial<PluginOptions>) => {
-  const {remark} = await import('remark');
-  const {default: mdx} = await import('remark-mdx');
+const getProcessor = (options?: Partial<PluginOptions>) => {
   return remark()
     .use(mdx)
     .use(plugin, {
@@ -35,8 +35,8 @@ const processFixture = async (
   options?: Partial<PluginOptions>,
 ) => {
   const filePath = path.join(__dirname, `__fixtures__/${name}.md`);
-  const file = await vfile.read(filePath);
-  const processor = await getProcessor(options);
+  const file = await read(filePath);
+  const processor = getProcessor(options);
   const result = await processor.process(file);
   return result.value;
 };
@@ -45,7 +45,7 @@ const processContent = async (
   content: string,
   options?: Partial<PluginOptions>,
 ) => {
-  const processor = await getProcessor(options);
+  const processor = getProcessor(options);
   const result = await processor.process({
     value: content,
     path: path.posix.join(siteDir, 'docs', 'myFile.mdx'),
@@ -65,6 +65,17 @@ describe('transformImage plugin', () => {
       `![img](pathname:///img/unchecked.png)`,
     );
     expect(result).toMatchSnapshot();
+  });
+
+  it('does not HTML-escape alt and title', async () => {
+    const result = await processContent(
+      `![It's a "quoted" & alt](/img.png "It's a 'quoted' & title")`,
+    );
+    // &#x22; is how remark-mdx serializes " in a double-quoted attribute
+    expect(result).toMatchInlineSnapshot(`
+      "<img alt="It's a &#x22;quoted&#x22; & alt" src={require("!./../static/img.png?docusaurus-asset=image")} title="It's a 'quoted' & title" width="200" height="200" />
+      "
+    `);
   });
 
   it('does not choke on invalid image', async () => {

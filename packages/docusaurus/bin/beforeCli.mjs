@@ -7,15 +7,15 @@
 
 // @ts-check
 
-import fs from 'fs-extra';
-import path from 'path';
-import {createRequire} from 'module';
-import execa from 'execa';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {execa} from 'execa';
 import {logger} from '@docusaurus/logger';
 import semver from 'semver';
 import updateNotifier from 'update-notifier';
 import boxen from 'boxen';
 import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
+import {pathExists} from '@docusaurus/fs';
 
 const packageJson = /** @type {typeof import("../package.json")} */ (
   createRequire(import.meta.url)('../package.json')
@@ -32,7 +32,7 @@ try {
 
 const {
   name,
-  engines: {node: requiredVersion},
+  engines: {node: requiredNodeVersion, bun: requiredBunVersion},
 } = packageJson;
 
 /**
@@ -60,23 +60,24 @@ export default async function beforeCli() {
   // Note: the notification will only happen in the 2nd run
   // See https://github.com/yeoman/update-notifier/issues/209
   try {
+    // Note: notifier.config is undefined when the notifier is disabled
+    const lastUpdateCheck = notifier.config?.get('lastUpdateCheck');
     if (
       notifier.config &&
-      // @ts-expect-error: this is an internal API
-      !notifier.disabled &&
-      Date.now() - notifier.config.get('lastUpdateCheck') < 50
+      typeof lastUpdateCheck === 'number' &&
+      Date.now() - lastUpdateCheck < 50
     ) {
       notifier.config.set('lastUpdateCheck', 0);
       notifier.check();
     }
   } catch (err) {
-    // Do not stop cli if this fails, see https://github.com/facebook/docusaurus/issues/5400
+    // Do not stop cli if this fails, see https://github.com/meta/docusaurus/issues/5400
     logger.error(err);
   }
 
   /**
    * We don't want to display update message for canary releases.
-   * See https://github.com/facebook/docusaurus/issues/5378
+   * See https://github.com/meta/docusaurus/issues/5378
    * @param {import('update-notifier').UpdateInfo} update
    */
   function ignoreUpdate(update) {
@@ -107,19 +108,17 @@ export default async function beforeCli() {
       .join(' ');
 
     const getYarnVersion = async () => {
-      if (!(await fs.pathExists(path.resolve('yarn.lock')))) {
+      if (!(await pathExists(path.resolve('yarn.lock')))) {
         return undefined;
       }
 
-      const yarnVersionResult = await execa.command('yarn --version');
-      if (yarnVersionResult.exitCode === 0) {
-        const majorVersion = parseInt(
-          yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
-          10,
-        );
-        if (!Number.isNaN(majorVersion)) {
-          return majorVersion;
-        }
+      const yarnVersionResult = await execa`yarn --version`;
+      const majorVersion = parseInt(
+        yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
+        10,
+      );
+      if (!Number.isNaN(majorVersion)) {
+        return majorVersion;
       }
 
       return undefined;
@@ -166,10 +165,26 @@ export default async function beforeCli() {
     console.log(docusaurusUpdateMessage);
   }
 
-  // Notify user if node version needs to be updated
-  if (!semver.satisfies(process.version, requiredVersion)) {
-    logger.error('Minimum Node.js version not met :(');
-    logger.info`You are using Node.js number=${process.version}, Requirement: Node.js number=${requiredVersion}.`;
+  // Bun reports an older Node.js version than our requirement, like v26.12.1
+  // See https://github.com/meta/docusaurus/pull/13024
+  const bunVersion = process.versions.bun;
+  const isBun = bunVersion !== undefined;
+  const runtime = isBun
+    ? {
+        name: 'Bun',
+        version: bunVersion,
+        requiredVersion: requiredBunVersion,
+      }
+    : {
+        name: 'Node.js',
+        version: process.version,
+        requiredVersion: requiredNodeVersion,
+      };
+
+  // Notify user if the runtime version needs to be updated
+  if (!semver.satisfies(runtime.version, runtime.requiredVersion)) {
+    logger.error(`Minimum ${runtime.name} version not met :(`);
+    logger.info`You are using ${runtime.name} number=${runtime.version}, Requirement: ${runtime.name} number=${runtime.requiredVersion}.`;
     process.exit(1);
   }
 }

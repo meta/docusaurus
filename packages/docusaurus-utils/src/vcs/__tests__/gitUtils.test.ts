@@ -6,13 +6,12 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import fs from 'fs-extra';
-import path from 'path';
-import os from 'os';
-import execa from 'execa';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {execa, type Options, type Result} from 'execa';
 
 import {
-  FileNotTrackedError,
   getFileCommitDate,
   getGitLastUpdate,
   getGitCreation,
@@ -25,7 +24,9 @@ import {
 import {createVcsGitEagerConfig} from '../vcsGitEager';
 
 class Git {
-  private constructor(private dir: string) {
+  private dir: string;
+
+  private constructor(dir: string) {
     this.dir = dir;
   }
 
@@ -38,22 +39,13 @@ class Git {
     cwd: string;
     args: string[];
     cmd: string;
-    options?: execa.Options;
-  }): Promise<execa.ExecaReturnValue> {
-    const res = await execa(cmd, args, {
+    options?: Options;
+  }): Promise<Result> {
+    return execa(cmd, args, {
       cwd,
-      silent: true,
       shell: true,
       ...options,
     });
-    if (res.exitCode !== 0) {
-      throw new Error(
-        `Git command failed with code ${res.exitCode}: ${cmd} ${args.join(
-          ' ',
-        )}`,
-      );
-    }
-    return res;
   }
 
   static async initializeRepo(dir: string): Promise<Git> {
@@ -82,9 +74,9 @@ class Git {
 
   async runOptimisticGitCommand(
     cmd: string,
-    args?: string[],
-    options?: execa.Options,
-  ): Promise<execa.ExecaReturnValue> {
+    args: string[],
+    options?: Options,
+  ): Promise<Result> {
     return Git.runOptimisticGitCommand({cwd: this.dir, cmd, args, options});
   }
 
@@ -122,7 +114,9 @@ class Git {
       commitAuthor?: string;
     } = {},
   ): Promise<void> {
-    await fs.ensureDir(path.join(this.dir, path.dirname(filePath)));
+    await fs.mkdir(path.join(this.dir, path.dirname(filePath)), {
+      recursive: true,
+    });
     await fs.writeFile(
       path.join(this.dir, filePath),
       fileContent ?? `Content of ${filePath}`,
@@ -136,7 +130,7 @@ class Git {
   }
 
   async addSubmodule(name: string, repoPath: string): Promise<void> {
-    return this.runOptimisticGitCommand('git', [
+    await this.runOptimisticGitCommand('git', [
       '-c protocol.file.allow=always',
       'submodule',
       'add',
@@ -165,7 +159,7 @@ async function createTempDir(): Promise<string> {
     // See our ./test/snapshotPathNormalizer.ts
     path.join(os.tmpdir(), 'git-test-repo___MKDTEMP_DIR___'),
   );
-  repoDir = await fs.realpath.native(repoDir);
+  repoDir = await fs.realpath(repoDir);
   return repoDir;
 }
 
@@ -202,7 +196,7 @@ describe('commit info APIs', () => {
       'Robert <robert@example.com>',
     );
 
-    await fs.move(
+    await fs.rename(
       path.join(repoDir, 'moved.txt'),
       path.join(repoDir, 'dest.txt'),
     );
@@ -272,15 +266,15 @@ describe('commit info APIs', () => {
       });
     });
 
-    it('throws custom error when file is not tracked', async () => {
+    it('returns null when file is not tracked', async () => {
       const repoDir = await repoDirPromise;
 
-      await expect(() =>
+      await expect(
         getFileCommitDate(path.join(repoDir, 'untracked.txt'), {
           age: 'newest',
           includeAuthor: true,
         }),
-      ).rejects.toThrow(FileNotTrackedError);
+      ).resolves.toBeNull();
     });
 
     it('throws when file not found', async () => {
@@ -538,8 +532,10 @@ describe('submodules APIs', () => {
         [Error: Couldn't find the git superproject root directory
         Failure while running \`git rev-parse --show-superproject-working-tree\` from cwd="<HOME_DIR>"
         The command executed throws an error: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
+
         fatal: not a git repository (or any of the parent directories): .git]
-        Cause: [Error: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
+        Cause: [ExecaError: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
+
         fatal: not a git repository (or any of the parent directories): .git]
       `);
     });
@@ -803,6 +799,20 @@ describe('VSC strategies', () => {
         timestamp: new Date('2020-06-19').getTime(),
       });
       await expect(vcs.getFileCreationInfo(filepath)).resolves.toEqual({
+        author: 'Seb',
+        timestamp: new Date('2020-06-19').getTime(),
+      });
+    });
+
+    // see https://github.com/facebook/docusaurus/issues/12322
+    it('can read repo file info from a relative path', async () => {
+      const {vcs} = await initVsc();
+
+      await expect(vcs.getFileLastUpdateInfo('rootFile.md')).resolves.toEqual({
+        author: 'Seb',
+        timestamp: new Date('2020-06-19').getTime(),
+      });
+      await expect(vcs.getFileCreationInfo('rootFile.md')).resolves.toEqual({
         author: 'Seb',
         timestamp: new Date('2020-06-19').getTime(),
       });

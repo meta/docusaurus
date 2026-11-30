@@ -5,12 +5,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'fs-extra';
-import url from 'url';
+import url from 'node:url';
 import _ from 'lodash';
 import {normalizeUrl} from '@docusaurus/utils';
 import logger, {PerfLogger} from '@docusaurus/logger';
+import {realpath} from '@docusaurus/fs';
 import {getHostPort} from '../../server/getHostPort';
+import getHttpsConfig, {
+  type HttpsConfig,
+} from '../../webpack/utils/getHttpsConfig';
 import {
   loadSite,
   type LoadSiteParams,
@@ -23,7 +26,7 @@ import type {LoadedPlugin, RouterType} from '@docusaurus/types';
 
 // This code was historically in CRA/react-dev-utils (deprecated in 2025)
 // We internalized it, refactored and removed useless code paths
-// See https://github.com/facebook/docusaurus/pull/10956
+// See https://github.com/meta/docusaurus/pull/10956
 // See https://github.com/facebook/create-react-app/blob/main/packages/react-dev-utils/WebpackDevServerUtils.js
 function getOpenUrlOrigin(
   protocol: string,
@@ -44,6 +47,7 @@ function getOpenUrlOrigin(
 export type OpenUrlContext = {
   host: string;
   port: number;
+  httpsConfig: HttpsConfig;
   getOpenUrl: ({
     baseUrl,
     router,
@@ -58,7 +62,12 @@ export async function createOpenUrlContext({
 }: {
   cliOptions: StartCLIOptions;
 }): Promise<OpenUrlContext> {
-  const protocol: string = process.env.HTTPS === 'true' ? 'https' : 'http';
+  const httpsConfig = await getHttpsConfig({
+    https: cliOptions.https,
+    sslCert: cliOptions.sslCert,
+    sslKey: cliOptions.sslKey,
+  });
+  const protocol = httpsConfig ? 'https' : 'http';
 
   const {host, port} = await getHostPort(cliOptions);
   if (port === null) {
@@ -73,7 +82,7 @@ export async function createOpenUrlContext({
     ]);
   };
 
-  return {host, port, getOpenUrl};
+  return {host, port, httpsConfig, getOpenUrl};
 }
 
 type StartParams = {
@@ -85,7 +94,7 @@ async function createLoadSiteParams({
   siteDirParam,
   cliOptions,
 }: StartParams): Promise<LoadSiteParams> {
-  const siteDir = await fs.realpath(siteDirParam);
+  const siteDir = await realpath(siteDirParam);
   return {
     siteDir,
     config: cliOptions.config,

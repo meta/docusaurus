@@ -7,9 +7,7 @@
 
 import {useEffect, useRef} from 'react';
 import {useThemeConfig} from '../utils/useThemeConfig';
-
-// TODO make the hardcoded theme-classic classnames configurable (or add them
-// to ThemeClassNames?)
+import {ThemeClassNames} from '../utils/ThemeClassNames';
 
 /**
  * If the anchor has no height and is just a "marker" in the DOM; we'll use the
@@ -75,7 +73,7 @@ function getActiveAnchor(
     // we consider the active anchor is the previous one. This is because the
     // main text appearing in the user screen mostly belong to the previous
     // anchor. Returns null for the first anchor, see
-    // https://github.com/facebook/docusaurus/issues/5318
+    // https://github.com/meta/docusaurus/issues/5318
     return anchors[anchors.indexOf(nextVisibleAnchor) - 1] ?? null;
   }
   // No anchor under viewport top (i.e. we are at the bottom of the page),
@@ -96,7 +94,8 @@ function getLinks(linkClassName: string) {
 function getNavbarHeight(): number {
   // Not ideal to obtain actual height this way
   // Using TS ! (not ?) because otherwise a bad selector would be un-noticed
-  return document.querySelector('.navbar')!.clientHeight;
+  return document.querySelector(`.${ThemeClassNames.layout.navbar.container}`)!
+    .clientHeight;
 }
 
 function useAnchorTopOffsetRef() {
@@ -155,7 +154,6 @@ export function useTOCHighlight(config: TOCHighlightConfig | undefined): void {
         }
         link.classList.add(linkActiveClassName);
         lastActiveLinkRef.current = link;
-        // link.scrollIntoView({block: 'nearest'});
       } else {
         link.classList.remove(linkActiveClassName);
       }

@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'fs-extra';
-import path from 'path';
+import path from 'node:path';
 import _ from 'lodash';
 import {compile, registerBundlerTracing} from '@docusaurus/bundler';
 import logger, {PerfLogger} from '@docusaurus/logger';
+import {fs} from '@docusaurus/fs';
 import {loadSite} from '../../server/site';
 import {handleBrokenLinks} from '../../server/brokenLinks';
 import {createBuildClientConfig} from '../../webpack/client';
@@ -47,7 +47,7 @@ export async function buildLocale({
 }: BuildLocaleParams): Promise<void> {
   // Temporary workaround to unlock the ability to translate the site config
   // We'll remove it if a better official API can be designed
-  // See https://github.com/facebook/docusaurus/issues/4542
+  // See https://github.com/meta/docusaurus/issues/4542
   process.env.DOCUSAURUS_CURRENT_LOCALE = locale;
 
   logger.info`name=${`[${locale}]`} Creating an optimized production build...`;
@@ -74,7 +74,10 @@ export async function buildLocale({
 
   const router = siteConfig.future.experimental_router;
 
-  const configureWebpackUtils = await createConfigureWebpackUtils({siteConfig});
+  const configureWebpackUtils = await createConfigureWebpackUtils({
+    siteDir: props.siteDir,
+    siteConfig,
+  });
 
   // We can build the 2 configs in parallel
   const [{clientConfig, clientManifestPath}, {serverConfig, serverBundlePath}] =
@@ -94,7 +97,7 @@ export async function buildLocale({
 
           // We also clear website/build dir
           // returns void, no useful result needed before compilation
-          // See also https://github.com/facebook/docusaurus/pull/11037
+          // See also https://github.com/meta/docusaurus/pull/11037
           SkipBundling ? undefined : clearPath(outDir),
         ]),
     );
@@ -212,9 +215,7 @@ async function getBuildClientConfig({
   const result = await createBuildClientConfig({
     props,
     minify: cliOptions.minify ?? true,
-    faster: props.siteConfig.future.faster,
     configureWebpackUtils,
-    bundleAnalyzer: cliOptions.bundleAnalyzer ?? false,
   });
   let {config} = result;
   config = executePluginsConfigureWebpack({

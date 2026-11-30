@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import {getContentPathList} from './dataFileUtils';
 import {aliasedSitePath} from './pathUtils';
 
@@ -25,21 +25,6 @@ export type ContentPaths = {
    * Undefined when the locale has `translate: false` config
    */
   contentPathLocalized: string | undefined;
-};
-
-/** Data structure representing each broken Markdown link to be reported. */
-export type BrokenMarkdownLink<T extends ContentPaths> = {
-  /** Absolute path to the file containing this link. */
-  filePath: string;
-  /**
-   * This is generic because it may contain extra metadata like version name,
-   * which the reporter can provide for context.
-   */
-  contentPaths: T;
-  /**
-   * The content of the link, like `"./brokenFile.md"`
-   */
-  link: string;
 };
 
 export type SourceToPermalink = Map<

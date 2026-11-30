@@ -5,17 +5,17 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import fs from 'fs-extra';
-import path from 'path';
+import path from 'node:path';
 import {
   aliasedSitePath,
   docuHash,
   addTrailingPathSeparator,
-  createAbsoluteFilePathMatcher,
   getContentPathList,
   resolveMarkdownLinkPathname,
 } from '@docusaurus/utils';
+import {createAbsoluteFilePathMatcher} from '@docusaurus/glob';
 import {createMDXLoaderRule} from '@docusaurus/mdx-loader';
+import {pathExists} from '@docusaurus/fs';
 import {createAllRoutes} from './routes';
 import {createPagesContentPaths, loadPagesContent} from './content';
 import {createContentHelpers} from './contentHelpers';
@@ -27,10 +27,10 @@ import type {
 } from '@docusaurus/plugin-content-pages';
 import type {RuleSetRule} from 'webpack';
 
-export default async function pluginContentPages(
+export default function pluginContentPages(
   context: LoadContext,
   options: PluginOptions,
-): Promise<Plugin<LoadedContent | null>> {
+): Plugin<LoadedContent | null> {
   const {siteConfig, siteDir, generatedFilesDir} = context;
 
   const contentPaths = createPagesContentPaths({context, options});
@@ -42,7 +42,7 @@ export default async function pluginContentPages(
   );
   const dataDir = path.join(pluginDataDirRoot, options.id);
 
-  async function createPagesMDXLoaderRule(): Promise<RuleSetRule> {
+  function createPagesMDXLoaderRule(): RuleSetRule {
     const {
       admonitions,
       rehypePlugins,
@@ -55,10 +55,9 @@ export default async function pluginContentPages(
 
     return createMDXLoaderRule({
       include: contentDirs
-        // Trailing slash is important, see https://github.com/facebook/docusaurus/pull/3970
+        // Trailing slash is important, see https://github.com/meta/docusaurus/pull/3970
         .map(addTrailingPathSeparator),
       options: {
-        useCrossCompilerCache: siteConfig.future.faster.mdxCrossCompilerCache,
         admonitions,
         remarkPlugins,
         rehypePlugins,
@@ -96,7 +95,7 @@ export default async function pluginContentPages(
     });
   }
 
-  const pagesMDXLoaderRule = await createPagesMDXLoaderRule();
+  const pagesMDXLoaderRule = createPagesMDXLoaderRule();
 
   return {
     name: 'docusaurus-plugin-content-pages',
@@ -109,7 +108,7 @@ export default async function pluginContentPages(
     },
 
     async loadContent() {
-      if (!(await fs.pathExists(contentPaths.contentPath))) {
+      if (!(await pathExists(contentPaths.contentPath))) {
         return null;
       }
       return loadPagesContent({context, options, contentPaths});

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import rtlcss from 'rtlcss';
 import {readDefaultCodeTranslationMessages} from '@docusaurus/theme-translations';
 import {getTranslationFiles, translateThemeConfig} from './translations';
@@ -19,12 +19,6 @@ import type {LoadContext, Plugin} from '@docusaurus/types';
 import type {ThemeConfig} from '@docusaurus/theme-common';
 import type {Plugin as PostCssPlugin} from 'postcss';
 import type {PluginOptions} from '@docusaurus/theme-classic';
-
-function getInfimaCSSFile(direction: string) {
-  return `infima/dist/css/default/default${
-    direction === 'rtl' ? '-rtl' : ''
-  }.css`;
-}
 
 export default function themeClassic(
   context: LoadContext,
@@ -71,7 +65,7 @@ export default function themeClassic(
 
     getClientModules() {
       const modules = [
-        require.resolve(getInfimaCSSFile(direction)),
+        require.resolve('@docusaurus/infima/infima.css'),
         './prism-include-languages',
         './nprogress',
       ];
@@ -101,17 +95,10 @@ export default function themeClassic(
 
     configurePostCss(postCssOptions) {
       if (direction === 'rtl') {
-        const resolvedInfimaFile = require.resolve(getInfimaCSSFile(direction));
         const plugin: PostCssPlugin = {
           postcssPlugin: 'RtlCssPlugin',
-          prepare: (result) => {
-            const file = result.root.source?.input.file;
-            // Skip Infima as we are using the its RTL version.
-            if (file === resolvedInfimaFile) {
-              return {};
-            }
-            return rtlcss(result.root as unknown as rtlcss.ConfigOptions);
-          },
+          // rtlcss() returns a plugin, but its type is Plugin | Processor
+          prepare: () => rtlcss() as PostCssPlugin,
         };
         postCssOptions.plugins.push(plugin);
       }

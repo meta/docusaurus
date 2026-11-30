@@ -5,8 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
 import {
   normalizeUrl,
   docuHash,
@@ -14,12 +13,13 @@ import {
   getContentPathList,
   posixPath,
   addTrailingPathSeparator,
-  createAbsoluteFilePathMatcher,
   resolveMarkdownLinkPathname,
   DEFAULT_PLUGIN_ID,
 } from '@docusaurus/utils';
+import {createAbsoluteFilePathMatcher} from '@docusaurus/glob';
 import {getTagsFilePathsToWatch} from '@docusaurus/utils-validation';
 import {createMDXLoaderRule} from '@docusaurus/mdx-loader';
+import {fs} from '@docusaurus/fs';
 import {resolveSidebarPathOption} from './sidebars';
 import {CategoryMetadataFilenamePattern} from './sidebars/generator';
 import {type DocEnv} from './docs';
@@ -51,7 +51,7 @@ import type {RuleSetRule} from 'webpack';
 
 // MDX loader is not 100% deterministic, leading to cache invalidation issue
 // This permits to invalidate the MDX loader cache entries when content changes
-// Problem documented here: https://github.com/facebook/docusaurus/pull/10934
+// Problem documented here: https://github.com/meta/docusaurus/pull/10934
 // TODO this is not a perfect solution, find better?
 async function createMdxLoaderDependencyFile({
   dataDir,
@@ -74,7 +74,7 @@ async function createMdxLoaderDependencyFile({
     options,
     versionsMetadata,
   };
-  await fs.ensureDir(dataDir);
+  await fs.mkdir(dataDir, {recursive: true});
   await fs.writeFile(filePath, JSON.stringify(fileContent));
   return filePath;
 }
@@ -107,7 +107,13 @@ export default async function pluginContentDocs(
 
   const contentHelpers = createContentHelpers();
 
-  async function createDocsMDXLoaderRule(): Promise<RuleSetRule> {
+  const mdxLoaderDependency = await createMdxLoaderDependencyFile({
+    dataDir,
+    options,
+    versionsMetadata,
+  });
+
+  function createDocsMDXLoaderRule(): RuleSetRule {
     const {
       rehypePlugins,
       remarkPlugins,
@@ -117,21 +123,15 @@ export default async function pluginContentDocs(
     } = options;
     const contentDirs = versionsMetadata
       .flatMap(getContentPathList)
-      // Trailing slash is important, see https://github.com/facebook/docusaurus/pull/3970
+      // Trailing slash is important, see https://github.com/meta/docusaurus/pull/3970
       .map(addTrailingPathSeparator);
 
     return createMDXLoaderRule({
       include: contentDirs,
       options: {
-        dependencies: [
-          await createMdxLoaderDependencyFile({
-            dataDir,
-            options,
-            versionsMetadata,
-          }),
-        ].filter((d): d is string => typeof d === 'string'),
-
-        useCrossCompilerCache: siteConfig.future.faster.mdxCrossCompilerCache,
+        dependencies: [mdxLoaderDependency].filter(
+          (d): d is string => typeof d === 'string',
+        ),
         admonitions: options.admonitions,
         remarkPlugins,
         rehypePlugins,
@@ -173,7 +173,7 @@ export default async function pluginContentDocs(
     });
   }
 
-  const docsMDXLoaderRule = await createDocsMDXLoaderRule();
+  const docsMDXLoaderRule = createDocsMDXLoaderRule();
 
   return {
     name: 'docusaurus-plugin-content-docs',

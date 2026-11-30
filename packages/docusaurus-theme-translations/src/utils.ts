@@ -11,16 +11,16 @@
 // the untested update.mjs file (c) we can ergonomically import the util
 // functions in the Jest test without using `await import`
 
-import path from 'path';
-import fs from 'fs-extra';
-import {globTranslatableSourceFiles} from '@docusaurus/utils';
+import path from 'node:path';
+import {globTranslatableSourceFiles} from '@docusaurus/glob';
 import {extractAllSourceCodeFileTranslations} from '@docusaurus/babel';
+import {readJSON} from '@docusaurus/fs';
 import type {TranslationFileContent} from '@docusaurus/types';
 
 async function getPackageCodePath(packageName: string) {
   const packagePath = path.join(__dirname, '../..', packageName);
   const packageJsonPath = path.join(packagePath, 'package.json');
-  const {main} = (await fs.readJSON(packageJsonPath)) as {main: string};
+  const {main} = (await readJSON(packageJsonPath)) as {main: string};
   const packageSrcPath = path.join(packagePath, path.dirname(main));
   return packageSrcPath;
 }
@@ -32,6 +32,14 @@ export async function getThemes(): Promise<{name: string; src: string[]}[]> {
       src: [
         await getPackageCodePath('docusaurus-theme-classic'),
         await getPackageCodePath('docusaurus-theme-common'),
+        path.join(
+          await getPackageCodePath('docusaurus-plugin-content-docs'),
+          'client',
+        ),
+        path.join(
+          await getPackageCodePath('docusaurus-plugin-content-blog'),
+          'client',
+        ),
       ],
     },
     {

@@ -5,24 +5,15 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {describe, expect, it} from 'vitest';
-import path from 'path';
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import path from 'node:path';
 import _ from 'lodash';
-import webpack from 'webpack';
 import {posixPath} from '@docusaurus/utils';
+import {getCurrentBundler} from '@docusaurus/bundler';
 import {excludeJS, clientDir, createBaseConfig} from '../base';
-import {
-  DEFAULT_FASTER_CONFIG,
-  DEFAULT_FUTURE_CONFIG,
-} from '../../server/configValidation';
-import {createConfigureWebpackUtils} from '../configure';
-import type {Props} from '@docusaurus/types';
-
-function createTestConfigureWebpackUtils() {
-  return createConfigureWebpackUtils({
-    siteConfig: {webpack: {jsLoader: 'babel'}, future: DEFAULT_FUTURE_CONFIG},
-  });
-}
+import {BundlerNames, createTestConfigureWebpackUtils} from './testUtils';
+import {DEFAULT_FUTURE_CONFIG} from '../../server/configValidation';
+import type {CurrentBundler, Props, SiteMetadata} from '@docusaurus/types';
 
 describe('babel transpilation exclude logic', () => {
   it('always transpiles client dir files', () => {
@@ -86,8 +77,8 @@ describe('base webpack config', () => {
     },
     siteMetadata: {
       docusaurusVersion: '2.0.0-alpha.70',
+      pluginVersions: {},
     },
-    currentBundler: {name: 'webpack', instance: webpack},
     plugins: [
       {
         getThemePath() {
@@ -110,15 +101,51 @@ describe('base webpack config', () => {
         },
       },
     ],
-  } as Props;
+  } as Omit<Props, 'currentBundler'>;
+
+  async function createProps(
+    bundlerName: CurrentBundler['name'] = 'rspack',
+  ): Promise<Props> {
+    const siteConfig = {
+      ...props.siteConfig,
+      webpack: bundlerName === 'webpack' ? {} : undefined,
+    };
+    return {
+      ...props,
+      siteConfig,
+      currentBundler: await getCurrentBundler({siteConfig}),
+    };
+  }
+
+  // Rspack and webpack have a default rule giving the 'asset/source' type to
+  // modules imported with `with {type: 'text'}`, but the loaders of all other
+  // matching rules still apply (JS transpilation, MDX compilation, SVGR...)
+  // Our rules must exclude text imports to return the raw file content
+  // See https://rspack.rs/config/module-rules#ruleswith
+  it.each(BundlerNames)(
+    'excludes text import attributes from all core rules - %s',
+    async (bundlerName) => {
+      const config = await createBaseConfig({
+        props: await createProps(bundlerName),
+        isServer: false,
+        minify: true,
+        configureWebpackUtils:
+          await createTestConfigureWebpackUtils(bundlerName),
+      });
+      const rules = config.module?.rules ?? [];
+      expect(rules.length).toBeGreaterThan(0);
+      rules.forEach((rule) => {
+        expect(rule).toMatchObject({with: {type: {not: 'text'}}});
+      });
+    },
+  );
 
   it('creates webpack aliases', async () => {
     const aliases = ((
       await createBaseConfig({
-        props,
+        props: await createProps(),
         isServer: true,
         minify: true,
-        faster: DEFAULT_FASTER_CONFIG,
         configureWebpackUtils: await createTestConfigureWebpackUtils(),
       })
     ).resolve?.alias ?? {}) as {[alias: string]: string};
@@ -127,5 +154,138 @@ describe('base webpack config', () => {
       posixPath(path.relative(props.siteDir, a)),
     );
     expect(relativeAliases).toMatchSnapshot();
+  });
+
+  describe('persistent cache', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    async function getCache({
+      isServer = false,
+      siteMetadata = props.siteMetadata,
+    }: {
+      isServer?: boolean;
+      siteMetadata?: SiteMetadata;
+    } = {}) {
+      const config = await createBaseConfig({
+        props: {...(await createProps()), siteMetadata},
+        isServer,
+        minify: true,
+        configureWebpackUtils: await createTestConfigureWebpackUtils(),
+      });
+      // Docusaurus bundler configs are typed with Webpack types
+      return config.cache as unknown as {
+        version: string;
+        buildDependencies: string[];
+      };
+    }
+
+    async function getCacheVersion(params?: Parameters<typeof getCache>[0]) {
+      return (await getCache(params)).version;
+    }
+
+    // Browserslist reads this env variable before any config file
+    function stubBrowserslistQuery(query: string) {
+      vi.stubEnv('BROWSERSLIST', query);
+    }
+
+    function stubServerNodeTarget(nodeVersion: string) {
+      vi.stubEnv('DOCUSAURUS_SERVER_NODE_TARGET', nodeVersion);
+    }
+
+    function createSiteMetadata({
+      siteVersion,
+      pluginVersion = '1.0.0',
+    }: {
+      siteVersion?: string;
+      pluginVersion?: string;
+    }): SiteMetadata {
+      return {
+        ...props.siteMetadata,
+        siteVersion,
+        pluginVersions: {
+          'third-party-plugin': {
+            type: 'package',
+            name: 'third-party-plugin',
+            version: pluginVersion,
+          },
+        },
+      };
+    }
+
+    it('is evicted when the Browserslist queries match other browsers', async () => {
+      stubBrowserslistQuery('chrome 90');
+      const oldBrowsersVersion = await getCacheVersion();
+      stubBrowserslistQuery('baseline widely available');
+      const baselineVersion = await getCacheVersion();
+      expect(oldBrowsersVersion).not.toBe(baselineVersion);
+    });
+
+    it('is not evicted when other Browserslist queries match the same browsers', async () => {
+      stubBrowserslistQuery('chrome 90');
+      const versionQueryVersion = await getCacheVersion();
+      stubBrowserslistQuery('chrome >= 90 and chrome <= 90');
+      const rangeQueryVersion = await getCacheVersion();
+      expect(versionQueryVersion).toBe(rangeQueryVersion);
+    });
+
+    // Server targets aren't Browserslist queries: Browserslist doesn't know
+    // these Node.js patch releases
+    it('is evicted when the server Node.js target changes', async () => {
+      stubServerNodeTarget('24.11.1');
+      const oldNodeVersion = await getCacheVersion({isServer: true});
+      stubServerNodeTarget('24.11.2');
+      const newNodeVersion = await getCacheVersion({isServer: true});
+      expect(oldNodeVersion).not.toBe(newNodeVersion);
+    });
+
+    // A warm client cache with a cold server cache hangs the build
+    // See https://github.com/meta/docusaurus/pull/13035
+    describe('evicts the client and server caches together', () => {
+      it('evicts the client cache when the server Node.js target changes', async () => {
+        stubServerNodeTarget('24.11.1');
+        const oldNodeVersion = await getCacheVersion({isServer: false});
+        stubServerNodeTarget('24.11.2');
+        const newNodeVersion = await getCacheVersion({isServer: false});
+        expect(oldNodeVersion).not.toBe(newNodeVersion);
+      });
+
+      it('evicts the server cache when the client browsers change', async () => {
+        stubBrowserslistQuery('chrome 90');
+        const oldBrowsersVersion = await getCacheVersion({isServer: true});
+        stubBrowserslistQuery('baseline widely available');
+        const baselineVersion = await getCacheVersion({isServer: true});
+        expect(oldBrowsersVersion).not.toBe(baselineVersion);
+      });
+
+      it('uses the same build dependencies for the client and server caches', async () => {
+        const clientCache = await getCache({isServer: false});
+        const serverCache = await getCache({isServer: true});
+        expect(clientCache.buildDependencies).toEqual(
+          serverCache.buildDependencies,
+        );
+      });
+    });
+
+    it('is evicted when a plugin package version changes', async () => {
+      const oldPluginVersion = await getCacheVersion({
+        siteMetadata: createSiteMetadata({pluginVersion: '1.0.0'}),
+      });
+      const newPluginVersion = await getCacheVersion({
+        siteMetadata: createSiteMetadata({pluginVersion: '1.1.0'}),
+      });
+      expect(oldPluginVersion).not.toBe(newPluginVersion);
+    });
+
+    it('is not evicted when the site version changes', async () => {
+      const oldSiteVersion = await getCacheVersion({
+        siteMetadata: createSiteMetadata({siteVersion: '1.0.0'}),
+      });
+      const newSiteVersion = await getCacheVersion({
+        siteMetadata: createSiteMetadata({siteVersion: '2.0.0'}),
+      });
+      expect(oldSiteVersion).toBe(newSiteVersion);
+    });
   });
 });

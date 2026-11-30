@@ -5,8 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
 import _ from 'lodash';
 import logger from '@docusaurus/logger';
 import {
@@ -15,6 +14,7 @@ import {
   CODE_TRANSLATIONS_FILE_NAME,
 } from '@docusaurus/utils';
 import {Joi} from '@docusaurus/utils-validation';
+import {pathExists, outputFile, readJSON} from '@docusaurus/fs';
 import type {
   TranslationFileContent,
   TranslationFile,
@@ -55,9 +55,9 @@ function ensureTranslationFileContent(
 async function readTranslationFileContent(
   filePath: string,
 ): Promise<TranslationFileContent | undefined> {
-  if (await fs.pathExists(filePath)) {
+  if (await pathExists(filePath)) {
     try {
-      const content: unknown = await fs.readJSON(filePath);
+      const content: unknown = await readJSON(filePath);
       ensureTranslationFileContent(content);
       return content;
     } catch (err) {
@@ -113,10 +113,9 @@ async function writeTranslationFileContent({
   const existingContent = await readTranslationFileContent(filePath);
 
   // Warn about potential legacy keys
-  const unknownKeys = _.difference(
-    Object.keys(existingContent ?? {}),
-    Object.keys(newContent),
-  );
+  const existingKeys = new Set(Object.keys(existingContent ?? {}));
+  const newKeys = new Set(Object.keys(newContent));
+  const unknownKeys = [...existingKeys.difference(newKeys)];
   if (unknownKeys.length > 0) {
     logger.warn`Some translation keys looks unknown to us in file path=${filePath}.
 Maybe you should remove them? ${unknownKeys}`;
@@ -135,10 +134,7 @@ Maybe you should remove them? ${unknownKeys}`;
     } translations will be written at path=${toMessageRelativeFilePath(
       filePath,
     )}.`;
-    await fs.outputFile(
-      filePath,
-      `${JSON.stringify(mergedContent, null, 2)}\n`,
-    );
+    await outputFile(filePath, `${JSON.stringify(mergedContent, null, 2)}\n`);
   }
 }
 
@@ -243,7 +239,7 @@ export async function localizePluginTranslationFile({
   return translationFile;
 }
 
-export function mergeCodeTranslations(
+function mergeCodeTranslations(
   codeTranslations: CodeTranslations[],
 ): CodeTranslations {
   return codeTranslations.reduce(
@@ -279,10 +275,11 @@ export function applyDefaultCodeTranslations({
   extractedCodeTranslations: TranslationFileContent;
   defaultCodeMessages: CodeTranslations;
 }): TranslationFileContent {
-  const unusedDefaultCodeMessages = _.difference(
-    Object.keys(defaultCodeMessages),
-    Object.keys(extractedCodeTranslations),
-  );
+  const defaultMessageIds = new Set(Object.keys(defaultCodeMessages));
+  const extractedMessageIds = new Set(Object.keys(extractedCodeTranslations));
+  const unusedDefaultCodeMessages = [
+    ...defaultMessageIds.difference(extractedMessageIds),
+  ];
   if (unusedDefaultCodeMessages.length > 0) {
     logger.warn`Unused default message codes found.
 Please report this Docusaurus issue. name=${unusedDefaultCodeMessages}`;

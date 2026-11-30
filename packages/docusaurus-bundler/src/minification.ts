@@ -5,177 +5,149 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import TerserPlugin from 'terser-webpack-plugin';
-import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import logger from '@docusaurus/logger';
+import {rspack} from './rspack';
 import {
-  importSwcJsMinimizerOptions,
-  importLightningCssMinimizerOptions,
-  importGetBrowserslistQueries,
-} from './importFaster';
-import {getCurrentBundlerAsRspack} from './currentBundler';
-import type {CustomOptions, CssNanoOptions} from 'css-minimizer-webpack-plugin';
+  getClientQueries,
+  getLightningCssMinimizerOptions,
+} from './browserslist';
+import type * as MinifyFunctions from './minifyFunctions';
+import type {JsMinifyOptions} from '@swc/core';
+import type {
+  RspackPluginInstance,
+  SwcJsMinimizerRspackPluginOptions,
+} from '@rspack/core';
 import type {WebpackPluginInstance} from 'webpack';
-import type {CurrentBundler, FasterConfig} from '@docusaurus/types';
+import type {CurrentBundler} from '@docusaurus/types';
 
 export type MinimizersConfig = {
-  faster: Pick<FasterConfig, 'swcJsMinimizer' | 'lightningCssMinimizer'>;
   currentBundler: CurrentBundler;
 };
 
-// See https://github.com/webpack-contrib/terser-webpack-plugin#parallel
-function getTerserParallel() {
-  let terserParallel: boolean | number = true;
-  if (process.env.TERSER_PARALLEL === 'false') {
-    terserParallel = false;
-  } else if (
-    process.env.TERSER_PARALLEL &&
-    parseInt(process.env.TERSER_PARALLEL, 10) > 0
-  ) {
-    terserParallel = parseInt(process.env.TERSER_PARALLEL, 10);
+type RspackSwcJsMinimizerOptions = NonNullable<
+  SwcJsMinimizerRspackPluginOptions['minimizerOptions']
+>;
+
+// Shared by Webpack and Rspack, compatible with both SWC and Rspack types
+// Rspack only accepts a subset of the SWC JS minifier options
+// See https://swc.rs/docs/configuration/minification
+// See https://rspack.rs/plugins/rspack/swc-js-minimizer-rspack-plugin#minimizeroptions
+const SwcJsMinimizerOptions = {
+  ecma: 2020,
+  compress: {
+    ecma: 5,
+  },
+  module: true,
+  mangle: true,
+  format: {
+    ecma: 5,
+    comments: false,
+    ascii_only: true,
+  },
+} as const satisfies RspackSwcJsMinimizerOptions;
+
+// Escape hatch to disable or limit the minimizer worker processes
+// For CI environments that don't report their real number of CPUs
+// See https://github.com/webpack/minimizer-webpack-plugin#parallel
+function getMinimizerParallel(): boolean | number {
+  const value = process.env.DOCUSAURUS_BUNDLER_MINIMIZER_PARALLEL;
+  if (value === 'false') {
+    return false;
   }
-  return terserParallel;
+  const workers = parseInt(value ?? '', 10);
+  return workers > 0 ? workers : true;
 }
 
-async function getJsMinimizer({
-  faster,
-}: MinimizersConfig): Promise<WebpackPluginInstance> {
-  if (faster.swcJsMinimizer) {
-    const terserOptions = await importSwcJsMinimizerOptions();
-    return new TerserPlugin({
-      parallel: getTerserParallel(),
-      minify: TerserPlugin.swcMinify,
-      terserOptions,
-    });
-  }
+// Minify functions are referenced by module path, so that the plugin's
+// worker processes can require them
+// The extension is .ts when running tests on source files
+// See https://github.com/webpack/minimizer-webpack-plugin#minify
+function getMinifyFunction(name: keyof typeof MinifyFunctions) {
+  const extension = path.extname(__filename);
+  return {
+    path: path.join(__dirname, `minifyFunctions${extension}`),
+    export: name,
+  };
+}
 
-  return new TerserPlugin({
-    parallel: getTerserParallel(),
-    // See https://terser.org/docs/options/
-    terserOptions: {
-      parse: {
-        // We want uglify-js to parse ecma 8 code. However, we don't want it
-        // to apply any minification steps that turns valid ecma 5 code
-        // into invalid ecma 5 code. This is why the 'compress' and 'output'
-        // sections only apply transformations that are ecma 5 safe
-        // https://github.com/facebook/create-react-app/pull/4234
-        ecma: 2020,
-      },
-      compress: {
-        ecma: 5,
-      },
-      mangle: {
-        safari10: true,
-      },
-      output: {
-        ecma: 5,
-        comments: false,
-        // Turned on because emoji and regex is not minified properly using
-        // default. See https://github.com/facebook/create-react-app/issues/2488
-        ascii_only: true,
-      },
+// @swc/core is an optional peer dependency, only needed to minify JS with
+// Webpack: fail fast with an actionable error instead of a minimizer failure
+// The plugin's worker processes require it from the plugin's own location
+function ensureSwcCoreInstalled(): void {
+  try {
+    createRequire(require.resolve('minimizer-webpack-plugin')).resolve(
+      '@swc/core',
+    );
+  } catch (error) {
+    throw new Error(
+      logger.interpolate`Docusaurus needs the name=${'@swc/core'} package to minify JavaScript with Webpack, but it is not installed.
+Your site uses the deprecated Webpack bundler because of the code=${'webpack'} site config. You can either:
+- add name=${'@swc/core'} to your site dependencies, for example with code=${'npm install @swc/core'}
+- remove the code=${'webpack'} site config, to use the default Rspack bundler that doesn't need it`,
+      {cause: error},
+    );
+  }
+}
+
+async function getJsMinimizer(): Promise<WebpackPluginInstance> {
+  ensureSwcCoreInstalled();
+  const {default: MinimizerPlugin} = await import('minimizer-webpack-plugin');
+  return new MinimizerPlugin<JsMinifyOptions>({
+    parallel: getMinimizerParallel(),
+    minify: {
+      implementation: getMinifyFunction('swcMinify'),
+      options: {...SwcJsMinimizerOptions, safari10: true},
     },
   });
 }
 
-async function getLightningCssMinimizer(): Promise<WebpackPluginInstance> {
-  return new CssMinimizerPlugin({
-    minify: CssMinimizerPlugin.lightningCssMinify,
-    minimizerOptions: await importLightningCssMinimizerOptions(),
+async function getCssMinimizer(): Promise<WebpackPluginInstance> {
+  const {default: MinimizerPlugin} = await import('minimizer-webpack-plugin');
+  return new MinimizerPlugin({
+    // The plugin's default test only matches JS files
+    test: /\.css(?:\?.*)?$/i,
+    parallel: getMinimizerParallel(),
+    minify: {
+      implementation: getMinifyFunction('lightningCssMinify'),
+      options: getLightningCssMinimizerOptions(),
+    },
   });
 }
 
-async function getCssNanoMinimizer(): Promise<WebpackPluginInstance> {
-  // This is an historical env variable to opt-out of the advanced minimizer
-  // Sometimes there's a bug in it and people are happy to disable it
-  const useSimpleCssMinifier = process.env.USE_SIMPLE_CSS_MINIFIER === 'true';
-  if (useSimpleCssMinifier) {
-    return new CssMinimizerPlugin();
-  }
-
-  // Using the array syntax to add 2 minimizers
-  // see https://github.com/webpack-contrib/css-minimizer-webpack-plugin#array
-  return new CssMinimizerPlugin<[CssNanoOptions, CustomOptions]>({
-    minimizerOptions: [
-      // CssNano options
-      {
-        preset: require.resolve('@docusaurus/cssnano-preset'),
-      },
-      // CleanCss options
-      {
-        inline: false,
-        level: {
-          1: {
-            all: false,
-            removeWhitespace: true,
-          },
-          2: {
-            all: true,
-            restructureRules: true,
-            removeUnusedAtRules: false,
-          },
-        },
-      },
-    ],
-    minify: [
-      CssMinimizerPlugin.cssnanoMinify,
-      CssMinimizerPlugin.cleanCssMinify,
-    ],
-  });
+// Webpack-only minimizers are imported lazily, only when Webpack is used
+async function getWebpackMinimizers(): Promise<WebpackPluginInstance[]> {
+  return Promise.all([getJsMinimizer(), getCssMinimizer()]);
 }
 
-async function getCssMinimizer(
-  params: MinimizersConfig,
-): Promise<WebpackPluginInstance> {
-  return params.faster.lightningCssMinimizer
-    ? getLightningCssMinimizer()
-    : getCssNanoMinimizer();
-}
-
-async function getWebpackMinimizers(
-  params: MinimizersConfig,
-): Promise<WebpackPluginInstance[]> {
-  return Promise.all([getJsMinimizer(params), getCssMinimizer(params)]);
-}
-
-async function getRspackMinimizers({
-  currentBundler,
-}: MinimizersConfig): Promise<WebpackPluginInstance[]> {
-  const rspack = getCurrentBundlerAsRspack({currentBundler});
-  const getBrowserslistQueries = await importGetBrowserslistQueries();
-  const browserslistQueries = getBrowserslistQueries({
-    isServer: false,
-    bundlerName: 'rspack',
-  });
-  const swcJsMinimizerOptions = await importSwcJsMinimizerOptions();
-
+function getRspackMinimizers(): RspackPluginInstance[] {
   return [
     // See https://rspack.dev/plugins/rspack/swc-js-minimizer-rspack-plugin
     // See https://swc.rs/docs/configuration/minification
     new rspack.SwcJsMinimizerRspackPlugin({
       minimizerOptions: {
         minify: true,
-        ecma: swcJsMinimizerOptions.ecma,
-        ...swcJsMinimizerOptions,
+        ...SwcJsMinimizerOptions,
       },
     }),
     new rspack.LightningCssMinimizerRspackPlugin({
       minimizerOptions: {
-        ...(await importLightningCssMinimizerOptions()),
-        // Not sure why but Rspack takes browserslist queries directly
-        // While LightningCSS targets are normally not browserslist queries
-        // We have to override the option to avoid errors
+        // Rspack takes Browserslist queries directly
+        // While LightningCSS targets are normally not Browserslist queries
         // See https://rspack.dev/plugins/rspack/lightning-css-minimizer-rspack-plugin#minimizeroptions
         // See https://lightningcss.dev/transpilation.html
-        targets: browserslistQueries,
+        targets: getClientQueries(),
       },
     }),
-  ] as unknown as WebpackPluginInstance[];
+  ];
 }
 
 export async function getMinimizers(
   params: MinimizersConfig,
 ): Promise<WebpackPluginInstance[]> {
   return params.currentBundler.name === 'rspack'
-    ? getRspackMinimizers(params)
-    : getWebpackMinimizers(params);
+    ? // Docusaurus bundler configs are typed with Webpack types
+      (getRspackMinimizers() as unknown as WebpackPluginInstance[])
+    : getWebpackMinimizers();
 }

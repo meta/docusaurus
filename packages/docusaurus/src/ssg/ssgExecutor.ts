@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import * as path from 'path';
+import * as path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import os from 'os';
+import os from 'node:os';
 import _ from 'lodash';
 import logger, {PerfLogger} from '@docusaurus/logger';
 import {createSSGParams} from './ssgParams';
@@ -19,42 +19,15 @@ import {
 } from './ssgEnv';
 import {generateHashRouterEntrypoint} from './ssgUtils';
 import {createGlobalSSGResult} from './ssgGlobalResult';
-import {executeSSGInlineTask} from './ssgWorkerInline';
+import type {SSGGlobalResult} from './ssgGlobalResult';
+import type {SSGParams} from './ssgParams';
 import type {Props, RouterType} from '@docusaurus/types';
 import type {SiteCollectedData} from '../common';
-import type {SSGParams} from './ssgParams';
-import type {SSGGlobalResult} from './ssgGlobalResult';
 import type {ExecuteSSGWorkerThreadTask} from './ssgWorkerThread';
 
 type SSGExecutor = {
   run: () => Promise<SSGGlobalResult>;
   destroy: () => Promise<void>;
-};
-
-type CreateSSGExecutor = (params: {
-  params: SSGParams;
-  pathnames: string[];
-}) => Promise<SSGExecutor>;
-
-const createSimpleSSGExecutor: CreateSSGExecutor = async ({
-  params,
-  pathnames,
-}) => {
-  return {
-    run: () => {
-      return PerfLogger.async('SSG (current thread)', async () => {
-        const ssgResults = await executeSSGInlineTask({
-          pathnames,
-          params,
-        });
-        return createGlobalSSGResult(ssgResults);
-      });
-    },
-
-    destroy: async () => {
-      // nothing to do
-    },
-  };
 };
 
 // Sensible default that gives decent performances
@@ -94,18 +67,34 @@ function getNumberOfThreads(pathnames: string[]) {
   });
 }
 
-const createPooledSSGExecutor: CreateSSGExecutor = async ({
+// Workaround for Node styleText() limitation
+// See https://github.com/nodejs/node/issues/65766
+function getWorkerColorEnv(): Record<string, string> {
+  // Preserve an explicit user choice
+  if (process.env.FORCE_COLOR !== undefined) {
+    return {};
+  }
+
+  const depth = process.stdout.isTTY
+    ? (process.stdout.getColorDepth?.() ?? 0)
+    : 0;
+  if (depth > 2) {
+    return {FORCE_COLOR: depth >= 24 ? '3' : depth >= 8 ? '2' : '1'};
+  }
+
+  return {};
+}
+
+// SSG always runs in worker threads, even for small sites
+// This isolates the server bundle execution from the main Docusaurus process
+async function createSSGExecutor({
   params,
   pathnames,
-}) => {
+}: {
+  params: SSGParams;
+  pathnames: string[];
+}): Promise<SSGExecutor> {
   const numberOfThreads = getNumberOfThreads(pathnames);
-  // When the inferred or provided number of threads is just 1
-  // It's not worth it to use a thread pool
-  // This also allows users to disable the thread pool with the env variable
-  // DOCUSAURUS_SSG_WORKER_THREADS=1
-  if (numberOfThreads === 1) {
-    return createSimpleSSGExecutor({params, pathnames});
-  }
 
   const pool = await PerfLogger.async(
     `Create SSG thread pool - ${logger.cyan(numberOfThreads)} threads`,
@@ -124,11 +113,17 @@ const createPooledSSGExecutor: CreateSSGExecutor = async ({
         runtime: 'worker_threads',
         isolateWorkers: false,
         workerData: {params},
+        env: {
+          // Cast is safe
+          // See https://github.com/tinylibs/tinypool/issues/136
+          ...(process.env as Record<string, string>),
+          ...getWorkerColorEnv(),
+        },
 
         // WORKER MEMORY MANAGEMENT
         // Allows containing SSG memory leaks with a thread recycling workaround
-        // See https://github.com/facebook/docusaurus/pull/11166
-        // See https://github.com/facebook/docusaurus/issues/11161
+        // See https://github.com/meta/docusaurus/pull/11166
+        // See https://github.com/meta/docusaurus/issues/11161
         maxMemoryLimitBeforeRecycle: SSGWorkerThreadRecyclerMaxMemory,
         resourceLimits: {
           // For some reason I can't figure out how to limit memory on a worker
@@ -169,7 +164,7 @@ const createPooledSSGExecutor: CreateSSGExecutor = async ({
       await pool.destroy();
     },
   };
-};
+}
 
 export async function executeSSG({
   props,
@@ -197,11 +192,10 @@ export async function executeSSG({
     return {collectedData: {}};
   }
 
-  const createExecutor = props.siteConfig.future.faster.ssgWorkerThreads
-    ? createPooledSSGExecutor
-    : createSimpleSSGExecutor;
-
-  const executor = await createExecutor({params, pathnames: props.routesPaths});
+  const executor = await createSSGExecutor({
+    params,
+    pathnames: props.routesPaths,
+  });
   const result = await executor.run();
   await executor.destroy();
   return result;

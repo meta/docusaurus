@@ -5,8 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import RecmaMDXDisplayName from 'recma-mdx-displayname';
+import htmlPlayground from '../src/remark/htmlPlayground';
+import {isArgosBuild} from './argosBuild';
 import type {PluginConfig, Plugin} from '@docusaurus/types';
 import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
 import type {Options as BlogOptions} from '@docusaurus/plugin-content-blog';
@@ -14,17 +16,9 @@ import type {Options as PageOptions} from '@docusaurus/plugin-content-pages';
 
 // By default, we don't want to run "git log" commands on i18n sites
 // This makes localized sites build much slower on Netlify
-// See also https://github.com/facebook/docusaurus/issues/11208
+// See also https://github.com/meta/docusaurus/issues/11208
 // TODO duplicated :/
-export const showLastUpdate = process.env.DOCUSAURUS_CURRENT_LOCALE === 'en';
-
-export const isArgosBuild = process.env.DOCUSAURUS_ARGOS_BUILD === 'true';
-
-if (isArgosBuild) {
-  console.warn(
-    'Building site for Argos CI - additional dogfooding pages will be preserved in sitemap',
-  );
-}
+const showLastUpdate = process.env.DOCUSAURUS_CURRENT_LOCALE === 'en';
 
 export function dogfoodingTransformFrontMatter(frontMatter: {
   [key: string]: unknown;
@@ -51,7 +45,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       id: 'docs-tests',
       routeBasePath: '/tests/docs',
       sidebarPath: '_dogfooding/docs-tests-sidebars.js',
-      editUrl: 'https://github.com/facebook/docusaurus/edit/main/website/',
+      editUrl: 'https://github.com/meta/docusaurus/edit/main/website/',
       versions: {
         current: {
           noIndex: !isArgosBuild,
@@ -67,7 +61,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
         ],
       ],
 
-      // Using a _ prefix to test against an edge case regarding MDX partials: https://github.com/facebook/docusaurus/discussions/5181#discussioncomment-1018079
+      // Using a _ prefix to test against an edge case regarding MDX partials: https://github.com/meta/docusaurus/discussions/5181#discussioncomment-1018079
       path: '_dogfooding/_docs tests',
       showLastUpdateTime: showLastUpdate,
       showLastUpdateAuthor: showLastUpdate,
@@ -89,13 +83,29 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
   ],
 
   [
+    'content-docs',
+    {
+      id: 'infima',
+      path: 'infima',
+      routeBasePath: '/infima',
+      editUrl: 'https://github.com/meta/docusaurus/edit/main/website/',
+      versions: {
+        current: {
+          noIndex: !isArgosBuild,
+        },
+      },
+      remarkPlugins: [htmlPlayground],
+    } satisfies DocsOptions,
+  ],
+
+  [
     '@docusaurus/plugin-content-blog', // Longhand
     /** @type {import('@docusaurus/plugin-content-blog').Options} */
     {
       id: 'blog-tests',
       path: '_dogfooding/_blog tests',
       routeBasePath: '/tests/blog',
-      editUrl: 'https://github.com/facebook/docusaurus/edit/main/website/',
+      editUrl: 'https://github.com/meta/docusaurus/edit/main/website/',
       postsPerPage: 3,
       blogSidebarCount: 'ALL',
       feedOptions: {
@@ -131,7 +141,7 @@ export const dogfoodingPluginInstances: PluginConfig[] = [
       showLastUpdateTime: showLastUpdate,
       showLastUpdateAuthor: showLastUpdate,
       editUrl: ({pagesPath}) =>
-        `https://github.com/facebook/docusaurus/edit/main/website/_dogfooding/_pages tests/${pagesPath}`,
+        `https://github.com/meta/docusaurus/edit/main/website/_dogfooding/_pages tests/${pagesPath}`,
     } satisfies PageOptions,
   ],
 

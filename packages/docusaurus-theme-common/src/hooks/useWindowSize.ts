@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useEffect, useState} from 'react';
+import {useSyncExternalStore} from 'react';
 
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
@@ -20,7 +20,7 @@ type WindowSize = keyof typeof windowSizes;
 // Note: this value is also hardcoded in Infima
 // Both JS and CSS must have the same value
 // Updating this JS value alone is not enough
-// See https://github.com/facebook/docusaurus/issues/9603
+// See https://github.com/meta/docusaurus/issues/9603
 const DesktopBreakpoint = 996;
 
 function getWindowSize(desktopBreakpoint: number): WindowSize {
@@ -33,6 +33,13 @@ function getWindowSize(desktopBreakpoint: number): WindowSize {
   return window.innerWidth > desktopBreakpoint
     ? windowSizes.desktop
     : windowSizes.mobile;
+}
+
+function subscribeToWindowResize(onChange: () => void): () => void {
+  window.addEventListener('resize', onChange);
+  return () => {
+    window.removeEventListener('resize', onChange);
+  };
 }
 
 /**
@@ -50,26 +57,11 @@ export function useWindowSize({
 }: {
   desktopBreakpoint?: number;
 } = {}): WindowSize {
-  const [windowSize, setWindowSize] = useState<WindowSize>(
-    () =>
-      // super important to return a constant value to avoid hydration mismatch
-      // see https://github.com/facebook/docusaurus/issues/9379
-      'ssr',
+  return useSyncExternalStore(
+    subscribeToWindowResize,
+    () => getWindowSize(desktopBreakpoint),
+    // super important to return a constant value to avoid hydration mismatch
+    // see https://github.com/meta/docusaurus/issues/9379
+    () => windowSizes.ssr,
   );
-
-  useEffect(() => {
-    function updateWindowSize() {
-      setWindowSize(getWindowSize(desktopBreakpoint));
-    }
-
-    updateWindowSize();
-
-    window.addEventListener('resize', updateWindowSize);
-
-    return () => {
-      window.removeEventListener('resize', updateWindowSize);
-    };
-  }, [desktopBreakpoint]);
-
-  return windowSize;
 }

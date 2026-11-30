@@ -5,13 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
 import {
   getPluginI18nPath,
   getLocaleConfig,
   DEFAULT_PLUGIN_ID,
 } from '@docusaurus/utils';
+import {pathExists, readJSON} from '@docusaurus/fs';
 import {
   VERSIONS_JSON_FILE,
   VERSIONED_DOCS_DIR,
@@ -110,8 +110,8 @@ export async function readVersionsFile(
   pluginId: string,
 ): Promise<string[] | null> {
   const versionsFilePath = getVersionsFilePath(siteDir, pluginId);
-  if (await fs.pathExists(versionsFilePath)) {
-    const content: unknown = await fs.readJSON(versionsFilePath);
+  if (await pathExists(versionsFilePath)) {
+    const content: unknown = await readJSON(versionsFilePath);
     validateVersionNames(content);
     return content;
   }
@@ -207,7 +207,7 @@ export async function getVersionMetadataPaths({
     ? options.sidebarPath
     : getVersionSidebarsPath(context.siteDir, options.id, versionName);
 
-  if (!(await fs.pathExists(contentPath))) {
+  if (!(await pathExists(contentPath))) {
     throw new Error(
       `The docs folder does not exist for version "${versionName}". A docs folder is expected to be found at ${path.relative(
         context.siteDir,
@@ -219,12 +219,12 @@ export async function getVersionMetadataPaths({
   // If the current version defines a path to a sidebar file that does not
   // exist, we throw! Note: for versioned sidebars, the file may not exist (as
   // we prefer to not create it rather than to create an empty file)
-  // See https://github.com/facebook/docusaurus/issues/3366
-  // See https://github.com/facebook/docusaurus/pull/4775
+  // See https://github.com/meta/docusaurus/issues/3366
+  // See https://github.com/meta/docusaurus/pull/4775
   if (
     versionName === CURRENT_VERSION_NAME &&
     typeof sidebarFilePath === 'string' &&
-    !(await fs.pathExists(sidebarFilePath))
+    !(await pathExists(sidebarFilePath))
   ) {
     throw new Error(`The path to the sidebar file does not exist at "${path.relative(
       context.siteDir,

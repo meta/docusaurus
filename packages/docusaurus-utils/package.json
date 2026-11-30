@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/utils",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Node utility functions for Docusaurus packages.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -13,40 +13,30 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-utils"
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/logger": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@docusaurus/utils-common": "3.10.1",
-    "execa": "^5.1.1",
-    "file-loader": "^6.2.0",
-    "fs-extra": "^11.2.0",
-    "github-slugger": "^2.0.0",
-    "@11ty/gray-matter": "^2.0.0",
-    "jiti": "^2.7.0",
-    "js-yaml": "^4.1.0",
-    "lodash": "^4.17.21",
-    "micromatch": "^4.0.5",
-    "p-queue": "^6.6.2",
-    "prompts": "^2.4.2",
-    "resolve-pathname": "^3.0.0",
-    "tinyglobby": "^0.2.15",
-    "tslib": "^2.6.0",
-    "url-loader": "^4.1.1",
-    "utility-types": "^3.10.0",
-    "webpack": "^5.106.2"
+    "@11ty/gray-matter": "catalog:",
+    "@docusaurus/fs": "workspace:*",
+    "@docusaurus/logger": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "execa": "catalog:",
+    "github-slugger": "catalog:",
+    "jiti": "catalog:",
+    "js-yaml": "catalog:",
+    "lodash": "catalog:",
+    "p-queue": "catalog:",
+    "resolve-pathname": "catalog:",
+    "tslib": "catalog:",
+    "webpack": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   },
   "devDependencies": {
-    "@types/dedent": "^0.7.0",
-    "@types/micromatch": "^4.0.10",
-    "@types/js-yaml": "^4.0.9",
-    "@types/react-dom": "^19.2.3",
-    "dedent": "^1.7.2"
+    "@types/react-dom": "catalog:",
+    "dedent": "catalog:dev"
   }
 }

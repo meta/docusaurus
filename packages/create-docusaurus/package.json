@@ -1,15 +1,15 @@
 {
   "name": "create-docusaurus",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Create Docusaurus apps easily.",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/create-docusaurus"
   },
   "bugs": {
-    "url": "https://github.com/facebook/docusaurus/issues"
+    "url": "https://github.com/meta/docusaurus/issues"
   },
   "scripts": {
     "create-docusaurus": "create-docusaurus",
@@ -22,19 +22,18 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/logger": "3.10.1",
-    "commander": "^5.1.0",
-    "cross-spawn": "^7.0.6",
-    "prompts": "^2.4.2",
-    "semver": "^7.7.4",
-    "supports-color": "^10.2.2",
-    "tslib": "^2.6.0"
+    "@docusaurus/fs": "workspace:*",
+    "@docusaurus/logger": "workspace:*",
+    "commander": "catalog:",
+    "cross-spawn": "catalog:",
+    "prompts": "catalog:",
+    "semver": "catalog:",
+    "tslib": "catalog:"
   },
   "devDependencies": {
-    "@types/cross-spawn": "^6.0.6",
-    "@types/supports-color": "^10.0.0"
+    "@types/cross-spawn": "catalog:dev"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

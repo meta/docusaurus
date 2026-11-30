@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
 import logger from '@docusaurus/logger';
 import combinePromises from 'combine-promises';
 import {normalizeUrl} from '@docusaurus/utils';
+import {pathExists} from '@docusaurus/fs';
 import type {
   I18n,
   DocusaurusConfig,
@@ -60,19 +60,8 @@ function getDefaultCalendar(localeStr: string) {
     return locale.calendar;
   }
 
-  // Not well-supported but server code can infer a calendar from the locale
-  // See https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getCalendars
-  // See https://caniuse.com/mdn-javascript_builtins_intl_locale_getcalendars
-  const calendars =
-    locale.getCalendars?.() ??
-    // @ts-expect-error: non-std attribute (V8/Chromium/Node)
-    locale.calendars;
-
-  if (calendars instanceof Array && calendars[0]) {
-    return calendars[0];
-  }
-
-  return 'gregory';
+  // Calendars are sorted by preference
+  return locale.getCalendars()[0] ?? 'gregory';
 }
 
 function getDefaultDirection(localeStr: string) {
@@ -96,7 +85,7 @@ export function getDefaultLocaleConfig(
       htmlLang: htmlLang ?? locale,
       calendar: getDefaultCalendar(htmlLang ?? locale),
       // Fot the i18n/<path>, we don't use htmlLang on purpose
-      // see bug https://github.com/facebook/docusaurus/issues/11952
+      // see bug https://github.com/meta/docusaurus/issues/11952
       path: locale,
     };
   } catch (e) {
@@ -165,7 +154,7 @@ export async function loadI18n({
         i18nConfig.path,
         localeConfig.path,
       );
-      return fs.pathExists(localizationDir);
+      return pathExists(localizationDir);
     }
 
     function getInferredBaseUrl(): string {

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
+import path from 'node:path';
 import logger from '@docusaurus/logger';
 import combinePromises from 'combine-promises';
 
@@ -16,12 +16,12 @@ import {
   getPluginI18nPath,
   posixPath,
   addTrailingPathSeparator,
-  createAbsoluteFilePathMatcher,
   getContentPathList,
   getDataFilePath,
   resolveMarkdownLinkPathname,
   getLocaleConfig,
 } from '@docusaurus/utils';
+import {createAbsoluteFilePathMatcher} from '@docusaurus/glob';
 import {
   getTagsFilePathsToWatch,
   getTagsFile,
@@ -104,7 +104,7 @@ export default async function pluginContentBlog(
 
   const contentHelpers = createContentHelpers();
 
-  async function createBlogMDXLoaderRule(): Promise<RuleSetRule> {
+  function createBlogMDXLoaderRule(): RuleSetRule {
     const {
       admonitions,
       rehypePlugins,
@@ -117,8 +117,7 @@ export default async function pluginContentBlog(
 
     const contentDirs = getContentPathList(contentPaths);
 
-    const mdxLoaderItem = await createMDXLoaderItem({
-      useCrossCompilerCache: siteConfig.future.faster.mdxCrossCompilerCache,
+    const mdxLoaderItem = createMDXLoaderItem({
       admonitions,
       remarkPlugins,
       rehypePlugins,
@@ -181,13 +180,13 @@ export default async function pluginContentBlog(
     return {
       test: /\.mdx?$/i,
       include: contentDirs
-        // Trailing slash is important, see https://github.com/facebook/docusaurus/pull/3970
+        // Trailing slash is important, see https://github.com/meta/docusaurus/pull/3970
         .map(addTrailingPathSeparator),
       use: [mdxLoaderItem, createBlogMarkdownLoader()],
     };
   }
 
-  const blogMDXLoaderRule = await createBlogMDXLoaderRule();
+  const blogMDXLoaderRule = createBlogMDXLoaderRule();
 
   return {
     name: PluginName,
@@ -304,7 +303,7 @@ export default async function pluginContentBlog(
       });
 
       // TODO this is not the correct place to aggregate and paginate tags
-      //  for reasons similar to https://github.com/facebook/docusaurus/pull/11562
+      //  for reasons similar to https://github.com/meta/docusaurus/pull/11562
       //  What we should do here is only read the tags file (similar to authors)
       const blogTags: BlogTags = getBlogTags({
         blogPosts,

@@ -5,7 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {createMatcher, flattenRoutes} from '@docusaurus/utils';
+import {flattenRoutes} from '@docusaurus/utils';
+import {createMatcher} from '@docusaurus/glob';
 import {sitemapItemsToXmlString} from './xml';
 import {createSitemapItem} from './createSitemapItem';
 import {isNoIndexMetaRoute} from './head';
@@ -42,9 +43,6 @@ function createDefaultCreateSitemapItems(
 ): CreateSitemapItemsFn {
   return async (params) => {
     const sitemapRoutes = getSitemapRoutes({...params, ...internalParams});
-    if (sitemapRoutes.length === 0) {
-      return [];
-    }
     return Promise.all(
       sitemapRoutes.map((route) =>
         createSitemapItem({

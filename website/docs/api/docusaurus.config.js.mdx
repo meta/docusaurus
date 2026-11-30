@@ -20,7 +20,7 @@ Refer to the Getting Started [**Configuration**](../configuration.mdx) for examp
 
 :::note
 
-With a [TypeScript](../typescript-support.mdx) Docusaurus codebase your config file may be called `docusaurus.config.ts`. The syntax is broadly identical to the `js` config file with the addition of types. You can see an example on the [Docusaurus Website](https://github.com/facebook/docusaurus/blob/main/website/docusaurus.config.ts) itself.
+With a [TypeScript](../typescript-support.mdx) Docusaurus codebase your config file may be called `docusaurus.config.ts`. The syntax is broadly identical to the `js` config file with the addition of types. You can see an example on the [Docusaurus Website](https://github.com/meta/docusaurus/blob/main/website/docusaurus.config.ts) itself.
 
 :::
 
@@ -224,7 +224,95 @@ export default {
 ```
 
 - `type`: The browser storage theme authors should use. Possible values are `localStorage` and `sessionStorage`. Defaults to `localStorage`.
-- `namespace`: Whether to namespace the browser storage keys to avoid storage key conflicts when Docusaurus sites are hosted under the same domain, or on localhost. Possible values are `string | boolean`. The namespace is appended at the end of the storage keys `key-namespace`. Use `true` to automatically generate a random namespace from your site `url + baseUrl`. Defaults to `false` (no namespace, historical behavior). Use the [`future.v4.siteStorageNamespacing`](#future) flag to default this to `true`.
+- `namespace`: Whether to namespace the browser storage keys to avoid storage key conflicts when Docusaurus sites are hosted under the same domain, or on localhost. Possible values are `string | boolean`. The namespace is appended at the end of the storage keys `key-namespace`. Use `true` to automatically generate a random namespace from your site `url + baseUrl`. Defaults to `true`. Use `false` to disable namespacing.
+
+### `vcs` {/* #vcs */}
+
+- Type: `boolean | VcsPreset | VcsConfig`
+
+The Version Control System (VCS) implementation to use to read file info (creation/last update date/author). Defaults to the `default` preset.
+
+It is possible to pass a boolean VCS value:
+
+- `true`: enables the default VCS preset (`default`)
+- `false`: disables the VCS, always returns `null` for all files
+
+```ts
+export default {
+  vcs: true, // Enables the default VCS preset
+};
+```
+
+#### VCS Presets {/* #vcs-presets */}
+
+It is possible to choose a VCS preset we provide out of the box by its name.
+
+```ts
+export default {
+  vcs: 'presetName',
+};
+```
+
+The available preset names are:
+
+- `default`: the default (`git-eager` in prod, `hardcoded` in dev)
+- `default-v3`: the Docusaurus v3 default (`git-ad-hoc` in prod, `hardcoded` in dev)
+- `git-ad-hoc`: the Git strategy that runs `git log <filename>` for each file, which can be slow on large repositories.
+- `git-eager`: the Git strategy that reads your whole repository upfront.
+- `hardcoded`: returns hardcoded value, useful in dev/tests to speed up developer experience.
+- `disabled`: returns `null` for all files, considering them untracked.
+
+Unless you have specific needs, we recommend using the `default` preset, that skips reading file info in development mode for better performance.
+
+#### Custom VCS {/* #vcs-custom */}
+
+It is possible to provide your own Version Control System (VCS) implementation to read file info.
+
+```ts
+export default {
+  vcs: {
+    initialize: ({siteDir}) => {
+      // Initialize your VCS client here.
+      // If you want to read your VCS eagerly/incrementally on startup,
+      // this is the place to do it.
+      // This function is synchronous on purpose and not awaited
+      // It should not delay Docusaurus startup, but be run in parallel.
+    },
+    getFileCreationInfo: async (filePath: string) => {
+      // Provide your own implementation to read file creation info.
+      return getFileCreationInfo(filePath);
+    },
+    getFileLastUpdateInfo: async (filePath: string) => {
+      // Provide your own implementation to read file last update info.
+      return getFileLastUpdateInfo(filePath);
+    },
+  },
+};
+```
+
+#### VCS Types {/* #vcs-types */}
+
+```ts
+type VcsChangeInfo = {timestamp: number; author: string};
+
+type VscInitializeParams = {
+  siteDir: string;
+};
+
+type VcsConfig = {
+  initialize: (params: VscInitializeParams) => void;
+  getFileCreationInfo: (filePath: string) => Promise<VcsChangeInfo | null>;
+  getFileLastUpdateInfo: (filePath: string) => Promise<VcsChangeInfo | null>;
+};
+
+type VcsPreset =
+  | 'default'
+  | 'default-v3'
+  | 'git-ad-hoc'
+  | 'git-eager'
+  | 'hardcoded'
+  | 'disabled';
+```
 
 ### `future` {/* #future */}
 
@@ -249,131 +337,43 @@ Example:
 ```js title="docusaurus.config.js"
 export default {
   future: {
-    v4: {
-      useCssCascadeLayers: true,
-      siteStorageNamespacing: true,
-      fasterByDefault: true,
-      mdx1CompatDisabledByDefault: true,
-    },
-    faster: {
-      swcJsLoader: true,
-      swcJsMinimizer: true,
-      swcHtmlMinimizer: true,
-      lightningCssMinimizer: true,
-      rspackBundler: true,
-      rspackPersistentCache: true,
-      ssgWorkerThreads: true,
-      mdxCrossCompilerCache: true,
-    },
     experimental_router: 'hash',
   },
 };
 ```
 
-- `v4`: Permits to opt-in for upcoming Docusaurus v4 breaking changes and features, to prepare your site in advance for this new version. Use `true` as a shorthand to enable all the flags.
-  - [`useCssCascadeLayers`](https://github.com/facebook/docusaurus/pull/11142): This enables the [Docusaurus CSS Cascade Layers plugin](./plugins/plugin-css-cascade-layers.mdx) with pre-configured layers that we plan to apply by default for Docusaurus v4.
-  - [`siteStorageNamespacing`](https://github.com/facebook/docusaurus/pull/11797): Defaults the [`storage.namespace`](#storage) config to `true` instead of `false`. This enables automatic browser storage key namespacing, which avoids storage key conflicts when multiple Docusaurus sites are hosted under the same domain, or on localhost.
-  - [`fasterByDefault`](https://github.com/facebook/docusaurus/pull/11802): Defaults all `future.faster` flags to `true` instead of `false`. This enables [Docusaurus Faster](https://github.com/facebook/docusaurus/issues/10556) features by default. Requires having `@docusaurus/faster` in your dependencies. If you explicitly set individual `faster` flags, those explicit values take precedence.
-  - [`mdx1CompatDisabledByDefault`](https://github.com/facebook/docusaurus/pull/11896): Defaults all [`markdown.mdx1Compat`](#markdown) flags to `false` instead of `true`. This prepares your site for Docusaurus v4, which will not enable MDX v1 compatibility by default. If you explicitly set individual `mdx1Compat` flags, those explicit values take precedence.
-- `faster`: An object containing feature flags to make the Docusaurus build faster. This requires adding the `@docusaurus/faster` package to your site's dependencies. Use `true` as a shorthand to enable all flags. Read more on the [Docusaurus Faster](https://github.com/facebook/docusaurus/issues/10556) issue. Available feature flags:
-  - [`swcJsLoader`](https://github.com/facebook/docusaurus/pull/10435): Use [SWC](https://swc.rs/) to transpile JS (instead of [Babel](https://babeljs.io/)).
-  - [`swcJsMinimizer`](https://github.com/facebook/docusaurus/pull/10441): Use [SWC](https://swc.rs/) to minify JS (instead of [Terser](https://github.com/terser/terser)).
-  - [`swcHtmlMinimizer `](https://github.com/facebook/docusaurus/pull/10554): Use [SWC](https://swc.rs/) to minify HTML and inlined JS/CSS (instead of [html-minifier-terser](https://github.com/terser/html-minifier-terser)).
-  - [`lightningCssMinimizer`](https://github.com/facebook/docusaurus/pull/10522): Use [Lightning CSS](https://lightningcss.dev/) to minify CSS (instead of [cssnano](https://github.com/cssnano/cssnano) and [clean-css](https://github.com/clean-css/clean-css)).
-  - [`rspackBundler`](https://github.com/facebook/docusaurus/pull/10402): Use [Rspack](https://rspack.dev/) to bundle your app (instead of [webpack](https://webpack.js.org/)).
-  - [`rspackPersistentCache`](https://github.com/facebook/docusaurus/pull/10931): Use [Rspack Persistent Cache](https://rspack.dev/config/cache) to re-build your app faster on subsequent builds. Requires `rspackBundler: true`. Requires persisting `./node_modules/.cache` across rebuilds.
-  - [`mdxCrossCompilerCache`](https://github.com/facebook/docusaurus/pull/10479): Compile MDX files only once for both browser/Node.js environments instead of twice.
-  - [`ssgWorkerThreads`](https://github.com/facebook/docusaurus/pull/10826): Using a Node.js worker thread pool to execute the static site generation phase faster.
-  - [`gitEagerVcs`](https://github.com/facebook/docusaurus/pull/11512): Upgrades the default [VCS strategy](#vcs) to `default-v2`, that reads your whole Git repository at once instead of per-file, making Git operations faster on large repositories.
-- `experimental_router`: The router type to use. Possible values are `browser` and `hash`. Defaults to `browser`. The `hash` router is only useful for rare cases where you want to opt-out of static site generation, have a fully client-side app with a single `index.html` entrypoint file. This can be useful to distribute a Docusaurus site as a `.zip` archive that you can [browse locally without running a web server](https://github.com/facebook/docusaurus/issues/3825).
-- [`experimental_vcs`](#vcs): The Version Control System (VCS) implementation to use to read file info (creation/last update date/author). Read the [dedicated section](#vcs) below for details.
+- `experimental_router`: The router type to use. Possible values are `browser` and `hash`. Defaults to `browser`. The `hash` router is only useful for rare cases where you want to opt-out of static site generation, have a fully client-side app with a single `index.html` entrypoint file. This can be useful to distribute a Docusaurus site as a `.zip` archive that you can [browse locally without running a web server](https://github.com/meta/docusaurus/issues/3825).
 
-#### `experimental_vcs` {/* #vcs */}
+### `webpack` {/* #webpack */}
 
-This exposes an API that lets you provide your own Version Control System (VCS) implementation to read file info (creation/last update date/author).
+- Type: `boolean | { jsLoader?: 'babel' | (({isServer}: {isServer: boolean}) => RuleSetRule) }`
 
-```ts
-export default {
-  future: {
-    experimental_vcs: {
-      initialize: ({siteDir}) => {
-        // Initialize your VCS client here.
-        // If you want to read your VCS eagerly/incrementally on startup,
-        // this is the place to do it.
-        // This function is synchronous on purpose and not awaited
-        // It should not delay Docusaurus startup, but be run in parallel.
-      },
-      getFileCreationInfo: async (filePath: string) => {
-        // Provide your own implementation to read file creation info.
-        return getFileCreationInfo(filePath);
-      },
-      getFileLastUpdateInfo: async (filePath: string) => {
-        // Provide your own implementation to read file creation info.
-        return getFileLastUpdateInfo(filePath);
-      },
-    },
-  },
-};
+Docusaurus uses [Rspack](https://rspack.dev/) to bundle your site by default. Rspack transpiles your code with its [built-in SWC loader](https://rspack.dev/guide/features/builtin-swc-loader), and uses its [persistent cache](https://rspack.dev/config/cache) to re-build your site faster on subsequent builds, which requires persisting `./node_modules/.cache` across rebuilds.
+
+Use this option to opt out of Rspack and bundle your site with [webpack](https://webpack.js.org/) and [Babel](https://babeljs.io/) instead:
+
+- `true` or `{}`: use webpack, and transpile your code with the built-in Babel loader.
+- `jsLoader`: the JS loader to use with webpack. `'babel'` (default) uses the built-in Babel loader, configured by your site's `babel.config.js` file if it exists, or the Docusaurus Babel preset otherwise. You can also provide a function that receives `{isServer}` and returns your own webpack rule.
+
+With webpack, production builds minify JavaScript with [SWC](https://swc.rs/), which requires adding the `@swc/core` package to your site dependencies:
+
+```bash npm2yarn
+npm install @swc/core
 ```
 
-##### VCS Presets {/* #vcs-presets */}
+:::warning Deprecated
 
-It is possible to pass a boolean VCS value:
+Webpack and Babel support is deprecated and will be removed in Docusaurus v5. We recommend using the default Rspack bundler.
 
-- `true`: enables the default VCS preset (`default-v1` or `default-v2`, depending on the Docusaurus Faster `gitEagerVcs` flag value)
-- `false`: disables the VCS, always returns `null` for all files
+:::
 
-```ts
+Example:
+
+```js title="docusaurus.config.js"
 export default {
-  future: {
-    experimental_vcs: true, // Enables the default VCS preset
-  },
+  // Use webpack and Babel instead of Rspack
+  webpack: true,
 };
-```
-
-It is also possible to choose VCS preset we provide out of the box by its name.
-
-```ts
-export default {
-  future: {
-    experimental_vcs: 'presetName',
-  },
-};
-```
-
-The available preset names are:
-
-- `git-ad-hoc`: the historical `git log <filename>` based strategy.
-- `git-eager`: the new Git strategy that reads your whole repository upfront.
-- `hardcoded`: returns hardcoded value, useful in dev/tests to speed up developer experience.
-- `disabled`: returns `null` for all files, considering them untracked.
-- `default-v1`: the historical default (`git-ad-hoc` in prod, `hardcoded` in dev)
-- `default-v2`: the upcoming default (`git-eager` in prod, `hardcoded` in dev)
-
-Unless you have specific needs, we recommend using the default presets (`default-v1` or `default-v2`), that skip reading file info in development mode for better performance.
-
-##### VCS Types {/* #vcs-types */}
-
-```ts
-type VcsChangeInfo = {timestamp: number; author: string};
-
-type VscInitializeParams = {
-  siteDir: string;
-};
-
-type VcsConfig = {
-  initialize: (params: VscInitializeParams) => void;
-  getFileCreationInfo: (filePath: string) => Promise<VcsChangeInfo | null>;
-  getFileLastUpdateInfo: (filePath: string) => Promise<VcsChangeInfo | null>;
-};
-
-type VcsPreset =
-  | 'git-ad-hoc'
-  | 'git-eager'
-  | 'hardcoded'
-  | 'disabled'
-  | 'default-v1'
-  | 'default-v2';
 ```
 
 ### `noIndex` {/* #noIndex */}
@@ -410,23 +410,13 @@ The broken links detection is only available for a production build (`docusaurus
 
 The behavior of Docusaurus when it detects any broken anchor declared with the `Heading` component of Docusaurus.
 
-By default, it prints a warning, to let you know about your broken anchors.
+By default, it throws an error, to ensure you never ship any broken anchor.
 
-### `onBrokenMarkdownLinks` {/* #onBrokenMarkdownLinks */}
+:::note
 
-:::warning Deprecated
-
-Deprecated in Docusaurus v3.9, and will be removed in Docusaurus v4.
-
-Replaced by [`siteConfig.markdown.hooks.onBrokenMarkdownLinks`](#hooks.onBrokenMarkdownLinks)
+The broken anchors detection is only available for a production build (`docusaurus build`).
 
 :::
-
-- Type: `'ignore' | 'log' | 'warn' | 'throw'`
-
-The behavior of Docusaurus when it detects any broken Markdown link.
-
-By default, it prints a warning, to let you know about your broken Markdown link.
 
 ### `onDuplicateRoutes` {/* #onDuplicateRoutes */}
 
@@ -457,8 +447,8 @@ The GitHub user or organization that owns the repository. You don't need this if
 
 ```js title="docusaurus.config.js"
 export default {
-  // Docusaurus' organization is facebook
-  organizationName: 'facebook',
+  // Docusaurus' organization is meta
+  organizationName: 'meta',
 };
 ```
 
@@ -681,8 +671,7 @@ type MarkdownHooks = {
   onBrokenMarkdownLinks: ReportingSeverity | OnBrokenMarkdownLinksFunction;
   onBrokenMarkdownImages: ReportingSeverity | OnBrokenMarkdownImagesFunction;
   onUnusedMarkdownDirectives:
-    | ReportingSeverity
-    | OnUnusedMarkdownDirectivesFunction;
+    ReportingSeverity | OnUnusedMarkdownDirectivesFunction;
 };
 
 type MarkdownConfig = {
@@ -743,7 +732,7 @@ export default {
 | `emoji` | `boolean` | `true` | When `true`, allows Docusaurus to render emoji shortcodes (e.g., `:+1:`) as Unicode emoji (👍). When `false`, emoji shortcodes are left as-is. |
 | `preprocessor` | `MarkdownPreprocessor` | `undefined` | Gives you the ability to alter the Markdown content string before parsing. Use it as a last-resort escape hatch or workaround: it is almost always better to implement a Remark/Rehype plugin. |
 | `parseFrontMatter` | `ParseFrontMatter` | `undefined` | Gives you the ability to provide your own front matter parser, or to enhance the default parser. Read our [front matter guide](../guides/markdown-features/markdown-features-intro.mdx#front-matter) for details. |
-| `mdx1Compat` | `MDX1CompatOptions` | `{comments: true, admonitions: true, headingIds: true}` | Compatibility options to make it easier to upgrade to Docusaurus v3+. Defaults to all `false` when [`future.v4.mdx1CompatDisabledByDefault`](#future) is enabled. |
+| `mdx1Compat` | `MDX1CompatOptions` | `{comments: false, admonitions: false, headingIds: false}` | Compatibility options to make it easier to upgrade from MDX v1. Opt-in to enable legacy syntax that is not valid MDX v2+ anymore. |
 | `anchors` | `MarkdownAnchorsConfig` | `{maintainCase: false}` | Options to control the behavior of anchors generated from Markdown headings |
 | `remarkRehypeOptions` | `object` | `undefined` | Makes it possible to pass custom [`remark-rehype` options](https://github.com/remarkjs/remark-rehype#options). |
 | `hooks` | `MarkdownHooks` | `object` | Make it possible to customize the MDX loader behavior with callbacks or built-in options. |
@@ -877,41 +866,50 @@ export default {
 };
 ```
 
-### `ssrTemplate` {/* #ssrTemplate */}
+### `ssgTemplate` {/* #ssgTemplate */}
 
 An HTML template written in [Eta's syntax](https://eta.js.org/docs/syntax#syntax-overview) that will be used to render your application. This can be used to set custom attributes on the `body` tags, additional `meta` tags, customize the `viewport`, etc. Please note that Docusaurus will rely on the template to be correctly structured in order to function properly, once you do customize it, you will have to make sure that your template is compliant with the requirements from upstream.
 
 - Type: `string`
 
-Example:
+The template receives these variables through the `it` object. Attributes and tags are pre-rendered HTML strings, and must be output unescaped with `<%~ %>`.
+
+| Variable | Type | Description |
+| --- | --- | --- |
+| `it.version` | `string` | The Docusaurus version. |
+| `it.baseUrl` | `string` | The site [`baseUrl`](#baseUrl). |
+| `it.html.attributes` | `string` | The `<html>` attributes, set by the page with [`<Head>`](../docusaurus-core.mdx#head). |
+| `it.head.pageTags` | `string` | The `<head>` tags set by the page with [`<Head>`](../docusaurus-core.mdx#head): `<title>`, `<meta>`, `<link>` and `<script>`. |
+| `it.head.pluginTags` | `string` | The `headTags` returned by the plugins' [`injectHtmlTags()`](./plugin-methods/lifecycle-apis.mdx#injectHtmlTags) lifecycle, including the [`headTags`](#headTags), [`stylesheets`](#stylesheets) and [`scripts`](#scripts) of the site config. |
+| `it.body.attributes` | `string` | The `<body>` attributes, set by the page with [`<Head>`](../docusaurus-core.mdx#head). |
+| `it.body.preTags` | `string` | The `preBodyTags` returned by the plugins' [`injectHtmlTags()`](./plugin-methods/lifecycle-apis.mdx#injectHtmlTags) lifecycle. |
+| `it.body.appHtml` | `string` | The server-side rendered React app. |
+| `it.body.postTags` | `string` | The `postBodyTags` returned by the plugins' [`injectHtmlTags()`](./plugin-methods/lifecycle-apis.mdx#injectHtmlTags) lifecycle. |
+| `it.assets.stylesheets` | `string[]` | The URLs of the CSS files the page needs, including the `baseUrl`. |
+| `it.assets.scripts` | `string[]` | The URLs of the JS files the page needs, including the `baseUrl`. |
+
+Example, using the default template:
 
 ```js title="docusaurus.config.js"
 export default {
-  ssrTemplate: `<!DOCTYPE html>
-<html <%~ it.htmlAttributes %>>
+  ssgTemplate: `<!DOCTYPE html>
+<html <%~ it.html.attributes %>>
   <head>
     <meta charset="UTF-8">
     <meta name="generator" content="Docusaurus v<%= it.version %>">
-    <% it.metaAttributes.forEach((metaAttribute) => { %>
-      <%~ metaAttribute %>
+    <%~ it.head.pageTags %>
+    <%~ it.head.pluginTags %>
+    <% it.assets.stylesheets.forEach((stylesheet) => { %>
+      <link rel="stylesheet" href="<%= stylesheet %>" />
     <% }); %>
-    <%~ it.headTags %>
-    <% it.stylesheets.forEach((stylesheet) => { %>
-      <link rel="stylesheet" href="<%= it.baseUrl %><%= stylesheet %>" />
-    <% }); %>
-    <% it.scripts.forEach((script) => { %>
-      <link rel="preload" href="<%= it.baseUrl %><%= script %>" as="script">
+    <% it.assets.scripts.forEach((script) => { %>
+      <script src="<%= script %>" defer></script>
     <% }); %>
   </head>
-  <body <%~ it.bodyAttributes %>>
-    <%~ it.preBodyTags %>
-    <div id="__docusaurus">
-      <%~ it.appHtml %>
-    </div>
-    <% it.scripts.forEach((script) => { %>
-      <script src="<%= it.baseUrl %><%= script %>"></script>
-    <% }); %>
-    <%~ it.postBodyTags %>
+  <body <%~ it.body.attributes %>>
+    <%~ it.body.preTags %>
+    <div id="__docusaurus"><%~ it.body.appHtml %></div>
+    <%~ it.body.postTags %>
   </body>
 </html>`,
 };

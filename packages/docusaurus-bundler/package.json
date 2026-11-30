@@ -1,6 +1,6 @@
 {
   "name": "@docusaurus/bundler",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "Docusaurus util package to abstract the current bundler.",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -13,49 +13,44 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-bundler"
   },
   "license": "MIT",
   "dependencies": {
-    "@babel/core": "^7.29.0",
-    "@docusaurus/babel": "3.10.1",
-    "@docusaurus/cssnano-preset": "3.10.1",
-    "@docusaurus/logger": "3.10.1",
-    "@docusaurus/types": "3.10.1",
-    "@docusaurus/utils": "3.10.1",
-    "babel-loader": "^10.1.1",
-    "clean-css": "^5.3.3",
-    "copy-webpack-plugin": "^14.0.0",
-    "css-loader": "^6.11.0",
-    "css-minimizer-webpack-plugin": "^8.0.0",
-    "cssnano": "^7.1.7",
-    "file-loader": "^6.2.0",
-    "html-minifier-terser": "^7.2.0",
-    "mini-css-extract-plugin": "^2.10.2",
-    "null-loader": "^4.0.1",
-    "postcss": "^8.5.12",
-    "postcss-loader": "^8.2.1",
-    "postcss-preset-env": "^11.2.1",
-    "terser-webpack-plugin": "^5.4.0",
-    "tslib": "^2.6.0",
-    "url-loader": "^4.1.1",
-    "webpack": "^5.106.2",
-    "webpackbar": "^7.0.0"
+    "@babel/core": "catalog:",
+    "@docusaurus/babel": "workspace:*",
+    "@docusaurus/logger": "workspace:*",
+    "@docusaurus/types": "workspace:*",
+    "@rspack/core": "catalog:",
+    "@rspack/dev-server": "catalog:",
+    "@swc/html": "catalog:",
+    "babel-loader": "catalog:",
+    "browserslist": "catalog:",
+    "css-loader": "catalog:",
+    "lightningcss": "catalog:",
+    "mini-css-extract-plugin": "catalog:",
+    "minimizer-webpack-plugin": "catalog:",
+    "postcss": "catalog:",
+    "postcss-loader": "catalog:",
+    "postcss-preset-env": "catalog:",
+    "semver": "catalog:",
+    "tslib": "catalog:",
+    "webpack": "catalog:",
+    "webpackbar": "catalog:"
+  },
+  "devDependencies": {
+    "@swc/core": "catalog:"
   },
   "peerDependencies": {
-    "@docusaurus/faster": "*",
-    "@types/html-minifier-terser": "^7.0.2"
+    "@swc/core": "catalog:"
   },
   "peerDependenciesMeta": {
-    "@docusaurus/faster": {
+    "@swc/core": {
       "optional": true
     }
   },
-  "devDependencies": {
-    "@total-typescript/shoehorn": "^0.1.2"
-  },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

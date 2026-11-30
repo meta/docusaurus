@@ -6,7 +6,6 @@
  */
 // @vitest-environment jsdom
 import {describe, expect, it} from 'vitest';
-import React from 'react';
 import {renderHook} from '@testing-library/react';
 import {StaticRouter} from 'react-router-dom';
 import {Context} from '@docusaurus/core/src/client/docusaurusContext';
@@ -18,9 +17,9 @@ describe('useLocalPathname', () => {
     (context: DocusaurusContext) => (location: string) =>
       renderHook(() => useLocalPathname(), {
         wrapper: ({children}) => (
-          <Context.Provider value={context}>
+          <Context value={context}>
             <StaticRouter location={location}>{children}</StaticRouter>
-          </Context.Provider>
+          </Context>
         ),
       }).result.current;
   it('works for baseUrl: /', () => {

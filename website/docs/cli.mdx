@@ -100,7 +100,6 @@ Compiles your site for production.
 | Name | Default | Description |
 | --- | --- | --- |
 | `--dev` |  | Builds the website in dev mode, including full React error messages. |
-| `--bundle-analyzer` | `false` | Analyze your bundle with the [webpack bundle analyzer](https://github.com/webpack-contrib/webpack-bundle-analyzer). |
 | `--out-dir` | `build` | The full path for the new output directory, relative to the current workspace. |
 | `--config` | `undefined` | Path to Docusaurus config file, default to `[siteDir]/docusaurus.config.js` |
 | `--locale` |  | Build the site in the specified locale(s). If not specified, all known locales are built. |
@@ -108,7 +107,7 @@ Compiles your site for production.
 
 :::info
 
-For advanced minification of CSS bundle, we use the [advanced cssnano preset](https://github.com/cssnano/cssnano/tree/master/packages/cssnano-preset-advanced) (along with additional several PostCSS plugins) and [level 2 optimization of clean-css](https://github.com/jakubpawlowicz/clean-css#level-2-optimizations). If as a result of this advanced CSS minification you find broken CSS, build your website with the environment variable `USE_SIMPLE_CSS_MINIFIER=true` to minify CSS with the [default cssnano preset](https://github.com/cssnano/cssnano/tree/master/packages/cssnano-preset-default). **Please [fill out an issue](https://github.com/facebook/docusaurus/issues/new?labels=bug%2C+needs+triage&template=bug.md) if you experience CSS minification bugs.**
+CSS bundles are minified with [Lightning CSS](https://lightningcss.dev/), using your site's [Browserslist config](./browser-support.mdx) as targets. **Please [fill out an issue](https://github.com/meta/docusaurus/issues/new?labels=bug%2C+needs+triage&template=bug.md) if you experience CSS minification bugs.**
 
 You can skip the HTML minification with the environment variable `SKIP_HTML_MINIFICATION=true`.
 
@@ -174,6 +173,31 @@ Serve your built website locally.
 | `--host` | `localhost` | Specify a host to use. For example, if you want your server to be accessible externally, you can use `--host 0.0.0.0`. |
 | `--no-open` | `false` locally, `true` in CI | Do not open a browser window to the server location. |
 
+#### 404 pages {/* #serve-404-pages */}
+
+`docusaurus serve` answers unknown paths with the nearest `404.html`, looking up the folders of the path. Each locale gets its own [localized 404 page](./i18n/i18n-tutorial.mdx#single-domain-deployment): `/fr/unknown` serves `/fr/404.html`.
+
+#### HTTP caching {/* #serve-http-caching */}
+
+`docusaurus serve` tells browsers how to cache each response with the [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) header:
+
+| Responses | `Cache-Control` | Browser behavior |
+| --- | --- | --- |
+| Files in `/assets/` | `public, max-age=31536000, immutable` | Reuses the file for one year, without asking the server. |
+| Everything else: pages, other static files, redirects, errors | `no-cache` | Asks the server before each reuse. The server answers `304 Not Modified` when the file content didn't change, using its [`ETag`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag). |
+
+The bundler adds a content hash to the names of the files it emits in `/assets/` (JavaScript, CSS, images, fonts…): when the content of a file changes, its URL changes too.
+
+The other files keep their URLs from one build to the next. Revalidating them ensures you always see your latest build, and the redirects of your current [`baseUrl`](./api/docusaurus.config.js.mdx#baseUrl) and [`trailingSlash`](./api/docusaurus.config.js.mdx#trailingSlash) config, even after serving another site on the same port.
+
+The `/assets/` folders of the other locales of an [i18n site](./i18n/i18n-introduction.mdx), like `/fr/assets/`, are revalidated like the other files.
+
+:::warning
+
+Don't put files in an `assets` folder of your [static directories](./api/docusaurus.config.js.mdx#staticDirectories), like `static/assets/`. They are copied to `/assets/` without a content hash, so browsers can keep using an outdated version for one year.
+
+:::
+
 ### `docusaurus clear [siteDir]` {/* #docusaurus-clear-sitedir */}
 
 Clear a Docusaurus site's generated assets, caches, build artifacts.
@@ -200,7 +224,7 @@ Add [explicit heading IDs](./guides/markdown-features/markdown-features-toc.mdx#
 | Name | Default | Description |
 | --- | --- | --- |
 | `files` | All MD files used by plugins | The files that you want heading IDs to be written to. |
-| `--syntax` | `classic` | Heading ID syntax to use: `classic` (`{#id}`) or `mdx-comment` (`{/* #id */}`). |
+| `--syntax` | Inferred | Heading ID syntax to use: `classic` (`{#id}`) or `mdx-comment` (`{/* #id */}`). By default, it uses `classic` for files compiled as CommonMark, and `mdx-comment` for files compiled as MDX, according to the [`markdown.format`](./api/docusaurus.config.js.mdx#markdown) config option. |
 | `--migrate` | `false` | Migrate existing heading IDs to the target `--syntax`, if they are using a different syntax. |
 | `--overwrite` | `false` | Overwrite existing heading IDs, re-generate them from the heading text. |
 | `--maintain-case` | `false` | Keep the headings' casing, otherwise make all lowercase. |

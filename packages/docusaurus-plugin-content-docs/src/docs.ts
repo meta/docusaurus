@@ -5,8 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
 import _ from 'lodash';
 import {
   aliasedSitePath,
@@ -16,12 +15,13 @@ import {
   normalizeUrl,
   parseMarkdownFile,
   posixPath,
-  Globby,
   isUnlisted,
   isDraft,
   readLastUpdateData,
   normalizeTags,
 } from '@docusaurus/utils';
+import {glob} from '@docusaurus/glob';
+import {fs} from '@docusaurus/fs';
 import {validateDocFrontMatter} from './frontMatter';
 import getSlug from './slug';
 import {stripPathNumberPrefixes} from './numberPrefix';
@@ -35,7 +35,6 @@ import type {
   DocMetadata,
   PropNavigationLink,
   VersionMetadata,
-  LoadedVersion,
 } from '@docusaurus/plugin-content-docs';
 import type {LoadContext} from '@docusaurus/types';
 import type {SidebarsUtils} from './sidebars/utils';
@@ -66,7 +65,7 @@ export async function readVersionDocs(
     'include' | 'exclude' | 'showLastUpdateAuthor' | 'showLastUpdateTime'
   >,
 ): Promise<DocFile[]> {
-  const sources = await Globby(options.include, {
+  const sources = await glob(options.include, {
     cwd: versionMetadata.contentPath,
     ignore: options.exclude,
   });
@@ -97,7 +96,7 @@ async function doProcessDocMetadata({
     siteDir,
     siteConfig: {
       markdown: {parseFrontMatter},
-      future: {experimental_vcs: vcs},
+      vcs,
     },
   } = context;
 
@@ -273,7 +272,7 @@ export function addDocNavigation({
 }: {
   docs: DocMetadataBase[];
   sidebarsUtils: SidebarsUtils;
-}): LoadedVersion['docs'] {
+}): DocMetadata[] {
   const docsById = createDocsByIdIndex(docs);
   const unlistedIds = getUnlistedIds(docs);
 

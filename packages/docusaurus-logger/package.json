@@ -1,15 +1,15 @@
 {
   "name": "@docusaurus/logger",
-  "version": "3.10.1",
+  "version": "4.0.0",
   "description": "An encapsulated logger for semantically formatting console messages.",
   "main": "./lib/index.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-logger"
   },
   "bugs": {
-    "url": "https://github.com/facebook/docusaurus/issues"
+    "url": "https://github.com/meta/docusaurus/issues"
   },
   "scripts": {
     "build": "tsc",
@@ -20,11 +20,10 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@docusaurus/types": "3.10.1",
-    "chalk": "^4.1.2",
-    "tslib": "^2.6.0"
+    "@docusaurus/types": "workspace:*",
+    "tslib": "catalog:"
   },
   "engines": {
-    "node": ">=24.14"
+    "node": ">=26.13"
   }
 }

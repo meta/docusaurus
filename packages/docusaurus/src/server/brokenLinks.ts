@@ -39,7 +39,7 @@ type CollectedLinks = {
 };
 
 // We use efficient data structures for performance reasons
-// See https://github.com/facebook/docusaurus/issues/9754
+// See https://github.com/meta/docusaurus/issues/9754
 type CollectedLinksNormalized = Map<
   string,
   {links: Set<string>; anchors: Set<string>}
@@ -51,6 +51,22 @@ type BrokenLinksHelper = {
   isAnchorBrokenLink: (linkPath: URLPath) => boolean;
 };
 
+function safeDecodeURI(value: string): string {
+  try {
+    return decodeURI(value);
+  } catch {
+    return value;
+  }
+}
+
+function safeDecodeURIComponent(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 function createBrokenLinksHelper({
   collectedLinks,
   routes,
@@ -61,7 +77,7 @@ function createBrokenLinksHelper({
   const validPathnames = new Set(collectedLinks.keys());
 
   // IMPORTANT: this is an optimization
-  // See https://github.com/facebook/docusaurus/issues/9754
+  // See https://github.com/meta/docusaurus/issues/9754
   // Matching against the route array can be expensive
   // If the route is already in the valid pathnames,
   // we can avoid matching against it
@@ -91,7 +107,7 @@ function createBrokenLinksHelper({
   function isPathnameMatchingAnyRoute(pathname: string): boolean {
     if (matchRoutes(remainingRoutes, pathname).length > 0) {
       // IMPORTANT: this is an optimization
-      // See https://github.com/facebook/docusaurus/issues/9754
+      // See https://github.com/meta/docusaurus/issues/9754
       // Large Docusaurus sites have many routes!
       // We try to minimize calls to a possibly expensive matchRoutes function
       validPathnames.add(pathname);
@@ -102,7 +118,7 @@ function createBrokenLinksHelper({
   }
 
   function isPathBrokenLink(linkPath: URLPath) {
-    const pathnames = [linkPath.pathname, decodeURI(linkPath.pathname)];
+    const pathnames = [linkPath.pathname, safeDecodeURI(linkPath.pathname)];
     if (pathnames.some((p) => validPathnames.has(p))) {
       return false;
     }
@@ -120,20 +136,20 @@ function createBrokenLinksHelper({
     }
     // Link has empty hash ("#", "/page#"...): we do not report it as broken
     // Empty hashes are used for various weird reasons, by us and other users...
-    // See for example: https://github.com/facebook/docusaurus/pull/6003
+    // See for example: https://github.com/meta/docusaurus/pull/6003
     if (hash === '') {
       return false;
     }
     const targetPage =
       collectedLinks.get(pathname) ??
-      collectedLinks.get(decodeURI(pathname)) ??
+      collectedLinks.get(safeDecodeURI(pathname)) ??
       // The broken link checker should not care about a trailing slash
       // Those are already covered by the broken pathname checker
-      // See https://github.com/facebook/docusaurus/issues/10116
+      // See https://github.com/meta/docusaurus/issues/10116
       collectedLinks.get(addTrailingSlash(pathname)) ??
-      collectedLinks.get(addTrailingSlash(decodeURI(pathname))) ??
+      collectedLinks.get(addTrailingSlash(safeDecodeURI(pathname))) ??
       collectedLinks.get(removeTrailingSlash(pathname)) ??
-      collectedLinks.get(removeTrailingSlash(decodeURI(pathname)));
+      collectedLinks.get(removeTrailingSlash(safeDecodeURI(pathname)));
     // link with anchor to a page that does not exist (or did not collect any
     // link/anchor) is considered as a broken anchor
     if (!targetPage) {
@@ -142,7 +158,7 @@ function createBrokenLinksHelper({
     // it's a not broken anchor if the anchor exists on the target page
     if (
       targetPage.anchors.has(hash) ||
-      targetPage.anchors.has(decodeURIComponent(hash))
+      targetPage.anchors.has(safeDecodeURIComponent(hash))
     ) {
       return false;
     }
@@ -283,7 +299,7 @@ function createBrokenPathsMessage(
   /**
    * If there's a broken link appearing very often, it is probably a broken link
    * on the layout. Add an additional message in such case to help user figure
-   * this out. See https://github.com/facebook/docusaurus/issues/3567#issuecomment-706973805
+   * this out. See https://github.com/meta/docusaurus/issues/3567#issuecomment-706973805
    */
   function getLayoutBrokenLinksHelpMessage() {
     const flatList = Object.entries(brokenPathsMap).flatMap(
@@ -362,8 +378,6 @@ function reportBrokenLinks({
 }) {
   // We need to split the broken links reporting in 2 for better granularity
   // This is because we need to report broken path/anchors independently
-  // For v3.x retro-compatibility, we can't throw by default for broken anchors
-  // TODO Docusaurus v4: make onBrokenAnchors throw by default?
   const {brokenPaths, brokenAnchors} = splitBrokenLinks(brokenLinks);
 
   const pathErrorMessage = createBrokenPathsMessage(brokenPaths);
