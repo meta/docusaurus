@@ -71,11 +71,9 @@ export function parseMarkdownHeadingId(
 export function escapeMarkdownHeadingIds(content: string): string {
   const markdownHeadingRegexp = /(?:^|\n)#{1,6}(?!#).*/g;
   return content.replaceAll(markdownHeadingRegexp, (substring) =>
-    // TODO probably not the most efficient impl...
-    substring
-      .replaceAll('{#', '\\{#')
-      // prevent duplicate escaping
-      .replaceAll('\\\\{#', '\\{#'),
+    substring.replaceAll(/(?<!\\)(\\*)\{#/g, (match, backslashes: string) =>
+      backslashes.length % 2 === 0 ? `${backslashes}\\{#` : match,
+    ),
   );
 }
 

@@ -235,6 +235,12 @@ describe('escapeMarkdownHeadingIds', () => {
     );
   });
 
+  it('escapes a heading id after an escaped backslash', () => {
+    expect(escapeMarkdownHeadingIds('## {#id1} \\\\{#id2}')).toBe(
+      '## \\{#id1} \\\\\\{#id2}',
+    );
+  });
+
   it('can escape level 1-6 heading ids', () => {
     expect(
       escapeMarkdownHeadingIds(dedent`
