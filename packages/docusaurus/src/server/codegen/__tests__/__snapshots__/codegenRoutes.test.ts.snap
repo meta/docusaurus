@@ -30,8 +30,8 @@ import ComponentCreator from '@docusaurus/ComponentCreator';
 
 export default [
   {
-    path: '/blog',
-    component: ComponentCreator('/blog', '030'),
+    path: "/blog",
+    component: ComponentCreator("/blog", "030"),
     exact: true
   },
   {
@@ -82,18 +82,18 @@ import ComponentCreator from '@docusaurus/ComponentCreator';
 
 export default [
   {
-    path: '/docs:route',
-    component: ComponentCreator('/docs:route', '001'),
+    path: "/docs:route",
+    component: ComponentCreator("/docs:route", "001"),
     routes: [
       {
-        path: '/docs/hello',
-        component: ComponentCreator('/docs/hello', 'ab4'),
+        path: "/docs/hello",
+        component: ComponentCreator("/docs/hello", "ab4"),
         exact: true,
         sidebar: "main"
       },
       {
-        path: 'docs/foo/baz',
-        component: ComponentCreator('docs/foo/baz', '125'),
+        path: "docs/foo/baz",
+        component: ComponentCreator("docs/foo/baz", "125"),
         sidebar: "secondary",
         "key:a": "containing colon",
         "key'b": "containing quote",
@@ -127,8 +127,8 @@ import ComponentCreator from '@docusaurus/ComponentCreator';
 
 export default [
   {
-    path: '',
-    component: ComponentCreator('', 'b2a')
+    path: "",
+    component: ComponentCreator("", "b2a")
   },
   {
     path: '*',

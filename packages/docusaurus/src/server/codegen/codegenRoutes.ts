@@ -99,9 +99,12 @@ function serializeRouteConfig({
   subroutesCodeStrings?: string[];
   attributes: {[attributeName: string]: unknown};
 }) {
+  const routePathCode = JSON.stringify(routePath);
+  const routeHashCode = JSON.stringify(routeHash);
+
   const parts = [
-    `path: '${routePath}'`,
-    `component: ComponentCreator('${routePath}', '${routeHash}')`,
+    `path: ${routePathCode}`,
+    `component: ComponentCreator(${routePathCode}, ${routeHashCode})`,
   ];
 
   if (exact) {
@@ -261,7 +264,7 @@ https://github.com/meta/docusaurus/issues/10718`,
   };
 
   return serializeRouteConfig({
-    routePath: routePath.replace(/'/g, "\\'"),
+    routePath,
     routeHash,
     subroutesCodeStrings: subroutes?.map((r, i) =>
       genRouteCode(r, res, i, level + 1),

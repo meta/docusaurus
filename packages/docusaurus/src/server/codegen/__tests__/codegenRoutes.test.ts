@@ -6,6 +6,7 @@
  */
 
 import {describe, expect, it} from 'vitest';
+import vm from 'node:vm';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {
   generateRoutesCode,
@@ -16,6 +17,24 @@ import type {RouteConfig} from '@docusaurus/types';
 
 function route(routeConfig: Partial<RouteConfig>): RouteConfig {
   return fromPartial(routeConfig);
+}
+
+type EvaluatedRoute = {path: string; routeKey: string};
+
+// Evaluates the generated routes.js module, without its imports
+function evaluateRoutesConfig(routesConfig: string): EvaluatedRoute[] {
+  const routesExpression = routesConfig
+    .replace(/^import .*$/gm, '')
+    .replace('export default', '');
+
+  const ComponentCreator = (routePath: string, routeHash: string) =>
+    `${routePath}-${routeHash}`;
+
+  const routes: {path: string; component: string}[] = vm.runInNewContext(
+    routesExpression,
+    {ComponentCreator},
+  );
+  return routes.map((r) => ({path: r.path, routeKey: r.component}));
 }
 
 describe('generateRoutePropFilename', () => {
@@ -280,6 +299,25 @@ describe('loadRoutes', () => {
 
     expect(generateRoutesCode([routeConfig])).toMatchSnapshot();
   });
+
+  it.each([
+    ['a single quote', "/single'quote"],
+    ['a double quote', '/double"quote'],
+    ['a backslash', '/back\\slash'],
+    ['a trailing backslash', '/trailing\\'],
+  ])(
+    'generates code evaluating to a route path with %s',
+    (_name, routePath) => {
+      const {routesConfig, routesChunkNames} = generateRoutesCode([
+        route({path: routePath, component: '@theme/Page'}),
+      ]);
+
+      const [evaluatedRoute] = evaluateRoutesConfig(routesConfig);
+
+      expect(evaluatedRoute!.path).toBe(routePath);
+      expect(Object.keys(routesChunkNames)).toEqual([evaluatedRoute!.routeKey]);
+    },
+  );
 
   it('generates an entry for each route and handle hash collisions', () => {
     // See bug https://github.com/facebook/docusaurus/issues/10718#issuecomment-2507635907
