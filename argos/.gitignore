@@ -3,4 +3,4 @@
 /test-results/
 /playwright-report/
 /playwright/.cache/
-/dependency-snapshots/
+/dependency-tree.txt

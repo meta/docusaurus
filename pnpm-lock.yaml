@@ -1042,9 +1042,6 @@ importers:
       cheerio:
         specifier: 'catalog:'
         version: 1.2.0
-      js-yaml:
-        specifier: 'catalog:'
-        version: 5.5.0
       oxfmt:
         specifier: 'catalog:'
         version: 0.78.0

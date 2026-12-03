@@ -8,7 +8,7 @@ This workspace can be run manually, but is generally run through the [Argos GitH
 
 This workflow runs for `main` and PR branches, and add a commit status to each PR with a visual diff that we can easily inspect.
 
-The workflow execute the 3 main steps below:
+The workflow execute the 4 main steps below:
 
 ### Screenshots
 
@@ -26,14 +26,10 @@ The workflow execute the 3 main steps below:
 
 - Upload the CSS files compiled by [`@docusaurus/infima`](../packages/docusaurus-infima) to diff them on Argos, in a separate `infima` build, using `pnpm argos:upload:infima`
 
-## Init site dependencies
+### Init site dependencies
 
-A separate [GitHub Action](../.github/workflows/argos-dependencies.yml) uploads the dependencies that a newly initialized site installs, in a `dependencies` build, to review the ones a PR adds, removes or updates.
-
-Init templates are workspace packages: `pnpm argos:build:dependencies` reads their dependencies from `pnpm-lock.yaml`, without installing a site. It creates 2 files:
-
-- `dependency-tree.txt`: each package with its direct dependencies, without versions. It only changes when dependencies are added or removed
-- `dependency-versions.txt`: all the installed package versions
+- Print the dependency tree of a newly initialized site with `pnpm argos:build:dependencies`. Init templates are workspace packages: `pnpm list` reads their dependencies from `pnpm-lock.yaml`, without installing a site
+- Upload it to diff it on Argos, in a separate `dependencies` build, using `pnpm argos:upload:dependencies`
 
 ## Run manually
 
