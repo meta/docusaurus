@@ -17,7 +17,11 @@ import {
   blogPostContainerID,
   applyTrailingSlash,
 } from '@docusaurus/utils-common';
-import {load as cheerioLoad} from 'cheerio';
+import {
+  parse as parseHtml,
+  serialize as serializeHtml,
+  type DefaultTreeAdapterTypes as Html,
+} from 'parse5';
 import logger from '@docusaurus/logger';
 import {fs, pathExists, outputFile} from '@docusaurus/fs';
 import type {BlogContentPaths} from './types';
@@ -121,7 +125,6 @@ async function defaultCreateFeedItems({
         outDir,
         trailingSlash,
       );
-      const $ = cheerioLoad(content);
 
       const blogPostAbsoluteUrl = applyTrailingSlash(
         normalizeUrl([siteUrl, permalink]),
@@ -134,32 +137,6 @@ async function defaultCreateFeedItems({
       const toAbsoluteUrl = (src: string) =>
         String(new URL(src, blogPostAbsoluteUrl));
 
-      // Make links and image urls absolute
-      // See https://github.com/meta/docusaurus/issues/9136
-      $(`div#${blogPostContainerID} a, div#${blogPostContainerID} img`).each(
-        (_, elm) => {
-          if (elm.tagName === 'a') {
-            const {href} = elm.attribs;
-            if (href) {
-              elm.attribs.href = toAbsoluteUrl(href);
-            }
-          } else if (elm.tagName === 'img') {
-            const {src, srcset: srcsetAttr} = elm.attribs;
-            if (src) {
-              elm.attribs.src = toAbsoluteUrl(src);
-            }
-            if (srcsetAttr) {
-              elm.attribs.srcset = stringifySrcset(
-                parseSrcset(srcsetAttr).map((props) => ({
-                  ...props,
-                  url: toAbsoluteUrl(props.url),
-                })),
-              );
-            }
-          }
-        },
-      );
-
       const feedItem: BlogFeedItem = {
         title: metadataTitle,
         id: blogPostAbsoluteUrl,
@@ -168,7 +145,7 @@ async function defaultCreateFeedItems({
         description,
         // Atom feed demands the "term", while other feeds use "name"
         category: tags.map((tag) => ({name: tag.label, term: tag.label})),
-        content: $(`#${blogPostContainerID}`).html()!,
+        content: getFeedItemContent({html: content.toString(), toAbsoluteUrl})!,
       };
 
       // Author urls can be relative, but the feed lib throws on these
@@ -192,6 +169,75 @@ async function defaultCreateFeedItems({
       return feedItem;
     }),
   );
+}
+
+function getFeedItemContent({
+  html,
+  toAbsoluteUrl,
+}: {
+  html: string;
+  toAbsoluteUrl: (url: string) => string;
+}): string | null {
+  const container = findElementById(parseHtml(html), blogPostContainerID);
+  if (!container) {
+    return null;
+  }
+
+  // Make links and image urls absolute
+  // See https://github.com/meta/docusaurus/issues/9136
+  for (const element of descendantElements(container)) {
+    makeUrlsAbsolute(element, toAbsoluteUrl);
+  }
+
+  return serializeHtml(container);
+}
+
+function makeUrlsAbsolute(
+  element: Html.Element,
+  toAbsoluteUrl: (url: string) => string,
+): void {
+  if (element.tagName === 'a') {
+    updateAttribute(element, 'href', toAbsoluteUrl);
+  } else if (element.tagName === 'img') {
+    updateAttribute(element, 'src', toAbsoluteUrl);
+    updateAttribute(element, 'srcset', (srcset) =>
+      stringifySrcset(
+        parseSrcset(srcset).map((props) => ({
+          ...props,
+          url: toAbsoluteUrl(props.url),
+        })),
+      ),
+    );
+  }
+}
+
+function updateAttribute(
+  element: Html.Element,
+  name: string,
+  update: (value: string) => string,
+): void {
+  const attribute = element.attrs.find((attr) => attr.name === name);
+  if (attribute?.value) {
+    attribute.value = update(attribute.value);
+  }
+}
+
+function findElementById(
+  node: Html.ParentNode,
+  id: string,
+): Html.Element | undefined {
+  return descendantElements(node).find((element) =>
+    element.attrs.some((attr) => attr.name === 'id' && attr.value === id),
+  );
+}
+
+function* descendantElements(node: Html.ParentNode): Generator<Html.Element> {
+  for (const child of node.childNodes) {
+    if ('tagName' in child) {
+      yield child;
+      yield* descendantElements(child);
+    }
+  }
 }
 
 async function resolveXsltFilePaths({
