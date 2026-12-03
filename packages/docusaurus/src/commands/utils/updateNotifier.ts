@@ -8,7 +8,7 @@
 import path from 'node:path';
 import {execa} from 'execa';
 import semver from 'semver';
-import updateNotifier, {type UpdateInfo} from 'update-notifier';
+import updateNotifier from 'update-notifier';
 import boxen, {type Options as BoxenOptions} from 'boxen';
 import {logger} from '@docusaurus/logger';
 import {pathExists} from '@docusaurus/fs';
@@ -21,7 +21,59 @@ type SitePackageJson = {
 
 /**
  * Notify user if `@docusaurus` packages are outdated
- *
+ */
+export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
+  if (isUpdateNotifierDisabled()) {
+    return;
+  }
+
+  const latestVersion = await getLatestVersion();
+  if (latestVersion && semver.gt(latestVersion, DOCUSAURUS_VERSION)) {
+    const upgradeCommand = await getUpgradeCommand(sitePkg);
+
+    const boxenOptions: BoxenOptions = {
+      padding: 1,
+      margin: 1,
+      align: 'center',
+      borderColor: 'yellow',
+      borderStyle: {
+        topLeft: ' ',
+        topRight: ' ',
+        bottomLeft: ' ',
+        bottomRight: ' ',
+        top: '-',
+        bottom: '-',
+        left: ' ',
+        right: ' ',
+      },
+    };
+
+    const docusaurusUpdateMessage = boxen(
+      `Update available ${logger.dim(DOCUSAURUS_VERSION)} → ${logger.green(
+        latestVersion,
+      )}
+
+  To upgrade Docusaurus packages with the latest version, run the following command:
+  ${logger.code(upgradeCommand)}`,
+      boxenOptions,
+    );
+
+    console.log(docusaurusUpdateMessage);
+  }
+}
+
+function isUpdateNotifierDisabled(): boolean {
+  // We don't want to display update message for canary releases.
+  // See https://github.com/meta/docusaurus/issues/5378
+  const isCanary = DOCUSAURUS_VERSION.startsWith('0.0.0');
+  return (
+    isCanary ||
+    'NO_UPDATE_NOTIFIER' in process.env ||
+    process.env.NODE_ENV === 'test'
+  );
+}
+
+/**
  * Note: this is a 2-step process to avoid delaying cli usage by awaiting a
  * response:
  * - 1st run: trigger background job to check releases + store result
@@ -29,7 +81,7 @@ type SitePackageJson = {
  *
  * cache data is stored in `~/.config/configstore/update-notifier-@docusaurus`
  */
-export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
+async function getLatestVersion(): Promise<string | undefined> {
   const notifier = updateNotifier({
     pkg: {
       name: '@docusaurus/core',
@@ -68,49 +120,10 @@ export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
     // not consistently displaying the update.
     // See https://github.com/yeoman/update-notifier/issues/209
     notifier.config.set('update', notifier.update);
-
-    if (ignoreUpdate(notifier.update)) {
-      return;
-    }
-
-    const boxenOptions: BoxenOptions = {
-      padding: 1,
-      margin: 1,
-      align: 'center',
-      borderColor: 'yellow',
-      borderStyle: {
-        topLeft: ' ',
-        topRight: ' ',
-        bottomLeft: ' ',
-        bottomRight: ' ',
-        top: '-',
-        bottom: '-',
-        left: ' ',
-        right: ' ',
-      },
-    };
-
-    const docusaurusUpdateMessage = boxen(
-      `Update available ${logger.dim(
-        `${notifier.update.current}`,
-      )} → ${logger.green(`${notifier.update.latest}`)}
-
-  To upgrade Docusaurus packages with the latest version, run the following command:
-  ${logger.code(await getUpgradeCommand(sitePkg))}`,
-      boxenOptions,
-    );
-
-    console.log(docusaurusUpdateMessage);
+    return notifier.update.latest;
   }
-}
 
-/**
- * We don't want to display update message for canary releases.
- * See https://github.com/meta/docusaurus/issues/5378
- */
-function ignoreUpdate(update: UpdateInfo): boolean {
-  const isCanaryRelease = update?.current?.startsWith('0.0.0');
-  return isCanaryRelease;
+  return undefined;
 }
 
 async function getUpgradeCommand(sitePkg: SitePackageJson): Promise<string> {
