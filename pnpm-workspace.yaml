@@ -106,7 +106,6 @@ catalog:
   picomatch: ^4.0.7
   postcss: ^8.5.28
   postcss-loader: ^8.2.1
-  postcss-preset-env: ^11.5.2
   prism-react-renderer: ^2.4.1
   prismjs: ^1.30.0
   prompts: ^2.4.2
