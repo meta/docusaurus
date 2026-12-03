@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, pushing commits to an existing PR, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
+description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
 ---
 
 # Pull requests
@@ -39,6 +39,16 @@ git push
 ```
 
 Merge instead of rebasing a pushed branch: PRs are squash-merged, so merge commits don't reach `main`, and the push needs no force. A force push breaks the other checkouts of the branch and the "changes since your last review" view.
+
+## Review suggestions
+
+When a reviewer's GitHub suggestion (a `suggestion` code block in a review comment) shaped your change, applied as is or adapted, credit its author with the trailer GitHub's "Commit suggestion" button adds, getting the id with `gh api users/<login> --jq .id`:
+
+```text
+Co-authored-by: <name or login> <<id>+<login>@users.noreply.github.com>
+```
+
+Don't credit a suggestion that barely influenced the final change.
 
 ## Scope and stacked PRs
 

@@ -249,13 +249,14 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.*'
   - typescript
   - '@rspack/*'
+  - cross-spawn@7.1.2
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago
 trustPolicyExcludePrune: true
 trustPolicyExclude:
   - '@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1'
-  - '@vercel/detect-agent@1.2.5' # See https://github.com/vercel/vercel/issues/17408
+  - '@vercel/detect-agent@1.2.7' # See https://github.com/vercel/vercel/issues/17408
 
 trustLockfile: false
 blockExoticSubdeps: true

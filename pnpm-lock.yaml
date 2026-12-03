@@ -191,10 +191,10 @@ catalogs:
       version: 1.19.10
     '@argos-ci/cli':
       specifier: ^6.9.2
-      version: 6.9.5
+      version: 6.15.0
     '@argos-ci/playwright':
       specifier: ^7.5.0
-      version: 7.5.0
+      version: 7.10.2
     '@babel/core':
       specifier: ^7.29.7
       version: 7.29.7
@@ -329,13 +329,13 @@ catalogs:
       version: 1.2.0
     commander:
       specifier: ^15.0.0
-      version: 15.0.0
+      version: 15.1.0
     copy-text-to-clipboard:
       specifier: ^3.2.2
       version: 3.2.2
     cross-spawn:
       specifier: ^7.0.6
-      version: 7.0.6
+      version: 7.1.2
     css-loader:
       specifier: ^7.1.5
       version: 7.1.5
@@ -996,7 +996,7 @@ importers:
         version: link:../../packages/docusaurus-logger
       commander:
         specifier: 'catalog:'
-        version: 15.0.0
+        version: 15.1.0
       execa:
         specifier: 'catalog:'
         version: 10.0.1
@@ -1032,10 +1032,10 @@ importers:
     dependencies:
       '@argos-ci/cli':
         specifier: 'catalog:'
-        version: 6.9.5(@types/node@26.6.1)(supports-color@10.2.2)
+        version: 6.15.0(@types/node@26.6.1)(supports-color@10.2.2)
       '@argos-ci/playwright':
         specifier: 'catalog:'
-        version: 7.5.0(@types/node@26.6.1)(supports-color@10.2.2)
+        version: 7.10.2(@types/node@26.6.1)(supports-color@10.2.2)
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.63.0
@@ -1059,10 +1059,10 @@ importers:
         version: link:../docusaurus-logger
       commander:
         specifier: 'catalog:'
-        version: 15.0.0
+        version: 15.1.0
       cross-spawn:
         specifier: 'catalog:'
-        version: 7.0.6
+        version: 7.1.2
       prompts:
         specifier: 'catalog:'
         version: 2.4.2
@@ -1200,7 +1200,7 @@ importers:
         version: 1.2.0
       commander:
         specifier: 'catalog:'
-        version: 15.0.0
+        version: 15.1.0
       detect-port:
         specifier: 'catalog:'
         version: 2.1.0
@@ -1855,7 +1855,7 @@ importers:
         version: 5.3.3
       commander:
         specifier: 'catalog:'
-        version: 15.0.0
+        version: 15.1.0
       picomatch:
         specifier: 'catalog:'
         version: 4.0.7
@@ -2694,7 +2694,7 @@ importers:
         version: 19.3.0
       commander:
         specifier: 'catalog:'
-        version: 15.0.0
+        version: 15.1.0
       joi:
         specifier: 'catalog:'
         version: 18.2.8
@@ -3148,41 +3148,29 @@ packages:
     peerDependencies:
       ajv: '>=8'
 
-  '@argos-ci/api-client@0.31.0':
-    resolution: {integrity: sha512-7EdoiHRc4BvuDxp6/8CbkehCMu5bFYEJPjssYFvOR5FqCq50hT9+GxDuQ4pULpbXUZOVl1vhZ4b8ed4fe7rVCQ==}
+  '@argos-ci/api-client@0.35.0':
+    resolution: {integrity: sha512-Gtb5P3sKXuTsJ2B8A7sK6GFZCFAavU5LFZUmNUiI77/RdB16tWbHQehpwVa8Av97NFOY6JdqXZOOs+Pi60mKMQ==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/api-client@0.31.1':
-    resolution: {integrity: sha512-QkJ6/1xzoolhYqYYTtRH4iTc6FFY3TVtLyjb1BFytif4RsvW+uwozhZCU0oPDRxR2rCmBQD9miVB+km9nDhh7Q==}
+  '@argos-ci/browser@6.6.1':
+    resolution: {integrity: sha512-duIrTsl7FM3tQsh8IqSkfr5+DBXoODOHC8l4sv7s1Vp1BgjfNcF1xI6meDap6avZpG2oUCiJAb10rZCqUWlKsQ==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/browser@6.4.5':
-    resolution: {integrity: sha512-8qWtsOXG752VTAI6iPeHZyMKLSqN9jqdAqZZMk0Q4+j5WSPX76K5a3feV8nBlSqpr1O4RP2/GWYVoxkGdzJr3w==}
-    engines: {node: '>=22.0.0'}
-
-  '@argos-ci/cli@6.9.5':
-    resolution: {integrity: sha512-cc9jxbGrT7BCeQlV4y9GfmbtNoULLQ+uy1+MOOm6YU7i1tYKWTUUcUnKJG87JBvqPUVAkjsQE9AMO09eKTri5w==}
+  '@argos-ci/cli@6.15.0':
+    resolution: {integrity: sha512-v0kS3QD2u/GqOPympHBYHcRdzBtGdi8y47wvgnNukLG4I2/SO8tguamFlB88aFA4dt5G5PCCNgXzmucaS1OGEA==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@argos-ci/core@6.8.3':
-    resolution: {integrity: sha512-nMg7oiEJQnno1N4oZ6/iF1c/bQ49Ig3ZJEJr8yUxrSFlWDj9DS3jMlO88D93lMVeIJ/403D+jH+TxhvSfrCGBQ==}
+  '@argos-ci/core@6.9.3':
+    resolution: {integrity: sha512-ZZWsk0kbGVEfOscqheMp+fc2xEShNN0c5zfwVluKZ6LrWHgA5rCr18806PEhc827tsxgeLZrcYWZi3yiJ5sP1g==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/core@6.8.6':
-    resolution: {integrity: sha512-B8xZUSocftDVc2pw2Su63e6KKPx928iQLLqNjV/xOTqnRrRGUAMnlezsHZZ/T6UpX1U9eRR3at/kDZa4bTVYmQ==}
+  '@argos-ci/playwright@7.10.2':
+    resolution: {integrity: sha512-zJqPlSY9GbmYMIM6LVgBN0LbiFWrVlpzlgDqaSKaU5FfQiqS+q/wRgPaqvXSTFFFvSeY+2R4vSarevG93PzmGw==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/playwright@7.5.0':
-    resolution: {integrity: sha512-+fRi+M5hkjv4zHOKp07Hx9O5OemWXcfUTMtQrvgKg1l4gZHourD2zJF2eJ9/QMIdz+VFNWC5rN14RRFwo+0Pkw==}
-    engines: {node: '>=22.0.0'}
-
-  '@argos-ci/util@4.2.0':
-    resolution: {integrity: sha512-HZCNwbJqoaL3pwhnEXH+HJYUPeOMv7rWyCrQaT6IcKZCrdYGOFkG72uXbDvoa84y/FvVSWPV2ja2Ryv0I8ViUg==}
-    engines: {node: '>=22.0.0'}
-
-  '@argos-ci/util@4.2.1':
-    resolution: {integrity: sha512-TriX5ahqHmIZg8eiSkL/b7to29bybxZ1x8VRMxwW998RLuYrXqg73vUI+LrhD2zksAchS61KjuCcMF/AC6s7Aw==}
+  '@argos-ci/util@4.4.0':
+    resolution: {integrity: sha512-hRmaotRT3WOsQKzheSJXuRTxPhq+77EfXdqyNhw0mzqOU9YtWNcGqgfp55y97Gd7sMOTxHZI9my2IIMS9KLypA==}
     engines: {node: '>=22.0.0'}
 
   '@asamuzakjp/css-color@7.0.0':
@@ -7189,8 +7177,8 @@ packages:
       vue-router:
         optional: true
 
-  '@vercel/detect-agent@1.2.5':
-    resolution: {integrity: sha512-0krENrjuitlW8s6TJu0MlqCevyCU7K7JK63jZAf7xZ6n17tx+vUEwzHT3sTxawtwZxaW21hu+oFUpoOrm49FsQ==}
+  '@vercel/detect-agent@1.2.7':
+    resolution: {integrity: sha512-5tWaC9V+u4SHcSMKBz9FQb3Dhl/1A2lQ6QqHovu8uQeb8dTyjEevpJMANm/uQEn/usYB63fpdjWYjkJ8/bGtjA==}
     engines: {node: '>=14'}
 
   '@vercel/oidc@3.2.0':
@@ -7762,8 +7750,8 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  chalk@6.0.0:
-    resolution: {integrity: sha512-2uNTXIuTTxk7ciZgAU1BQcgnchcG0xXnrs6jzkQfj9SsRa9M2s5zE8WT96hS6KmG4MzWHSrvH43DF1m4XRkrFg==}
+  chalk@6.0.1:
+    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
     engines: {node: '>=22'}
 
   char-regex@1.0.2:
@@ -7922,8 +7910,8 @@ packages:
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
 
-  commander@15.0.0:
-    resolution: {integrity: sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==}
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
   commander@2.20.3:
@@ -8095,8 +8083,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crypto-random-string@2.0.0:
@@ -11397,10 +11385,6 @@ packages:
     resolution: {integrity: sha512-RRuzqDtt5Y9h3quz5hWhK+TPnsmVs6WwSU6LkJMeY4HstUEDuYTG8UJSdawMRzmzAtV+KEoG8N3Qg2qLy5vM/A==}
     engines: {node: ^10 || ^12 || >=14}
 
-  powershell-utils@0.1.0:
-    resolution: {integrity: sha512-dM0jVuXJPsDN6DvRpea484tCUaMiXWjuCn++HGTqUWzGDjv5tZkEZldAJ/UMlqRYGFrD/etByo4/xOuC/snX2A==}
-    engines: {node: '>=20'}
-
   powershell-utils@0.2.1:
     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
     engines: {node: '>=20'}
@@ -13159,8 +13143,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  wsl-utils@1.0.0:
-    resolution: {integrity: sha512-Hl0ZOAs672vg+06kfujwRhoS6/jehvULrlFkuF2dRu6pHgA8U06h3xqNIqNNU1LTXPcedxByAR4GS6pwQK0mgA==}
+  wsl-utils@1.0.1:
+    resolution: {integrity: sha512-c16PKLIRxBYpR3jSWsdS7SFp0COm5SOQdiFjY818dYFHJbMGuLBszpF07LBWmOS1uzrHa9VGdynsEgoeKy0oOQ==}
     engines: {node: '>=20'}
 
   xdg-basedir@5.1.0:
@@ -13274,7 +13258,7 @@ snapshots:
     dependencies:
       '@ai-sdk/provider': 4.0.38
       '@ai-sdk/provider-utils': 5.0.81(zod@4.5.4)
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       pkce-challenge: 5.0.1
       zod: 4.5.4
 
@@ -13443,7 +13427,7 @@ snapshots:
       jsonpointer: 5.0.1
       leven: 3.1.0
 
-  '@argos-ci/api-client@0.31.0(supports-color@10.2.2)':
+  '@argos-ci/api-client@0.35.0(supports-color@10.2.2)':
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       openapi-fetch: 0.17.0
@@ -13451,32 +13435,24 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@argos-ci/api-client@0.31.1(supports-color@10.2.2)':
-    dependencies:
-      debug: 4.4.3(supports-color@10.2.2)
-      openapi-fetch: 0.17.0
-      p-retry: 8.0.1
-    transitivePeerDependencies:
-      - supports-color
+  '@argos-ci/browser@6.6.1': {}
 
-  '@argos-ci/browser@6.4.5': {}
-
-  '@argos-ci/cli@6.9.5(@types/node@26.6.1)(supports-color@10.2.2)':
+  '@argos-ci/cli@6.15.0(@types/node@26.6.1)(supports-color@10.2.2)':
     dependencies:
-      '@argos-ci/api-client': 0.31.1(supports-color@10.2.2)
-      '@argos-ci/core': 6.8.6(@types/node@26.6.1)(supports-color@10.2.2)
-      '@vercel/detect-agent': 1.2.5
-      commander: 15.0.0
+      '@argos-ci/api-client': 0.35.0(supports-color@10.2.2)
+      '@argos-ci/core': 6.9.3(@types/node@26.6.1)(supports-color@10.2.2)
+      '@vercel/detect-agent': 1.2.7
+      commander: 15.1.0
       open: 11.0.4
       ora: 9.4.1
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/core@6.8.3(@types/node@26.6.1)(supports-color@10.2.2)':
+  '@argos-ci/core@6.9.3(@types/node@26.6.1)(supports-color@10.2.2)':
     dependencies:
-      '@argos-ci/api-client': 0.31.0(supports-color@10.2.2)
-      '@argos-ci/util': 4.2.0
+      '@argos-ci/api-client': 0.35.0(supports-color@10.2.2)
+      '@argos-ci/util': 4.4.0
       convict: 6.2.5
       debug: 4.4.3(supports-color@10.2.2)
       fast-glob: 3.3.3
@@ -13488,35 +13464,18 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/core@6.8.6(@types/node@26.6.1)(supports-color@10.2.2)':
+  '@argos-ci/playwright@7.10.2(@types/node@26.6.1)(supports-color@10.2.2)':
     dependencies:
-      '@argos-ci/api-client': 0.31.1(supports-color@10.2.2)
-      '@argos-ci/util': 4.2.1
-      convict: 6.2.5
-      debug: 4.4.3(supports-color@10.2.2)
-      fast-glob: 3.3.3
-      mime-types: 3.0.2
-      p-retry: 8.0.1
-      sharp: 0.35.5(@types/node@26.6.1)
-      tmp: 0.2.7
-    transitivePeerDependencies:
-      - '@types/node'
-      - supports-color
-
-  '@argos-ci/playwright@7.5.0(@types/node@26.6.1)(supports-color@10.2.2)':
-    dependencies:
-      '@argos-ci/browser': 6.4.5
-      '@argos-ci/core': 6.8.3(@types/node@26.6.1)(supports-color@10.2.2)
-      '@argos-ci/util': 4.2.0
-      chalk: 6.0.0
+      '@argos-ci/browser': 6.6.1
+      '@argos-ci/core': 6.9.3(@types/node@26.6.1)(supports-color@10.2.2)
+      '@argos-ci/util': 4.4.0
+      chalk: 6.0.1
       debug: 4.4.3(supports-color@10.2.2)
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/util@4.2.0': {}
-
-  '@argos-ci/util@4.2.1': {}
+  '@argos-ci/util@4.4.0': {}
 
   '@asamuzakjp/css-color@7.0.0':
     dependencies:
@@ -17589,7 +17548,7 @@ snapshots:
     optionalDependencies:
       react: 19.3.0
 
-  '@vercel/detect-agent@1.2.5': {}
+  '@vercel/detect-agent@1.2.7': {}
 
   '@vercel/oidc@3.2.0': {}
 
@@ -18115,7 +18074,7 @@ snapshots:
 
   boxen@9.0.0:
     dependencies:
-      chalk: 6.0.0
+      chalk: 6.0.1
       cli-boxes: 4.0.1
       slice-ansi: 9.0.1
       string-width: 8.2.2
@@ -18264,7 +18223,7 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  chalk@6.0.0: {}
+  chalk@6.0.1: {}
 
   char-regex@1.0.2: {}
 
@@ -18428,7 +18387,7 @@ snapshots:
 
   comma-separated-tokens@2.0.3: {}
 
-  commander@15.0.0: {}
+  commander@15.1.0: {}
 
   commander@2.20.3: {}
 
@@ -18602,9 +18561,9 @@ snapshots:
   cross-env@10.1.0:
     dependencies:
       '@epic-web/invariant': 1.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -18688,9 +18647,9 @@ snapshots:
       '@cspell/dynamic-import': 10.3.3
       '@cspell/url': 10.3.3
       ansi-regex: 6.3.0
-      chalk: 6.0.0
+      chalk: 6.0.1
       chalk-template: 1.1.2
-      commander: 15.0.0
+      commander: 15.1.0
       cspell-config-lib: 10.3.3
       cspell-dictionary: 10.3.3
       cspell-gitignore: 10.3.3
@@ -19534,7 +19493,7 @@ snapshots:
       '@types/estree': 1.0.9
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@10.2.2)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -19575,7 +19534,7 @@ snapshots:
       '@types/estree': 1.0.9
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -19686,7 +19645,7 @@ snapshots:
 
   execa@5.0.0:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -19698,7 +19657,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -19877,7 +19836,7 @@ snapshots:
 
   foreground-child@3.3.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   form-data@4.0.6:
@@ -22092,7 +22051,7 @@ snapshots:
   npm-run-all2@9.0.3:
     dependencies:
       ansi-styles: 7.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       memorystream: 0.3.1
       picomatch: 4.0.7
       pidtree: 1.0.0
@@ -22332,7 +22291,7 @@ snapshots:
       is-in-ssh: 1.0.0
       is-inside-container: 1.0.0
       powershell-utils: 0.2.1
-      wsl-utils: 1.0.0
+      wsl-utils: 1.0.1
 
   openapi-fetch@0.17.0:
     dependencies:
@@ -22963,8 +22922,6 @@ snapshots:
       nanoid: 3.3.18
       picocolors: 1.1.1
       source-map-js: 1.2.1
-
-  powershell-utils@0.1.0: {}
 
   powershell-utils@0.2.1: {}
 
@@ -25082,10 +25039,10 @@ snapshots:
 
   ws@8.23.0: {}
 
-  wsl-utils@1.0.0:
+  wsl-utils@1.0.1:
     dependencies:
       is-wsl: 3.1.1
-      powershell-utils: 0.1.0
+      powershell-utils: 0.2.1
 
   xdg-basedir@5.1.0: {}
 
