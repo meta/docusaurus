@@ -26,6 +26,15 @@ The workflow execute the 3 main steps below:
 
 - Upload the CSS files compiled by [`@docusaurus/infima`](../packages/docusaurus-infima) to diff them on Argos, in a separate `infima` build, using `pnpm argos:upload:infima`
 
+## Init site dependencies
+
+A separate [GitHub Action](../.github/workflows/argos-dependencies.yml) uploads the dependencies that a newly initialized site installs, in a `dependencies` build, to review the ones a PR adds, removes or updates.
+
+Init templates are workspace packages: `pnpm argos:build:dependencies` reads their dependencies from `pnpm-lock.yaml`, without installing a site. It creates 2 files:
+
+- `dependency-tree.txt`: each package with its direct dependencies, without versions. It only changes when dependencies are added or removed
+- `dependency-versions.txt`: all the installed package versions
+
 ## Run manually
 
 Install the Playwright browser once:
@@ -53,6 +62,13 @@ To run the Infima CSS step manually (`pnpm install` already builds the files):
 
 ```bash
 pnpm argos:upload:infima
+```
+
+To run the init site dependencies step manually:
+
+```bash
+pnpm argos:build:dependencies
+pnpm argos:upload:dependencies
 ```
 
 ## How to modify
