@@ -1,11 +1,20 @@
 ---
 name: verification
-description: Prove how code behaves before reporting it. Use before claiming that a change works, fails or is needed, in particular on another platform than the one you run on (like Windows from macOS), and before posting visual diffs in a PR.
+description: Prove how code behaves before reporting it. Use before implementing a bug fix, and before claiming that a change works, fails or is needed, in particular on another platform than the one you run on (like Windows from macOS), and before posting visual diffs in a PR.
 ---
 
 # Verification
 
 Report what you proved, not what you inferred. Don't present the result of reading the code, or of a local simulation, as a fact: run the code. Until you can, report it as unverified.
+
+## Bug fixes
+
+Before implementing a bug fix, produce a real reproduction of the bug:
+
+- It uses an input a Docusaurus user can provide (site content like Markdown or front matter, site config, a plugin API call) and runs it end to end (a site build or dev server, a dogfood page).
+- A unit test calling an internal function with hand-crafted inputs is welcome in addition, but it is not a reproduction: if no real usage provides those inputs, it tests something theoretical.
+- If no real input reaches the failure, report the bug as theoretical instead of fixing it.
+- Check the fix on the same reproduction, not only on the unit test: a build that passes can still produce a broken page.
 
 ## Other platforms
 
