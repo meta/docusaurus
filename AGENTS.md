@@ -67,7 +67,7 @@ The main CLI commands available
 - `pnpm build:packages` - Build all monorepo packages
 - `pnpm watch` - Incremental build of monorepo packages with file watchers
 - `pnpm format` - Format code with oxfmt
-- `pnpm lint` - Run all the lint checks that CI runs (ESLint + Stylelint + spell check + Syncpack + catalogs check + dedupe check + Knip + formatting check)
+- `pnpm lint` - Run all the lint checks that CI runs (ESLint + Stylelint + spell check + Syncpack + catalogs check + dedupe check + dependency trees check + Knip + formatting check)
 - `pnpm dedupe` - Deduplicate `pnpm-lock.yaml` dependencies, run it after any lockfile change
 - `pnpm test` - Run all tests using Vitest
 - `pnpm clear` - Clean all build artifacts and caches
@@ -109,6 +109,7 @@ Update Vitest failing snapshots with the `-u` option. Do not blindly update snap
 - `pnpm lint:knip:production` - Knip to find the exports and dependencies of published packages that only tests use
 - `pnpm lint:knip:public-api` - Knip to warn about the public API exports that the monorepo doesn't use, not part of `pnpm lint`
 - `pnpm lint:deps` - Check that `pnpm-lock.yaml` is deduplicated (`pnpm dedupe --check`)
+- `pnpm lint:dependency-trees` - Check that `admin/template-dependency-trees/` matches `pnpm-lock.yaml`: the dependency trees of a newly initialized site, committed to review dependency changes in PR diffs. The pre-commit hook updates them
 - Add `:fix` suffix to auto-fix issues (e.g., `pnpm lint:js:fix`)
 
 Before pushing, run `pnpm lint`, `pnpm typecheck:tests` (and `pnpm --filter website typecheck` for website or package changes, after building the changed packages) and the tests of the code you changed, as CI does.
