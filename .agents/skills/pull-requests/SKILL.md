@@ -53,7 +53,7 @@ Don't credit a suggestion that barely influenced the final change.
 ## Scope and stacked PRs
 
 - Keep each PR strictly minimal: every hunk must be required by the PR. Put unrelated refactors and cleanups in another PR, stacked on top.
-- For a bug fix, start the stack with a PR that only reproduces the bug. For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
+- For a bug fix, start the stack with a PR that only reproduces the bug, once you have a [real reproduction](../verification/SKILL.md#bug-fixes). For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
 - After the bottom PR is merged, GitHub rebases the upper PR onto `main` and force-pushes it: `git fetch` before rebasing it locally.
