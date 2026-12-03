@@ -1240,11 +1240,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├── postcss-value-parser@4.2.0
 │ │ │ └── semver@7.8.5
 │ │ ├── lightningcss@1.33.0 [deduped]
-│ │ ├─┬ mini-css-extract-plugin@2.10.2
-│ │ │ ├── schema-utils@4.5.0 [deduped]
-│ │ │ ├── tapable@2.3.3
-│ │ │ └── webpack@5.111.0 peer [deduped]
-│ │ ├── minimizer-webpack-plugin@5.13.0 [deduped]
 │ │ ├── postcss@8.5.28 [deduped]
 │ │ ├─┬ postcss-loader@8.2.1
 │ │ │ ├─┬ cosmiconfig@9.0.2
@@ -2402,4 +2397,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 ├── react@19.3.0
 └── react-dom@19.3.0 [deduped]
 
-2398 packages
+2393 packages
