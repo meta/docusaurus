@@ -63,21 +63,8 @@ function isUpdateNotifierDisabled(): boolean {
     'NO_UPDATE_NOTIFIER' in process.env ||
     process.env.NODE_ENV === 'test' ||
     !process.stdout.isTTY ||
-    isInCI() ||
+    Boolean(process.env.CI) ||
     isCanary
-  );
-}
-
-// Same rules as https://github.com/sindresorhus/is-in-ci
-function isInCI(): boolean {
-  const {env} = process;
-  if (env.CI === '0' || env.CI === 'false') {
-    return false;
-  }
-  return (
-    'CI' in env ||
-    'CONTINUOUS_INTEGRATION' in env ||
-    Object.keys(env).some((key) => key.startsWith('CI_'))
   );
 }
 

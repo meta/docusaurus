@@ -20,11 +20,8 @@ async function main(cacheFilePath: string): Promise<void> {
 }
 
 async function fetchLatestVersion(): Promise<string> {
-  const registryUrl = (
-    process.env.npm_config_registry ?? 'https://registry.npmjs.org'
-  ).replace(/\/$/, '');
   const response = await fetch(
-    `${registryUrl}/-/package/@docusaurus/core/dist-tags`,
+    'https://registry.npmjs.org/-/package/@docusaurus/core/dist-tags',
     {signal: AbortSignal.timeout(FetchTimeoutMs)},
   );
   const {latest} = (await response.json()) as {latest?: string};
