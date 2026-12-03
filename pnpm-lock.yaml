@@ -11779,8 +11779,8 @@ packages:
     resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
     engines: {node: '>=6'}
 
-  tar@7.5.22:
-    resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   temp-dir@2.0.0:
@@ -17149,7 +17149,7 @@ snapshots:
       promise-inflight: 1.0.1
       rimraf: 3.0.2
       ssri: 8.0.1
-      tar: 7.5.22
+      tar: 7.5.24
       unique-filename: 1.1.1
     transitivePeerDependencies:
       - bluebird
@@ -19868,7 +19868,7 @@ snapshots:
       signal-exit: 4.1.0
       ssri: 14.0.0
       string-width: 8.2.2
-      tar: 7.5.22
+      tar: 7.5.24
       tinyglobby: 0.2.17
       validate-npm-package-name: 8.0.0
       write-file-atomic: 8.0.0
@@ -20859,7 +20859,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.5
-      tar: 7.5.22
+      tar: 7.5.24
       tinyglobby: 0.2.17
       undici: 8.13.1
       which: 7.0.0
@@ -21304,7 +21304,7 @@ snapshots:
       proc-log: 7.0.0
       sigstore: 5.0.1(supports-color@7.2.0)
       ssri: 14.0.0
-      tar: 7.5.22
+      tar: 7.5.24
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -22763,7 +22763,7 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  tar@7.5.22:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0
