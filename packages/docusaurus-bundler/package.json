@@ -36,8 +36,7 @@
     "postcss-preset-env": "catalog:",
     "semver": "catalog:",
     "tslib": "catalog:",
-    "webpack": "catalog:",
-    "webpackbar": "catalog:"
+    "webpack": "catalog:"
   },
   "devDependencies": {
     "@swc/core": "catalog:"

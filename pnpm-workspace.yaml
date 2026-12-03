@@ -153,7 +153,6 @@ catalog:
   webpack: ^5.111.0
   webpack-dev-server: ^6.0.0
   webpack-merge: ^6.0.1
-  webpackbar: ^7.0.0
   workbox-build: ^7.4.1
   workbox-precaching: ^7.4.1
   workbox-routing: ^7.4.1
