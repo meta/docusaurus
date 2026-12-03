@@ -1,0 +1,77 @@
+name: TMP - Webpack optional peers with Yarn PnP
+
+# DO NOT MERGE: temporary workflow proving how a Webpack site behaves with
+# Yarn PnP, a strict linker, when the Webpack-only packages are missing
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  yarn-pnp-webpack:
+    name: Yarn PnP + Webpack (pnpFallbackMode = ${{ matrix.pnpFallbackMode }})
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pnpFallbackMode: [dependencies-only, none]
+    defaults:
+      run:
+        working-directory: ../test-website
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
+        with:
+          cache: true
+      - name: Generate test-website project
+        run: pnpm test:build:website -s
+        working-directory: .
+      - name: Install test-website project with Yarn PnP
+        run: |
+          yarn set version berry
+          yarn config set npmMinimalAgeGate 0
+          yarn config set nodeLinker pnp
+          yarn config set npmRegistryServer http://localhost:4873
+          yarn config set unsafeHttpWhitelist --json '["localhost"]'
+          yarn config set enableGlobalCache true
+          yarn config set npmPreapprovedPackages --json '["@docusaurus/*"]'
+          yarn config set pnpFallbackMode ${{ matrix.pnpFallbackMode }}
+          yarn || yarn || yarn
+        env:
+          YARN_ENABLE_IMMUTABLE_INSTALLS: false
+      - name: Use the Webpack bundler
+        run: |
+          sed -i 's/^const config = {$/const config = {\n  webpack: true,/' docusaurus.config.js
+          grep -n -B1 -A1 'webpack: true' docusaurus.config.js
+          cat > build-and-report.sh <<'EOF'
+          #!/usr/bin/env bash
+          # Builds the site and reports the outcome, without failing the job
+          NO_COLOR=1 yarn build > build.log 2>&1
+          status=$?
+          echo "::notice title=$1 (pnpFallbackMode = $2)::exit code $status: $(grep -m1 -E 'SUCCESS|needs the .* package|tried to access' build.log | cut -c1-300)"
+          cat build.log
+          EOF
+          chmod +x build-and-report.sh
+      - name: Build without any Webpack-only package
+        run: ./build-and-report.sh "1. nothing installed" ${{ matrix.pnpFallbackMode }}
+      - name: Build with mini-css-extract-plugin
+        run: |
+          yarn add mini-css-extract-plugin
+          ./build-and-report.sh "2. + mini-css-extract-plugin" ${{ matrix.pnpFallbackMode }}
+      - name: Build with mini-css-extract-plugin, minimizer-webpack-plugin
+        run: |
+          yarn add minimizer-webpack-plugin
+          ./build-and-report.sh "3. + minimizer-webpack-plugin" ${{ matrix.pnpFallbackMode }}
+      - name: Build with mini-css-extract-plugin, minimizer-webpack-plugin, @swc/core
+        run: |
+          yarn add @swc/core
+          ./build-and-report.sh "4. + @swc/core" ${{ matrix.pnpFallbackMode }}
