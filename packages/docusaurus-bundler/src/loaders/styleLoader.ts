@@ -65,8 +65,10 @@ export async function createStyleLoadersFactory({
             // Necessary for external CSS imports to work
             // https://github.com/facebook/create-react-app/issues/2677
             ident: 'postcss',
-            // Vendor prefixes and syntax lowering for the Browserslist targets
-            // are done by the Lightning CSS minimizer, see ../minification.ts
+            // We don't use postcss-preset-env anymore: the Lightning CSS
+            // minimizer adds the vendor prefixes and lowers the CSS syntax
+            // for the site's Browserslist targets, see ../minification.ts
+            // See https://github.com/meta/docusaurus/pull/13206
             plugins: [],
           },
         },
