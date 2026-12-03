@@ -45,12 +45,6 @@ jobs:
         with:
           cache: true
 
-      # Reads pnpm-lock.yaml: takes a few seconds, no need for the website build
-      - name: Print init site dependency tree
-        run: pnpm argos:build:dependencies
-      - name: Upload Argos init site dependency tree
-        run: pnpm argos:upload:dependencies
-
       # Playwright is a dependency of the argos workspace package
       # With the pnpm isolated nodeLinker, its binary isn't available at the root
       # Installed in the background, concurrently with the website build
