@@ -205,8 +205,7 @@ async function createDevServer({
   currentBundler: CurrentBundler;
 }): Promise<WebpackDevServer | RspackDevServer> {
   if (currentBundler.name === 'webpack') {
-    // Imported lazily, only when Webpack is used
-    const {default: WebpackDevServer} = await import('webpack-dev-server');
+    const WebpackDevServer = await importWebpackDevServer();
     return new WebpackDevServer(devServerConfig, compiler);
   }
   // Docusaurus bundler configs are typed with Webpack types
@@ -214,4 +213,24 @@ async function createDevServer({
     devServerConfig as RspackDevServerConfig,
     compiler as unknown as RspackCompiler,
   );
+}
+
+// webpack-dev-server is an optional peer dependency, only needed with Webpack
+// Not checked with require.resolve(): unlike import(), it reads the NODE_PATH
+// that pnpm bin shims set, and can find a package that import() can't
+async function importWebpackDevServer(): Promise<typeof WebpackDevServer> {
+  try {
+    return (await import('webpack-dev-server')).default;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ERR_MODULE_NOT_FOUND') {
+      throw error;
+    }
+    throw new Error(
+      logger.interpolate`Docusaurus needs the name=${'webpack-dev-server'} package to start the dev server with Webpack, but it is not installed.
+Your site uses the deprecated Webpack bundler because of the code=${'webpack'} site config. You can either:
+- add name=${'webpack-dev-server'} to your site dependencies, for example with code=${'npm install webpack-dev-server'}
+- remove the code=${'webpack'} site config, to use the default Rspack bundler that doesn't need it`,
+      {cause: error},
+    );
+  }
 }
