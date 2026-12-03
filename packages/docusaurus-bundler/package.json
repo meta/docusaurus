@@ -29,8 +29,6 @@
     "browserslist": "catalog:",
     "css-loader": "catalog:",
     "lightningcss": "catalog:",
-    "mini-css-extract-plugin": "catalog:",
-    "minimizer-webpack-plugin": "catalog:",
     "postcss": "catalog:",
     "postcss-loader": "catalog:",
     "postcss-preset-env": "catalog:",
@@ -39,13 +37,23 @@
     "webpack": "catalog:"
   },
   "devDependencies": {
-    "@swc/core": "catalog:"
+    "@swc/core": "catalog:",
+    "mini-css-extract-plugin": "catalog:",
+    "minimizer-webpack-plugin": "catalog:"
   },
   "peerDependencies": {
-    "@swc/core": "catalog:"
+    "@swc/core": "catalog:",
+    "mini-css-extract-plugin": "catalog:",
+    "minimizer-webpack-plugin": "catalog:"
   },
   "peerDependenciesMeta": {
     "@swc/core": {
+      "optional": true
+    },
+    "mini-css-extract-plugin": {
+      "optional": true
+    },
+    "minimizer-webpack-plugin": {
       "optional": true
     }
   },

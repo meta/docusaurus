@@ -355,10 +355,10 @@ Use this option to opt out of Rspack and bundle your site with [webpack](https:/
 - `true` or `{}`: use webpack, and transpile your code with the built-in Babel loader.
 - `jsLoader`: the JS loader to use with webpack. `'babel'` (default) uses the built-in Babel loader, configured by your site's `babel.config.js` file if it exists, or the Docusaurus Babel preset otherwise. You can also provide a function that receives `{isServer}` and returns your own webpack rule.
 
-With webpack, the dev server uses [webpack-dev-server](https://webpack.js.org/configuration/dev-server/), and production builds minify JavaScript with [SWC](https://swc.rs/). Both require adding packages to your site dependencies:
+With webpack, the dev server uses [webpack-dev-server](https://webpack.js.org/configuration/dev-server/), CSS is extracted with [mini-css-extract-plugin](https://webpack.js.org/plugins/mini-css-extract-plugin/), and production builds are minified with [minimizer-webpack-plugin](https://github.com/webpack/minimizer-webpack-plugin) and [SWC](https://swc.rs/). They require adding packages to your site dependencies:
 
 ```bash npm2yarn
-npm install webpack-dev-server @swc/core
+npm install webpack-dev-server mini-css-extract-plugin minimizer-webpack-plugin @swc/core
 ```
 
 :::warning Deprecated

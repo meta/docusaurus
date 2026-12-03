@@ -1410,12 +1410,6 @@ importers:
       lightningcss:
         specifier: 'catalog:'
         version: 1.33.0
-      mini-css-extract-plugin:
-        specifier: 'catalog:'
-        version: 2.10.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
-      minimizer-webpack-plugin:
-        specifier: 'catalog:'
-        version: 5.13.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
       postcss:
         specifier: 'catalog:'
         version: 8.5.28
@@ -1438,6 +1432,12 @@ importers:
       '@swc/core':
         specifier: 'catalog:'
         version: 1.16.2
+      mini-css-extract-plugin:
+        specifier: 'catalog:'
+        version: 2.10.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
+      minimizer-webpack-plugin:
+        specifier: 'catalog:'
+        version: 5.13.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
 
   packages/docusaurus-fs:
     dependencies:

@@ -7,8 +7,11 @@
 
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import logger from '@docusaurus/logger';
 import {rspack} from './rspack';
+import {
+  createMissingWebpackOnlyPackageError,
+  importWebpackOnlyPackage,
+} from './webpackOnlyPackages';
 import {
   getClientQueries,
   getLightningCssMinimizerOptions,
@@ -81,19 +84,27 @@ function ensureSwcCoreInstalled(): void {
       '@swc/core',
     );
   } catch (error) {
-    throw new Error(
-      logger.interpolate`Docusaurus needs the name=${'@swc/core'} package to minify JavaScript with Webpack, but it is not installed.
-Your site uses the deprecated Webpack bundler because of the code=${'webpack'} site config. You can either:
-- add name=${'@swc/core'} to your site dependencies, for example with code=${'npm install @swc/core'}
-- remove the code=${'webpack'} site config, to use the default Rspack bundler that doesn't need it`,
-      {cause: error},
-    );
+    throw createMissingWebpackOnlyPackageError({
+      name: '@swc/core',
+      purpose: 'minify JavaScript',
+      cause: error,
+    });
   }
 }
 
+async function importMinimizerPlugin() {
+  return importWebpackOnlyPackage({
+    name: 'minimizer-webpack-plugin',
+    purpose: 'minify JavaScript and CSS',
+    importPackage: async () =>
+      (await import('minimizer-webpack-plugin')).default,
+  });
+}
+
 async function getJsMinimizer(): Promise<WebpackPluginInstance> {
+  // Imported first: ensureSwcCoreInstalled() resolves the plugin
+  const MinimizerPlugin = await importMinimizerPlugin();
   ensureSwcCoreInstalled();
-  const {default: MinimizerPlugin} = await import('minimizer-webpack-plugin');
   return new MinimizerPlugin<JsMinifyOptions>({
     parallel: getMinimizerParallel(),
     minify: {
@@ -104,7 +115,7 @@ async function getJsMinimizer(): Promise<WebpackPluginInstance> {
 }
 
 async function getCssMinimizer(): Promise<WebpackPluginInstance> {
-  const {default: MinimizerPlugin} = await import('minimizer-webpack-plugin');
+  const MinimizerPlugin = await importMinimizerPlugin();
   return new MinimizerPlugin({
     // The plugin's default test only matches JS files
     test: /\.css(?:\?.*)?$/i,

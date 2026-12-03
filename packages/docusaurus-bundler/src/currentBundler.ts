@@ -6,6 +6,7 @@
  */
 
 import {rspack} from './rspack';
+import {importWebpackOnlyPackage} from './webpackOnlyPackages';
 import type webpack from 'webpack';
 import type MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import type {CurrentBundler, DocusaurusConfig} from '@docusaurus/types';
@@ -47,7 +48,12 @@ export async function getCSSExtractPlugin({
   if (currentBundler.name === 'rspack') {
     return rspack.CssExtractRspackPlugin as unknown as typeof MiniCssExtractPlugin;
   }
-  return (await import('mini-css-extract-plugin')).default;
+  return importWebpackOnlyPackage({
+    name: 'mini-css-extract-plugin',
+    purpose: 'extract CSS',
+    importPackage: async () =>
+      (await import('mini-css-extract-plugin')).default,
+  });
 }
 
 export async function getCopyPlugin({
