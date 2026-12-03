@@ -42,7 +42,7 @@
     "argos:format:text-snapshots": "node argos/normalizeTextSnapshots.mjs && pnpm format:website:build",
     "argos:upload:text-snapshots": "pnpm --filter argos upload-text-snapshots",
     "argos:upload:infima": "pnpm --filter argos upload-infima",
-    "argos:build:dependencies": "pnpm --dir packages/create-docusaurus/templates/classic list --prod --lockfile-only --depth Infinity > argos/dependency-tree.txt",
+    "argos:build:dependencies": "for type in prod dev; do pnpm --dir packages/create-docusaurus/templates/classic-typescript list --$type --lockfile-only --depth Infinity; done > argos/dependency-tree.txt",
     "argos:upload:dependencies": "pnpm --filter argos upload-dependencies",
     "canary": "pnpm canary:bumpVersion && pnpm canary:publish",
     "canary:getCoreVersion": "node -p \"require('./packages/docusaurus/package.json').version.split('-')[0]\"",

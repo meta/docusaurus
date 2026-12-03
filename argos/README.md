@@ -28,7 +28,7 @@ The workflow execute the 4 main steps below:
 
 ### Init site dependencies
 
-- Print the dependency tree of a newly initialized site with `pnpm argos:build:dependencies`. Init templates are workspace packages: `pnpm list` reads their dependencies from `pnpm-lock.yaml`, without installing a site
+- Print the dependency tree of a newly initialized site with `pnpm argos:build:dependencies`: its `dependencies`, then its `devDependencies`. Init templates are workspace packages: `pnpm list` reads their dependencies from `pnpm-lock.yaml`, without installing a site
 - Upload it to diff it on Argos, in a separate `dependencies` build, using `pnpm argos:upload:dependencies`
 
 ## Run manually
