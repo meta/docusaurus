@@ -5,8 +5,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import resolvePathnameUnsafe from 'resolve-pathname';
-
 /**
  * Much like `path.join`, but much better. Takes an array of URL segments, and
  * joins them into a reasonable URL.
@@ -274,14 +272,76 @@ export function serializeURLPath(urlPath: URLPath): string {
 }
 
 /**
- * Resolve pathnames and fail-fast if resolution fails. Uses standard URL
- * semantics (provided by `resolve-pathname` which is used internally by React
- * router)
+ * Resolves the `to` pathname relative to the `from` pathname, like a browser
+ * resolves a relative link. Unlike `URL`, it only interprets the `.` and `..`
+ * segments: it keeps the other characters (`%`, `?`, `#`, `\`…) as they are,
+ * and accepts a relative `from` pathname.
  */
-export function resolvePathname(to: string, from?: string): string {
-  // TODO do we really need resolve-pathname lib anymore?
-  //  possible alternative: decodeURI(parseURLPath(to, from).pathname);
-  return resolvePathnameUnsafe(to, from);
+export function resolvePathname(to: string, from: string = ''): string {
+  const segments = getSegmentsToResolve(to, from);
+  if (segments.length === 0) {
+    return '/';
+  }
+  const {resolvedSegments, unresolvedParentCount} =
+    resolveDotSegments(segments);
+
+  const isAbsolute = to.startsWith('/') || from.startsWith('/');
+  const pathname = isAbsolute
+    ? toAbsolutePathname(resolvedSegments)
+    : toRelativePathname(resolvedSegments, unresolvedParentCount);
+
+  const lastSegment = segments.at(-1)!;
+  const isDirectory = ['', '.', '..'].includes(lastSegment);
+  return isDirectory && !pathname.endsWith('/') ? `${pathname}/` : pathname;
+}
+
+function getSegmentsToResolve(to: string, from: string): string[] {
+  const toSegments = to ? to.split('/') : [];
+  const fromSegments = from ? from.split('/') : [];
+  if (to.startsWith('/')) {
+    return toSegments;
+  }
+  if (toSegments.length === 0) {
+    return fromSegments;
+  }
+  const fromDirSegments = fromSegments.slice(0, -1);
+  return [...fromDirSegments, ...toSegments];
+}
+
+function resolveDotSegments(segments: string[]): {
+  resolvedSegments: string[];
+  unresolvedParentCount: number;
+} {
+  const resolvedSegments: string[] = [];
+  let unresolvedParentCount = 0;
+  for (const segment of segments) {
+    if (segment === '..') {
+      if (resolvedSegments.length > 0) {
+        resolvedSegments.pop();
+      } else {
+        unresolvedParentCount += 1;
+      }
+    } else if (segment !== '.') {
+      resolvedSegments.push(segment);
+    }
+  }
+  return {resolvedSegments, unresolvedParentCount};
+}
+
+// A ".." can also remove the empty segment before the leading slash
+function toAbsolutePathname(resolvedSegments: string[]): string {
+  const pathname = resolvedSegments.join('/');
+  return pathname.startsWith('/') ? pathname : `/${pathname}`;
+}
+
+// Above the root, an absolute pathname ignores the ".." but a relative one
+// keeps them
+function toRelativePathname(
+  resolvedSegments: string[],
+  unresolvedParentCount: number,
+): string {
+  const parentSegments: string[] = Array(unresolvedParentCount).fill('..');
+  return [...parentSegments, ...resolvedSegments].join('/');
 }
 
 /** Constructs an SSH URL that can be used to push to GitHub. */

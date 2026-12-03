@@ -558,7 +558,6 @@ describe('serializeURLPath', () => {
 describe('resolvePathname', () => {
   it('works', () => {
     // These tests are directly copied from https://github.com/mjackson/resolve-pathname/blob/master/modules/__tests__/resolvePathname-test.js
-    // Maybe we want to wrap that logic in the future?
     expect(resolvePathname('c')).toBe('c');
     expect(resolvePathname('c', 'a/b')).toBe('a/c');
     expect(resolvePathname('/c', '/a/b')).toBe('/c');
@@ -567,6 +566,38 @@ describe('resolvePathname', () => {
     expect(resolvePathname('c', '/a/b')).toBe('/a/c');
     expect(resolvePathname('c', '/a/')).toBe('/a/c');
     expect(resolvePathname('..', '/a/b')).toBe('/');
+  });
+
+  it('resolves dot segments', () => {
+    expect(resolvePathname('./c', '/a/b')).toBe('/a/c');
+    expect(resolvePathname('.', '/a/b')).toBe('/a/');
+    expect(resolvePathname('../..', '/a/b/c')).toBe('/');
+    expect(resolvePathname('../../../c', '/a/b')).toBe('/c');
+    expect(resolvePathname('c/./d/../e', '/a/')).toBe('/a/c/e');
+    expect(resolvePathname('c/', '/a/')).toBe('/a/c/');
+  });
+
+  it('keeps unresolved parent segments of relative pathnames', () => {
+    expect(resolvePathname('../../c', 'a/b')).toBe('../c');
+    expect(resolvePathname('../c')).toBe('../c');
+  });
+
+  it('keeps the empty segments of double slashes', () => {
+    expect(resolvePathname('c//d', '/a/')).toBe('/a/c//d');
+  });
+
+  it('returns the root without pathnames', () => {
+    expect(resolvePathname('')).toBe('/');
+  });
+
+  it('keeps the characters that URL parsing interprets', () => {
+    expect(resolvePathname('100%', '/a/')).toBe('/a/100%');
+    expect(resolvePathname('c%20d', '/a/')).toBe('/a/c%20d');
+    expect(resolvePathname('c d', '/a/')).toBe('/a/c d');
+    expect(resolvePathname('café', '/a/')).toBe('/a/café');
+    expect(resolvePathname('what?', '/a/')).toBe('/a/what?');
+    expect(resolvePathname('c#d', '/a/')).toBe('/a/c#d');
+    expect(resolvePathname('c\\d', '/a/')).toBe('/a/c\\d');
   });
 });
 

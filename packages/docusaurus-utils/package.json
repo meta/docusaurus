@@ -28,7 +28,6 @@
     "js-yaml": "catalog:",
     "lodash": "catalog:",
     "p-queue": "catalog:",
-    "resolve-pathname": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
   },
