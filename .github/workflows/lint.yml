@@ -50,6 +50,8 @@ jobs:
             run: pnpm lint:catalogs
           - name: Check deduped pnpm-lock.yaml
             run: pnpm lint:deps
+          - name: Check init template dependency trees
+            run: pnpm lint:dependency-trees
           - name: Knip
             run: pnpm lint:knip
           - name: Knip production
