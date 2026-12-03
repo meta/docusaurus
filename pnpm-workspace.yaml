@@ -71,7 +71,7 @@ catalog:
   combine-promises: ^1.2.0
   commander: ^15.0.0
   copy-text-to-clipboard: ^3.2.2
-  cross-spawn: ^7.0.6
+  cross-spawn: ^8.0.0
   css-loader: ^7.1.5
   detect-port: ^2.1.0
   escape-html: ^1.0.3
@@ -176,7 +176,6 @@ catalogs:
     '@types/babel__generator': ^7.27.0
     '@types/babel__traverse': ^7.28.0
     '@types/color': ^3.0.7
-    '@types/cross-spawn': ^6.0.6
     '@types/escape-html': ^1.0.4
     '@types/estree': ^1.0.9
     '@types/hast': ^3.0.5
@@ -249,6 +248,7 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.*'
   - typescript
   - '@rspack/*'
+  - cross-spawn@7.1.2 || 8.0.0
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago

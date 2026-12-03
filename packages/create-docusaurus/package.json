@@ -30,9 +30,6 @@
     "semver": "catalog:",
     "tslib": "catalog:"
   },
-  "devDependencies": {
-    "@types/cross-spawn": "catalog:dev"
-  },
   "engines": {
     "node": ">=26.13"
   }

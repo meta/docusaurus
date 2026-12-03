@@ -7,7 +7,7 @@
 
 // We use cross-spawn instead of spawn because of Windows compatibility issues.
 // For example, "yarn" doesn't work on Windows, it requires "yarn.cmd"
-import crossSpawn from 'cross-spawn';
+import {spawn as crossSpawn} from 'cross-spawn';
 import {
   PackageManagers,
   type PackageManager,
