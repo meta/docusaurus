@@ -39,6 +39,7 @@
     "project-words.txt",
     "__snapshots__",
     "admin/scripts",
+    "admin/template-dependency-trees",
     "website/src/data/users.tsx",
     "website/src/data/tweets.tsx",
     "website/community/2-resources.mdx",
