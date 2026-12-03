@@ -33,7 +33,6 @@
     "minimizer-webpack-plugin": "catalog:",
     "postcss": "catalog:",
     "postcss-loader": "catalog:",
-    "postcss-preset-env": "catalog:",
     "semver": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
