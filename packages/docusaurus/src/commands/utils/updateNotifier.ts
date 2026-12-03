@@ -5,7 +5,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import os from 'node:os';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {execa} from 'execa';
@@ -23,49 +22,60 @@ export type UpdateCheckCache = {lastCheck: number; latestVersion: string};
 
 const CheckIntervalMs = 24 * 60 * 60 * 1000;
 
-const CacheFilePath = path.join(
-  process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'),
-  'docusaurus',
-  'update-notifier.json',
+// Next to the bundler cache, so that `docusaurus clear` removes it
+const CacheFilePath = path.resolve(
+  process.versions.pnp ? '.yarn/.cache' : 'node_modules/.cache',
+  'docusaurus/update-notifier.json',
 );
 
 /**
- * Notifies the user when a newer Docusaurus version is available.
- *
- * To never delay the CLI, the registry is checked in the background, at most
- * once a day, and the result is only displayed by the next runs.
+ * Notify user if `@docusaurus` packages are outdated
  */
 export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
   if (isUpdateNotifierDisabled()) {
     return;
   }
 
-  const cache = await readCache();
-  if (!cache || Date.now() - cache.lastCheck > CheckIntervalMs) {
-    checkLatestVersionInBackground();
-  }
-
-  if (cache && semver.gt(cache.latestVersion, DOCUSAURUS_VERSION)) {
+  const latestVersion = await getLatestVersion();
+  if (latestVersion && semver.gt(latestVersion, DOCUSAURUS_VERSION)) {
     const upgradeCommand = await getUpgradeCommand(sitePkg);
-    logger.info`Docusaurus update available: ${logger.dim(
+    logger.info`Update available ${logger.dim(
       DOCUSAURUS_VERSION,
-    )} → ${logger.green(cache.latestVersion)}
-To upgrade Docusaurus packages to the latest version, run the following command:
+    )} → ${logger.green(latestVersion)}
+
+To upgrade Docusaurus packages with the latest version, run the following command:
 code=${upgradeCommand}`;
     logger.newLine();
   }
 }
 
 function isUpdateNotifierDisabled(): boolean {
+  // We don't want to display update message for canary releases.
   // See https://github.com/meta/docusaurus/issues/5378
   const isCanary = DOCUSAURUS_VERSION.includes('-canary-');
   return (
+    isCanary ||
     'NO_UPDATE_NOTIFIER' in process.env ||
     process.env.NODE_ENV === 'test' ||
-    !process.stdout.isTTY ||
     Boolean(process.env.CI) ||
-    isCanary
+    !process.stdout.isTTY
   );
+}
+
+/**
+ * Note: this is a 2-step process to avoid delaying cli usage by awaiting a
+ * response:
+ * - 1st run: trigger background job to check releases + store result
+ * - 2nd run: display potential update to users
+ *
+ * cache data is stored in `node_modules/.cache/docusaurus/update-notifier.json`
+ */
+async function getLatestVersion(): Promise<string | undefined> {
+  const cache = await readCache();
+  if (!cache || Date.now() - cache.lastCheck > CheckIntervalMs) {
+    checkLatestVersionInBackground();
+  }
+  return cache?.latestVersion;
 }
 
 async function readCache(): Promise<UpdateCheckCache | undefined> {
