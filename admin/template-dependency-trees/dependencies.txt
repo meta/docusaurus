@@ -886,7 +886,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ ├─┬ csso@5.0.5 peer
 │ │ │ │ │ │ │ │ └─┬ css-tree@2.2.1
 │ │ │ │ │ │ │ │   ├── mdn-data@2.0.28
-│ │ │ │ │ │ │ │   └── source-map-js@1.2.1
+│ │ │ │ │ │ │ │   └── source-map-js@1.2.4
 │ │ │ │ │ │ │ ├─┬ jest-worker@27.5.1
 │ │ │ │ │ │ │ │ ├─┬ @types/node@26.6.1
 │ │ │ │ │ │ │ │ │ └── undici-types@8.9.0
@@ -909,7 +909,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ ├─┬ postcss@8.5.28 peer
 │ │ │ │ │ │ │ │ ├── nanoid@3.3.18
 │ │ │ │ │ │ │ │ ├── picocolors@1.1.1
-│ │ │ │ │ │ │ │ └── source-map-js@1.2.1
+│ │ │ │ │ │ │ │ └── source-map-js@1.2.4
 │ │ │ │ │ │ │ ├─┬ schema-utils@4.5.0
 │ │ │ │ │ │ │ │ ├── @types/json-schema@7.0.15
 │ │ │ │ │ │ │ │ ├─┬ ajv@8.20.0
@@ -983,7 +983,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ │   └── boolbase@1.0.0
 │ │ │ │ │ │ │ │ ├─┬ css-tree@2.3.1
 │ │ │ │ │ │ │ │ │ ├── mdn-data@2.0.30
-│ │ │ │ │ │ │ │ │ └── source-map-js@1.2.1
+│ │ │ │ │ │ │ │ │ └── source-map-js@1.2.4
 │ │ │ │ │ │ │ │ ├── css-what@6.2.2
 │ │ │ │ │ │ │ │ ├── csso@5.0.5 [deduped]
 │ │ │ │ │ │ │ │ ├── picocolors@1.1.1
