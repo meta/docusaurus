@@ -35,14 +35,8 @@
     "@docusaurus/module-type-aliases": "workspace:*"
   },
   "peerDependencies": {
-    "jimp": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
-  },
-  "peerDependenciesMeta": {
-    "jimp": {
-      "optional": true
-    }
   },
   "engines": {
     "node": ">=26.13"
