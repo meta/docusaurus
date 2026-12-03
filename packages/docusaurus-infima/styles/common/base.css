@@ -28,14 +28,14 @@ html {
   text-autospace: no-autospace;
 }
 
+/* Back to the default in non-CJK languages, as WebKit's strict breaks also split Latin words like C++ */
+:where([lang]) {
+  line-break: auto;
+}
+
 /* Strict line breaks in Chinese, Japanese and Korean: no line starts with ゃ or ー */
 :where([lang]:lang(zh), [lang]:lang(ja), [lang]:lang(ko)) {
   line-break: strict;
-}
-
-/* Back to the default in other languages, as WebKit's strict breaks also split Latin words like C++ */
-:where([lang]:not(:lang(zh), :lang(ja), :lang(ko))) {
-  line-break: auto;
 }
 
 body {
