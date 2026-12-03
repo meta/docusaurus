@@ -42,15 +42,13 @@ Merge instead of rebasing a pushed branch: PRs are squash-merged, so merge commi
 
 ## Review suggestions
 
-When a reviewer leaves a GitHub suggestion (a `suggestion` code block in a review comment) to take as is, don't recreate it locally: ask the maintainer to click "Commit suggestion" on GitHub (for several, "Add suggestion to batch", then "Commit suggestions"). GitHub then credits the reviewer as co-author. Agents can't do it themselves: the GitHub API has no endpoint for it, and they must not use the maintainer's browser. Pull the branch before any further change.
-
-When a correct suggestion must be applied locally (combined with other changes, or with minor formatting or lint fixes), credit its author with a trailer in the commit message, getting the id with `gh api users/<login> --jq .id`:
+When applying a correct GitHub suggestion (a `suggestion` code block in a review comment), even with minor formatting or lint fixes, credit its author with the trailer GitHub's "Commit suggestion" button adds, getting the id with `gh api users/<login> --jq .id`:
 
 ```text
 Co-authored-by: <name or login> <<id>+<login>@users.noreply.github.com>
 ```
 
-When the suggestion is partial or needs important changes, implement the change locally without crediting its author.
+When the suggestion is partial or needs important changes, implement the change without crediting its author.
 
 ## Scope and stacked PRs
 
