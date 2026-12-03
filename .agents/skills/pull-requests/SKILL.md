@@ -42,13 +42,13 @@ Merge instead of rebasing a pushed branch: PRs are squash-merged, so merge commi
 
 ## Review suggestions
 
-When applying a correct GitHub suggestion (a `suggestion` code block in a review comment), even with minor formatting or lint fixes, credit its author with the trailer GitHub's "Commit suggestion" button adds, getting the id with `gh api users/<login> --jq .id`:
+When a reviewer's GitHub suggestion (a `suggestion` code block in a review comment) shaped your change, applied as is or adapted, credit its author with the trailer GitHub's "Commit suggestion" button adds, getting the id with `gh api users/<login> --jq .id`:
 
 ```text
 Co-authored-by: <name or login> <<id>+<login>@users.noreply.github.com>
 ```
 
-When the suggestion is partial or needs important changes, implement the change without crediting its author.
+Don't credit a suggestion that barely influenced the final change.
 
 ## Scope and stacked PRs
 
