@@ -24,7 +24,7 @@ export type UpdateCheckCache = {lastCheck: number; latestVersion: string};
 const CheckIntervalMs = 24 * 60 * 60 * 1000;
 
 const CacheFilePath = path.join(
-  process.env.XDG_CONFIG_HOME ?? path.join(os.homedir(), '.config'),
+  process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'),
   'docusaurus',
   'update-notifier.json',
 );

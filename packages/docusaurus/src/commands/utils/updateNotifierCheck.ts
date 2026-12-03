@@ -7,6 +7,7 @@
 
 // Detached process spawned by updateNotifier.ts, the CLI doesn't wait for it
 
+import semver from 'semver';
 import {outputFile} from '@docusaurus/fs';
 import type {UpdateCheckCache} from './updateNotifier';
 
@@ -26,8 +27,13 @@ async function fetchLatestVersion(): Promise<string> {
     `${registryUrl}/-/package/@docusaurus/core/dist-tags`,
     {signal: AbortSignal.timeout(FetchTimeoutMs)},
   );
-  const distTags = (await response.json()) as {latest: string};
-  return distTags.latest;
+  const {latest} = (await response.json()) as {latest?: string};
+  const latestVersion = semver.valid(latest);
+  // Keep the previous cache when the registry returns an error
+  if (!latestVersion) {
+    throw new Error(`Unexpected latest version: ${latest}`);
+  }
+  return latestVersion;
 }
 
 void main(process.argv[2]!);
