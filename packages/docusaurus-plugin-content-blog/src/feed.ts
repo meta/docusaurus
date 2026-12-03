@@ -197,10 +197,10 @@ function makeUrlsAbsolute(
   toAbsoluteUrl: (url: string) => string,
 ): void {
   if (element.tagName === 'a') {
-    updateAttribute(element, 'href', toAbsoluteUrl);
+    updateAttributes(element, 'href', toAbsoluteUrl);
   } else if (element.tagName === 'img') {
-    updateAttribute(element, 'src', toAbsoluteUrl);
-    updateAttribute(element, 'srcset', (srcset) =>
+    updateAttributes(element, 'src', toAbsoluteUrl);
+    updateAttributes(element, 'srcset', (srcset) =>
       stringifySrcset(
         parseSrcset(srcset).map((props) => ({
           ...props,
@@ -211,14 +211,17 @@ function makeUrlsAbsolute(
   }
 }
 
-function updateAttribute(
+// Updates all the attributes of that name: SVG links can have both
+// href and xlink:href, which parse5 both names "href"
+function updateAttributes(
   element: Html.Element,
   name: string,
   update: (value: string) => string,
 ): void {
-  const attribute = element.attrs.find((attr) => attr.name === name);
-  if (attribute?.value) {
-    attribute.value = update(attribute.value);
+  for (const attribute of element.attrs) {
+    if (attribute.name === name && attribute.value) {
+      attribute.value = update(attribute.value);
+    }
   }
 }
 
