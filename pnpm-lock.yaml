@@ -838,7 +838,7 @@ importers:
         version: 10.4.1
       '@testing-library/jest-dom':
         specifier: catalog:dev
-        version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))
+        version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))
       '@testing-library/react':
         specifier: catalog:dev
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -865,7 +865,7 @@ importers:
         version: 6.1.1(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
       '@vitest/eslint-plugin':
         specifier: catalog:dev
-        version: 1.6.27(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))
+        version: 1.6.27(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))
       cross-env:
         specifier: catalog:dev
         version: 10.1.0
@@ -979,7 +979,7 @@ importers:
         version: 8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)
       vitest:
         specifier: catalog:dev
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
+        version: 5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
 
   admin/new.docusaurus.io: {}
 
@@ -1270,9 +1270,6 @@ importers:
       webpack:
         specifier: 'catalog:'
         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
-      webpack-dev-server:
-        specifier: 'catalog:'
-        version: 6.0.0(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
       webpack-merge:
         specifier: 'catalog:'
         version: 6.0.1
@@ -1316,6 +1313,9 @@ importers:
       utility-types:
         specifier: 'catalog:'
         version: 3.11.0
+      webpack-dev-server:
+        specifier: 'catalog:'
+        version: 6.0.0(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
 
   packages/docusaurus-babel:
     dependencies:
@@ -5046,10 +5046,6 @@ packages:
   '@octokit/types@18.0.0':
     resolution: {integrity: sha512-l6bAF43PNxkJp6g+W4PjoUSSkxHomXw2nOum5CTftJz1NlV3vu93NImgOYtLf6CbBUb5j+fiuzW0PPQ5JTSvZA==}
 
-  '@opentelemetry/api@1.9.1':
-    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
-    engines: {node: '>=8.0.0'}
-
   '@oxc-parser/binding-android-arm-eabi@0.150.0':
     resolution: {integrity: sha512-oQef2Zu4Prz1KLKznz3HqZzU9uVoA5PMoDZuuLmqms7hKmKSAPzlaMnLllJq3t+rgKmfJJ2siPrpZfFrW06btw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -7323,11 +7319,11 @@ packages:
     resolution: {integrity: sha512-PdzDS/iXrRlY3eWTL8hKcqEioYZ9RCcn0IGf8BjrLvc+YWa/hNjOrE/5Sl2Ai6mOFePuDgC2y4zF0I6GUwfVUQ==}
     engines: {node: '>=22'}
 
-  brace-expansion@1.1.18:
-    resolution: {integrity: sha512-Edep/X9fGqVNmzKBVsDYIOtD+z1tuezV70LBjdCst9Tqu76lsnvRiZ6oTic1n+/BIwX6QDGAO94PN4N2SADvtw==}
+  brace-expansion@1.1.22:
+    resolution: {integrity: sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==}
 
-  brace-expansion@2.1.4:
-    resolution: {integrity: sha512-hGfVzPxthbf3+2yjg/RBs60cB0FhqBS/zvdV/4wn4/BmN0bNMMHPc4V/BbFieqf1TKAGGAHnY4eSjajCl0f2Xg==}
+  brace-expansion@2.1.8:
+    resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
 
   brace-expansion@5.0.12:
     resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
@@ -14940,9 +14936,6 @@ snapshots:
     dependencies:
       '@octokit/openapi-types': 29.0.1
 
-  '@opentelemetry/api@1.9.1':
-    optional: true
-
   '@oxc-parser/binding-android-arm-eabi@0.150.0':
     optional: true
 
@@ -15958,7 +15951,7 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))':
+  '@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))':
     dependencies:
       '@adobe/css-tools': 4.5.0
       '@testing-library/dom': 10.4.1
@@ -15968,7 +15961,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
+      vitest: 5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
@@ -16577,7 +16570,7 @@ snapshots:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)
 
-  '@vitest/eslint-plugin@1.6.27(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))':
+  '@vitest/eslint-plugin@1.6.27(@typescript-eslint/eslint-plugin@8.71.1(@typescript-eslint/parser@8.71.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))':
     dependencies:
       '@typescript-eslint/scope-manager': 8.71.1
       '@typescript-eslint/utils': 8.71.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -16585,7 +16578,7 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.71.1(@typescript-eslint/parser@8.71.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       typescript: '@typescript/typescript6@6.0.2'
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
+      vitest: 5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
     transitivePeerDependencies:
       - supports-color
 
@@ -17083,12 +17076,12 @@ snapshots:
       widest-line: 6.0.0
       wrap-ansi: 10.0.2
 
-  brace-expansion@1.1.18:
+  brace-expansion@1.1.22:
     dependencies:
       balanced-match: 1.0.2
       concat-map: 0.0.1
 
-  brace-expansion@2.1.4:
+  brace-expansion@2.1.8:
     dependencies:
       balanced-match: 1.0.2
 
@@ -20726,11 +20719,11 @@ snapshots:
 
   minimatch@3.1.5:
     dependencies:
-      brace-expansion: 1.1.18
+      brace-expansion: 1.1.22
 
   minimatch@5.1.9:
     dependencies:
-      brace-expansion: 2.1.4
+      brace-expansion: 2.1.8
 
   minimist@1.2.8: {}
 
@@ -23181,7 +23174,7 @@ snapshots:
       terser: 5.51.4
       yaml: 2.9.0
 
-  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)):
+  vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
@@ -23198,7 +23191,6 @@ snapshots:
       vite: 8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@opentelemetry/api': 1.9.1
       '@types/node': 26.6.1
       jsdom: 30.1.3
     transitivePeerDependencies:
