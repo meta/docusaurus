@@ -1661,40 +1661,12 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├─┬ cheerio@1.2.0
-│ │ │ ├─┬ cheerio-select@2.1.0
-│ │ │ │ ├── boolbase@1.0.0
-│ │ │ │ ├── css-select@5.2.2 [deduped]
-│ │ │ │ ├── css-what@6.2.2
-│ │ │ │ ├── domelementtype@2.3.0
-│ │ │ │ ├── domhandler@5.0.3 [deduped]
-│ │ │ │ └── domutils@3.2.2 [deduped]
-│ │ │ ├── dom-serializer@2.0.0 [deduped]
-│ │ │ ├── domhandler@5.0.3 [deduped]
-│ │ │ ├── domutils@3.2.2 [deduped]
-│ │ │ ├─┬ encoding-sniffer@0.2.1
-│ │ │ │ ├─┬ iconv-lite@0.6.3
-│ │ │ │ │ └── safer-buffer@2.1.2
-│ │ │ │ └─┬ whatwg-encoding@3.1.1
-│ │ │ │   └── iconv-lite@0.6.3 [deduped]
-│ │ │ ├─┬ htmlparser2@10.1.0
-│ │ │ │ ├── domelementtype@2.3.0
-│ │ │ │ ├── domhandler@5.0.3 [deduped]
-│ │ │ │ ├── domutils@3.2.2 [deduped]
-│ │ │ │ └── entities@7.0.1
-│ │ │ ├── parse5@7.3.0 [deduped]
-│ │ │ ├─┬ parse5-htmlparser2-tree-adapter@7.1.0
-│ │ │ │ ├── domhandler@5.0.3 [deduped]
-│ │ │ │ └── parse5@7.3.0 [deduped]
-│ │ │ ├─┬ parse5-parser-stream@7.1.2
-│ │ │ │ └── parse5@7.3.0 [deduped]
-│ │ │ ├── undici@7.30.1
-│ │ │ └── whatwg-mimetype@4.0.0
 │ │ ├── combine-promises@1.2.0
 │ │ ├─┬ feed@6.0.0
 │ │ │ └─┬ xml-js@1.6.11
 │ │ │   └── sax@1.6.1
 │ │ ├── lodash@4.18.1
+│ │ ├── parse5@7.3.0 [deduped]
 │ │ ├── react@19.3.0
 │ │ ├── react-dom@19.3.0 [deduped]
 │ │ ├─┬ schema-dts@2.1.0
@@ -1989,4 +1961,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 ├── react@19.3.0
 └── react-dom@19.3.0 [deduped]
 
-1985 packages
+1957 packages

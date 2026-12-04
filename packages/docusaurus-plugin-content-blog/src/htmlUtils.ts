@@ -5,49 +5,49 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {load, type Cheerio, type CheerioAPI} from 'cheerio';
+import {parse, serialize, type DefaultTreeAdapterTypes} from 'parse5';
 import {parseSrcset, stringifySrcset} from 'srcset';
 
-// cheerio doesn't export the types of the nodes it parses
-type HtmlDocument = ReturnType<CheerioAPI['root']>[number];
-export type HtmlElement = ReturnType<Cheerio<HtmlDocument>['find']>[number];
-type HtmlParentNode = HtmlDocument | HtmlElement;
-
-// Wraps the nodes of any parsed document with the cheerio API
-const $ = load('');
+export type HtmlElement = DefaultTreeAdapterTypes.Element;
+type HtmlParentNode = DefaultTreeAdapterTypes.ParentNode;
 
 export function parseHtml(html: string): HtmlParentNode {
-  return load(html).root()[0]!;
+  return parse(html);
 }
 
 export function serializeInnerHtml(node: HtmlParentNode): string {
-  return $(node).html()!;
+  return serialize(node);
 }
 
 export function findElementById(
   node: HtmlParentNode,
   id: string,
 ): HtmlElement | undefined {
-  return $(node).find(`#${id}`)[0];
+  return descendantElements(node).find((element) =>
+    element.attrs.some((attr) => attr.name === 'id' && attr.value === id),
+  );
 }
 
 export function visitElements(
   node: HtmlParentNode,
   visitor: (element: HtmlElement) => void,
 ): void {
-  $(node)
-    .find('*')
-    .each((_, element) => visitor(element));
+  for (const element of descendantElements(node)) {
+    visitor(element);
+  }
 }
 
+// Updates all the attributes of that name: SVG links can have both
+// href and xlink:href, which parse5 both names "href"
 export function updateAttribute(
   element: HtmlElement,
   name: string,
   update: (value: string) => string,
 ): void {
-  const value = element.attribs[name];
-  if (value) {
-    element.attribs[name] = update(value);
+  for (const attribute of element.attrs) {
+    if (attribute.name === name && attribute.value) {
+      attribute.value = update(attribute.value);
+    }
   }
 }
 
@@ -61,4 +61,13 @@ export function updateSrcsetUrls(
       url: update(candidate.url),
     })),
   );
+}
+
+function* descendantElements(node: HtmlParentNode): Generator<HtmlElement> {
+  for (const child of node.childNodes) {
+    if ('tagName' in child) {
+      yield child;
+      yield* descendantElements(child);
+    }
+  }
 }

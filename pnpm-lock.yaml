@@ -426,6 +426,9 @@ catalogs:
     parse-numeric-range:
       specifier: ^1.3.0
       version: 1.3.0
+    parse5:
+      specifier: ^7.3.0
+      version: 7.3.0
     picomatch:
       specifier: ^4.0.7
       version: 4.0.7
@@ -1694,9 +1697,6 @@ importers:
       '@docusaurus/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
-      cheerio:
-        specifier: 'catalog:'
-        version: 1.2.0
       combine-promises:
         specifier: 'catalog:'
         version: 1.2.0
@@ -1706,6 +1706,9 @@ importers:
       lodash:
         specifier: 'catalog:'
         version: 4.18.1
+      parse5:
+        specifier: 'catalog:'
+        version: 7.3.0
       react:
         specifier: 'catalog:'
         version: 19.3.0

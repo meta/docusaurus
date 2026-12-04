@@ -124,13 +124,14 @@ describe('updateAttribute', () => {
     ).toBe('<svg><a xlink:href="https://example.com/docs">Docs</a></svg>');
   });
 
-  // TODO keep and update both attributes: cheerio only keeps the last one
-  it('keeps only one of the href and xlink:href attributes of SVG links', () => {
+  it('updates both the href and xlink:href attributes of SVG links', () => {
     expect(
       updateLinks(
         '<div id="target"><svg><a xlink:href="/fallback" href="/docs">Docs</a></svg>',
       ),
-    ).toBe('<svg><a href="https://example.com/docs">Docs</a></svg>');
+    ).toBe(
+      '<svg><a xlink:href="https://example.com/fallback" href="https://example.com/docs">Docs</a></svg>',
+    );
   });
 
   it('keeps empty attributes as they are', () => {
