@@ -158,6 +158,10 @@ const config: KnipConfig = ({
     'packages/docusaurus-plugin-pwa': themePackageConfig({
       entry: ['src/registerSw.ts!', 'src/sw.ts!'],
     }),
+    'packages/docusaurus-plugin-svgr': {
+      // Bundler loader, resolved with path.resolve(__dirname, ...)
+      entry: ['src/loader.ts!'],
+    },
     'packages/docusaurus-plugin-vercel-analytics': {
       entry: ['src/analytics.ts!'],
     },
