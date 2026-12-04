@@ -1791,62 +1791,54 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├─┬ @svgr/webpack@8.1.0
+│ │ ├─┬ @svgr/core@8.1.0
 │ │ │ ├── @babel/core@7.29.7 [deduped]
-│ │ │ ├─┬ @babel/plugin-transform-react-constant-elements@7.29.7
+│ │ │ ├─┬ @svgr/babel-preset@8.1.0
 │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├── @babel/preset-env@7.29.7 [deduped]
-│ │ │ ├── @babel/preset-react@7.29.7 [deduped]
-│ │ │ ├── @babel/preset-typescript@7.29.7 [deduped]
-│ │ │ ├─┬ @svgr/core@8.1.0
-│ │ │ │ ├── @babel/core@7.29.7 [deduped]
-│ │ │ │ ├─┬ @svgr/babel-preset@8.1.0
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-add-jsx-attribute@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-remove-jsx-attribute@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-remove-jsx-empty-expression@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-replace-jsx-attribute-value@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-svg-dynamic-title@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-svg-em-dimensions@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├─┬ @svgr/babel-plugin-transform-react-native-svg@8.1.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ └─┬ @svgr/babel-plugin-transform-svg-component@8.0.0
-│ │ │ │ │   └── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── camelcase@6.3.0
-│ │ │ │ ├─┬ cosmiconfig@8.3.6
-│ │ │ │ │ ├── import-fresh@3.3.1 [deduped]
-│ │ │ │ │ ├── js-yaml@4.3.2 [deduped]
-│ │ │ │ │ ├── parse-json@5.2.0 [deduped]
-│ │ │ │ │ ├── path-type@4.0.0
-│ │ │ │ │ └── typescript@6.0.3 peer
-│ │ │ │ └─┬ snake-case@3.0.4
-│ │ │ │   ├─┬ dot-case@3.0.4
-│ │ │ │   │ ├─┬ no-case@3.0.4
-│ │ │ │   │ │ ├─┬ lower-case@2.0.2
-│ │ │ │   │ │ │ └── tslib@2.8.1
-│ │ │ │   │ │ └── tslib@2.8.1
-│ │ │ │   │ └── tslib@2.8.1
-│ │ │ │   └── tslib@2.8.1
-│ │ │ ├─┬ @svgr/plugin-jsx@8.1.0
-│ │ │ │ ├── @babel/core@7.29.7 [deduped]
-│ │ │ │ ├── @svgr/babel-preset@8.1.0 [deduped]
-│ │ │ │ ├── @svgr/core@8.1.0 peer [deduped]
-│ │ │ │ ├─┬ @svgr/hast-util-to-babel-ast@8.0.0
-│ │ │ │ │ ├── @babel/types@7.29.8 [deduped]
-│ │ │ │ │ └── entities@4.5.0
-│ │ │ │ └── svg-parser@2.1.0
-│ │ │ └─┬ @svgr/plugin-svgo@8.1.0
-│ │ │   ├── @svgr/core@8.1.0 peer [deduped]
-│ │ │   ├── cosmiconfig@8.3.6 [deduped]
-│ │ │   ├── deepmerge@4.3.1
-│ │ │   └── svgo@3.3.5 [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-add-jsx-attribute@8.0.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-remove-jsx-attribute@8.0.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-remove-jsx-empty-expression@8.0.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-replace-jsx-attribute-value@8.0.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-svg-dynamic-title@8.0.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-svg-em-dimensions@8.0.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├─┬ @svgr/babel-plugin-transform-react-native-svg@8.1.0
+│ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ └─┬ @svgr/babel-plugin-transform-svg-component@8.0.0
+│ │ │ │   └── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├── camelcase@6.3.0
+│ │ │ ├─┬ cosmiconfig@8.3.6
+│ │ │ │ ├── import-fresh@3.3.1 [deduped]
+│ │ │ │ ├── js-yaml@4.3.2 [deduped]
+│ │ │ │ ├── parse-json@5.2.0 [deduped]
+│ │ │ │ ├── path-type@4.0.0
+│ │ │ │ └── typescript@6.0.3 peer
+│ │ │ └─┬ snake-case@3.0.4
+│ │ │   ├─┬ dot-case@3.0.4
+│ │ │   │ ├─┬ no-case@3.0.4
+│ │ │   │ │ ├─┬ lower-case@2.0.2
+│ │ │   │ │ │ └── tslib@2.8.1
+│ │ │   │ │ └── tslib@2.8.1
+│ │ │   │ └── tslib@2.8.1
+│ │ │   └── tslib@2.8.1
+│ │ ├─┬ @svgr/plugin-jsx@8.1.0
+│ │ │ ├── @babel/core@7.29.7 [deduped]
+│ │ │ ├── @svgr/babel-preset@8.1.0 [deduped]
+│ │ │ ├── @svgr/core@8.1.0 peer [deduped]
+│ │ │ ├─┬ @svgr/hast-util-to-babel-ast@8.0.0
+│ │ │ │ ├── @babel/types@7.29.8 [deduped]
+│ │ │ │ └── entities@4.5.0
+│ │ │ └── svg-parser@2.1.0
+│ │ ├─┬ @svgr/plugin-svgo@8.1.0
+│ │ │ ├── @svgr/core@8.1.0 peer [deduped]
+│ │ │ ├── cosmiconfig@8.3.6 [deduped]
+│ │ │ ├── deepmerge@4.3.1
+│ │ │ └── svgo@3.3.5 [deduped]
 │ │ ├── react@19.3.0
 │ │ ├── react-dom@19.3.0 [deduped]
 │ │ ├── tslib@2.8.1
@@ -1989,4 +1981,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 ├── react@19.3.0
 └── react-dom@19.3.0 [deduped]
 
-1985 packages
+1977 packages
