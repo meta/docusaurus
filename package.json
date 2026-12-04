@@ -53,7 +53,7 @@
     "format": "oxfmt .",
     "format:website:build": "format-gitignored-files --config=.oxfmtrc.website.build.json \"website/build/**/*.{html,css,json}\"",
     "format:diff": "oxfmt --list-different .",
-    "lint": "pnpm lint:js && pnpm lint:style && pnpm lint:spelling && pnpm lint:syncpack && pnpm lint:catalogs && pnpm lint:deps && pnpm lint:knip && pnpm lint:knip:production && pnpm format:diff",
+    "lint": "pnpm lint:js && pnpm lint:style && pnpm lint:spelling && pnpm lint:syncpack && pnpm lint:catalogs && pnpm lint:deps && pnpm lint:dependency-trees && pnpm lint:knip && pnpm lint:knip:production && pnpm format:diff",
     "lint:js": "eslint --cache --report-unused-disable-directives \"**/*.{js,jsx,ts,tsx,mjs}\"",
     "lint:js:fix": "pnpm lint:js --fix",
     "lint:spelling": "cspell \"**\" --no-progress --show-context --show-suggestions",
@@ -66,6 +66,8 @@
     "lint:syncpack:fix": "syncpack fix",
     "lint:deps": "pnpm dedupe --check",
     "lint:deps:fix": "pnpm dedupe",
+    "lint:dependency-trees": "pnpm lint:dependency-trees:fix && git diff --exit-code admin/template-dependency-trees",
+    "lint:dependency-trees:fix": "node admin/scripts/updateTemplateDependencyTrees.ts",
     "lint:knip": "knip",
     "lint:knip:production": "knip --production --exports --dependencies --no-tag-hints --workspace './packages/*'",
     "lint:knip:public-api": "knip --include-entry-exports --include exports,types --workspace './packages/*'",
@@ -140,9 +142,9 @@
     "vite": "catalog:dev",
     "vitest": "catalog:dev"
   },
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=26.13",
-    "pnpm": ">=12.3.4"
+    "pnpm": ">=12.23.0"
   }
 }

@@ -2,6 +2,7 @@
 abernathyca
 Abramov
 Adriaan
+Adwaita
 aldridged
 alexbdebrie
 Alexey
@@ -119,6 +120,7 @@ IANAD
 Idents
 Infima
 infima
+Infima's
 infimum
 inlines
 interactiveness
@@ -353,11 +355,11 @@ voir
 waivable
 Walke
 webfactory
-webpackbar
 webstorm
 Wolcott
 Worktree
 worktree
+worktrees
 Xplorer
 XSOAR
 Yacop

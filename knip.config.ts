@@ -107,7 +107,7 @@ const config: KnipConfig = ({
     },
     'admin/scripts': {
       // Run directly with node, or through the package bin commands
-      entry: ['*.js', 'claude/*.js'],
+      entry: ['*.{js,ts}', 'claude/*.js'],
     },
     'packages/create-docusaurus': {
       // Used to test the CLI package
@@ -203,7 +203,6 @@ const config: KnipConfig = ({
       ],
       ignoreDependencies: [
         // Plugins and themes referenced by short name in docusaurus.config.ts
-        '@docusaurus/plugin-pwa',
         '@docusaurus/plugin-rsdoctor',
         '@docusaurus/theme-mermaid',
         // Netlify build plugin, see netlify.toml
