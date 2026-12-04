@@ -373,7 +373,7 @@ catalogs:
       specifier: ^2.7.0
       version: 2.7.0
     joi:
-      specifier: ^18.2.8
+      specifier: ^18.3.2
       version: 18.3.2
     js-yaml:
       specifier: ^5.4.1
