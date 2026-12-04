@@ -67,8 +67,9 @@ When a Dependabot PR needs more than the version bump to pass CI, don't push to 
 
 ## Labels
 
-- Give each PR exactly one `pr: <type>` label, picked from the existing labels (`gh label list --search "pr:"`). It categorizes the PR in the changelog. Use `pr: ignore` for changes too insignificant to appear in a user-facing changelog.
+- Give each PR a `pr: <type>` label, picked from the existing labels (`gh label list --search "pr:"`). It categorizes the PR in the changelog. Usually one is enough, but give several when the PR really fits several categories (a dependency upgrade can be `pr: dependencies`, `pr: breaking change` and `pr: new feature`): the changelog lists it in each section. Never combine `pr: ignore` with another `pr:` label. Use `pr: ignore` for changes that bring changelog readers nothing: repository, CI or tooling changes, dev-only dependency upgrades, tiny docs edits. Use `pr: documentation` only for docs changes users benefit from (documenting a feature, fixing wrong docs), not for every `docs:` PR.
 - Before calling a change breaking (`pr: breaking change` label, `## Breaking Changes` section), check what it breaks against the public API rules of [`AGENTS.md`](../../../AGENTS.md#linting--formatting): changes that only affect unsafe theme components or the behavior of `/internal` entry points are not breaking.
+- A change is breaking only if something that works in the latest stable release stops working or behaves differently. Removing or changing an error for input that the latest stable release already rejects (like the migration error of an option renamed in an earlier major version) is not breaking: label it `pr: maintenance`, with no `## Breaking Changes` section.
 - If the PR can affect visual rendering (HTML markup, CSS, theme components…), also add the `Argos` label. It runs the visual regression tests (see `.github/workflows/argos.yml`).
 
 ## CI checks
