@@ -71,12 +71,8 @@ export async function extractThemeCodeMessages(
     (filePath) => ['.js', '.jsx'].includes(path.extname(filePath)),
   );
 
-  const filesExtractedTranslations = await extractAllSourceCodeFileTranslations(
-    filePaths,
-    {
-      presets: [require.resolve('@docusaurus/babel/preset')],
-    },
-  );
+  const filesExtractedTranslations =
+    await extractAllSourceCodeFileTranslations(filePaths);
 
   filesExtractedTranslations.forEach((fileExtractedTranslations) => {
     if (fileExtractedTranslations.warnings.length > 0) {

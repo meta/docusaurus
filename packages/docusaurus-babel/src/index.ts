@@ -7,4 +7,4 @@
 
 export {getCustomBabelConfigFilePath, getBabelOptions} from './utils';
 
-export {extractAllSourceCodeFileTranslations} from './babelTranslationsExtractor';
+export {extractAllSourceCodeFileTranslations} from './translationsExtractor';

@@ -40,13 +40,18 @@
     "@docusaurus/logger": "workspace:*",
     "@docusaurus/types": "workspace:*",
     "@docusaurus/utils": "workspace:*",
+    "@sveltejs/acorn-typescript": "catalog:",
+    "acorn": "catalog:",
+    "acorn-jsx": "catalog:",
     "babel-plugin-dynamic-import-node": "catalog:",
+    "estree-util-visit": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {
     "@types/babel__core": "catalog:dev",
     "@types/babel__generator": "catalog:dev",
-    "@types/babel__traverse": "catalog:dev"
+    "@types/babel__traverse": "catalog:dev",
+    "@types/estree-jsx": "catalog:dev"
   },
   "engines": {
     "node": ">=26.13"

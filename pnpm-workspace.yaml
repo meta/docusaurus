@@ -44,6 +44,7 @@ catalog:
   '@rspack/core': ^2.3.0
   '@rspack/dev-server': ^2.2.2
   '@slorber/remark-comment': ^1.0.0
+  '@sveltejs/acorn-typescript': ^1.0.13
   '@svgr/webpack': ^8.1.0
   '@swc/core': ^1.16.2
   '@swc/html': ^1.16.2
@@ -56,6 +57,8 @@ catalog:
   '@typescript-eslint/types': ^8.71.0
   '@typescript-eslint/utils': ^8.71.0
   '@vercel/analytics': ^2.0.1
+  acorn: ^8.18.0
+  acorn-jsx: ^5.3.2
   algoliasearch: ^5.57.0
   algoliasearch-helper: ^3.29.3
   astring: ^1.9.0
@@ -75,6 +78,7 @@ catalog:
   detect-port: ^2.1.0
   escape-html: ^1.0.3
   estree-util-value-to-estree: ^3.5.0
+  estree-util-visit: ^2.0.0
   eta: ^4.6.0
   execa: ^10.0.1
   feed: ^6.0.0
@@ -176,6 +180,7 @@ catalogs:
     '@types/cross-spawn': ^6.0.6
     '@types/escape-html': ^1.0.4
     '@types/estree': ^1.0.9
+    '@types/estree-jsx': ^1.0.5
     '@types/hast': ^3.0.5
     '@types/lodash': ^4.17.25
     '@types/node': ^26.6.1

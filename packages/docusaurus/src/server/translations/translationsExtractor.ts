@@ -9,11 +9,7 @@ import nodePath from 'node:path';
 import logger from '@docusaurus/logger';
 import {SRC_DIR_NAME} from '@docusaurus/utils';
 import {globTranslatableSourceFiles} from '@docusaurus/glob';
-import {
-  getBabelOptions,
-  getCustomBabelConfigFilePath,
-  extractAllSourceCodeFileTranslations,
-} from '@docusaurus/babel';
+import {extractAllSourceCodeFileTranslations} from '@docusaurus/babel';
 import type {
   InitializedPlugin,
   TranslationFileContent,
@@ -65,11 +61,6 @@ export async function extractSiteSourceCodeTranslations({
   plugins: InitializedPlugin[];
   extraSourceCodeFilePaths?: string[];
 }): Promise<TranslationFileContent> {
-  const babelOptions = getBabelOptions({
-    isServer: true,
-    configFile: await getCustomBabelConfigFilePath(siteDir),
-  });
-
   // Should we warn here if the same translation "key" is found in multiple
   // source code files?
   function toTranslationFileContent(
@@ -89,10 +80,7 @@ export async function extractSiteSourceCodeTranslations({
   ];
 
   const sourceCodeFilesTranslations =
-    await extractAllSourceCodeFileTranslations(
-      allSourceCodeFilePaths,
-      babelOptions,
-    );
+    await extractAllSourceCodeFileTranslations(allSourceCodeFilePaths);
 
   logSourceCodeFileTranslationsWarnings(sourceCodeFilesTranslations);
 

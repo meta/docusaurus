@@ -252,6 +252,9 @@ catalogs:
     '@slorber/remark-comment':
       specifier: ^1.0.0
       version: 1.0.0
+    '@sveltejs/acorn-typescript':
+      specifier: ^1.0.13
+      version: 1.0.13
     '@svgr/webpack':
       specifier: ^8.1.0
       version: 8.1.0
@@ -288,6 +291,12 @@ catalogs:
     '@vercel/analytics':
       specifier: ^2.0.1
       version: 2.0.1
+    acorn:
+      specifier: ^8.18.0
+      version: 8.18.0
+    acorn-jsx:
+      specifier: ^5.3.2
+      version: 5.3.2
     algoliasearch:
       specifier: ^5.57.0
       version: 5.57.0
@@ -345,6 +354,9 @@ catalogs:
     estree-util-value-to-estree:
       specifier: ^3.5.0
       version: 3.5.0
+    estree-util-visit:
+      specifier: ^2.0.0
+      version: 2.0.0
     eta:
       specifier: ^4.6.0
       version: 4.6.0
@@ -634,6 +646,9 @@ catalogs:
     '@types/estree':
       specifier: ^1.0.9
       version: 1.0.9
+    '@types/estree-jsx':
+      specifier: ^1.0.5
+      version: 1.0.5
     '@types/hast':
       specifier: ^3.0.5
       version: 3.0.5
@@ -1336,9 +1351,21 @@ importers:
       '@docusaurus/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
+      '@sveltejs/acorn-typescript':
+        specifier: 'catalog:'
+        version: 1.0.13(acorn@8.18.0)
+      acorn:
+        specifier: 'catalog:'
+        version: 8.18.0
+      acorn-jsx:
+        specifier: 'catalog:'
+        version: 5.3.2(acorn@8.18.0)
       babel-plugin-dynamic-import-node:
         specifier: 'catalog:'
         version: 2.3.3
+      estree-util-visit:
+        specifier: 'catalog:'
+        version: 2.0.0
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -1352,6 +1379,9 @@ importers:
       '@types/babel__traverse':
         specifier: catalog:dev
         version: 7.28.0
+      '@types/estree-jsx':
+        specifier: catalog:dev
+        version: 1.0.5
 
   packages/docusaurus-bundler:
     dependencies:
@@ -6022,6 +6052,11 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@sveltejs/acorn-typescript@1.0.13':
+    resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
+    peerDependencies:
+      acorn: ^8.9.0
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0':
     resolution: {integrity: sha512-b9MIk7yhdS1pMCZM8VeNfUlSKVRhsHZNMl5O9SfaX0l0t5wjdgu4IDzGB8bpnGBBOjGST3rRFVsaaEtI4W6f7g==}
@@ -15504,6 +15539,10 @@ snapshots:
   '@socket.io/component-emitter@3.1.2': {}
 
   '@standard-schema/spec@1.1.0': {}
+
+  '@sveltejs/acorn-typescript@1.0.13(acorn@8.18.0)':
+    dependencies:
+      acorn: 8.18.0
 
   '@svgr/babel-plugin-add-jsx-attribute@8.0.0(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
