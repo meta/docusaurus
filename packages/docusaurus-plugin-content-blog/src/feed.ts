@@ -177,7 +177,7 @@ async function defaultCreateFeedItems({
   );
 }
 
-function getFeedItemContent({
+export function getFeedItemContent({
   html,
   baseUrl,
 }: {

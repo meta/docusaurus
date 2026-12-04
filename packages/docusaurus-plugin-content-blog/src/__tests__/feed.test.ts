@@ -15,9 +15,10 @@ import {
   getTagsFile,
 } from '@docusaurus/utils-validation';
 import {tree} from 'tree-node-cli';
+import {blogPostContainerID} from '@docusaurus/utils-common';
 import {DEFAULT_OPTIONS, validateOptions} from '../options';
 import {generateBlogPosts} from '../blogUtils';
-import {createBlogFeedFiles} from '../feed';
+import {createBlogFeedFiles, getFeedItemContent} from '../feed';
 import {getAuthorsMap} from '../authorsMap';
 import type {LoadContext, I18n, Validate} from '@docusaurus/types';
 import type {BlogContentPaths} from '../types';
@@ -521,5 +522,101 @@ describe('feed authors', () => {
       name: 'Root',
       url: 'https://docusaurus.io/team/root',
     });
+  });
+});
+
+describe('getFeedItemContent', () => {
+  const baseUrl = 'https://example.com/blog/post/';
+
+  function getPostContent(postHtml: string, options?: {baseUrl?: string}) {
+    return getFeedItemContent({
+      html: `<html><body><div id="${blogPostContainerID}">${postHtml}</div></body></html>`,
+      baseUrl: options?.baseUrl ?? baseUrl,
+    });
+  }
+
+  it('returns the content of the post container only', () => {
+    const html = `<html><body><nav><a href="/nav">Nav</a></nav><div id="${blogPostContainerID}"><p>Post</p></div><footer>Footer</footer></body></html>`;
+    expect(getFeedItemContent({html, baseUrl})).toBe('<p>Post</p>');
+  });
+
+  it('returns null without a post container', () => {
+    const html = '<html><body><p>No post</p></body></html>';
+    expect(getFeedItemContent({html, baseUrl})).toBe(null);
+  });
+
+  it('makes the link urls absolute', () => {
+    expect(
+      getPostContent(
+        [
+          '<a href="other">relative</a>',
+          '<a href="./other">dot relative</a>',
+          '<a href="../other">parent relative</a>',
+          '<a href="/docs">absolute pathname</a>',
+          '<a href="#title">anchor</a>',
+          '<a href="https://other.example.com/page">absolute</a>',
+          '<a href="mailto:contact@example.com">mail</a>',
+        ].join(''),
+      ),
+    ).toBe(
+      [
+        '<a href="https://example.com/blog/post/other">relative</a>',
+        '<a href="https://example.com/blog/post/other">dot relative</a>',
+        '<a href="https://example.com/blog/other">parent relative</a>',
+        '<a href="https://example.com/docs">absolute pathname</a>',
+        '<a href="https://example.com/blog/post/#title">anchor</a>',
+        '<a href="https://other.example.com/page">absolute</a>',
+        '<a href="mailto:contact@example.com">mail</a>',
+      ].join(''),
+    );
+  });
+
+  it('resolves relative urls against a base url without trailing slash', () => {
+    expect(
+      getPostContent('<a href="other">relative</a>', {
+        baseUrl: 'https://example.com/blog/post',
+      }),
+    ).toBe('<a href="https://example.com/blog/other">relative</a>');
+  });
+
+  it('makes the image src and srcset urls absolute', () => {
+    expect(
+      getPostContent(
+        '<img src="/img/a.png" srcset="/img/a.png 1x, b.png 2x" alt="A">',
+      ),
+    ).toBe(
+      '<img src="https://example.com/img/a.png" srcset="https://example.com/img/a.png 1x, https://example.com/blog/post/b.png 2x" alt="A">',
+    );
+  });
+
+  it('makes the urls of nested links and images absolute', () => {
+    expect(
+      getPostContent('<p><a href="/docs"><img src="/img/a.png"></a></p>'),
+    ).toBe(
+      '<p><a href="https://example.com/docs"><img src="https://example.com/img/a.png"></a></p>',
+    );
+  });
+
+  it('keeps empty urls as they are', () => {
+    expect(getPostContent('<a href="">empty</a><img src="">')).toBe(
+      '<a href="">empty</a><img src="">',
+    );
+  });
+
+  // TODO make the urls of other elements absolute too
+  it('keeps the urls of other elements as they are', () => {
+    const postHtml =
+      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="/img/a.png"></picture>';
+    expect(getPostContent(postHtml)).toBe(
+      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="https://example.com/img/a.png"></picture>',
+    );
+  });
+
+  // TODO make the urls absolute whatever the container tag is
+  it('keeps the urls as they are when the post container is not a div', () => {
+    const html = `<html><body><article id="${blogPostContainerID}"><a href="/docs">Docs</a></article></body></html>`;
+    expect(getFeedItemContent({html, baseUrl})).toBe(
+      '<a href="/docs">Docs</a>',
+    );
   });
 });
