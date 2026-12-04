@@ -13,7 +13,7 @@ import type {LoaderContext} from 'webpack';
 import type {SVGRConfig} from './options';
 
 // The @svgr/webpack loader without its Babel step: it outputs JSX
-// See https://github.com/meta/docusaurus/pull/PR_NUMBER
+// See https://github.com/meta/docusaurus/pull/13241
 export default async function svgrLoader(
   this: LoaderContext<SVGRConfig>,
   svg: string,
