@@ -7,7 +7,6 @@
 
 import path from 'node:path';
 import {Feed, type Author as FeedAuthor} from 'feed';
-import {parseSrcset, stringifySrcset} from 'srcset';
 import {
   getDataFilePath,
   normalizeUrl,
@@ -17,13 +16,17 @@ import {
   blogPostContainerID,
   applyTrailingSlash,
 } from '@docusaurus/utils-common';
-import {
-  parse as parseHtml,
-  serialize as serializeHtml,
-  type DefaultTreeAdapterTypes as Html,
-} from 'parse5';
 import logger from '@docusaurus/logger';
 import {fs, pathExists, outputFile} from '@docusaurus/fs';
+import {
+  findElementById,
+  parseHtml,
+  serializeInnerHtml,
+  updateAttribute,
+  updateSrcsetUrls,
+  visitElements,
+  type HtmlElement,
+} from './htmlUtils';
 import type {BlogContentPaths} from './types';
 import type {DocusaurusConfig, HtmlTags, LoadContext} from '@docusaurus/types';
 import type {
@@ -183,63 +186,29 @@ function getFeedItemContent({
     return null;
   }
 
-  // Make links and image urls absolute
-  // See https://github.com/meta/docusaurus/issues/9136
-  for (const element of descendantElements(container)) {
-    makeUrlsAbsolute(element, toAbsoluteUrl);
+  // TODO make the urls absolute whatever the container tag is
+  if (container.tagName === 'div') {
+    // Make links and image urls absolute
+    // See https://github.com/meta/docusaurus/issues/9136
+    visitElements(container, (element) =>
+      makeUrlsAbsolute(element, toAbsoluteUrl),
+    );
   }
 
-  return serializeHtml(container);
+  return serializeInnerHtml(container);
 }
 
 function makeUrlsAbsolute(
-  element: Html.Element,
+  element: HtmlElement,
   toAbsoluteUrl: (url: string) => string,
 ): void {
   if (element.tagName === 'a') {
-    updateAttributes(element, 'href', toAbsoluteUrl);
+    updateAttribute(element, 'href', toAbsoluteUrl);
   } else if (element.tagName === 'img') {
-    updateAttributes(element, 'src', toAbsoluteUrl);
-    updateAttributes(element, 'srcset', (srcset) =>
-      stringifySrcset(
-        parseSrcset(srcset).map((props) => ({
-          ...props,
-          url: toAbsoluteUrl(props.url),
-        })),
-      ),
+    updateAttribute(element, 'src', toAbsoluteUrl);
+    updateAttribute(element, 'srcset', (srcset) =>
+      updateSrcsetUrls(srcset, toAbsoluteUrl),
     );
-  }
-}
-
-// Updates all the attributes of that name: SVG links can have both
-// href and xlink:href, which parse5 both names "href"
-function updateAttributes(
-  element: Html.Element,
-  name: string,
-  update: (value: string) => string,
-): void {
-  for (const attribute of element.attrs) {
-    if (attribute.name === name && attribute.value) {
-      attribute.value = update(attribute.value);
-    }
-  }
-}
-
-function findElementById(
-  node: Html.ParentNode,
-  id: string,
-): Html.Element | undefined {
-  return descendantElements(node).find((element) =>
-    element.attrs.some((attr) => attr.name === 'id' && attr.value === id),
-  );
-}
-
-function* descendantElements(node: Html.ParentNode): Generator<Html.Element> {
-  for (const child of node.childNodes) {
-    if ('tagName' in child) {
-      yield child;
-      yield* descendantElements(child);
-    }
   }
 }
 
