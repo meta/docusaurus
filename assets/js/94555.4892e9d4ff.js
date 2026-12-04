@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunkwebsite||=[]).push([[94555],{1910(e,r,s){var c=s(18899);s(32026),s.d(r,{createArchitectureServices:()=>c.S})}}]);
