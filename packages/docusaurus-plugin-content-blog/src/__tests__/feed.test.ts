@@ -603,6 +603,16 @@ describe('getFeedItemContent', () => {
     );
   });
 
+  it('keeps invalid urls as they are', () => {
+    expect(
+      getPostContent(
+        '<a href="http://[">invalid</a><img src="http://[" srcset="http://[ 1x, /img/b.png 2x">',
+      ),
+    ).toBe(
+      '<a href="http://[">invalid</a><img src="http://[" srcset="http://[ 1x, https://example.com/img/b.png 2x">',
+    );
+  });
+
   // TODO make the urls of other elements absolute too
   it('keeps the urls of other elements as they are', () => {
     const postHtml =
