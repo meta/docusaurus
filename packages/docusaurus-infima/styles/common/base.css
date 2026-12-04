@@ -19,7 +19,15 @@ html {
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizelegibility;
   text-size-adjust: 100%;
-  /* Small gap between Chinese or Japanese characters and Latin letters or digits (and Korean in Chrome) */
+}
+
+/* No gap by default, as it only helps Chinese and Japanese and slows down layout in Safari and Firefox */
+:where(:root, [lang]) {
+  text-autospace: no-autospace;
+}
+
+/* Small gap between Chinese or Japanese characters and Latin letters or digits */
+:where(:root, [lang]):where(:lang(zh), :lang(ja)) {
   text-autospace: normal;
 }
 
