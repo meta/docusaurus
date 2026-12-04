@@ -249,6 +249,7 @@ minimumReleaseAgeExclude:
   - typescript
   - '@rspack/*'
   - cross-spawn@7.1.2
+  - mermaid@12.4.0
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago
