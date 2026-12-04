@@ -109,7 +109,7 @@ Update Vitest failing snapshots with the `-u` option. Do not blindly update snap
 - `pnpm lint:knip:production` - Knip to find the exports and dependencies of published packages that only tests use
 - `pnpm lint:knip:public-api` - Knip to warn about the public API exports that the monorepo doesn't use, not part of `pnpm lint`
 - `pnpm lint:deps` - Check that `pnpm-lock.yaml` is deduplicated (`pnpm dedupe --check`)
-- `pnpm lint:dependency-trees` - Check that `admin/template-dependency-trees/` matches `pnpm-lock.yaml`: the dependency trees of a newly initialized site, committed to review dependency changes in PR diffs. The pre-commit hook updates them
+- `pnpm lint:dependency-trees` - Check that `admin/template-dependency-trees/` matches `pnpm-lock.yaml`: the dependency trees of a newly initialized site, committed to review dependency changes in PR diffs. The pre-commit hook updates them. Read their [README](admin/template-dependency-trees/README.md) before interpreting their diff
 - Add `:fix` suffix to auto-fix issues (e.g., `pnpm lint:js:fix`)
 
 Before pushing, run `pnpm lint`, `pnpm typecheck:tests` (and `pnpm --filter website typecheck` for website or package changes, after building the changed packages) and the tests of the code you changed, as CI does.
