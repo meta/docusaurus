@@ -613,12 +613,29 @@ describe('getFeedItemContent', () => {
     );
   });
 
-  // TODO make the urls of other elements absolute too
-  it('keeps the urls of other elements as they are', () => {
-    const postHtml =
-      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="/img/a.png"></picture>';
-    expect(getPostContent(postHtml)).toBe(
-      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="https://example.com/img/a.png"></picture>',
+  it('makes the media urls absolute', () => {
+    expect(
+      getPostContent(
+        [
+          '<video src="/video.mp4" poster="/poster.png"><track src="captions.vtt"></video>',
+          '<video><source src="/video.webm" type="video/webm"></video>',
+          '<audio src="/audio.mp3"></audio>',
+          '<picture><source srcset="/img/a.webp 1x, b.webp 2x"><img src="/img/a.png"></picture>',
+        ].join(''),
+      ),
+    ).toBe(
+      [
+        '<video src="https://example.com/video.mp4" poster="https://example.com/poster.png"><track src="https://example.com/blog/post/captions.vtt"></video>',
+        '<video><source src="https://example.com/video.webm" type="video/webm"></video>',
+        '<audio src="https://example.com/audio.mp3"></audio>',
+        '<picture><source srcset="https://example.com/img/a.webp 1x, https://example.com/blog/post/b.webp 2x"><img src="https://example.com/img/a.png"></picture>',
+      ].join(''),
+    );
+  });
+
+  it('makes the iframe urls absolute', () => {
+    expect(getPostContent('<iframe src="/docs/?theme=dark"></iframe>')).toBe(
+      '<iframe src="https://example.com/docs/?theme=dark"></iframe>',
     );
   });
 
