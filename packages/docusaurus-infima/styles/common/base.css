@@ -32,7 +32,7 @@ html {
 }
 
 /* No gap in code, where it would break column alignment and split identifiers */
-:where(pre, code, kbd, samp) {
+:where(pre, code, kbd, samp, :is(pre, code, kbd, samp) [lang]) {
   text-autospace: no-autospace;
 }
 
