@@ -197,7 +197,8 @@ export function getFeedItemContent({
 }
 
 function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
-  const toAbsoluteUrl = (url: string) => String(new URL(url, baseUrl));
+  // Invalid urls are kept as they are, instead of failing the build
+  const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
 
   if (element.tagName === 'a') {
     updateAttribute(element, 'href', toAbsoluteUrl);
