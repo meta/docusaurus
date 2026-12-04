@@ -61,7 +61,6 @@ catalog:
   astring: ^1.9.0
   babel-loader: ^10.1.1
   babel-plugin-dynamic-import-node: ^2.3.3
-  boxen: ^9.0.0
   browserslist: ^4.29.0
   cheerio: ^1.2.0
   chokidar: ^3.6.0
@@ -145,7 +144,6 @@ catalog:
   tslib: ^2.8.1
   unified: ^11.0.5
   unist-util-visit: ^5.1.0
-  update-notifier: ^7.3.1
   utility-types: ^3.11.0
   vfile: ^6.0.3
   webpack: ^5.111.0
@@ -189,7 +187,6 @@ catalogs:
     '@types/semver': ^7.8.0
     '@types/serve-handler': ^6.1.4
     '@types/unist': ^3.0.3
-    '@types/update-notifier': ^6.0.8
     '@types/webpack-env': ^1.18.8
     '@typescript-eslint/rule-tester': ^8.71.0
     '@vitejs/plugin-react': ^6.1.1
