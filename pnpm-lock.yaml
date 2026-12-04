@@ -397,7 +397,7 @@ catalogs:
       specifier: ^4.0.0
       version: 4.0.0
     mermaid:
-      specifier: ^12.0.0
+      specifier: ^12.4.0
       version: 12.4.0
     mini-css-extract-plugin:
       specifier: ^2.10.2
