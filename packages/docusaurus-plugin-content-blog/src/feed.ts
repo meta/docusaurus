@@ -148,7 +148,10 @@ async function defaultCreateFeedItems({
         description,
         // Atom feed demands the "term", while other feeds use "name"
         category: tags.map((tag) => ({name: tag.label, term: tag.label})),
-        content: getFeedItemContent({html: content.toString(), toAbsoluteUrl})!,
+        content: getFeedItemContent({
+          html: content.toString(),
+          baseUrl: blogPostAbsoluteUrl,
+        })!,
       };
 
       // Author urls can be relative, but the feed lib throws on these
@@ -176,10 +179,10 @@ async function defaultCreateFeedItems({
 
 function getFeedItemContent({
   html,
-  toAbsoluteUrl,
+  baseUrl,
 }: {
   html: string;
-  toAbsoluteUrl: (url: string) => string;
+  baseUrl: string;
 }): string | null {
   const container = findElementById(parseHtml(html), blogPostContainerID);
   if (!container) {
@@ -190,18 +193,15 @@ function getFeedItemContent({
   if (container.tagName === 'div') {
     // Make links and image urls absolute
     // See https://github.com/meta/docusaurus/issues/9136
-    visitElements(container, (element) =>
-      makeUrlsAbsolute(element, toAbsoluteUrl),
-    );
+    visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
   }
 
   return serializeInnerHtml(container);
 }
 
-function makeUrlsAbsolute(
-  element: HtmlElement,
-  toAbsoluteUrl: (url: string) => string,
-): void {
+function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
+  const toAbsoluteUrl = (url: string) => String(new URL(url, baseUrl));
+
   if (element.tagName === 'a') {
     updateAttribute(element, 'href', toAbsoluteUrl);
   } else if (element.tagName === 'img') {
