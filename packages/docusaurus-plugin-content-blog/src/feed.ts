@@ -189,12 +189,9 @@ export function getFeedItemContent({
     return null;
   }
 
-  // TODO make the urls absolute whatever the container tag is
-  if (container.tagName === 'div') {
-    // Make links and image urls absolute
-    // See https://github.com/meta/docusaurus/issues/9136
-    visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
-  }
+  // Make links and image urls absolute
+  // See https://github.com/meta/docusaurus/issues/9136
+  visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
 
   return serializeInnerHtml(container);
 }
