@@ -612,11 +612,10 @@ describe('getFeedItemContent', () => {
     );
   });
 
-  // TODO make the urls absolute whatever the container tag is
-  it('keeps the urls as they are when the post container is not a div', () => {
+  it('makes the urls absolute when the post container is not a div', () => {
     const html = `<html><body><article id="${blogPostContainerID}"><a href="/docs">Docs</a></article></body></html>`;
     expect(getFeedItemContent({html, baseUrl})).toBe(
-      '<a href="/docs">Docs</a>',
+      '<a href="https://example.com/docs">Docs</a>',
     );
   });
 });
