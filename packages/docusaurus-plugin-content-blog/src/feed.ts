@@ -196,21 +196,21 @@ export function getFeedItemContent({
   return serializeInnerHtml(container);
 }
 
-const urlAttributesByTagName: {[tagName: string]: string[]} = {
-  a: ['href'],
-  img: ['src', 'srcset'],
-  source: ['src', 'srcset'],
-  video: ['src', 'poster'],
-  audio: ['src'],
-  track: ['src'],
-  iframe: ['src'],
-};
+const urlAttributesByTagName = new Map<string, string[]>([
+  ['a', ['href']],
+  ['img', ['src', 'srcset']],
+  ['source', ['src', 'srcset']],
+  ['video', ['src', 'poster']],
+  ['audio', ['src']],
+  ['track', ['src']],
+  ['iframe', ['src']],
+]);
 
 function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
   // Invalid urls are kept as they are, instead of failing the build
   const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
 
-  for (const name of urlAttributesByTagName[element.tagName] ?? []) {
+  for (const name of urlAttributesByTagName.get(element.tagName) ?? []) {
     updateAttribute(element, name, (value) =>
       name === 'srcset'
         ? updateSrcsetUrls(value, toAbsoluteUrl)

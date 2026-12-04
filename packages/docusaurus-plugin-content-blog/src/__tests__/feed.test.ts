@@ -639,6 +639,12 @@ describe('getFeedItemContent', () => {
     );
   });
 
+  it('keeps the elements named like object properties as they are', () => {
+    const postHtml =
+      '<constructor src="/a"></constructor><tostring></tostring>';
+    expect(getPostContent(postHtml)).toBe(postHtml);
+  });
+
   it('makes the urls absolute when the post container is not a div', () => {
     const html = `<html><body><article id="${blogPostContainerID}"><a href="/docs">Docs</a></article></body></html>`;
     expect(getFeedItemContent({html, baseUrl})).toBe(
