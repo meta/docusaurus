@@ -23,7 +23,7 @@
     ".claude",
     ".codex",
     // pnpm briefly writes it during parallel CI lint steps: CSpell can fail to read it
-    // See https://github.com/meta/docusaurus/pull/TODO
+    // See https://github.com/meta/docusaurus/pull/13230
     "_tmp_*",
     "**/dist/**",
     "**/lib/**",
