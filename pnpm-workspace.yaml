@@ -61,7 +61,6 @@ catalog:
   astring: ^1.9.0
   babel-loader: ^10.1.1
   babel-plugin-dynamic-import-node: ^2.3.3
-  boxen: ^9.0.0
   browserslist: ^4.29.0
   cheerio: ^1.2.0
   chokidar: ^3.6.0
@@ -84,7 +83,7 @@ catalog:
   html-tags: ^5.1.0
   image-size: ^2.0.4
   jiti: ^2.7.0
-  joi: ^18.2.8
+  joi: ^18.3.2
   js-yaml: ^5.4.1
   leven: ^4.1.0
   lightningcss: ^1.33.0
@@ -92,7 +91,7 @@ catalog:
   mdast-util-directive: 3.2.0
   mdast-util-mdx: ^3.0.0
   mdast-util-to-string: ^4.0.0
-  mermaid: ^12.0.0
+  mermaid: ^12.4.0
   mini-css-extract-plugin: ^2.10.2
   minimizer-webpack-plugin: ^5.13.0
   netlify-plugin-cache: ^1.0.3
@@ -146,7 +145,6 @@ catalog:
   tslib: ^2.8.1
   unified: ^11.0.5
   unist-util-visit: ^5.1.0
-  update-notifier: ^7.3.1
   utility-types: ^3.11.0
   vfile: ^6.0.3
   webpack: ^5.111.0
@@ -190,7 +188,6 @@ catalogs:
     '@types/semver': ^7.8.0
     '@types/serve-handler': ^6.1.4
     '@types/unist': ^3.0.3
-    '@types/update-notifier': ^6.0.8
     '@types/webpack-env': ^1.18.8
     '@typescript-eslint/rule-tester': ^8.71.0
     '@vitejs/plugin-react': ^6.1.1
@@ -250,6 +247,7 @@ minimumReleaseAgeExclude:
   - typescript
   - '@rspack/*'
   - cross-spawn@7.1.2
+  - mermaid@12.4.0
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago

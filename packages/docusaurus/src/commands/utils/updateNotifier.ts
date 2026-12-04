@@ -6,12 +6,11 @@
  */
 
 import path from 'node:path';
+import {spawn} from 'node:child_process';
 import {execa} from 'execa';
 import semver from 'semver';
-import updateNotifier, {type UpdateInfo} from 'update-notifier';
-import boxen, {type Options as BoxenOptions} from 'boxen';
 import {logger} from '@docusaurus/logger';
-import {pathExists} from '@docusaurus/fs';
+import {pathExists, readJSON} from '@docusaurus/fs';
 import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
 
 type SitePackageJson = {
@@ -19,98 +18,83 @@ type SitePackageJson = {
   devDependencies?: Record<string, string>;
 };
 
+export type UpdateCheckCache = {lastCheck: number; latestVersion: string};
+
+const CheckIntervalMs = 24 * 60 * 60 * 1000;
+
+// Next to the bundler cache, so that `docusaurus clear` removes it
+const CacheFilePath = path.resolve(
+  process.versions.pnp ? '.yarn/.cache' : 'node_modules/.cache',
+  'docusaurus/update-notifier.json',
+);
+
 /**
  * Notify user if `@docusaurus` packages are outdated
- *
+ */
+export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
+  if (isUpdateNotifierDisabled()) {
+    return;
+  }
+
+  const latestVersion = await getLatestVersion();
+  if (latestVersion && semver.gt(latestVersion, DOCUSAURUS_VERSION)) {
+    const upgradeCommand = await getUpgradeCommand(sitePkg);
+    logger.info`Update available ${logger.dim(
+      DOCUSAURUS_VERSION,
+    )} → ${logger.green(latestVersion)}
+
+To upgrade Docusaurus packages with the latest version, run the following command:
+code=${upgradeCommand}`;
+    logger.newLine();
+  }
+}
+
+function isUpdateNotifierDisabled(): boolean {
+  // We don't want to display update message for canary releases.
+  // See https://github.com/meta/docusaurus/issues/5378
+  const isCanary = DOCUSAURUS_VERSION.includes('-canary-');
+  return (
+    isCanary ||
+    'NO_UPDATE_NOTIFIER' in process.env ||
+    process.env.NODE_ENV === 'test' ||
+    Boolean(process.env.CI) ||
+    !process.stdout.isTTY
+  );
+}
+
+/**
  * Note: this is a 2-step process to avoid delaying cli usage by awaiting a
  * response:
  * - 1st run: trigger background job to check releases + store result
  * - 2nd run: display potential update to users
  *
- * cache data is stored in `~/.config/configstore/update-notifier-@docusaurus`
+ * cache data is stored in `node_modules/.cache/docusaurus/update-notifier.json`
  */
-export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
-  const notifier = updateNotifier({
-    pkg: {
-      name: '@docusaurus/core',
-      version: DOCUSAURUS_VERSION,
-    },
-    // Check is in background so it's fine to use a small value like 1h
-    // Use 0 for debugging
-    updateCheckInterval: 1000 * 60 * 60,
-  });
-
-  // Hacky way to ensure we check for updates on first run
-  // Note: the notification will only happen in the 2nd run
-  // See https://github.com/yeoman/update-notifier/issues/209
-  try {
-    // Note: notifier.config is undefined when the notifier is disabled
-    const lastUpdateCheck = notifier.config?.get('lastUpdateCheck');
-    if (
-      notifier.config &&
-      typeof lastUpdateCheck === 'number' &&
-      Date.now() - lastUpdateCheck < 50
-    ) {
-      notifier.config.set('lastUpdateCheck', 0);
-      notifier.check();
-    }
-  } catch (err) {
-    // Do not stop cli if this fails, see https://github.com/meta/docusaurus/issues/5400
-    logger.error(err);
+async function getLatestVersion(): Promise<string | undefined> {
+  const cache = await readCache();
+  if (!cache || Date.now() - cache.lastCheck > CheckIntervalMs) {
+    checkLatestVersionInBackground();
   }
+  return cache?.latestVersion;
+}
 
-  if (
-    notifier.config &&
-    notifier.update &&
-    semver.lt(notifier.update.current, notifier.update.latest)
-  ) {
-    // Because notifier clears cached data after reading it, leading to notifier
-    // not consistently displaying the update.
-    // See https://github.com/yeoman/update-notifier/issues/209
-    notifier.config.set('update', notifier.update);
-
-    if (ignoreUpdate(notifier.update)) {
-      return;
-    }
-
-    const boxenOptions: BoxenOptions = {
-      padding: 1,
-      margin: 1,
-      align: 'center',
-      borderColor: 'yellow',
-      borderStyle: {
-        topLeft: ' ',
-        topRight: ' ',
-        bottomLeft: ' ',
-        bottomRight: ' ',
-        top: '-',
-        bottom: '-',
-        left: ' ',
-        right: ' ',
-      },
-    };
-
-    const docusaurusUpdateMessage = boxen(
-      `Update available ${logger.dim(
-        `${notifier.update.current}`,
-      )} → ${logger.green(`${notifier.update.latest}`)}
-
-  To upgrade Docusaurus packages with the latest version, run the following command:
-  ${logger.code(await getUpgradeCommand(sitePkg))}`,
-      boxenOptions,
-    );
-
-    console.log(docusaurusUpdateMessage);
+async function readCache(): Promise<UpdateCheckCache | undefined> {
+  try {
+    const cache = (await readJSON(CacheFilePath)) as UpdateCheckCache;
+    return semver.valid(cache.latestVersion) ? cache : undefined;
+  } catch {
+    return undefined;
   }
 }
 
-/**
- * We don't want to display update message for canary releases.
- * See https://github.com/meta/docusaurus/issues/5378
- */
-function ignoreUpdate(update: UpdateInfo): boolean {
-  const isCanaryRelease = update?.current?.startsWith('0.0.0');
-  return isCanaryRelease;
+// Not in-process: a fetch() blocked by a firewall keeps the CLI process alive
+// until the 10s connect timeout, even once aborted
+function checkLatestVersionInBackground(): void {
+  spawn(
+    process.execPath,
+    [path.join(__dirname, 'updateNotifierCheck.js'), CacheFilePath],
+    {detached: true, stdio: 'ignore'},
+  ).unref();
 }
 
 async function getUpgradeCommand(sitePkg: SitePackageJson): Promise<string> {

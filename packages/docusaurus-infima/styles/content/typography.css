@@ -37,7 +37,6 @@ strong {
 /* Links */
 a {
   color: var(--ifm-link-color);
-  /* autoprefixer: ignore next */
   text-decoration: var(--ifm-link-decoration);
   transition: color var(--ifm-transition-fast)
     var(--ifm-transition-timing-default);
@@ -45,7 +44,6 @@ a {
 
 a:hover {
   color: var(--ifm-link-hover-color);
-  /* autoprefixer: ignore next */
   text-decoration: var(--ifm-link-hover-decoration);
 }
 
