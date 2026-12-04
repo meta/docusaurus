@@ -121,7 +121,6 @@ async function defaultCreateFeedItems({
         outDir,
         trailingSlash,
       );
-      const $ = cheerioLoad(content);
 
       const blogPostAbsoluteUrl = applyTrailingSlash(
         normalizeUrl([siteUrl, permalink]),
@@ -134,32 +133,6 @@ async function defaultCreateFeedItems({
       const toAbsoluteUrl = (src: string) =>
         String(new URL(src, blogPostAbsoluteUrl));
 
-      // Make links and image urls absolute
-      // See https://github.com/meta/docusaurus/issues/9136
-      $(`div#${blogPostContainerID} a, div#${blogPostContainerID} img`).each(
-        (_, elm) => {
-          if (elm.tagName === 'a') {
-            const {href} = elm.attribs;
-            if (href) {
-              elm.attribs.href = toAbsoluteUrl(href);
-            }
-          } else if (elm.tagName === 'img') {
-            const {src, srcset: srcsetAttr} = elm.attribs;
-            if (src) {
-              elm.attribs.src = toAbsoluteUrl(src);
-            }
-            if (srcsetAttr) {
-              elm.attribs.srcset = stringifySrcset(
-                parseSrcset(srcsetAttr).map((props) => ({
-                  ...props,
-                  url: toAbsoluteUrl(props.url),
-                })),
-              );
-            }
-          }
-        },
-      );
-
       const feedItem: BlogFeedItem = {
         title: metadataTitle,
         id: blogPostAbsoluteUrl,
@@ -168,7 +141,10 @@ async function defaultCreateFeedItems({
         description,
         // Atom feed demands the "term", while other feeds use "name"
         category: tags.map((tag) => ({name: tag.label, term: tag.label})),
-        content: $(`#${blogPostContainerID}`).html()!,
+        content: getFeedItemContent({
+          html: content.toString(),
+          baseUrl: blogPostAbsoluteUrl,
+        })!,
       };
 
       // Author urls can be relative, but the feed lib throws on these
@@ -192,6 +168,45 @@ async function defaultCreateFeedItems({
       return feedItem;
     }),
   );
+}
+
+export function getFeedItemContent({
+  html,
+  baseUrl,
+}: {
+  html: string;
+  baseUrl: string;
+}): string | null {
+  const $ = cheerioLoad(html);
+  const toAbsoluteUrl = (src: string) => String(new URL(src, baseUrl));
+
+  // Make links and image urls absolute
+  // See https://github.com/meta/docusaurus/issues/9136
+  $(`div#${blogPostContainerID} a, div#${blogPostContainerID} img`).each(
+    (_, elm) => {
+      if (elm.tagName === 'a') {
+        const {href} = elm.attribs;
+        if (href) {
+          elm.attribs.href = toAbsoluteUrl(href);
+        }
+      } else if (elm.tagName === 'img') {
+        const {src, srcset: srcsetAttr} = elm.attribs;
+        if (src) {
+          elm.attribs.src = toAbsoluteUrl(src);
+        }
+        if (srcsetAttr) {
+          elm.attribs.srcset = stringifySrcset(
+            parseSrcset(srcsetAttr).map((props) => ({
+              ...props,
+              url: toAbsoluteUrl(props.url),
+            })),
+          );
+        }
+      }
+    },
+  );
+
+  return $(`#${blogPostContainerID}`).html();
 }
 
 async function resolveXsltFilePaths({
