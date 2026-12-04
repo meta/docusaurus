@@ -40,6 +40,9 @@ git push
 
 Merge instead of rebasing a pushed branch: PRs are squash-merged, so merge commits don't reach `main`, and the push needs no force. A force push breaks the other checkouts of the branch and the "changes since your last review" view.
 
+- When asked to update a PR, bring it up to date without a force push.
+- Before anything that needs a force push (rebasing, amending or dropping pushed commits…), ask for a confirmation and suggest an alternative without one. A request to rebase a pushed branch most likely means "update the PR": suggest a merge instead.
+
 ## Review suggestions
 
 When a reviewer's GitHub suggestion (a `suggestion` code block in a review comment) shaped your change, applied as is or adapted, credit its author with the trailer GitHub's "Commit suggestion" button adds, getting the id with `gh api users/<login> --jq .id`:
