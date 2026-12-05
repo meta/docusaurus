@@ -105,6 +105,12 @@ function addHeadingId(
       .replace(/\[(?<alt>[^\]]+)\]\([^)]+\)/g, (_match, p1: string) => p1)
       .trim();
 
+    // A shared slugger turns a repeated empty slug into "-1", "-2"..., so check
+    // the base slug with a fresh one first.
+    if (!createSlugger().slug(headingText, {maintainCase})) {
+      return '';
+    }
+
     return slugger.slug(headingText, {
       maintainCase,
     });

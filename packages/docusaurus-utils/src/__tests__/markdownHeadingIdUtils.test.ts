@@ -394,6 +394,13 @@ describe('writeMarkdownHeadingId', () => {
       expect(write(write('## 🎉'))).toBe('## 🎉');
     });
 
+    it('keeps existing ids when several headings have no slug characters', () => {
+      expect(
+        write('## 🎉 {#party}\n\n## 🎊 {#confetti}', {overwrite: true}),
+      ).toBe('## 🎉 {#party}\n\n## 🎊 {#confetti}');
+      expect(write('## 🎉\n\n## 🎊')).toBe('## 🎉\n\n## 🎊');
+    });
+
     it('keeps the existing id when overwriting a heading without slug characters', () => {
       expect(write('## 🎉 {#party}', {overwrite: true})).toBe('## 🎉 {#party}');
       expect(write('## 🎉 {/* #party */}', {overwrite: true})).toBe(
@@ -612,6 +619,13 @@ describe('writeMarkdownHeadingId', () => {
       expect(write('### ???')).toBe('### ???');
       // Running it again must not change the heading either
       expect(write(write('## 🎉'))).toBe('## 🎉');
+    });
+
+    it('keeps existing ids when several headings have no slug characters', () => {
+      expect(
+        write('## 🎉 {#party}\n\n## 🎊 {#confetti}', {overwrite: true}),
+      ).toBe('## 🎉 {#party}\n\n## 🎊 {#confetti}');
+      expect(write('## 🎉\n\n## 🎊')).toBe('## 🎉\n\n## 🎊');
     });
 
     it('keeps the existing id when overwriting a heading without slug characters', () => {
