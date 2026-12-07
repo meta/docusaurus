@@ -107,7 +107,7 @@ const config: KnipConfig = ({
     },
     'admin/scripts': {
       // Run directly with node, or through the package bin commands
-      entry: ['*.js', 'claude/*.js'],
+      entry: ['*.{js,ts}', 'claude/*.js'],
     },
     'packages/create-docusaurus': {
       // Used to test the CLI package
@@ -122,6 +122,7 @@ const config: KnipConfig = ({
         'src/client/serverEntry.tsx!',
         'src/client/exports/*.{ts,tsx}!',
         'src/client/theme-fallback/**/*.tsx!',
+        'src/commands/utils/updateNotifierCheck.ts!',
         'src/ssg/ssgWorkerThread.ts!',
         // Ambient declarations with triple-slash directives
         'src/**/*.d.ts!',
@@ -163,8 +164,6 @@ const config: KnipConfig = ({
     'packages/docusaurus-theme-classic': themePackageConfig({
       entry: ['src/nprogress.ts!', 'src/prism-include-languages.ts!'],
       ignoreDependencies: [
-        // Resolved with require.resolve(`infima/...`)
-        'infima',
         // Knip doesn't detect imports in "declare module" blocks
         '@docusaurus/mdx-loader',
         'utility-types',
@@ -205,7 +204,6 @@ const config: KnipConfig = ({
       ],
       ignoreDependencies: [
         // Plugins and themes referenced by short name in docusaurus.config.ts
-        '@docusaurus/plugin-pwa',
         '@docusaurus/plugin-rsdoctor',
         '@docusaurus/theme-mermaid',
         // Netlify build plugin, see netlify.toml

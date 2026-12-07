@@ -35,12 +35,13 @@
     "crowdin:upload:website": "crowdin upload sources --config ./crowdin-v2.yaml",
     "crowdin:download": "crowdin download --config ./crowdin-v2.yaml",
     "crowdin:download:website": "pnpm crowdin:download --language fr --language ko --language pt-BR --language zh-CN --language ja",
-    "argos": "pnpm argos:build && pnpm argos:screenshot && pnpm argos:build:text-snapshots && pnpm argos:format:text-snapshots && pnpm argos:upload:text-snapshots",
+    "argos": "pnpm argos:build && pnpm argos:screenshot && pnpm argos:build:text-snapshots && pnpm argos:format:text-snapshots && pnpm argos:upload:text-snapshots && pnpm argos:upload:infima",
     "argos:build": "cross-env DOCUSAURUS_ARGOS_BUILD=true pnpm build:website:fast --dev",
     "argos:screenshot": "pnpm --filter argos screenshot",
     "argos:build:text-snapshots": "cross-env DOCUSAURUS_ARGOS_BUILD=true SKIP_HTML_MINIFICATION=true pnpm build:website:fast --dev --no-minify",
     "argos:format:text-snapshots": "node argos/normalizeTextSnapshots.mjs && pnpm format:website:build",
     "argos:upload:text-snapshots": "pnpm --filter argos upload-text-snapshots",
+    "argos:upload:infima": "pnpm --filter argos upload-infima",
     "canary": "pnpm canary:bumpVersion && pnpm canary:publish",
     "canary:getCoreVersion": "node -p \"require('./packages/docusaurus/package.json').version.split('-')[0]\"",
     "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`+`git rev-parse --short HEAD`",
@@ -52,7 +53,7 @@
     "format": "oxfmt .",
     "format:website:build": "format-gitignored-files --config=.oxfmtrc.website.build.json \"website/build/**/*.{html,css,json}\"",
     "format:diff": "oxfmt --list-different .",
-    "lint": "pnpm lint:js && pnpm lint:style && pnpm lint:spelling && pnpm lint:syncpack && pnpm lint:catalogs && pnpm lint:deps && pnpm lint:knip && pnpm lint:knip:production && pnpm format:diff",
+    "lint": "pnpm lint:js && pnpm lint:style && pnpm lint:spelling && pnpm lint:syncpack && pnpm lint:catalogs && pnpm lint:deps && pnpm lint:dependency-trees && pnpm lint:knip && pnpm lint:knip:production && pnpm format:diff",
     "lint:js": "eslint --cache --report-unused-disable-directives \"**/*.{js,jsx,ts,tsx,mjs}\"",
     "lint:js:fix": "pnpm lint:js --fix",
     "lint:spelling": "cspell \"**\" --no-progress --show-context --show-suggestions",
@@ -65,6 +66,8 @@
     "lint:syncpack:fix": "syncpack fix",
     "lint:deps": "pnpm dedupe --check",
     "lint:deps:fix": "pnpm dedupe",
+    "lint:dependency-trees": "pnpm lint:dependency-trees:fix && git diff --exit-code admin/template-dependency-trees",
+    "lint:dependency-trees:fix": "node admin/scripts/updateTemplateDependencyTrees.ts",
     "lint:knip": "knip",
     "lint:knip:production": "knip --production --exports --dependencies --no-tag-hints --workspace './packages/*'",
     "lint:knip:public-api": "knip --include-entry-exports --include exports,types --workspace './packages/*'",
@@ -139,9 +142,9 @@
     "vite": "catalog:dev",
     "vitest": "catalog:dev"
   },
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=26.13",
-    "pnpm": ">=12.3.4"
+    "pnpm": ">=12.26.0"
   }
 }
