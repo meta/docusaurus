@@ -94,8 +94,14 @@ function extractClassicSyntaxHeadingId(heading: Heading, headingText: string) {
   const parsedHeading = parseMarkdownHeadingId(headingText, 'classic');
   // Remove the heading text from its id (legacy syntax)
   if (parsedHeading.id) {
-    // When there's an id, it is always in the last child node
-    const lastNode = heading.children.at(-1) as Text;
+    // Target the last content child (skipping trailing html/jsx/comment nodes)
+    const lastTextIndex = heading.children.findLastIndex(
+      ({type}) => !['html', 'jsx', 'comment'].includes(type),
+    );
+    if (lastTextIndex === -1) {
+      return undefined;
+    }
+    const lastNode = heading.children[lastTextIndex] as Text;
     if (heading.children.length > 1) {
       const lastNodeText = parseMarkdownHeadingId(
         lastNode.value,
@@ -107,7 +113,7 @@ function extractClassicSyntaxHeadingId(heading: Heading, headingText: string) {
       }
       // When last part contains only the id: completely remove that node
       else {
-        heading.children.pop();
+        heading.children.splice(lastTextIndex, 1);
       }
     } else {
       lastNode.value = parsedHeading.text;
