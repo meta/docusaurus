@@ -133,7 +133,10 @@ describe('renderMermaid', () => {
 
   it('clean up error container from document on error if present', async () => {
     const removeFn = vi.fn();
-    const getElementByIdSpy = vi.fn().mockReturnValue({remove: removeFn});
+    const getElementByIdSpy = vi
+      .fn()
+      .mockReturnValueOnce(null)
+      .mockReturnValueOnce({remove: removeFn});
     vi.stubGlobal('document', {getElementById: getElementByIdSpy});
 
     const mockMermaid = {
@@ -164,6 +167,45 @@ describe('renderMermaid', () => {
     expect(mockMermaid.render).toHaveBeenCalledWith('_r0_-0', 'invalid');
     expect(getElementByIdSpy).toHaveBeenCalledWith('d_r0_-0');
     expect(removeFn).toHaveBeenCalled();
+
+    vi.unstubAllGlobals();
+  });
+
+  it('prefixes digit-leading IDs and preserves pre-existing unrelated elements on error', async () => {
+    const removeFn = vi.fn();
+    const unrelatedElement = {remove: removeFn};
+    const getElementByIdSpy = vi.fn().mockReturnValue(unrelatedElement);
+    vi.stubGlobal('document', {getElementById: getElementByIdSpy});
+
+    const mockMermaid = {
+      initialize: vi.fn(),
+      render: vi.fn(async () => {
+        throw new Error('Frontmatter parse error');
+      }),
+    };
+
+    vi.spyOn(loadMermaidModule, 'loadMermaid').mockResolvedValue(
+      mockMermaid as unknown as typeof loadMermaidModule.loadMermaid extends () => Promise<
+        infer M
+      >
+        ? M
+        : never,
+    );
+
+    await expect(
+      renderMermaid({
+        id: '1diagram',
+        text: '---\nbad: [',
+        config: {theme: 'default'},
+      }),
+    ).rejects.toThrow('Frontmatter parse error');
+
+    expect(mockMermaid.render).toHaveBeenCalledWith(
+      'm_1diagram',
+      '---\nbad: [',
+    );
+    expect(getElementByIdSpy).toHaveBeenCalledWith('dm_1diagram');
+    expect(removeFn).not.toHaveBeenCalled();
 
     vi.unstubAllGlobals();
   });

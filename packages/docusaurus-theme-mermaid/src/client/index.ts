@@ -70,19 +70,29 @@ export async function renderMermaid({
      */
     mermaid.initialize(config);
 
+    // Mermaid's internal render() uses CSS query selectors (e.g. '#' + id),
+    // which throw a SyntaxError on colons or leading digits.
+    // Sanitize the ID so it is selector-safe for both Mermaid and DOM lookups.
+    const sanitized = id.replace(/[^\w-]/g, '_');
+    const safeId =
+      /^\d/.test(sanitized) || !sanitized ? `m_${sanitized}` : sanitized;
+    const errorContainerId = `d${safeId}`;
+    const preExistingElement =
+      typeof document !== 'undefined'
+        ? document.getElementById(errorContainerId)
+        : null;
+
     try {
-      // Mermaid's internal render() uses CSS query selectors (e.g. '#' + id),
-      // which throw a SyntaxError on colons from React useId() or identifierPrefixes.
-      // Sanitize the ID so it is selector-safe for both Mermaid and DOM lookups.
-      const safeId = id.replace(/[^\w-]/g, '_');
       return await mermaid.render(safeId, text);
     } catch (e) {
       // Because Mermaid add a weird SVG/Message to the DOM on error
       // https://github.com/mermaid-js/mermaid/issues/3205#issuecomment-1719620183
-      // Use getElementById instead of querySelector for exact ID cleanup.
+      // Remove only the container created during this render attempt.
       if (typeof document !== 'undefined') {
-        const safeId = id.replace(/[^\w-]/g, '_');
-        document.getElementById(`d${safeId}`)?.remove();
+        const currentElement = document.getElementById(errorContainerId);
+        if (currentElement && currentElement !== preExistingElement) {
+          currentElement.remove();
+        }
       }
       throw e;
     }
