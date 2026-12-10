@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunkwebsite||=[]).push([[81668],{22330(r,e,s){s.r(e);var t=s(84387),u=s(45005),i=s(98614);s.d(e,{},{default:function(r){return(0,t.jsx)(i.A,{children:(0,u.v)(r.route.routes)})}})}}]);
