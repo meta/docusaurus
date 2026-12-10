@@ -39,7 +39,15 @@ function getVersionArgument(): string {
 }
 
 async function setWorkspacePackagesVersion(version: string) {
-  await pnpm(['version', version, '--recursive', '--filter', '!root']);
+  await pnpm([
+    'version',
+    version,
+    '--recursive',
+    '--filter',
+    '!root',
+    // Recursive mode doesn't commit
+    '--no-git-checks',
+  ]);
 }
 
 // Init templates can't use the workspace: protocol, which pnpm replaces on
