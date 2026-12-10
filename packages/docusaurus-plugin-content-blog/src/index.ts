@@ -33,6 +33,7 @@ import {
   applyProcessBlogPosts,
   generateBlogPosts,
   reportUntruncatedBlogPosts,
+  ignoreMarkdownHooksReporting,
 } from './blogUtils';
 import footnoteIDFixer from './remark/footnoteIDFixer';
 import {translateContent, getTranslationFiles} from './translations';
@@ -49,6 +50,7 @@ import type {
   BlogTags,
   BlogContent,
 } from '@docusaurus/plugin-content-blog';
+import type {Options as MDXLoaderOptions} from '@docusaurus/mdx-loader';
 import type {RuleSetRule, RuleSetUseItem} from 'webpack';
 
 const PluginName = 'docusaurus-plugin-content-blog';
@@ -117,7 +119,7 @@ export default async function pluginContentBlog(
 
     const contentDirs = getContentPathList(contentPaths);
 
-    const mdxLoaderItem = createMDXLoaderItem({
+    const mdxLoaderOptions: MDXLoaderOptions = {
       admonitions,
       remarkPlugins,
       rehypePlugins,
@@ -165,7 +167,7 @@ export default async function pluginContentBlog(
           contentPaths,
         });
       },
-    });
+    };
 
     function createBlogMarkdownLoader(): RuleSetUseItem {
       const markdownLoaderOptions: BlogMarkdownLoaderOptions = {
@@ -177,12 +179,36 @@ export default async function pluginContentBlog(
       };
     }
 
+    function createBlogLoaders({
+      reportMarkdownProblems,
+    }: {
+      reportMarkdownProblems: boolean;
+    }): RuleSetUseItem[] {
+      const markdownConfig = reportMarkdownProblems
+        ? siteConfig.markdown
+        : ignoreMarkdownHooksReporting(siteConfig.markdown);
+      return [
+        createMDXLoaderItem({...mdxLoaderOptions, markdownConfig}),
+        createBlogMarkdownLoader(),
+      ];
+    }
+
     return {
       test: /\.mdx?$/i,
       include: contentDirs
         // Trailing slash is important, see https://github.com/meta/docusaurus/pull/3970
         .map(addTrailingPathSeparator),
-      use: [mdxLoaderItem, createBlogMarkdownLoader()],
+      oneOf: [
+        {
+          // Blog list pages compile posts a second time, truncated
+          // Only the full post reports the Markdown problems, see PR TODO
+          resourceQuery: /truncated=true/,
+          use: createBlogLoaders({reportMarkdownProblems: false}),
+        },
+        {
+          use: createBlogLoaders({reportMarkdownProblems: true}),
+        },
+      ],
     };
   }
 

@@ -32,7 +32,12 @@ import {getBlogPostAuthors} from './authors';
 import {reportAuthorsProblems} from './authorsProblems';
 import {calculateReadingTime} from './readingTime';
 import type {TagsFile} from '@docusaurus/utils';
-import type {LoadContext, ParseFrontMatter, VcsConfig} from '@docusaurus/types';
+import type {
+  LoadContext,
+  MarkdownConfig,
+  ParseFrontMatter,
+  VcsConfig,
+} from '@docusaurus/types';
 import type {
   AuthorsMap,
   PluginOptions,
@@ -67,6 +72,25 @@ We recommend using truncation markers (code=${`<!-- truncate -->`} or code=${`{/
 Tip: turn this security off with the code=${`onUntruncatedBlogPosts: 'ignore'`} blog plugin option.`;
     logger.report(onUntruncatedBlogPosts)(message);
   }
+}
+
+// Hook functions still run: they can transform the Markdown nodes
+export function ignoreMarkdownHooksReporting(
+  markdownConfig: MarkdownConfig,
+): MarkdownConfig {
+  const {hooks} = markdownConfig;
+  const ignoreSeverity = <Hook>(hook: Hook) =>
+    typeof hook === 'string' ? 'ignore' : hook;
+  return {
+    ...markdownConfig,
+    hooks: {
+      onBrokenMarkdownLinks: ignoreSeverity(hooks.onBrokenMarkdownLinks),
+      onBrokenMarkdownImages: ignoreSeverity(hooks.onBrokenMarkdownImages),
+      onUnusedMarkdownDirectives: ignoreSeverity(
+        hooks.onUnusedMarkdownDirectives,
+      ),
+    },
+  };
 }
 
 export function paginateBlogPosts({
