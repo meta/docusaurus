@@ -24,6 +24,7 @@ function getStatusLabel(status: SwizzleActionStatus): string {
 function statusTable(): string {
   return formatTable({
     head: ['Status', 'CLI option', 'Description'],
+    // The newline ending a description leaves a blank line below its row
     rows: [
       [
         tableStatusLabel('safe'),
@@ -58,6 +59,7 @@ Report it here: https://github.com/meta/docusaurus/discussions/5468
 function actionsTable(): string {
   return formatTable({
     head: ['Actions', 'CLI option', 'Description'],
+    // The newline ending a description leaves a blank line below its row
     rows: [
       [
         logger.bold('Wrap'),
