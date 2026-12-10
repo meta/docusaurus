@@ -795,9 +795,9 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ ├── micromark-util-character@2.1.1 [deduped]
 │ │ │ │ │ │ ├── parse-entities@4.0.2 [deduped]
 │ │ │ │ │ │ └── stringify-entities@4.0.4 [deduped]
-│ │ │ │ │ ├── react@19.3.0
-│ │ │ │ │ ├─┬ react-dom@19.3.0
-│ │ │ │ │ │ ├── react@19.3.0 peer
+│ │ │ │ │ ├── react@19.3.1
+│ │ │ │ │ ├─┬ react-dom@19.3.1
+│ │ │ │ │ │ ├── react@19.3.1 peer
 │ │ │ │ │ │ └── scheduler@0.28.0
 │ │ │ │ │ ├── utility-types@3.11.0
 │ │ │ │ │ ├─┬ webpack@5.111.0
@@ -1328,8 +1328,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── image-size@2.0.4
 │ │ ├── mdast-util-mdx@3.0.0 [deduped]
 │ │ ├── mdast-util-to-string@4.0.0 [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ rehype-raw@7.0.0
 │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ ├─┬ hast-util-raw@9.1.0
@@ -1498,14 +1498,14 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ react-loadable@npm:@docusaurus/react-loadable@6.0.0
 │ │ ├── @types/react@19.3.0 [deduped]
-│ │ └── react@19.3.0 peer
+│ │ └── react@19.3.1 peer
 │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ ├─┬ @mdx-js/react@3.1.1
 │ │ ├── @types/mdx@2.0.14
 │ │ ├── @types/react@19.3.0 peer [deduped]
-│ │ └── react@19.3.0 peer
+│ │ └── react@19.3.1 peer
 │ ├── @rspack/core@2.3.0 [deduped]
 │ ├── @rspack/dev-server@2.2.2 [deduped]
 │ ├─┬ react-helmet-async@npm:@slorber/react-helmet-async@1.3.0
@@ -1517,8 +1517,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├── loose-envify@1.4.0 [deduped]
 │ │ │ ├── object-assign@4.1.1
 │ │ │ └── react-is@16.13.1
-│ │ ├── react@19.3.0 peer
-│ │ ├── react-dom@19.3.0 peer [deduped]
+│ │ ├── react@19.3.1 peer
+│ │ ├── react-dom@19.3.1 peer [deduped]
 │ │ ├── react-fast-compare@3.2.2
 │ │ └── shallowequal@1.1.0
 │ ├─┬ cli-table3@0.6.5
@@ -1556,8 +1556,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ ├─┬ prompts@2.4.2
 │ │ ├── kleur@3.0.3
 │ │ └── sisteransi@1.0.5
-│ ├── react@19.3.0
-│ ├── react-dom@19.3.0 [deduped]
+│ ├── react@19.3.1
+│ ├── react-dom@19.3.1 [deduped]
 │ ├─┬ react-loadable-ssr-addon-v5-slorber@1.0.3
 │ │ ├── @babel/runtime@7.29.7
 │ │ ├── react-loadable@npm:@docusaurus/react-loadable@6.0.0 peer [deduped]
@@ -1577,20 +1577,20 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├─┬ path-to-regexp@1.9.0
 │ │ │ └── isarray@0.0.1
 │ │ ├── prop-types@15.8.1 [deduped]
-│ │ ├── react@19.3.0 peer
+│ │ ├── react@19.3.1 peer
 │ │ ├── react-is@16.13.1
 │ │ ├── tiny-invariant@1.3.3
 │ │ └── tiny-warning@1.0.3
 │ ├─┬ react-router-config@5.1.1
 │ │ ├── @babel/runtime@7.29.7
-│ │ ├── react@19.3.0 peer
+│ │ ├── react@19.3.1 peer
 │ │ └── react-router@5.3.4 peer [deduped]
 │ ├─┬ react-router-dom@5.3.4
 │ │ ├── @babel/runtime@7.29.7
 │ │ ├── history@4.10.1 [deduped]
 │ │ ├── loose-envify@1.4.0 [deduped]
 │ │ ├── prop-types@15.8.1 [deduped]
-│ │ ├── react@19.3.0 peer
+│ │ ├── react@19.3.1 peer
 │ │ ├── react-router@5.3.4 [deduped]
 │ │ ├── tiny-invariant@1.3.3
 │ │ └── tiny-warning@1.0.3
@@ -1637,8 +1637,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ ├── @types/history@4.7.11
 │ │ │ │ ├── @types/react@19.3.0 [deduped]
 │ │ │ │ └── @types/react-router@5.1.20 [deduped]
-│ │ │ ├── react@19.3.0
-│ │ │ └── react-dom@19.3.0 [deduped]
+│ │ │ ├── react@19.3.1
+│ │ │ └── react-dom@19.3.1 [deduped]
 │ │ ├─┬ @docusaurus/theme-common@link:../../../docusaurus-theme-common
 │ │ │ ├── @docusaurus/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
 │ │ │ ├── @docusaurus/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
@@ -1652,9 +1652,9 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├─┬ prism-react-renderer@2.4.1
 │ │ │ │ ├── @types/prismjs@1.26.6
 │ │ │ │ ├── clsx@2.1.1
-│ │ │ │ └── react@19.3.0 peer
-│ │ │ ├── react@19.3.0
-│ │ │ ├── react-dom@19.3.0 [deduped]
+│ │ │ │ └── react@19.3.1 peer
+│ │ │ ├── react@19.3.1
+│ │ │ ├── react-dom@19.3.1 [deduped]
 │ │ │ ├── tslib@2.8.1
 │ │ │ └── utility-types@3.11.0
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
@@ -1667,8 +1667,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │   └── sax@1.6.1
 │ │ ├── lodash@4.18.1
 │ │ ├── parse5@7.3.0 [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ schema-dts@2.1.0
 │ │ │ └── schema-dts-lib@1.1.0
 │ │ ├── srcset@5.0.3
@@ -1692,8 +1692,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── combine-promises@1.2.0
 │ │ ├── js-yaml@5.5.0 [deduped]
 │ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── schema-dts@2.1.0 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ ├── utility-types@3.11.0
@@ -1706,8 +1706,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ @docusaurus/plugin-css-cascade-layers@link:../../../docusaurus-plugin-css-cascade-layers
@@ -1721,24 +1721,24 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ react-json-view-lite@2.5.0
-│ │ │ └── react@19.3.0 peer
+│ │ │ └── react@19.3.1 peer
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/plugin-google-gtag@link:../../../docusaurus-plugin-google-gtag
 │ │ ├── @docusaurus/core@link:../../../docusaurus [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/plugin-google-tag-manager@link:../../../docusaurus-plugin-google-tag-manager
 │ │ ├── @docusaurus/core@link:../../../docusaurus [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/plugin-sitemap@link:../../../docusaurus-plugin-sitemap
 │ │ ├── @docusaurus/core@link:../../../docusaurus [deduped]
@@ -1750,8 +1750,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ sitemap@10.0.0
 │ │ │ ├── @types/node@26.6.1 [deduped]
 │ │ │ ├─┬ @types/sax@1.2.7
@@ -1819,8 +1819,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │   ├── cosmiconfig@8.3.6 [deduped]
 │ │ │   ├── deepmerge@4.3.1
 │ │ │   └── svgo@3.3.5 [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ @docusaurus/theme-classic@link:../../../docusaurus-theme-classic
@@ -1847,8 +1847,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── postcss@8.5.28 [deduped]
 │ │ ├── prism-react-renderer@2.4.1 [deduped]
 │ │ ├── prismjs@1.30.0
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ rtlcss@4.3.0
 │ │ │ ├── escalade@3.2.0
 │ │ │ ├── picocolors@1.1.1
@@ -1948,17 +1948,17 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── clsx@2.1.1
 │ │ ├── eta@4.6.0
 │ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── utility-types@3.11.0
 │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
-│ ├── react@19.3.0
-│ └── react-dom@19.3.0 [deduped]
+│ ├── react@19.3.1
+│ └── react-dom@19.3.1 [deduped]
 ├── @mdx-js/react@3.1.1 [deduped]
 ├── clsx@2.1.1
 ├── prism-react-renderer@2.4.1 [deduped]
-├── react@19.3.0
-└── react-dom@19.3.0 [deduped]
+├── react@19.3.1
+└── react-dom@19.3.1 [deduped]
 
 1957 packages

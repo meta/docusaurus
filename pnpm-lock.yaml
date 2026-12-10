@@ -269,7 +269,7 @@ catalogs:
       version: 4.0.4
     '@types/react':
       specifier: ^19.3.0
-      version: 19.3.3
+      version: 19.3.0
     '@types/react-dom':
       specifier: ^19.3.0
       version: 19.3.0
@@ -454,7 +454,7 @@ catalogs:
       specifier: ^19.3.0
       version: 19.3.1
     react-dom:
-      specifier: ^19.3.1
+      specifier: ^19.3.0
       version: 19.3.1
     react-helmet-async:
       specifier: npm:@slorber/react-helmet-async@1.3.0
@@ -834,7 +834,7 @@ importers:
         version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))
       '@testing-library/react':
         specifier: catalog:dev
-        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/lodash':
         specifier: catalog:dev
         version: 4.17.25
@@ -846,7 +846,7 @@ importers:
         version: 2.4.9
       '@types/react':
         specifier: 'catalog:'
-        version: 19.3.3
+        version: 19.3.0
       '@types/semver':
         specifier: catalog:dev
         version: 7.8.0
@@ -1077,7 +1077,7 @@ importers:
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
         specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1108,7 +1108,7 @@ importers:
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
         specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1136,7 +1136,7 @@ importers:
         version: 26.6.1
       '@types/react':
         specifier: ^19.3.0
-        version: 19.3.3
+        version: 19.3.0
       typescript:
         specifier: ~7.0.2
         version: 7.0.2
@@ -1172,7 +1172,7 @@ importers:
         version: link:../docusaurus-utils-validation
       '@mdx-js/react':
         specifier: 'catalog:'
-        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       '@rspack/core':
         specifier: 'catalog:'
         version: 2.3.0
@@ -1278,7 +1278,7 @@ importers:
         version: 4.7.11
       '@types/react-dom':
         specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.0)
       '@types/react-router-config':
         specifier: 'catalog:'
         version: 5.0.11
@@ -1560,7 +1560,7 @@ importers:
         version: 4.0.4
       '@types/react-dom':
         specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.0)
       '@types/unist':
         specifier: catalog:dev
         version: 3.0.3
@@ -1599,10 +1599,10 @@ importers:
         version: 4.7.11
       '@types/react':
         specifier: 'catalog:'
-        version: 19.3.3
+        version: 19.3.0
       '@types/react-dom':
         specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.0)
       '@types/react-router-config':
         specifier: 'catalog:'
         version: 5.0.11
@@ -2081,7 +2081,7 @@ importers:
         version: link:../docusaurus-module-type-aliases
       '@types/react-dom':
         specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.0)
 
   packages/docusaurus-plugin-rsdoctor:
     dependencies:
@@ -2367,7 +2367,7 @@ importers:
         version: link:../docusaurus-utils-validation
       '@mdx-js/react':
         specifier: 'catalog:'
-        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -2440,7 +2440,7 @@ importers:
         version: 4.7.11
       '@types/react':
         specifier: 'catalog:'
-        version: 19.3.3
+        version: 19.3.0
       '@types/react-router-config':
         specifier: 'catalog:'
         version: 5.0.11
@@ -2562,7 +2562,7 @@ importers:
         version: 1.19.10(@algolia/client-search@5.57.0)(algoliasearch@5.57.0)(search-insights@2.17.3)
       '@docsearch/react':
         specifier: 'catalog:'
-        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.3)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
+        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
       '@docusaurus/core':
         specifier: workspace:*
         version: link:../docusaurus
@@ -2623,7 +2623,7 @@ importers:
         version: link:../docusaurus-types
       '@types/react-dom':
         specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.0)
 
   packages/docusaurus-theme-translations:
     dependencies:
@@ -2669,7 +2669,7 @@ importers:
         version: 4.0.4
       '@types/react':
         specifier: 'catalog:'
-        version: 19.3.3
+        version: 19.3.0
       commander:
         specifier: 'catalog:'
         version: 15.1.0
@@ -2739,7 +2739,7 @@ importers:
     devDependencies:
       '@types/react-dom':
         specifier: 'catalog:'
-        version: 19.3.0(@types/react@19.3.3)
+        version: 19.3.0(@types/react@19.3.0)
       dedent:
         specifier: catalog:dev
         version: 1.7.2
@@ -2949,7 +2949,7 @@ importers:
         version: link:../packages/docusaurus-tsconfig
       '@mdx-js/react':
         specifier: 'catalog:'
-        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       '@types/color':
         specifier: catalog:dev
         version: 3.0.7
@@ -6566,8 +6566,8 @@ packages:
   '@types/react-router@5.1.20':
     resolution: {integrity: sha512-jGjmu/ZqS7FjSH6owMcD5qpq19+1RS9DeVRqfl1FeBMxTDQAGwlMWOcs52NDoXaNKyG3d1cYQFMs9rCrb88o9Q==}
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.0':
+    resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
 
   '@types/resolve@1.20.2':
     resolution: {integrity: sha512-60BCwRFOZCQhDncwQdxxeOEEkbc5dIMccYLwbxsS4TUNeVECQ/pBJ0j09mrHOl/JJvpRPGwO9SvE4nR2Nb/a4Q==}
@@ -13784,21 +13784,21 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.1.6
 
-  '@docsearch/core@4.7.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@docsearch/core@4.7.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
   '@docsearch/css@4.7.0': {}
 
-  '@docsearch/react@4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.3)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
+  '@docsearch/react@4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
     dependencies:
       '@algolia/autocomplete-core': 1.19.2(@algolia/client-search@5.57.0)(algoliasearch@5.57.0)(search-insights@2.17.3)
-      '@docsearch/core': 4.7.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@docsearch/core': 4.7.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@docsearch/css': 4.7.0
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       search-insights: 2.17.3
@@ -13808,7 +13808,7 @@ snapshots:
 
   '@docusaurus/react-loadable@6.0.0(react@19.3.1)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
       react: 19.3.1
 
   '@docusaurus/responsive-loader@1.7.1(sharp@0.35.5(@types/node@26.6.1))':
@@ -14425,10 +14425,10 @@ snapshots:
     dependencies:
       react: 16.14.0
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
       react: 19.3.1
 
   '@mermaid-js/parser@2.0.1':
@@ -15737,15 +15737,15 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.7
       '@testing-library/dom': 10.4.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
-      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+      '@types/react': 19.3.0
+      '@types/react-dom': 19.3.0(@types/react@19.3.0)
 
   '@tootallnate/once@1.1.2': {}
 
@@ -16031,28 +16031,28 @@ snapshots:
 
   '@types/range-parser@1.2.7': {}
 
-  '@types/react-dom@19.3.0(@types/react@19.3.3)':
+  '@types/react-dom@19.3.0(@types/react@19.3.0)':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
 
   '@types/react-router-config@5.0.11':
     dependencies:
       '@types/history': 4.7.11
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
       '@types/react-router': 5.1.20
 
   '@types/react-router-dom@5.3.3':
     dependencies:
       '@types/history': 4.7.11
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
       '@types/react-router': 5.1.20
 
   '@types/react-router@5.1.20':
     dependencies:
       '@types/history': 4.7.11
-      '@types/react': 19.3.3
+      '@types/react': 19.3.0
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.0':
     dependencies:
       csstype: 3.2.3
 
