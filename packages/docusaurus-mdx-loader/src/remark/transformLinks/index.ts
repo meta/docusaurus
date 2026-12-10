@@ -44,7 +44,6 @@ type Context = PluginOptions & {
   siteDir: string;
   onBrokenMarkdownLinks: OnBrokenMarkdownLinksFunction;
   filePath: string;
-  fileContent: string;
 };
 
 type Target = [node: Link, index: number, parent: Parent];
@@ -65,7 +64,8 @@ function asFunction(
           onBrokenMarkdownLinks,
         )`Markdown link with invalid URL code=${linkUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
           node,
-        )}.${extraHelp}`;
+        )}.
+If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit code=${'[label](url)'} link.${extraHelp}`;
       } else if (linkUrl) {
         logger.report(
           onBrokenMarkdownLinks,
@@ -213,39 +213,15 @@ async function getLocalFileAbsolutePath(
   return null;
 }
 
-// Explicit links start with "[", CommonMark autolinks with "<"
-function isGFMAutolinkLiteral(node: Link, fileContent: string): boolean {
-  const offset = node.position?.start.offset;
-  if (offset === undefined) {
-    return false;
-  }
-  const firstChar = fileContent[offset];
-  return firstChar !== '[' && firstChar !== '<';
-}
-
 async function processLinkNode(target: Target, context: Context) {
   const [node] = target;
-  if (!node.url) {
+  if (!node.url || !canParseURLOrPath(node.url)) {
     node.url =
       context.onBrokenMarkdownLinks({
         url: node.url,
         sourceFilePath: context.filePath,
         node,
       }) ?? node.url;
-    return;
-  }
-
-  if (!canParseURLOrPath(node.url)) {
-    // GFM turns plain text into links, so we render them as-is like GitHub
-    // See https://github.com/meta/docusaurus/issues/8641
-    if (!isGFMAutolinkLiteral(node, context.fileContent)) {
-      node.url =
-        context.onBrokenMarkdownLinks({
-          url: node.url,
-          sourceFilePath: context.filePath,
-          node,
-        }) ?? node.url;
-    }
     return;
   }
 
@@ -296,7 +272,6 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
     const context: Context = {
       ...options,
       filePath: vfile.path!,
-      fileContent: String(vfile.value),
       onBrokenMarkdownLinks,
     };
 
