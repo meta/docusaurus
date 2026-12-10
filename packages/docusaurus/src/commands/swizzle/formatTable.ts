@@ -11,7 +11,7 @@ import logger from '@docusaurus/logger';
 
 type Row = string[];
 
-const ColumnSeparator = '  ';
+const ColumnSeparator = '   ';
 
 // Wrapping a narrower last column would be less readable than not wrapping it
 const LastColumnMinWidth = 20;

@@ -21,16 +21,16 @@ describe('formatTable', () => {
     });
 
     expect(table).toMatchInlineSnapshot(`
-      "Name        Status     Description
-      A           Safe       First component
-      LongerName  Forbidden  Second component"
+      "Name         Status      Description
+      A            Safe        First component
+      LongerName   Forbidden   Second component"
     `);
   });
 
   it('formats a table without rows', () => {
     const table = formatTable({head: ['Name', 'Status'], rows: []});
 
-    expect(table).toMatchInlineSnapshot(`"Name  Status"`);
+    expect(table).toMatchInlineSnapshot(`"Name   Status"`);
   });
 
   it('does not pad the last column', () => {
@@ -44,10 +44,10 @@ describe('formatTable', () => {
     });
 
     expect(table.split('\n')).toEqual([
-      'Name  Description',
-      'A     Short',
+      'Name   Description',
+      'A      Short',
       'B',
-      'C     Longer description',
+      'C      Longer description',
     ]);
   });
 
@@ -61,11 +61,11 @@ describe('formatTable', () => {
     });
 
     expect(table).toMatchInlineSnapshot(`
-      "Name  Status  Description
-      A     Safe    First line
-                    Second line
-                    Third line
-      B     Unsafe  Single line
+      "Name   Status   Description
+      A      Safe     First line
+                      Second line
+                      Third line
+      B      Unsafe   Single line
       B2"
     `);
   });
@@ -82,14 +82,15 @@ describe('formatTable', () => {
       const table = formatTable({head, rows, maxWidth: 40});
 
       expect(table).toMatchInlineSnapshot(`
-        "Name  Status  Description
-        A     Safe    A long description that
-                      does not fit the max width
-        B     Unsafe  First line that is too
-                      long
-                      Second line
-        C     Unsafe  See
-                      https://example.com/a-long-url-that-can-not-wrap"
+        "Name   Status   Description
+        A      Safe     A long description that
+                        does not fit the max
+                        width
+        B      Unsafe   First line that is too
+                        long
+                        Second line
+        C      Unsafe   See
+                        https://example.com/a-long-url-that-can-not-wrap"
       `);
     });
 
@@ -113,7 +114,7 @@ describe('formatTable', () => {
       const table = formatTable({head: ['Name', 'Status'], rows: []});
 
       expect(table).toMatchInlineSnapshot(
-        `"<bold>Name</intensity>  <bold>Status</intensity>"`,
+        `"<bold>Name</intensity>   <bold>Status</intensity>"`,
       );
     });
 
@@ -128,10 +129,10 @@ describe('formatTable', () => {
       });
 
       expect(stripVTControlCharacters(table)).toMatchInlineSnapshot(`
-        "Name  Status     Description
-        A     Safe       First component
-        B     Forbidden  Second component
-        C     Unsafe     Third component"
+        "Name   Status      Description
+        A      Safe        First component
+        B      Forbidden   Second component
+        C      Unsafe      Third component"
       `);
     });
   });
