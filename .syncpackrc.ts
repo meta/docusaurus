@@ -7,9 +7,6 @@
 
 import type {RcFile} from 'syncpack';
 
-// const lernaJson = await fs.readJSON('./lerna.json');
-// const CurrentDocusaurusVersion = lernaJson.version;
-
 export default {
   source: [
     'package.json',

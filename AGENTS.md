@@ -11,10 +11,7 @@ Overview:
 - Extensive plugin architecture
 - Uses itself to build its own sites & dogfood
 
-Monorepo based on:
-
-- Lerna
-- pnpm workspaces
+Monorepo based on pnpm workspaces.
 
 ### Monorepo
 
@@ -33,8 +30,8 @@ Packages depend on each other.
 
 Use:
 
-- `pnpm lerna list --toposort` to know in which order to build them
 - `pnpm --filter <package-name> build` to build one in particular
+- `pnpm --filter "<package-name>..." build` to build one after the packages it depends on
 - `pnpm build:packages` to build them all in the correct order
 
 ### Website structure
