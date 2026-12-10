@@ -1030,31 +1030,13 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├── @docusaurus/fs@link:../../../docusaurus-fs [deduped]
 │ │ │ ├── @docusaurus/logger@link:../../../docusaurus-logger [deduped]
 │ │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
-│ │ │ ├─┬ execa@10.2.1
-│ │ │ │ ├── @sindresorhus/merge-streams@4.0.0
-│ │ │ │ ├─┬ figures@6.1.0
-│ │ │ │ │ └── is-unicode-supported@2.1.0
-│ │ │ │ ├─┬ get-stream@9.0.1
-│ │ │ │ │ ├── @sec-ant/readable-stream@0.4.1
-│ │ │ │ │ └── is-stream@4.0.1
-│ │ │ │ ├── human-signals@8.0.1
-│ │ │ │ ├── is-plain-obj@4.1.0
-│ │ │ │ ├── is-stream@4.0.1
-│ │ │ │ ├─┬ npm-run-path@6.0.0
-│ │ │ │ │ ├── path-key@4.0.0
-│ │ │ │ │ └── unicorn-magic@0.3.0
-│ │ │ │ ├─┬ pretty-ms@9.3.1
-│ │ │ │ │ └── parse-ms@4.0.0
-│ │ │ │ ├── signal-exit@4.1.0
-│ │ │ │ ├── strip-final-newline@4.0.0
-│ │ │ │ ├── which-command@0.1.0
-│ │ │ │ └── yoctocolors@2.2.0
 │ │ │ ├── github-slugger@2.0.0
 │ │ │ ├── jiti@2.7.0
 │ │ │ ├── js-yaml@5.5.0 [deduped]
 │ │ │ ├── lodash@4.18.1
 │ │ │ ├── p-queue@10.0.0
 │ │ │ ├── resolve-pathname@3.0.0
+│ │ │ ├── tinyexec@1.4.0
 │ │ │ ├── tslib@2.8.1
 │ │ │ └── webpack@5.111.0 [deduped]
 │ │ └── tslib@2.8.1
@@ -1490,7 +1472,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ └── address@2.0.3
 │ ├── escape-html@1.0.3
 │ ├── eta@4.6.0
-│ ├── execa@10.2.1 [deduped]
 │ ├── html-tags@5.1.0
 │ ├── leven@4.1.0
 │ ├── lodash@4.18.1
@@ -1563,6 +1544,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── path-is-inside@1.0.2
 │ │ ├── path-to-regexp@3.3.0
 │ │ └── range-parser@1.2.0
+│ ├── tinyexec@1.4.0
 │ ├── tinypool@2.2.0
 │ ├── tslib@2.8.1
 │ ├── webpack@5.111.0 [deduped]
@@ -1917,4 +1899,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1913 packages
+1895 packages

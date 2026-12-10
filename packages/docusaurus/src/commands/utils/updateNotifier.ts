@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {execa} from 'execa';
+import {x} from 'tinyexec';
 import semver from 'semver';
 import {logger} from '@docusaurus/logger';
 import {pathExists, readJSON} from '@docusaurus/fs';
@@ -120,7 +120,11 @@ async function getYarnVersion(): Promise<number | undefined> {
     return undefined;
   }
 
-  const yarnVersionResult = await execa`yarn --version`;
+  const yarnVersionResult = await x('yarn', ['--version'], {
+    // Otherwise tinyexec first looks for Yarn in node_modules/.bin
+    nodePath: false,
+    throwOnError: true,
+  });
   const majorVersion = parseInt(
     yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
     10,
