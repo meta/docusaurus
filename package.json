@@ -44,7 +44,7 @@
     "argos:upload:infima": "pnpm --filter argos upload-infima",
     "canary": "pnpm canary:bumpVersion && pnpm canary:publish",
     "canary:getCoreVersion": "node -p \"require('./packages/docusaurus/package.json').version.split('-')[0]\"",
-    "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`",
+    "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`-`git rev-parse --short=7 HEAD`",
     "canary:bumpVersion": "pnpm bumpVersion `pnpm --silent canary:version`",
     "canary:publish": "pnpm --recursive publish --tag canary --no-git-checks",
     "changelog": "lerna-changelog",
