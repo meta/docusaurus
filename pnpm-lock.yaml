@@ -348,9 +348,6 @@ catalogs:
     eta:
       specifier: ^4.6.0
       version: 4.6.0
-    execa:
-      specifier: ^10.0.1
-      version: 10.2.1
     feed:
       specifier: ^6.0.0
       version: 6.0.0
@@ -537,6 +534,9 @@ catalogs:
     stylelint:
       specifier: ^17.15.0
       version: 17.15.0
+    tinyexec:
+      specifier: ^1.4.0
+      version: 1.4.0
     tinyglobby:
       specifier: ^0.2.17
       version: 0.2.17
@@ -978,9 +978,6 @@ importers:
       commander:
         specifier: 'catalog:'
         version: 15.1.0
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
       image-size:
         specifier: 'catalog:'
         version: 2.0.4
@@ -996,6 +993,9 @@ importers:
       sharp:
         specifier: ^0.35.1
         version: 0.35.5(@types/node@26.6.1)
+      tinyexec:
+        specifier: 'catalog:'
+        version: 1.4.0
 
   admin/test-bad-package:
     dependencies:
@@ -1185,9 +1185,6 @@ importers:
       eta:
         specifier: 'catalog:'
         version: 4.6.0
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
       html-tags:
         specifier: 'catalog:'
         version: 5.1.0
@@ -1236,6 +1233,9 @@ importers:
       serve-handler:
         specifier: 'catalog:'
         version: 6.1.8
+      tinyexec:
+        specifier: 'catalog:'
+        version: 1.4.0
       tinypool:
         specifier: 'catalog:'
         version: 2.2.0
@@ -2691,9 +2691,6 @@ importers:
       '@docusaurus/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
       github-slugger:
         specifier: 'catalog:'
         version: 2.0.0
@@ -2712,6 +2709,9 @@ importers:
       resolve-pathname:
         specifier: 'catalog:'
         version: 3.0.0
+      tinyexec:
+        specifier: 'catalog:'
+        version: 1.4.0
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -11630,8 +11630,8 @@ packages:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
-  tinyexec@1.3.1:
-    resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
+  tinyexec@1.4.0:
+    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -12517,7 +12517,7 @@ snapshots:
   '@antfu/install-pkg@2.0.1':
     dependencies:
       package-manager-detector: 1.8.0
-      tinyexec: 1.3.1
+      tinyexec: 1.4.0
 
   '@apideck/better-ajv-errors@0.3.7(ajv@8.20.0)':
     dependencies:
@@ -19603,7 +19603,7 @@ snapshots:
     dependencies:
       picomatch: 4.0.7
       string-argv: 0.3.2
-      tinyexec: 1.3.1
+      tinyexec: 1.4.0
     optionalDependencies:
       yaml: 2.9.1
 
@@ -22388,7 +22388,7 @@ snapshots:
 
   tinybench@6.2.5: {}
 
-  tinyexec@1.3.1: {}
+  tinyexec@1.4.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
@@ -22737,7 +22737,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.3.1
+      tinyexec: 1.4.0
       tinyglobby: 0.2.17
       vite: 8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)
       why-is-node-running: 3.2.1

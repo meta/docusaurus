@@ -8,7 +8,7 @@
 import path from 'node:path';
 import os from 'node:os';
 import _ from 'lodash';
-import {execa, execaSync} from 'execa';
+import {x, xSync, type Output} from 'tinyexec';
 import PQueue from 'p-queue';
 import logger from '@docusaurus/logger';
 import {fs, pathExists} from '@docusaurus/fs';
@@ -34,7 +34,7 @@ const GitCommandQueue = new PQueue({
 
 const realHasGitFn = () => {
   try {
-    return execaSync('git', ['--version']).exitCode === 0;
+    return xSync('git', ['--version']).exitCode === 0;
   } catch {
     return false;
   }
@@ -134,8 +134,7 @@ export async function getFileCommitDate(
   const resultFormat = includeAuthor ? 'RESULT:%ct,%an' : 'RESULT:%ct';
 
   const result = await GitCommandQueue.add(() => {
-    return execa(
-      'git',
+    return runGit(
       [
         // Do not include GPG signature in the log output
         // See https://github.com/meta/docusaurus/pull/10022
@@ -241,21 +240,15 @@ export async function getGitCreation(
 
 export async function isGitInsideWorktree(cwd: string): Promise<boolean> {
   try {
-    const result = await execa('git', ['rev-parse', '--is-inside-work-tree'], {
-      cwd,
-      reject: false,
-    });
-    return result.exitCode === 0;
-  } catch (error) {
-    throw new Error(
-      `Couldn't check if this directory is within a Git worktree: ${cwd}`,
-      {cause: error},
-    );
+    await runGit(['rev-parse', '--is-inside-work-tree'], {cwd});
+    return true;
+  } catch {
+    return false;
   }
 }
 
 export async function getGitRepoRoot(cwd: string): Promise<string> {
-  const result = await execa('git', ['rev-parse', '--show-toplevel'], {
+  const result = await runGit(['rev-parse', '--show-toplevel'], {
     cwd,
   }).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
@@ -278,8 +271,7 @@ The command executed throws an error: ${error.message}`,
 export async function getGitSuperProjectRoot(
   cwd: string,
 ): Promise<string | null> {
-  const result = await execa(
-    'git',
+  const result = await runGit(
     ['rev-parse', '--show-superproject-working-tree'],
     {
       cwd,
@@ -307,7 +299,7 @@ The command executed throws an error: ${error.message}`,
 
 // See https://git-scm.com/book/en/v2/Git-Tools-Submodules
 export async function getGitSubmodulePaths(cwd: string): Promise<string[]> {
-  const result = await execa('git', ['submodule', 'status'], {
+  const result = await runGit(['submodule', 'status'], {
     cwd,
   }).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
@@ -382,8 +374,9 @@ export async function getGitRepositoryFilesInfo(
   cwd: string,
 ): Promise<GitFileInfoMap> {
   // git --no-pager -c log.showSignature=false log --format=t:%ct,a:%an --name-status
-  const result = await execa(
-    'git',
+  // TODO use streaming to avoid a large buffer
+  // See https://github.com/withastro/starlight/issues/3154
+  const result = await runGit(
     [
       '--no-pager',
       // Do not include GPG signature in the log output
@@ -399,12 +392,7 @@ export async function getGitRepositoryFilesInfo(
 
       // For creation info, should we use --follow --find-renames=100% ???
     ],
-    {
-      cwd,
-      // TODO use streaming to avoid a large buffer
-      // See https://github.com/withastro/starlight/issues/3154
-      maxBuffer: 20 * 1024 * 1024,
-    },
+    {cwd},
   );
 
   const logLines = result.stdout.split('\n');
@@ -468,4 +456,17 @@ export async function getGitRepositoryFilesInfo(
   }
 
   return runningMap;
+}
+
+// Rejects with the Git error output, that tinyexec errors don't show
+async function runGit(args: string[], {cwd}: {cwd: string}): Promise<Output> {
+  const result = await x('git', args, {nodeOptions: {cwd}});
+  if (result.exitCode !== 0) {
+    throw new Error(
+      `Command failed with exit code ${result.exitCode}: git ${args.join(' ')}
+
+${result.stderr.trim()}`,
+    );
+  }
+  return result;
 }
