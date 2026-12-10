@@ -60,7 +60,6 @@ catalog:
   algoliasearch-helper: ^3.29.3
   astring: ^1.9.0
   babel-loader: ^10.1.1
-  babel-plugin-dynamic-import-node: ^2.3.3
   browserslist: ^4.29.0
   cheerio: ^1.2.0
   chokidar: ^3.6.0
