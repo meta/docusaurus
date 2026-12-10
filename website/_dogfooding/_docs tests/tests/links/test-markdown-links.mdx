@@ -55,13 +55,11 @@ lines
 
 ## Invalid URL links
 
-Invalid URLs should render as regular links instead of crashing the build, see [#8641](https://github.com/meta/docusaurus/issues/8641).
+GFM autolink literals with invalid URLs should render as-is, like on GitHub, instead of crashing the build, see [#8641](https://github.com/meta/docusaurus/issues/8641).
 
 GFM autolink literal followed by CJK text: www.example.com下开启控制台，然后写入Cookie：
 
 GFM autolink literal followed by a full-width colon: http://www.example.com：foo
-
-[Markdown link with a full-width colon](http://www.example.com：)
 
 ## Links in comments
 

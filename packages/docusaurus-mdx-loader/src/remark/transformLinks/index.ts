@@ -14,6 +14,7 @@ import {
   findAsyncSequential,
   createAssetRequest,
   parseURLOrPath,
+  canParseURLOrPath,
   parseLocalURLPath,
 } from '@docusaurus/utils';
 import logger from '@docusaurus/logger';
@@ -43,6 +44,7 @@ type Context = PluginOptions & {
   siteDir: string;
   onBrokenMarkdownLinks: OnBrokenMarkdownLinksFunction;
   filePath: string;
+  fileContent: string;
 };
 
 type Target = [node: Link, index: number, parent: Parent];
@@ -58,7 +60,13 @@ function asFunction(
 
     return ({sourceFilePath, url: linkUrl, node}) => {
       const relativePath = toMessageRelativeFilePath(sourceFilePath);
-      if (linkUrl) {
+      if (!canParseURLOrPath(linkUrl)) {
+        logger.report(
+          onBrokenMarkdownLinks,
+        )`Markdown link with invalid URL code=${linkUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
+          node,
+        )}.${extraHelp}`;
+      } else if (linkUrl) {
         logger.report(
           onBrokenMarkdownLinks,
         )`Markdown link with URL code=${linkUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
@@ -205,6 +213,12 @@ async function getLocalFileAbsolutePath(
   return null;
 }
 
+// Explicit links start with "[", CommonMark autolinks with "<"
+function isGFMAutolinkLiteral(node: Link, fileContent: string): boolean {
+  const offset = node.position?.start.offset;
+  return offset !== undefined && !['[', '<'].includes(fileContent[offset]!);
+}
+
 async function processLinkNode(target: Target, context: Context) {
   const [node] = target;
   if (!node.url) {
@@ -214,6 +228,20 @@ async function processLinkNode(target: Target, context: Context) {
         sourceFilePath: context.filePath,
         node,
       }) ?? node.url;
+    return;
+  }
+
+  if (!canParseURLOrPath(node.url)) {
+    // GFM turns plain text into links, so we render them as-is like GitHub
+    // See https://github.com/meta/docusaurus/issues/8641
+    if (!isGFMAutolinkLiteral(node, context.fileContent)) {
+      node.url =
+        context.onBrokenMarkdownLinks({
+          url: node.url,
+          sourceFilePath: context.filePath,
+          node,
+        }) ?? node.url;
+    }
     return;
   }
 
@@ -264,6 +292,7 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
     const context: Context = {
       ...options,
       filePath: vfile.path!,
+      fileContent: String(vfile.value),
       onBrokenMarkdownLinks,
     };
 

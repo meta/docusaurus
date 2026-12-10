@@ -67,16 +67,6 @@ describe('transformImage plugin', () => {
     expect(result).toMatchSnapshot();
   });
 
-  it('ignores invalid URL', async () => {
-    const result = await processContent(
-      `![img](http://www.example.com：/img.png)`,
-    );
-    expect(result).toMatchInlineSnapshot(`
-      "![img](http://www.example.com：/img.png)
-      "
-    `);
-  });
-
   it('does not HTML-escape alt and title', async () => {
     const result = await processContent(
       `![It's a "quoted" & alt](/img.png "It's a 'quoted' & title")`,
@@ -101,6 +91,7 @@ describe('transformImage plugin', () => {
       doesNotExistRelative: `![img](./doesNotExist.png)`,
       doesNotExistSiteAlias: `![img](@site/doesNotExist.png)`,
       urlEmpty: `![img]()`,
+      urlInvalid: `![img](http://www.example.com：/img.png)`,
     };
 
     describe('throws', () => {
@@ -132,6 +123,14 @@ describe('transformImage plugin', () => {
         await expect(processContent(fixtures.urlEmpty)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown image with empty URL found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
+        `);
+      });
+
+      it('if image url invalid', async () => {
+        await expect(processContent(fixtures.urlInvalid)).rejects
+          .toThrowErrorMatchingInlineSnapshot(`
+          [Error: Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
         `);
       });
@@ -205,6 +204,23 @@ describe('transformImage plugin', () => {
           [
             [
               "[WARNING] Markdown image with empty URL found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
+            ],
+          ]
+        `);
+      });
+
+      it('if image url invalid', async () => {
+        using warn = vi.spyOn(console, 'warn');
+        const result = await processWarn(fixtures.urlInvalid);
+        expect(result).toMatchInlineSnapshot(`
+          "![img](http://www.example.com：/img.png)
+          "
+        `);
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "[WARNING] Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
             ],
           ]
         `);

@@ -9,6 +9,7 @@ import {describe, expect, it, vi} from 'vitest';
 import * as path from 'node:path';
 import {remark} from 'remark';
 import mdx from 'remark-mdx';
+import gfm from 'remark-gfm';
 import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '..';
 import transformImage from '../../transformImage';
@@ -70,11 +71,6 @@ describe('transformLinks plugin', () => {
     expect(result).toMatchInlineSnapshot(`"pathname:///unchecked.pdf)"`);
   });
 
-  it('ignores invalid URL', async () => {
-    const result = await processContent(`[link](http://www.example.com：)`);
-    expect(result).toMatchInlineSnapshot(`"[link](http://www.example.com：)"`);
-  });
-
   it('does not HTML-escape title', async () => {
     const result = await processContent(
       `[asset](/staticAsset.pdf "It's a 'quoted' & title")`,
@@ -112,9 +108,41 @@ describe('transformLinks plugin', () => {
     );
   });
 
+  describe('with invalid URLs in CommonMark with GFM', () => {
+    const processMarkdown = async (content: string) => {
+      const result = await remark()
+        .use(gfm)
+        .use(plugin, {siteDir, staticDirs, onBrokenMarkdownLinks: 'throw'})
+        .process({value: content, path: path.join(siteDir, 'docs/myFile.md')});
+      return result.value.toString().trim();
+    };
+
+    it('renders GFM autolink literals as-is', async () => {
+      const result = await processMarkdown(
+        `www.example.com下开启控制台，然后写入Cookie：
+
+See http://www.example.com：foo`,
+      );
+      expect(result).toMatchInlineSnapshot(`
+        "[www.example.com下开启控制台，然后写入Cookie：](http://www.example.com下开启控制台，然后写入Cookie：)
+
+        See <http://www.example.com：foo>"
+      `);
+    });
+
+    it('reports CommonMark autolinks', async () => {
+      await expect(processMarkdown(`<http://www.example.com：foo>`)).rejects
+        .toThrowErrorMatchingInlineSnapshot(`
+        [Error: Markdown link with invalid URL \`http://www.example.com：foo\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.md" (1:1).
+        To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
+      `);
+    });
+  });
+
   describe('onBrokenMarkdownLinks', () => {
     const fixtures = {
       urlEmpty: `[empty]()`,
+      urlInvalid: `[link](http://www.example.com：)`,
       fileDoesNotExistSiteAlias: `[file](@site/file.zip)`,
       directoryWithDotSiteAlias: `[dir](@site/dotted-directory.whatever)`,
     };
@@ -124,6 +152,14 @@ describe('transformLinks plugin', () => {
         await expect(processContent(fixtures.urlEmpty)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown link with empty URL found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
+        `);
+      });
+
+      it('if url is invalid', async () => {
+        await expect(processContent(fixtures.urlInvalid)).rejects
+          .toThrowErrorMatchingInlineSnapshot(`
+          [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
         `);
       });
@@ -161,6 +197,22 @@ describe('transformLinks plugin', () => {
           [
             [
               "[WARNING] Markdown link with empty URL found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
+            ],
+          ]
+        `);
+      });
+
+      it('if url is invalid', async () => {
+        using warn = vi.spyOn(console, 'warn');
+        const result = await processWarn(fixtures.urlInvalid);
+        expect(result).toMatchInlineSnapshot(
+          `"[link](http://www.example.com：)"`,
+        );
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
             ],
           ]
         `);

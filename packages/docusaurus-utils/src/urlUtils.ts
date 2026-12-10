@@ -172,6 +172,10 @@ export function parseURLOrPath(str: string, base?: string | URL): URL {
   throw new Error(`Can't parse URL ${str}${base ? ` with base ${base}` : ''}`);
 }
 
+export function canParseURLOrPath(str: string): boolean {
+  return URL.canParse(str, 'https://example.com');
+}
+
 export type URLPath = {pathname: string; search?: string; hash?: string};
 
 export function toURLPath(url: URL): URLPath {
