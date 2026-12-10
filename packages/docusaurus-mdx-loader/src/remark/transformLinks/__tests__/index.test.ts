@@ -70,6 +70,11 @@ describe('transformLinks plugin', () => {
     expect(result).toMatchInlineSnapshot(`"pathname:///unchecked.pdf)"`);
   });
 
+  it('ignores invalid URL', async () => {
+    const result = await processContent(`[link](http://www.example.com：)`);
+    expect(result).toMatchInlineSnapshot(`"[link](http://www.example.com：)"`);
+  });
+
   it('does not HTML-escape title', async () => {
     const result = await processContent(
       `[asset](/staticAsset.pdf "It's a 'quoted' & title")`,

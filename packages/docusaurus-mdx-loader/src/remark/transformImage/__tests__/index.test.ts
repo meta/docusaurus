@@ -67,6 +67,16 @@ describe('transformImage plugin', () => {
     expect(result).toMatchSnapshot();
   });
 
+  it('ignores invalid URL', async () => {
+    const result = await processContent(
+      `![img](http://www.example.com：/img.png)`,
+    );
+    expect(result).toMatchInlineSnapshot(`
+      "![img](http://www.example.com：/img.png)
+      "
+    `);
+  });
+
   it('does not HTML-escape alt and title', async () => {
     const result = await processContent(
       `![It's a "quoted" & alt](/img.png "It's a 'quoted' & title")`,
