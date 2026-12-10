@@ -1064,10 +1064,10 @@ importers:
   packages/create-docusaurus/templates/classic:
     dependencies:
       '@docusaurus/core':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus
       '@docusaurus/preset-classic':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
         specifier: ^3.1.1
@@ -1086,19 +1086,19 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-module-type-aliases
       '@docusaurus/types':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-types
 
   packages/create-docusaurus/templates/classic-typescript:
     dependencies:
       '@docusaurus/core':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus
       '@docusaurus/preset-classic':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
         specifier: ^3.1.1
@@ -1117,13 +1117,13 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-module-type-aliases
       '@docusaurus/tsconfig':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-tsconfig
       '@docusaurus/types':
-        specifier: 4.0.0
+        specifier: workspace:*
         version: link:../../../docusaurus-types
       '@types/node':
         specifier: ^26.6.1

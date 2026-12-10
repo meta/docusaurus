@@ -1,6 +1,6 @@
 nodeLinker: 'isolated'
 
-# Link init templates (which can't use workspace:*) to local packages
+# Link sites created in the workspace (like test-website-in-workspace) to local packages
 linkWorkspacePackages: true
 
 packages:
