@@ -1,6 +1,6 @@
 Legend: production dependency, optional only, dev only
 
-docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templates/classic-typescript (PRIVATE)
+docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/templates/classic-typescript (PRIVATE)
 │
 │   dependencies:
 ├─┬ @docusaurus/core@link:../../../docusaurus
