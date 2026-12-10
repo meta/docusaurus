@@ -44,7 +44,6 @@
     "@docusaurus/utils-validation": "workspace:*",
     "@rspack/core": "catalog:",
     "@rspack/dev-server": "catalog:",
-    "cli-table3": "catalog:",
     "combine-promises": "catalog:",
     "commander": "catalog:",
     "detect-port": "catalog:",
