@@ -1,0 +1,32 @@
+# TEMPORARY, DO NOT MERGE: proves on Windows how the execa replacement behaves
+# See https://github.com/meta/docusaurus/pull/13252
+name: TMP execa replacement on Windows
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: TMP execa replacement on ${{ matrix.os }}
+    timeout-minutes: 30
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
+        with:
+          node-version: '26'
+      - name: Check
+        run: node .github/tmp-execa-windows/check.cjs
