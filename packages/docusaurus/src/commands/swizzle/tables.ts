@@ -21,18 +21,19 @@ function getStatusLabel(status: SwizzleActionStatus): string {
   return actionStatusColor(status, actionStatusLabel(status));
 }
 
+const EmptyRow = ['', '', ''];
+
 function statusTable(): string {
   return formatTable({
     head: ['Status', 'CLI option', 'Description'],
-    // The newline ending a description leaves a blank line below its row
     rows: [
       [
         tableStatusLabel('safe'),
         '',
         `This component is safe to swizzle and was designed for this purpose.
-The swizzled component is retro-compatible with minor version upgrades.
-`,
+The swizzled component is retro-compatible with minor version upgrades.`,
       ],
+      EmptyRow,
       [
         tableStatusLabel('unsafe'),
         logger.code('--danger'),
@@ -43,9 +44,9 @@ You will have to upgrade your component manually and maintain it over time.
 ${logger.green(
   'Tip',
 )}: your customization can't be done in a ${tableStatusLabel('safe')} way?
-Report it here: https://github.com/meta/docusaurus/discussions/5468
-`,
+Report it here: https://github.com/meta/docusaurus/discussions/5468`,
       ],
+      EmptyRow,
       [
         tableStatusLabel('forbidden'),
         '',
@@ -59,7 +60,6 @@ Report it here: https://github.com/meta/docusaurus/discussions/5468
 function actionsTable(): string {
   return formatTable({
     head: ['Actions', 'CLI option', 'Description'],
-    // The newline ending a description leaves a blank line below its row
     rows: [
       [
         logger.bold('Wrap'),
@@ -69,9 +69,9 @@ Allows rendering other components before/after the original theme component.
 
 ${logger.green('Tip')}: prefer ${logger.code(
           '--wrap',
-        )} whenever possible to reduce the amount of code to maintain.
-`,
+        )} whenever possible to reduce the amount of code to maintain.`,
       ],
+      EmptyRow,
       [
         logger.bold('Eject'),
         logger.code('--eject'),
