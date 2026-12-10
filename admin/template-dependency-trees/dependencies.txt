@@ -434,9 +434,9 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├─┬ @docusaurus/logger@link:../../../docusaurus-logger
 │ │ │ │ ├─┬ @docusaurus/types@link:../../../docusaurus-types
 │ │ │ │ │ ├─┬ @mdx-js/mdx@3.1.1
-│ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ @types/estree-jsx@1.0.5
-│ │ │ │ │ │ │ └── @types/estree@1.0.9
+│ │ │ │ │ │ │ └── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ @types/hast@3.0.5
 │ │ │ │ │ │ │ └── @types/unist@3.0.3
 │ │ │ │ │ │ ├── @types/mdx@2.0.14
@@ -446,12 +446,12 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ └── dequal@2.0.3
 │ │ │ │ │ │ ├── estree-util-is-identifier-name@3.0.0
 │ │ │ │ │ │ ├─┬ estree-util-scope@1.0.1
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ └── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ ├─┬ estree-walker@3.0.3
-│ │ │ │ │ │ │ └── @types/estree@1.0.9
+│ │ │ │ │ │ │ └── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ hast-util-to-jsx-runtime@2.3.6
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ │ │ │ ├── @types/unist@3.0.3
 │ │ │ │ │ │ │ ├── comma-separated-tokens@2.0.3
@@ -617,7 +617,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ └── vfile-message@4.0.3 [deduped]
 │ │ │ │ │ │ ├── markdown-extensions@2.0.0
 │ │ │ │ │ │ ├─┬ recma-build-jsx@1.0.0
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ ├─┬ estree-util-build-jsx@3.0.1
 │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │ │ ├── devlop@1.1.0 [deduped]
@@ -635,7 +635,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ ├── astring@1.9.0
 │ │ │ │ │ │ │ │ └── source-map@0.7.6
 │ │ │ │ │ │ │ ├─┬ recma-parse@1.0.0
-│ │ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ │ ├─┬ esast-util-from-js@2.0.1
 │ │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │ │ │ ├── acorn@8.18.0
@@ -658,23 +658,23 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ │ │ ├─┬ recma-stringify@1.0.0
-│ │ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ │ ├── estree-util-to-js@2.0.0 [deduped]
 │ │ │ │ │ │ │ │ ├── unified@11.0.5 [deduped]
 │ │ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ │ │ └── unified@11.0.5 [deduped]
 │ │ │ │ │ │ ├── recma-stringify@1.0.0 [deduped]
 │ │ │ │ │ │ ├─┬ rehype-recma@1.0.0
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ │ │ │ └─┬ hast-util-to-estree@3.1.3
-│ │ │ │ │ │ │   ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │   ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ │ │ │   ├── comma-separated-tokens@2.0.3
 │ │ │ │ │ │ │   ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   ├─┬ estree-util-attach-comments@3.0.0
-│ │ │ │ │ │ │   │ └── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ └── @types/estree@1.0.11
 │ │ │ │ │ │ │   ├── estree-util-is-identifier-name@3.0.0
 │ │ │ │ │ │ │   ├── hast-util-whitespace@3.0.0 [deduped]
 │ │ │ │ │ │ │   ├── mdast-util-mdx-expression@2.0.1 [deduped]
@@ -696,15 +696,15 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │   ├── acorn@8.18.0
 │ │ │ │ │ │ │   ├── acorn-jsx@5.3.2 [deduped]
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-expression@3.0.1
-│ │ │ │ │ │ │   │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ ├─┬ micromark-factory-mdx-expression@2.0.3
-│ │ │ │ │ │ │   │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ │ ├── micromark-factory-space@2.0.1 [deduped]
 │ │ │ │ │ │ │   │ │ ├── micromark-util-character@2.1.1 [deduped]
 │ │ │ │ │ │ │   │ │ ├─┬ micromark-util-events-to-acorn@2.0.3
-│ │ │ │ │ │ │   │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ │ │ ├── @types/unist@3.0.3
 │ │ │ │ │ │ │   │ │ │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ │ │ ├── estree-util-visit@2.0.0 [deduped]
@@ -721,7 +721,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │   │ ├── micromark-util-symbol@2.0.1
 │ │ │ │ │ │ │   │ └── micromark-util-types@2.0.2
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-jsx@3.0.2
-│ │ │ │ │ │ │   │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ ├── estree-util-is-identifier-name@3.0.0
 │ │ │ │ │ │ │   │ ├── micromark-factory-mdx-expression@2.0.3 [deduped]
@@ -734,7 +734,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-md@2.0.0
 │ │ │ │ │ │ │   │ └── micromark-util-types@2.0.2
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdxjs-esm@3.0.0
-│ │ │ │ │ │ │   │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ ├── micromark-core-commonmark@2.0.3 [deduped]
 │ │ │ │ │ │ │   │ ├── micromark-util-character@2.1.1 [deduped]
@@ -802,7 +802,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ └── scheduler@0.28.0
 │ │ │ │ │ ├── utility-types@3.11.0
 │ │ │ │ │ ├─┬ webpack@5.111.0
-│ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ ├── @types/json-schema@7.0.15
 │ │ │ │ │ │ ├─┬ @webassemblyjs/ast@1.14.1
 │ │ │ │ │ │ │ ├─┬ @webassemblyjs/helper-numbers@1.13.2
@@ -1324,7 +1324,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── astring@1.9.0
 │ │ ├── escape-html@1.0.3
 │ │ ├─┬ estree-util-value-to-estree@3.5.0
-│ │ │ └── @types/estree@1.0.9
+│ │ │ └── @types/estree@1.0.11
 │ │ ├── hast-util-to-estree@3.1.3 [deduped]
 │ │ ├── image-size@2.0.4
 │ │ ├── mdast-util-mdx@3.0.0 [deduped]
