@@ -18,6 +18,10 @@ const MonorepoRoot = path.resolve(path.join(__dirname, '../../../..'));
 
 const ChangelogFilePattern = 'CHANGELOG(-v[0-9]*)?.md';
 
+type BlogMDXRule = {
+  use: [{options: {metadataPath: (mdxPath: string) => string}}];
+};
+
 async function getChangelogFiles() {
   const files = await safeGlob([ChangelogFilePattern], {
     cwd: MonorepoRoot,
@@ -90,14 +94,17 @@ const ChangelogPlugin: typeof pluginContentBlog =
           'default',
         );
         // Redirect the metadata path to our folder
-        // @ts-expect-error: unsafe but works
-        const mdxLoader = config.module.rules[0].use[0];
-        mdxLoader.options.metadataPath = (mdxPath: string) => {
+        const metadataPath = (mdxPath: string) => {
           // Note that metadataPath must be the same/in-sync as
           // the path from createData for each MDX.
           const aliasedPath = aliasedSitePath(mdxPath, context.siteDir);
           return path.join(pluginDataDirRoot, `${docuHash(aliasedPath)}.json`);
         };
+        // @ts-expect-error: unsafe but works
+        const blogRules: BlogMDXRule[] = config.module.rules[0].oneOf;
+        blogRules.forEach(({use: [mdxLoader]}) => {
+          mdxLoader.options.metadataPath = metadataPath;
+        });
         return config;
       },
 
