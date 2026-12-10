@@ -25,14 +25,23 @@ export function formatTable({
   rows: Row[];
   maxWidth?: number;
 }): string {
-  const allRows = [head.map((cell) => logger.bold(cell)), ...rows];
-  const lines = allRows.flatMap(splitMultilineRow);
-  const columnWidths = _.unzip(lines).map(getColumnWidth);
+  const headLines = splitMultilineRow(head.map((cell) => logger.bold(cell)));
+  const rowLines = rows.flatMap(splitMultilineRow);
+  const columnWidths = _.unzip([...headLines, ...rowLines]).map(getColumnWidth);
   const lastColumnMaxWidth = getLastColumnMaxWidth(columnWidths, maxWidth);
-  return lines
+  return [...headLines, createHeadSeparator(head, columnWidths), ...rowLines]
     .flatMap((line) => wrapLastCell(line, lastColumnMaxWidth))
     .map((line) => formatLine(line, columnWidths))
     .join('\n');
+}
+
+// The last column is not padded: its rule only underlines the head cell
+function createHeadSeparator(head: Row, columnWidths: number[]): Row {
+  const ruleWidths = [
+    ...columnWidths.slice(0, -1),
+    getVisibleWidth(head.at(-1)!),
+  ];
+  return ruleWidths.map((width) => logger.subdue('─'.repeat(width)));
 }
 
 function splitMultilineRow(row: Row): Row[] {

@@ -22,6 +22,7 @@ describe('formatTable', () => {
 
     expect(table).toMatchInlineSnapshot(`
       "Name         Status      Description
+      ──────────   ─────────   ───────────
       A            Safe        First component
       LongerName   Forbidden   Second component"
     `);
@@ -30,7 +31,10 @@ describe('formatTable', () => {
   it('formats a table without rows', () => {
     const table = formatTable({head: ['Name', 'Status'], rows: []});
 
-    expect(table).toMatchInlineSnapshot(`"Name   Status"`);
+    expect(table).toMatchInlineSnapshot(`
+      "Name   Status
+      ────   ──────"
+    `);
   });
 
   it('does not pad the last column', () => {
@@ -45,6 +49,7 @@ describe('formatTable', () => {
 
     expect(table.split('\n')).toEqual([
       'Name   Description',
+      '────   ───────────',
       'A      Short',
       'B',
       'C      Longer description',
@@ -62,6 +67,7 @@ describe('formatTable', () => {
 
     expect(table).toMatchInlineSnapshot(`
       "Name   Status   Description
+      ────   ──────   ───────────
       A      Safe     First line
                       Second line
                       Third line
@@ -78,6 +84,7 @@ describe('formatTable', () => {
 
     expect(table.split('\n')).toEqual([
       'Name   Description',
+      '────   ───────────',
       'A      Parent',
       '         Child',
     ]);
@@ -96,6 +103,7 @@ describe('formatTable', () => {
 
       expect(table).toMatchInlineSnapshot(`
         "Name   Status   Description
+        ────   ──────   ───────────
         A      Safe     A long description that
                         does not fit the max
                         width
@@ -123,11 +131,14 @@ describe('formatTable', () => {
       vi.unstubAllEnvs();
     });
 
-    it('formats the head in bold', () => {
+    it('formats the head in bold and its separator in gray', () => {
       const table = formatTable({head: ['Name', 'Status'], rows: []});
 
       expect(table).toMatchInlineSnapshot(
-        `"<bold>Name</intensity>   <bold>Status</intensity>"`,
+        `
+        "<bold>Name</intensity>   <bold>Status</intensity>
+        <gray>────</color>   <gray>──────</color>"
+      `,
       );
     });
 
@@ -143,6 +154,7 @@ describe('formatTable', () => {
 
       expect(stripVTControlCharacters(table)).toMatchInlineSnapshot(`
         "Name   Status      Description
+        ────   ─────────   ───────────
         A      Safe        First component
         B      Forbidden   Second component
         C      Unsafe      Third component"
