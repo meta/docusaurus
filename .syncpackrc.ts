@@ -7,9 +7,6 @@
 
 import type {RcFile} from 'syncpack';
 
-// const lernaJson = await fs.readJSON('./lerna.json');
-// const CurrentDocusaurusVersion = lernaJson.version;
-
 export default {
   source: [
     'package.json',
@@ -56,17 +53,6 @@ export default {
       packages: ['@docusaurus/tsconfig'],
       dependencyTypes: ['peer'],
       isIgnored: true,
-    },
-
-    {
-      label:
-        'Templates should use pinned versions, not the workspace:* protocol',
-      packages: [
-        'docusaurus-2-classic-template',
-        'docusaurus-2-classic-typescript-template',
-      ],
-      dependencies: ['@docusaurus/**'],
-      pinVersion: '4.0.0', // TODO make this dynamic
     },
 
     {
