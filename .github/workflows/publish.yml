@@ -135,8 +135,10 @@ jobs:
           NPM_VERSION: ${{ github.event.inputs.npm_version }}
           NPM_TAG: ${{ github.event.inputs.npm_tag }}
         run: |
-          pnpm bumpVersion "$NPM_VERSION"
-          git commit --all --message "v$NPM_VERSION"
+          pnpm bumpVersion "$NPM_VERSION" --allow-same-version
+          # No release commit when the packages already have this version
+          # See https://github.com/meta/docusaurus/pull/13270
+          git diff --quiet || git commit --all --message "v$NPM_VERSION"
           git tag --annotate "v$NPM_VERSION" --message "v$NPM_VERSION"
           pnpm --recursive publish --tag "$NPM_TAG" --no-git-checks
 
