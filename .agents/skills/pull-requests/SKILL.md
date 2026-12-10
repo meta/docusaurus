@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, pushing commits to an existing PR, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
+description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
 ---
 
 # Pull requests
@@ -40,10 +40,23 @@ git push
 
 Merge instead of rebasing a pushed branch: PRs are squash-merged, so merge commits don't reach `main`, and the push needs no force. A force push breaks the other checkouts of the branch and the "changes since your last review" view.
 
+- When asked to update a PR, bring it up to date without a force push.
+- Before anything that needs a force push (rebasing, amending or dropping pushed commits…), ask for a confirmation and suggest an alternative without one. A request to rebase a pushed branch most likely means "update the PR": suggest a merge instead.
+
+## Review suggestions
+
+When a reviewer's GitHub suggestion (a `suggestion` code block in a review comment) shaped your change, applied as is or adapted, credit its author with the trailer GitHub's "Commit suggestion" button adds, getting the id with `gh api users/<login> --jq .id`:
+
+```text
+Co-authored-by: <name or login> <<id>+<login>@users.noreply.github.com>
+```
+
+Don't credit a suggestion that barely influenced the final change.
+
 ## Scope and stacked PRs
 
 - Keep each PR strictly minimal: every hunk must be required by the PR. Put unrelated refactors and cleanups in another PR, stacked on top.
-- For a bug fix, start the stack with a PR that only reproduces the bug. For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
+- For a bug fix, start the stack with a PR that only reproduces the bug, once you have a [real reproduction](../verification/SKILL.md#bug-fixes). For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
 - After the bottom PR is merged, GitHub rebases the upper PR onto `main` and force-pushes it: `git fetch` before rebasing it locally.

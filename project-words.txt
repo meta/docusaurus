@@ -354,7 +354,6 @@ voir
 waivable
 Walke
 webfactory
-webpackbar
 webstorm
 Wolcott
 Worktree
