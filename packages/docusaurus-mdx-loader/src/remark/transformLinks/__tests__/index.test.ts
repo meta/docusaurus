@@ -13,6 +13,7 @@ import gfm from 'remark-gfm';
 import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '..';
 import transformImage from '../../transformImage';
+import type {OnBrokenMarkdownLinksFunction} from '@docusaurus/types';
 
 const siteDir = path.join(__dirname, `__fixtures__`);
 
@@ -108,34 +109,33 @@ describe('transformLinks plugin', () => {
     );
   });
 
-  describe('with invalid URLs in CommonMark with GFM', () => {
-    const processMarkdown = async (content: string) => {
-      const result = await remark()
+  describe('with invalid URLs and GFM', () => {
+    async function getReportedURLs(content: string, format: 'md' | 'mdx') {
+      const onBrokenMarkdownLinks = vi.fn<OnBrokenMarkdownLinksFunction>();
+      await remark()
+        .use(format === 'mdx' ? [mdx] : [])
         .use(gfm)
-        .use(plugin, {siteDir, staticDirs, onBrokenMarkdownLinks: 'throw'})
-        .process({value: content, path: path.join(siteDir, 'docs/myFile.md')});
-      return result.value.toString().trim();
-    };
+        .use(plugin, {siteDir, staticDirs, onBrokenMarkdownLinks})
+        .process({value: content, path: `${siteDir}/docs/myFile.${format}`});
+      return onBrokenMarkdownLinks.mock.calls.map(([params]) => params.url);
+    }
 
-    it('renders GFM autolink literals as-is', async () => {
-      const result = await processMarkdown(
-        `www.example.com下开启控制台，然后写入Cookie：
+    it.each(['md', 'mdx'] as const)(
+      'reports Markdown links but not GFM autolink literals in %s',
+      async (format) => {
+        const content = `www.example.com下开启控制台，然后写入Cookie：
 
-See http://www.example.com：foo`,
-      );
-      expect(result).toMatchInlineSnapshot(`
-        "[www.example.com下开启控制台，然后写入Cookie：](http://www.example.com下开启控制台，然后写入Cookie：)
+See http://www.example.com：literal and [link](http://www.example.com：link)`;
+        await expect(getReportedURLs(content, format)).resolves.toEqual([
+          'http://www.example.com：link',
+        ]);
+      },
+    );
 
-        See <http://www.example.com：foo>"
-      `);
-    });
-
-    it('reports CommonMark autolinks', async () => {
-      await expect(processMarkdown(`<http://www.example.com：foo>`)).rejects
-        .toThrowErrorMatchingInlineSnapshot(`
-        [Error: Markdown link with invalid URL \`http://www.example.com：foo\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.md" (1:1).
-        To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
-      `);
+    it('reports CommonMark autolinks in md', async () => {
+      await expect(
+        getReportedURLs(`<http://www.example.com：autolink>`, 'md'),
+      ).resolves.toEqual(['http://www.example.com：autolink']);
     });
   });
 
