@@ -216,7 +216,11 @@ async function getLocalFileAbsolutePath(
 // Explicit links start with "[", CommonMark autolinks with "<"
 function isGFMAutolinkLiteral(node: Link, fileContent: string): boolean {
   const offset = node.position?.start.offset;
-  return offset !== undefined && !['[', '<'].includes(fileContent[offset]!);
+  if (offset === undefined) {
+    return false;
+  }
+  const firstChar = fileContent[offset];
+  return firstChar !== '[' && firstChar !== '<';
 }
 
 async function processLinkNode(target: Target, context: Context) {
