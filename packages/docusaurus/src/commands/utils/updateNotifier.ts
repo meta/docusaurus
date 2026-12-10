@@ -120,6 +120,7 @@ async function getYarnVersion(): Promise<number | undefined> {
     return undefined;
   }
 
+  // We considered "nodePath: false", see https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
   const yarnVersionResult = await x('yarn', ['--version']);
   const majorVersion = parseInt(
     yarnVersionResult.stdout?.trim().split('.')[0] ?? '',

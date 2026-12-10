@@ -460,6 +460,7 @@ export async function getGitRepositoryFilesInfo(
 
 // Rejects with the Git error output, that tinyexec errors don't show
 async function runGit(args: string[], {cwd}: {cwd: string}): Promise<Output> {
+  // We considered "nodePath: false", see https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
   const result = await x('git', args, {nodeOptions: {cwd}});
   if (result.exitCode !== 0) {
     throw new Error(
