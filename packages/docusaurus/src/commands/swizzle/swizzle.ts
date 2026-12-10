@@ -14,7 +14,7 @@ import {
   getPluginByThemeName,
 } from './themes';
 import {getThemeComponents, getComponentName} from './components';
-import {helpTables, themeComponentsTable} from './tables';
+import {swizzleHelp, themeComponentsTable} from './tables';
 import {normalizeOptions} from './common';
 import {eject, getAction, wrap} from './actions';
 import {getThemeSwizzleConfig} from './config';
@@ -90,7 +90,7 @@ async function listAllThemeComponents({
 
 ${themeComponentsTables}
 
-${helpTables()}
+${swizzleHelp()}
     `);
   return process.exit(0);
 }
