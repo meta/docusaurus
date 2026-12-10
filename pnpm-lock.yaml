@@ -457,11 +457,11 @@ catalogs:
       specifier: ^4.0.2
       version: 4.0.2
     react:
-      specifier: ^19.3.0
-      version: 19.3.0
+      specifier: ^19.3.1
+      version: 19.3.1
     react-dom:
-      specifier: ^19.3.0
-      version: 19.3.0
+      specifier: ^19.3.1
+      version: 19.3.1
     react-helmet-async:
       specifier: npm:@slorber/react-helmet-async@1.3.0
       version: 1.3.0
@@ -798,7 +798,7 @@ importers:
     devDependencies:
       '@ai-sdk/react':
         specifier: catalog:dev
-        version: 4.0.176(react@19.3.0)(zod@4.5.4)
+        version: 4.0.176(react@19.3.1)(zod@4.5.4)
       '@crowdin/cli':
         specifier: catalog:dev
         version: 5.0.2
@@ -831,7 +831,7 @@ importers:
         version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)))
       '@testing-library/react':
         specifier: catalog:dev
-        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/lodash':
         specifier: catalog:dev
         version: 4.17.25
@@ -903,7 +903,7 @@ importers:
         version: 5.0.0
       jest-serializer-react-helmet-async:
         specifier: catalog:dev
-        version: 1.0.21(@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        version: 1.0.21(@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       jiti:
         specifier: 'catalog:'
         version: 2.7.0
@@ -936,13 +936,13 @@ importers:
         version: 0.0.93
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       react-helmet-async:
         specifier: 'catalog:'
-        version: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)'
+        version: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       rimraf:
         specifier: catalog:dev
         version: 6.1.3
@@ -1074,19 +1074,19 @@ importers:
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
         specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.0)(react@19.3.0)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
       prism-react-renderer:
         specifier: ^2.4.1
-        version: 2.4.1(react@19.3.0)
+        version: 2.4.1(react@19.3.1)
       react:
-        specifier: ^19.3.0
-        version: 19.3.0
+        specifier: ^19.3.1
+        version: 19.3.1
       react-dom:
-        specifier: ^19.3.0
-        version: 19.3.0(react@19.3.0)
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: 4.0.0
@@ -1105,19 +1105,19 @@ importers:
         version: link:../../../docusaurus-preset-classic
       '@mdx-js/react':
         specifier: ^3.1.1
-        version: 3.1.1(@types/react@19.3.0)(react@19.3.0)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
       prism-react-renderer:
         specifier: ^2.4.1
-        version: 2.4.1(react@19.3.0)
+        version: 2.4.1(react@19.3.1)
       react:
-        specifier: ^19.3.0
-        version: 19.3.0
+        specifier: ^19.3.1
+        version: 19.3.1
       react-dom:
-        specifier: ^19.3.0
-        version: 19.3.0(react@19.3.0)
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: 4.0.0
@@ -1169,7 +1169,7 @@ importers:
         version: link:../docusaurus-utils-validation
       '@mdx-js/react':
         specifier: 'catalog:'
-        version: 3.1.1(@types/react@19.3.0)(react@19.3.0)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       '@rspack/core':
         specifier: 'catalog:'
         version: 2.3.0
@@ -1217,28 +1217,28 @@ importers:
         version: 2.4.2
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       react-helmet-async:
         specifier: 'catalog:'
-        version: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)'
+        version: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       react-loadable:
         specifier: 'catalog:'
-        version: '@docusaurus/react-loadable@6.0.0(react@19.3.0)'
+        version: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
       react-loadable-ssr-addon-v5-slorber:
         specifier: 'catalog:'
-        version: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.0))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
+        version: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
       react-router:
         specifier: 'catalog:'
-        version: 5.3.4(react@19.3.0)
+        version: 5.3.4(react@19.3.1)
       react-router-config:
         specifier: 'catalog:'
-        version: 5.1.1(react-router@5.3.4(react@19.3.0))(react@19.3.0)
+        version: 5.1.1(react-router@5.3.4(react@19.3.1))(react@19.3.1)
       react-router-dom:
         specifier: 'catalog:'
-        version: 5.3.4(react@19.3.0)
+        version: 5.3.4(react@19.3.1)
       semver:
         specifier: 'catalog:'
         version: 7.8.5
@@ -1502,10 +1502,10 @@ importers:
         version: 4.0.0
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       rehype-raw:
         specifier: 'catalog:'
         version: 7.0.0
@@ -1608,16 +1608,16 @@ importers:
         version: 5.3.3
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       react-helmet-async:
         specifier: 'catalog:'
-        version: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)'
+        version: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       react-loadable:
         specifier: 'catalog:'
-        version: '@docusaurus/react-loadable@6.0.0(react@19.3.0)'
+        version: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
 
   packages/docusaurus-plugin-client-redirects:
     dependencies:
@@ -1647,10 +1647,10 @@ importers:
         version: 4.18.1
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -1708,10 +1708,10 @@ importers:
         version: 7.3.0
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       schema-dts:
         specifier: 'catalog:'
         version: 2.1.0
@@ -1802,10 +1802,10 @@ importers:
         version: 4.18.1
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       schema-dts:
         specifier: 'catalog:'
         version: 2.1.0
@@ -1836,7 +1836,7 @@ importers:
         version: 4.0.7
       react-router-dom:
         specifier: 'catalog:'
-        version: 5.3.4(react@19.3.0)
+        version: 5.3.4(react@19.3.1)
 
   packages/docusaurus-plugin-content-pages:
     dependencies:
@@ -1863,10 +1863,10 @@ importers:
         version: link:../docusaurus-utils-validation
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -1915,13 +1915,13 @@ importers:
         version: link:../docusaurus-utils
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       react-json-view-lite:
         specifier: 'catalog:'
-        version: 2.5.0(react@19.3.0)
+        version: 2.5.0(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -1939,10 +1939,10 @@ importers:
         version: link:../docusaurus-utils-validation
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -1964,10 +1964,10 @@ importers:
         version: link:../docusaurus-utils-validation
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2001,10 +2001,10 @@ importers:
         version: link:../docusaurus-utils-validation
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       sharp:
         specifier: ^0.35.1
         version: 0.35.5(@types/node@26.6.1)
@@ -2053,10 +2053,10 @@ importers:
         version: link:../docusaurus-utils-validation
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2099,10 +2099,10 @@ importers:
         version: 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2142,10 +2142,10 @@ importers:
         version: 4.18.1
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       sitemap:
         specifier: 'catalog:'
         version: 10.0.0
@@ -2182,10 +2182,10 @@ importers:
         version: 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2219,13 +2219,13 @@ importers:
         version: link:../docusaurus-utils-validation
       '@vercel/analytics':
         specifier: 'catalog:'
-        version: 2.0.1(react@19.3.0)
+        version: 2.0.1(react@19.3.1)
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2276,10 +2276,10 @@ importers:
         version: link:../docusaurus-types
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
 
   packages/docusaurus-remark-plugin-npm2yarn:
     dependencies:
@@ -2361,7 +2361,7 @@ importers:
         version: link:../docusaurus-utils-validation
       '@mdx-js/react':
         specifier: 'catalog:'
-        version: 3.1.1(@types/react@19.3.0)(react@19.3.0)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -2379,16 +2379,16 @@ importers:
         version: 8.5.28
       prism-react-renderer:
         specifier: 'catalog:'
-        version: 2.4.1(react@19.3.0)
+        version: 2.4.1(react@19.3.1)
       prismjs:
         specifier: 'catalog:'
         version: 1.30.0
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       rtlcss:
         specifier: 'catalog:'
         version: 4.3.0
@@ -2413,7 +2413,7 @@ importers:
         version: 3.5.4
       react-router-dom:
         specifier: 'catalog:'
-        version: 5.3.4(react@19.3.0)
+        version: 5.3.4(react@19.3.1)
 
   packages/docusaurus-theme-common:
     dependencies:
@@ -2446,13 +2446,13 @@ importers:
         version: 1.3.0
       prism-react-renderer:
         specifier: 'catalog:'
-        version: 2.4.1(react@19.3.0)
+        version: 2.4.1(react@19.3.1)
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2477,7 +2477,7 @@ importers:
         version: 4.18.1
       react-router-dom:
         specifier: 'catalog:'
-        version: 5.3.4(react@19.3.0)
+        version: 5.3.4(react@19.3.1)
 
   packages/docusaurus-theme-live-codeblock:
     dependencies:
@@ -2501,13 +2501,13 @@ importers:
         version: 2.1.1
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       react-live:
         specifier: 'catalog:'
-        version: 5.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2541,10 +2541,10 @@ importers:
         version: 12.4.0
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2556,7 +2556,7 @@ importers:
         version: 1.19.10(@algolia/client-search@5.57.0)(algoliasearch@5.57.0)(search-insights@2.17.3)
       '@docsearch/react':
         specifier: 'catalog:'
-        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(search-insights@2.17.3)
+        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
       '@docusaurus/core':
         specifier: workspace:*
         version: link:../docusaurus
@@ -2598,10 +2598,10 @@ importers:
         version: 4.18.1
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -2675,10 +2675,10 @@ importers:
         version: 3.2.0(supports-color@10.2.2)
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       utility-types:
         specifier: 'catalog:'
         version: 3.11.0
@@ -2900,22 +2900,22 @@ importers:
         version: 1.0.3
       prism-react-renderer:
         specifier: 'catalog:'
-        version: 2.4.1(react@19.3.0)
+        version: 2.4.1(react@19.3.1)
       raw-loader:
         specifier: 'catalog:'
         version: 4.0.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
       react:
         specifier: 'catalog:'
-        version: 19.3.0
+        version: 19.3.1
       react-dom:
         specifier: 'catalog:'
-        version: 19.3.0(react@19.3.0)
+        version: 19.3.1(react@19.3.1)
       react-lite-youtube-embed:
         specifier: 'catalog:'
-        version: 3.7.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 3.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-medium-image-zoom:
         specifier: 'catalog:'
-        version: 5.4.9(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 5.4.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       recma-mdx-displayname:
         specifier: 'catalog:'
         version: 0.4.1
@@ -2943,7 +2943,7 @@ importers:
         version: link:../packages/docusaurus-tsconfig
       '@mdx-js/react':
         specifier: 'catalog:'
-        version: 3.1.1(@types/react@19.3.0)(react@19.3.0)
+        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
       '@types/color':
         specifier: catalog:dev
         version: 3.0.7
@@ -10806,10 +10806,10 @@ packages:
     peerDependencies:
       react: ^16.14.0
 
-  react-dom@19.3.0:
-    resolution: {integrity: sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==}
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
-      react: ^19.3.0
+      react: ^19.3.1
 
   react-fast-compare@3.2.2:
     resolution: {integrity: sha512-nsO+KSNgo1SbJqJEYRE9ERzo7YtYbou/OqjSQKxV7jcKox7+usiUVZOAC+XnDOABXggQTno0Y1CpVnuWEc1boQ==}
@@ -10871,8 +10871,8 @@ packages:
     resolution: {integrity: sha512-0X2CImDkJGApiAlcf0ODKIneSwBPhqJawOa5wCtKbu7ZECrmS26NvtSILynQ66cgkT/RJ4LidJOc3bUESwmU8g==}
     engines: {node: '>=0.10.0'}
 
-  react@19.3.0:
-    resolution: {integrity: sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   read-cmd-shim@7.0.1:
@@ -12395,14 +12395,14 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/react@4.0.176(react@19.3.0)(zod@4.5.4)':
+  '@ai-sdk/react@4.0.176(react@19.3.1)(zod@4.5.4)':
     dependencies:
       '@ai-sdk/mcp': 2.0.99(zod@4.5.4)
       '@ai-sdk/provider': 4.0.38
       '@ai-sdk/provider-utils': 5.0.81(zod@4.5.4)
       ai: 7.0.172(zod@4.5.4)
-      react: 19.3.0
-      swr: 2.5.1(react@19.3.0)
+      react: 19.3.1
+      swr: 2.5.1(react@19.3.1)
       throttleit: 2.1.0
     transitivePeerDependencies:
       - zod
@@ -13772,32 +13772,32 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.1.6
 
-  '@docsearch/core@4.7.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@docsearch/core@4.7.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
       '@types/react': 19.3.0
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@docsearch/css@4.7.0': {}
 
-  '@docsearch/react@4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(search-insights@2.17.3)':
+  '@docsearch/react@4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)':
     dependencies:
       '@algolia/autocomplete-core': 1.19.2(@algolia/client-search@5.57.0)(algoliasearch@5.57.0)(search-insights@2.17.3)
-      '@docsearch/core': 4.7.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@docsearch/core': 4.7.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@docsearch/css': 4.7.0
     optionalDependencies:
       '@types/react': 19.3.0
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       search-insights: 2.17.3
     transitivePeerDependencies:
       - '@algolia/client-search'
       - algoliasearch
 
-  '@docusaurus/react-loadable@6.0.0(react@19.3.0)':
+  '@docusaurus/react-loadable@6.0.0(react@19.3.1)':
     dependencies:
       '@types/react': 19.3.0
-      react: 19.3.0
+      react: 19.3.1
 
   '@docusaurus/responsive-loader@1.7.1(sharp@0.35.5(@types/node@26.6.1))':
     dependencies:
@@ -14413,11 +14413,11 @@ snapshots:
     dependencies:
       react: 16.14.0
 
-  '@mdx-js/react@3.1.1(@types/react@19.3.0)(react@19.3.0)':
+  '@mdx-js/react@3.1.1(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.0
-      react: 19.3.0
+      react: 19.3.1
 
   '@mermaid-js/parser@2.0.1':
     dependencies:
@@ -15476,13 +15476,13 @@ snapshots:
 
   '@sindresorhus/merge-streams@4.0.0': {}
 
-  '@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.15
       invariant: 2.2.4
       prop-types: 15.8.1
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       react-fast-compare: 3.2.2
       shallowequal: 1.1.0
 
@@ -15711,12 +15711,12 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0))
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.15
       '@testing-library/dom': 10.4.1
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.0
       '@types/react-dom': 19.3.0(@types/react@19.3.0)
@@ -16311,9 +16311,9 @@ snapshots:
       d3-selection: 3.0.0
       d3-transition: 3.0.1(d3-selection@3.0.0)
 
-  '@vercel/analytics@2.0.1(react@19.3.0)':
+  '@vercel/analytics@2.0.1(react@19.3.1)':
     optionalDependencies:
-      react: 19.3.0
+      react: 19.3.1
 
   '@vercel/detect-agent@1.2.7': {}
 
@@ -19311,10 +19311,10 @@ snapshots:
     dependencies:
       pretty-ansi: 4.0.0
 
-  jest-serializer-react-helmet-async@1.0.21(@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0):
+  jest-serializer-react-helmet-async@1.0.21(@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
-      react: 19.3.0
-      react-helmet-async: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)'
+      react: 19.3.1
+      react-helmet-async: '@slorber/react-helmet-async@1.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
 
   jest-worker@27.5.1:
     dependencies:
@@ -21181,11 +21181,11 @@ snapshots:
     dependencies:
       parse-ms: 4.0.0
 
-  prism-react-renderer@2.4.1(react@19.3.0):
+  prism-react-renderer@2.4.1(react@19.3.1):
     dependencies:
       '@types/prismjs': 1.26.6
       clsx: 2.1.1
-      react: 19.3.0
+      react: 19.3.1
 
   prismjs@1.30.0: {}
 
@@ -21278,9 +21278,9 @@ snapshots:
       react: 16.14.0
       scheduler: 0.19.1
 
-  react-dom@19.3.0(react@19.3.0):
+  react-dom@19.3.1(react@19.3.1):
     dependencies:
-      react: 19.3.0
+      react: 19.3.1
       scheduler: 0.28.0
 
   react-fast-compare@3.2.2: {}
@@ -21289,52 +21289,52 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  react-json-view-lite@2.5.0(react@19.3.0):
+  react-json-view-lite@2.5.0(react@19.3.1):
     dependencies:
-      react: 19.3.0
+      react: 19.3.1
 
-  react-lite-youtube-embed@3.7.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  react-lite-youtube-embed@3.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  react-live@5.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  react-live@5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      prism-react-renderer: 2.4.1(react@19.3.0)
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      prism-react-renderer: 2.4.1(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       sucrase: 3.35.1
-      use-editable: 2.3.3(react@19.3.0)
+      use-editable: 2.3.3(react@19.3.1)
 
-  react-loadable-ssr-addon-v5-slorber@1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.0))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)):
+  react-loadable-ssr-addon-v5-slorber@1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)):
     dependencies:
       '@babel/runtime': 7.29.15
-      react-loadable: '@docusaurus/react-loadable@6.0.0(react@19.3.0)'
+      react-loadable: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
       webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
 
-  react-medium-image-zoom@5.4.9(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  react-medium-image-zoom@5.4.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      react: 19.3.0
-      react-dom: 19.3.0(react@19.3.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  react-router-config@5.1.1(react-router@5.3.4(react@19.3.0))(react@19.3.0):
+  react-router-config@5.1.1(react-router@5.3.4(react@19.3.1))(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.15
-      react: 19.3.0
-      react-router: 5.3.4(react@19.3.0)
+      react: 19.3.1
+      react-router: 5.3.4(react@19.3.1)
 
-  react-router-dom@5.3.4(react@19.3.0):
+  react-router-dom@5.3.4(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.15
       history: 4.10.1
       loose-envify: 1.4.0
       prop-types: 15.8.1
-      react: 19.3.0
-      react-router: 5.3.4(react@19.3.0)
+      react: 19.3.1
+      react-router: 5.3.4(react@19.3.1)
       tiny-invariant: 1.3.3
       tiny-warning: 1.0.3
 
-  react-router@5.3.4(react@19.3.0):
+  react-router@5.3.4(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.15
       history: 4.10.1
@@ -21342,7 +21342,7 @@ snapshots:
       loose-envify: 1.4.0
       path-to-regexp: 1.9.0
       prop-types: 15.8.1
-      react: 19.3.0
+      react: 19.3.1
       react-is: 16.13.1
       tiny-invariant: 1.3.3
       tiny-warning: 1.0.3
@@ -21353,7 +21353,7 @@ snapshots:
       object-assign: 4.1.1
       prop-types: 15.8.1
 
-  react@19.3.0: {}
+  react@19.3.1: {}
 
   read-cmd-shim@7.0.1: {}
 
@@ -22319,11 +22319,11 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  swr@2.5.1(react@19.3.0):
+  swr@2.5.1(react@19.3.1):
     dependencies:
       dequal: 2.0.3
-      react: 19.3.0
-      use-sync-external-store: 1.6.0(react@19.3.0)
+      react: 19.3.1
+      use-sync-external-store: 1.6.0(react@19.3.1)
 
   syncpack-darwin-arm64@15.3.3:
     optional: true
@@ -22714,13 +22714,13 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  use-editable@2.3.3(react@19.3.0):
+  use-editable@2.3.3(react@19.3.1):
     dependencies:
-      react: 19.3.0
+      react: 19.3.1
 
-  use-sync-external-store@1.6.0(react@19.3.0):
+  use-sync-external-store@1.6.0(react@19.3.1):
     dependencies:
-      react: 19.3.0
+      react: 19.3.1
 
   util-deprecate@1.0.2: {}
 
