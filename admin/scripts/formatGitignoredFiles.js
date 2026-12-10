@@ -20,10 +20,9 @@
 //
 // Usage: format-gitignored-files [--oxfmt-option=value] <glob>...
 
-// eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
-import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {x} from 'tinyexec';
 
 const oxfmtBin = fileURLToPath(
   new URL('bin/oxfmt', import.meta.resolve('oxfmt/package.json')),
@@ -42,13 +41,12 @@ if (files.length === 0) {
 const batchSize = 100;
 for (let i = 0; i < files.length; i += batchSize) {
   const batch = files.slice(i, i + batchSize);
-  // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
-  const {status} = spawnSync(
+  const {exitCode} = await x(
     process.execPath,
     [oxfmtBin, ...options, ...batch],
-    {stdio: 'inherit'},
+    {nodeOptions: {stdio: 'inherit'}},
   );
-  if (status !== 0) {
-    process.exit(status ?? 1);
+  if (exitCode !== 0) {
+    process.exit(exitCode ?? 1);
   }
 }
