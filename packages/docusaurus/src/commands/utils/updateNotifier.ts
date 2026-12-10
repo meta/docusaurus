@@ -120,11 +120,7 @@ async function getYarnVersion(): Promise<number | undefined> {
     return undefined;
   }
 
-  const yarnVersionResult = await x('yarn', ['--version'], {
-    // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
-    nodePath: false,
-    throwOnError: true,
-  });
+  const yarnVersionResult = await x('yarn', ['--version']);
   const majorVersion = parseInt(
     yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
     10,

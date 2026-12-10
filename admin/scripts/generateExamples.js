@@ -45,12 +45,7 @@ async function generateTemplateExample(template) {
         '--',
         templateFlag,
       ],
-      {
-        nodeOptions: {stdio: 'inherit'},
-        // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
-        nodePath: false,
-        throwOnError: true,
-      },
+      {nodeOptions: {stdio: 'inherit'}, throwOnError: true},
     );
 
     const templatePackageJson =

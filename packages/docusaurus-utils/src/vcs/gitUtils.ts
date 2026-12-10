@@ -34,11 +34,7 @@ const GitCommandQueue = new PQueue({
 
 const realHasGitFn = () => {
   try {
-    const result = xSync('git', ['--version'], {
-      // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
-      nodePath: false,
-    });
-    return result.exitCode === 0;
+    return xSync('git', ['--version']).exitCode === 0;
   } catch {
     return false;
   }
@@ -464,11 +460,7 @@ export async function getGitRepositoryFilesInfo(
 
 // Rejects with the Git error output, that tinyexec errors don't show
 async function runGit(args: string[], {cwd}: {cwd: string}): Promise<Output> {
-  const result = await x('git', args, {
-    nodeOptions: {cwd},
-    // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
-    nodePath: false,
-  });
+  const result = await x('git', args, {nodeOptions: {cwd}});
   if (result.exitCode !== 0) {
     throw new Error(
       `Command failed with exit code ${result.exitCode}: git ${args.join(' ')}

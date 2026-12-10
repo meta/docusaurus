@@ -39,10 +39,7 @@ async function exec(
   const failfast = options?.failfast ?? true;
   const cmd = [file, ...args].join(' ');
   try {
-    const result = await x(file, args, {
-      // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
-      nodePath: false,
-    });
+    const result = await x(file, args);
     if (log || debugMode) {
       logger.info`code=${obfuscateGitPass(
         cmd,
@@ -74,7 +71,6 @@ async function hasGit() {
     const result = await exec('git', ['--version'], {failfast: false});
     return result.exitCode === 0;
   } catch {
-    // Git couldn't run, for example when it's not installed
     return false;
   }
 }
