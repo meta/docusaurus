@@ -84,10 +84,6 @@ jobs:
           # It increases the chance of a compromised release being publish
           # See https://github.com/actions/setup-node/issues/1445#issuecomment-4040130833
           cache: false
-      - name: Prepare git
-        run: |
-          git config --global user.name "Docusaurus"
-          git config --global user.email "github@docusaurus.io"
 
       - name: Publish Canary release
         if: steps.canary-check.outputs.skip != 'true'
