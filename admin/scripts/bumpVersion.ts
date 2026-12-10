@@ -8,9 +8,11 @@
 // Sets the version of all the monorepo packages, which are released together.
 // Usage: pnpm bumpVersion <version>
 
-import {execFileSync} from 'node:child_process';
+import {execFile, spawn} from 'node:child_process';
+import {once} from 'node:events';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {promisify} from 'node:util';
 
 type DependencyType = 'dependencies' | 'devDependencies';
 type Manifest = {[type in DependencyType]?: {[name: string]: string}};
@@ -25,9 +27,9 @@ await main();
 async function main() {
   const version = getVersionArgument();
 
-  setWorkspacePackagesVersion(version);
+  await setWorkspacePackagesVersion(version);
   await setTemplatesWorkspaceDependenciesVersion(version);
-  updateLockfile();
+  await updateLockfile();
 }
 
 function getVersionArgument(): string {
@@ -38,8 +40,8 @@ function getVersionArgument(): string {
   return version;
 }
 
-function setWorkspacePackagesVersion(version: string) {
-  pnpm([
+async function setWorkspacePackagesVersion(version: string) {
+  await pnpm([
     'version',
     version,
     '--recursive',
@@ -53,7 +55,7 @@ function setWorkspacePackagesVersion(version: string) {
 // Init templates can't use the workspace: protocol, which pnpm replaces on
 // publish: they are copied to user sites as is
 async function setTemplatesWorkspaceDependenciesVersion(version: string) {
-  const workspacePackages = listWorkspacePackages();
+  const workspacePackages = await listWorkspacePackages();
   const workspacePackageNames = workspacePackages.map((pkg) => pkg.name);
   const templates = workspacePackages.filter(
     (pkg) => path.dirname(pkg.path) === TemplatesDir,
@@ -72,8 +74,8 @@ async function setTemplatesWorkspaceDependenciesVersion(version: string) {
 }
 
 // The lockfile stores the dependency versions of the init templates
-function updateLockfile() {
-  pnpm(['install', '--lockfile-only']);
+async function updateLockfile() {
+  await pnpm(['install', '--lockfile-only']);
 }
 
 function setDependenciesVersion({
@@ -100,17 +102,21 @@ function setDependenciesVersion({
   return bumpedManifest;
 }
 
-function listWorkspacePackages(): WorkspacePackage[] {
-  const stdout = execFileSync(
+async function listWorkspacePackages(): Promise<WorkspacePackage[]> {
+  const {stdout} = await promisify(execFile)(
     'pnpm',
     ['list', '--recursive', '--depth', '-1', '--json'],
-    {cwd: RootDir, encoding: 'utf8'},
+    {cwd: RootDir},
   );
   return JSON.parse(stdout);
 }
 
-function pnpm(args: string[]) {
-  execFileSync('pnpm', args, {cwd: RootDir, stdio: 'inherit'});
+async function pnpm(args: string[]) {
+  const child = spawn('pnpm', args, {cwd: RootDir, stdio: 'inherit'});
+  const [exitCode] = await once(child, 'exit');
+  if (exitCode !== 0) {
+    throw new Error(`pnpm ${args.join(' ')} failed with exit code ${exitCode}`);
+  }
 }
 
 async function readManifest(manifestPath: string): Promise<Manifest> {
