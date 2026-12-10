@@ -8,9 +8,9 @@
 // Sets the version of all the monorepo packages, which are released together.
 // Usage: pnpm bumpVersion <version>
 
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {execa} from 'execa';
 
 type DependencyType = 'dependencies' | 'devDependencies';
 type Manifest = {[type in DependencyType]?: {[name: string]: string}};
@@ -25,9 +25,9 @@ await main();
 async function main() {
   const version = getVersionArgument();
 
-  await setWorkspacePackagesVersion(version);
+  setWorkspacePackagesVersion(version);
   await setTemplatesWorkspaceDependenciesVersion(version);
-  await updateLockfile();
+  updateLockfile();
 }
 
 function getVersionArgument(): string {
@@ -38,8 +38,8 @@ function getVersionArgument(): string {
   return version;
 }
 
-async function setWorkspacePackagesVersion(version: string) {
-  await pnpm([
+function setWorkspacePackagesVersion(version: string) {
+  pnpm([
     'version',
     version,
     '--recursive',
@@ -53,7 +53,7 @@ async function setWorkspacePackagesVersion(version: string) {
 // Init templates can't use the workspace: protocol, which pnpm replaces on
 // publish: they are copied to user sites as is
 async function setTemplatesWorkspaceDependenciesVersion(version: string) {
-  const workspacePackages = await listWorkspacePackages();
+  const workspacePackages = listWorkspacePackages();
   const workspacePackageNames = workspacePackages.map((pkg) => pkg.name);
   const templates = workspacePackages.filter(
     (pkg) => path.dirname(pkg.path) === TemplatesDir,
@@ -72,8 +72,8 @@ async function setTemplatesWorkspaceDependenciesVersion(version: string) {
 }
 
 // The lockfile stores the dependency versions of the init templates
-async function updateLockfile() {
-  await pnpm(['install', '--lockfile-only']);
+function updateLockfile() {
+  pnpm(['install', '--lockfile-only']);
 }
 
 function setDependenciesVersion({
@@ -100,17 +100,17 @@ function setDependenciesVersion({
   return bumpedManifest;
 }
 
-async function listWorkspacePackages(): Promise<WorkspacePackage[]> {
-  const {stdout} = await execa(
+function listWorkspacePackages(): WorkspacePackage[] {
+  const stdout = execFileSync(
     'pnpm',
     ['list', '--recursive', '--depth', '-1', '--json'],
-    {cwd: RootDir},
+    {cwd: RootDir, encoding: 'utf8'},
   );
   return JSON.parse(stdout);
 }
 
-async function pnpm(args: string[]) {
-  await execa('pnpm', args, {cwd: RootDir, stdio: 'inherit'});
+function pnpm(args: string[]) {
+  execFileSync('pnpm', args, {cwd: RootDir, stdio: 'inherit'});
 }
 
 async function readManifest(manifestPath: string): Promise<Manifest> {
