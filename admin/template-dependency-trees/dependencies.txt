@@ -998,7 +998,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ └─┬ source-map-support@0.5.21
 │ │ │ │ │ │ │ │   ├── buffer-from@1.1.2
 │ │ │ │ │ │ │ │   └── source-map@0.6.1
-│ │ │ │ │ │ │ ├── uglify-js@3.19.3 peer
 │ │ │ │ │ │ │ └── webpack@5.111.0 peer
 │ │ │ │ │ │ ├── schema-utils@4.5.0 [deduped]
 │ │ │ │ │ │ ├── tapable@2.3.3
@@ -1892,4 +1891,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1888 packages
+1887 packages

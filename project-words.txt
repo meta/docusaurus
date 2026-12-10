@@ -318,7 +318,6 @@ Therox
 thisweekinreact
 tinyexec
 toplevel
-toposort
 Transifex
 transpiles
 Treeified
