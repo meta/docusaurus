@@ -5,11 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {stripVTControlCharacters} from 'node:util';
 import _ from 'lodash';
 import logger from '@docusaurus/logger';
 import {SwizzleActions} from './actions';
 import {actionStatusColor, actionStatusLabel} from './common';
+import {formatTable} from './formatTable';
 import type {SwizzleActionStatus} from '@docusaurus/types';
 import type {ThemeComponents} from './components';
 
@@ -90,39 +90,4 @@ export function themeComponentsTable(themeComponents: ThemeComponents): string {
   )}:
 ${formatTable({head, rows})}
 `;
-}
-
-type Row = string[];
-
-function formatTable({head, rows}: {head: Row; rows: Row[]}): string {
-  const allRows = [head.map((cell) => logger.bold(cell)), ...rows];
-  const lines = allRows.flatMap(splitMultilineRow);
-  const columnWidths = _.unzip(lines).map(getColumnWidth);
-  return lines.map((line) => formatLine(line, columnWidths)).join('\n');
-}
-
-// The description of a swizzle component can be multiline
-function splitMultilineRow(row: Row): Row[] {
-  const cellsLines = row.map((cell) => cell.split('\n'));
-  return _.zip(...cellsLines).map((line) => line.map((cell) => cell ?? ''));
-}
-
-function getColumnWidth(columnCells: string[]): number {
-  return Math.max(...columnCells.map(getVisibleWidth));
-}
-
-function formatLine(line: Row, columnWidths: number[]): string {
-  return line
-    .map((cell, column) => padCell(cell, columnWidths[column]!))
-    .join('  ')
-    .trimEnd();
-}
-
-function padCell(cell: string, width: number): string {
-  return cell + ' '.repeat(width - getVisibleWidth(cell));
-}
-
-// Colored cells contain ANSI escape codes, that take no space in the terminal
-function getVisibleWidth(cell: string): number {
-  return stripVTControlCharacters(cell).length;
 }
