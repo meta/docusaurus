@@ -189,23 +189,32 @@ export function getFeedItemContent({
     return null;
   }
 
-  // Make links and image urls absolute
+  // Make the urls of links, images, media and iframes absolute
   // See https://github.com/meta/docusaurus/issues/9136
   visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
 
   return serializeInnerHtml(container);
 }
 
+const urlAttributesByTagName = new Map<string, string[]>([
+  ['a', ['href']],
+  ['img', ['src', 'srcset']],
+  ['source', ['src', 'srcset']],
+  ['video', ['src', 'poster']],
+  ['audio', ['src']],
+  ['track', ['src']],
+  ['iframe', ['src']],
+]);
+
 function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
   // Invalid urls are kept as they are, instead of failing the build
   const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
 
-  if (element.tagName === 'a') {
-    updateAttribute(element, 'href', toAbsoluteUrl);
-  } else if (element.tagName === 'img') {
-    updateAttribute(element, 'src', toAbsoluteUrl);
-    updateAttribute(element, 'srcset', (srcset) =>
-      updateSrcsetUrls(srcset, toAbsoluteUrl),
+  for (const name of urlAttributesByTagName.get(element.tagName) ?? []) {
+    updateAttribute(element, name, (value) =>
+      name === 'srcset'
+        ? updateSrcsetUrls(value, toAbsoluteUrl)
+        : toAbsoluteUrl(value),
     );
   }
 }
