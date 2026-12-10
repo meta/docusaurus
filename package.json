@@ -72,7 +72,7 @@
     "lint:knip:production": "knip --production --exports --dependencies --no-tag-hints --workspace './packages/*'",
     "lint:knip:public-api": "knip --include-entry-exports --include exports,types --workspace './packages/*'",
     "lint:knip:fix": "knip --fix",
-    "bumpVersion": "node admin/scripts/bumpVersion.ts",
+    "bumpVersion": "pnpm version --recursive --no-git-checks",
     "test": "vitest run",
     "typecheck:tests": "tsc -p tsconfig.tests.json",
     "test:build:website": "./admin/scripts/test-release.sh",
