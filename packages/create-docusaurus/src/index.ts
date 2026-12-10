@@ -198,7 +198,7 @@ async function copyTemplate(
   });
 
   // Templates depend on the monorepo packages with workspace:*
-  // See https://github.com/meta/docusaurus/pull/PR_NUMBER
+  // See https://github.com/meta/docusaurus/pull/13267
   const docusaurusVersion = await readCreateDocusaurusVersion();
   await updatePkg(path.join(dest, 'package.json'), (pkg) =>
     pinWorkspaceDependencies(pkg, docusaurusVersion),
