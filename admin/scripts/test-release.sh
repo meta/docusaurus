@@ -52,7 +52,7 @@ pnpm bumpVersion "$NEW_VERSION"
 pnpm --recursive publish --registry "$CUSTOM_REGISTRY_URL" --no-git-checks
 
 # Revert version changes
-git restore -- package.json '**/package.json' pnpm-lock.yaml
+git restore -- package.json '**/package.json'
 
 
 # The website is generated outside the repo to minimize chances of pnpm resolving the wrong version
