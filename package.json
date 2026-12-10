@@ -1,6 +1,6 @@
 {
   "name": "root",
-  "version": "0.0.0",
+  "version": "4.0.0",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -12,7 +12,7 @@
     "start:website:deployPreview": "cross-env NETLIFY=true CONTEXT='deploy-preview' pnpm --filter website start",
     "examples:generate": "node admin/scripts/generateExamples.js",
     "build": "pnpm build:packages && pnpm build:website",
-    "build:packages": "lerna run build --no-private",
+    "build:packages": "pnpm --filter \"./packages/*\" run build",
     "build:website": "pnpm --filter website build",
     "build:website:profile": "DOCUSAURUS_BUNDLER_CPU_PROFILE=true DOCUSAURUS_RSPACK_TRACE=true pnpm --filter website build",
     "build:website:baseUrl": "pnpm --filter website build:baseUrl",
@@ -44,8 +44,8 @@
     "argos:upload:infima": "pnpm --filter argos upload-infima",
     "canary": "pnpm canary:bumpVersion && pnpm canary:publish",
     "canary:getCoreVersion": "node -p \"require('./packages/docusaurus/package.json').version.split('-')[0]\"",
-    "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`+`git rev-parse --short HEAD`",
-    "canary:bumpVersion": "pnpm lerna version `pnpm --silent canary:version` --force-publish --exact --no-push --yes --loglevel verbose",
+    "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`",
+    "canary:bumpVersion": "pnpm bumpVersion `pnpm --silent canary:version`",
     "canary:publish": "pnpm --recursive publish --tag canary --no-git-checks",
     "changelog": "lerna-changelog",
     "postinstall": "pnpm build:packages",
@@ -72,12 +72,12 @@
     "lint:knip:production": "knip --production --exports --dependencies --no-tag-hints --workspace './packages/*'",
     "lint:knip:public-api": "knip --include-entry-exports --include exports,types --workspace './packages/*'",
     "lint:knip:fix": "knip --fix",
-    "lerna": "lerna",
+    "bumpVersion": "pnpm version --recursive --no-git-checks",
     "test": "vitest run",
     "typecheck:tests": "tsc -p tsconfig.tests.json",
     "test:build:website": "./admin/scripts/test-release.sh",
-    "watch": "pnpm lerna run --parallel watch",
-    "clear": "(pnpm --filter website clear || echo 'Failure while running docusaurus clear') && pnpm rimraf test-website && pnpm rimraf test-website-in-workspace && pnpm lerna exec pnpm rimraf lib",
+    "watch": "pnpm --filter \"./packages/*\" --parallel run watch",
+    "clear": "(pnpm --filter website clear || echo 'Failure while running docusaurus clear') && pnpm rimraf test-website && pnpm rimraf test-website-in-workspace && pnpm --recursive exec rimraf lib",
     "test:baseUrl": "pnpm build:website:baseUrl && pnpm serve:website:baseUrl",
     "lock:update": "pnpm install --lockfile-only",
     "update-translations": "pnpm --filter @docusaurus/theme-translations run update"
@@ -86,11 +86,11 @@
     "@ai-sdk/react": "catalog:dev",
     "@crowdin/cli": "catalog:dev",
     "@docusaurus/eslint-plugin": "workspace:*",
+    "@docusaurus/fs": "workspace:*",
     "@docusaurus/monorepo-scripts": "workspace:*",
     "@docusaurus/plugin-content-blog": "workspace:*",
     "@docusaurus/plugin-content-docs": "workspace:*",
     "@docusaurus/plugin-content-pages": "workspace:*",
-    "@docusaurus/fs": "workspace:*",
     "@eslint/js": "catalog:dev",
     "@testing-library/dom": "catalog:dev",
     "@testing-library/jest-dom": "catalog:dev",
@@ -100,6 +100,7 @@
     "@types/prompts": "catalog:dev",
     "@types/react": "catalog:",
     "@types/semver": "catalog:dev",
+    "@typescript/native": "npm:typescript@~7.0.2",
     "@vitejs/plugin-react": "catalog:dev",
     "@vitest/eslint-plugin": "catalog:dev",
     "cross-env": "catalog:dev",
@@ -121,7 +122,6 @@
     "jiti": "catalog:",
     "jsdom": "catalog:dev",
     "knip": "catalog:dev",
-    "lerna": "catalog:dev",
     "lerna-changelog": "catalog:dev",
     "lint-staged": "catalog:dev",
     "lodash": "catalog:",
@@ -136,7 +136,6 @@
     "stylelint-config-standard": "catalog:dev",
     "stylelint-copyright": "workspace:*",
     "syncpack": "catalog:dev",
-    "@typescript/native": "npm:typescript@~7.0.2",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
     "typescript-eslint": "catalog:dev",
     "vite": "catalog:dev",
@@ -146,5 +145,20 @@
   "engines": {
     "node": ">=26.13",
     "pnpm": ">=12.26.0"
+  },
+  "changelog": {
+    "repo": "meta/docusaurus",
+    "labels": {
+      "pr: breaking change": ":boom: Breaking Change",
+      "pr: new feature": ":rocket: New Feature",
+      "pr: bug fix": ":bug: Bug Fix",
+      "pr: performance": ":zap: Performance",
+      "pr: polish": ":nail_care: Polish",
+      "pr: documentation": ":memo: Documentation",
+      "pr: dependencies": ":robot: Dependencies",
+      "pr: maintenance": ":wrench: Maintenance",
+      "pr: translations": ":globe_with_meridians: Translations"
+    },
+    "cacheDir": ".changelog"
   }
 }

@@ -5,17 +5,17 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │   dependencies:
 ├─┬ @docusaurus/core@link:../../../docusaurus
 │ ├─┬ @docusaurus/babel@link:../../../docusaurus-babel
-│ │ ├─┬ @babel/core@7.29.7
+│ │ ├─┬ @babel/core@7.29.13
 │ │ │ ├─┬ @babel/code-frame@7.29.7
 │ │ │ │ ├── @babel/helper-validator-identifier@7.29.7
 │ │ │ │ ├── js-tokens@4.0.0
 │ │ │ │ └── picocolors@1.1.1
-│ │ │ ├─┬ @babel/generator@7.29.8
-│ │ │ │ ├─┬ @babel/parser@7.29.8
-│ │ │ │ │ └─┬ @babel/types@7.29.8
-│ │ │ │ │   ├── @babel/helper-string-parser@7.29.7
+│ │ │ ├─┬ @babel/generator@7.29.16
+│ │ │ │ ├─┬ @babel/parser@7.29.15
+│ │ │ │ │ └─┬ @babel/types@7.29.15
+│ │ │ │ │   ├── @babel/helper-string-parser@7.29.15
 │ │ │ │ │   └── @babel/helper-validator-identifier@7.29.7
-│ │ │ │ ├── @babel/types@7.29.8 [deduped]
+│ │ │ │ ├── @babel/types@7.29.15 [deduped]
 │ │ │ │ ├─┬ @jridgewell/gen-mapping@0.3.13
 │ │ │ │ │ ├── @jridgewell/sourcemap-codec@1.6.0
 │ │ │ │ │ └─┬ @jridgewell/trace-mapping@0.3.31
@@ -23,7 +23,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │   └── @jridgewell/sourcemap-codec@1.6.0
 │ │ │ │ ├── @jridgewell/trace-mapping@0.3.31 [deduped]
 │ │ │ │ └── jsesc@3.1.0
-│ │ │ ├─┬ @babel/helper-compilation-targets@7.29.7
+│ │ │ ├─┬ @babel/helper-compilation-targets@7.29.13
 │ │ │ │ ├── @babel/compat-data@7.29.7
 │ │ │ │ ├── @babel/helper-validator-option@7.29.7
 │ │ │ │ ├─┬ browserslist@4.29.0
@@ -38,32 +38,32 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ ├─┬ lru-cache@5.1.1
 │ │ │ │ │ └── yallist@3.1.1
 │ │ │ │ └── semver@6.3.1
-│ │ │ ├─┬ @babel/helper-module-transforms@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer
+│ │ │ ├─┬ @babel/helper-module-transforms@7.29.16
+│ │ │ │ ├── @babel/core@7.29.13 peer
 │ │ │ │ ├─┬ @babel/helper-module-imports@7.29.7
-│ │ │ │ │ ├─┬ @babel/traverse@7.29.8
+│ │ │ │ │ ├─┬ @babel/traverse@7.29.16
 │ │ │ │ │ │ ├── @babel/code-frame@7.29.7 [deduped]
-│ │ │ │ │ │ ├── @babel/generator@7.29.8 [deduped]
+│ │ │ │ │ │ ├── @babel/generator@7.29.16 [deduped]
 │ │ │ │ │ │ ├── @babel/helper-globals@7.29.7
-│ │ │ │ │ │ ├── @babel/parser@7.29.8 [deduped]
+│ │ │ │ │ │ ├── @babel/parser@7.29.15 [deduped]
 │ │ │ │ │ │ ├─┬ @babel/template@7.29.7
 │ │ │ │ │ │ │ ├── @babel/code-frame@7.29.7 [deduped]
-│ │ │ │ │ │ │ ├── @babel/parser@7.29.8 [deduped]
-│ │ │ │ │ │ │ └── @babel/types@7.29.8 [deduped]
-│ │ │ │ │ │ ├── @babel/types@7.29.8 [deduped]
+│ │ │ │ │ │ │ ├── @babel/parser@7.29.15 [deduped]
+│ │ │ │ │ │ │ └── @babel/types@7.29.15 [deduped]
+│ │ │ │ │ │ ├── @babel/types@7.29.15 [deduped]
 │ │ │ │ │ │ └─┬ debug@4.4.3
 │ │ │ │ │ │   ├── ms@2.1.3
 │ │ │ │ │ │   └── supports-color@10.2.2 peer
-│ │ │ │ │ └── @babel/types@7.29.8 [deduped]
+│ │ │ │ │ └── @babel/types@7.29.15 [deduped]
 │ │ │ │ ├── @babel/helper-validator-identifier@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
-│ │ │ ├─┬ @babel/helpers@7.29.7
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
+│ │ │ ├─┬ @babel/helpers@7.29.16
 │ │ │ │ ├── @babel/template@7.29.7 [deduped]
-│ │ │ │ └── @babel/types@7.29.8 [deduped]
-│ │ │ ├── @babel/parser@7.29.8 [deduped]
+│ │ │ │ └── @babel/types@7.29.15 [deduped]
+│ │ │ ├── @babel/parser@7.29.15 [deduped]
 │ │ │ ├── @babel/template@7.29.7 [deduped]
-│ │ │ ├── @babel/traverse@7.29.8 [deduped]
-│ │ │ ├── @babel/types@7.29.8 [deduped]
+│ │ │ ├── @babel/traverse@7.29.16 [deduped]
+│ │ │ ├── @babel/types@7.29.15 [deduped]
 │ │ │ ├─┬ @jridgewell/remapping@2.3.5
 │ │ │ │ ├── @jridgewell/gen-mapping@0.3.13 [deduped]
 │ │ │ │ └── @jridgewell/trace-mapping@0.3.31 [deduped]
@@ -72,17 +72,17 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├── gensync@1.0.0-beta.2
 │ │ │ ├── json5@2.2.3
 │ │ │ └── semver@6.3.1
-│ │ ├── @babel/generator@7.29.8 [deduped]
+│ │ ├── @babel/generator@7.29.16 [deduped]
 │ │ ├─┬ @babel/plugin-transform-runtime@7.29.7
-│ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ ├── @babel/helper-module-imports@7.29.7 [deduped]
 │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ babel-plugin-polyfill-corejs2@0.4.17
 │ │ │ │ ├── @babel/compat-data@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├─┬ @babel/helper-define-polyfill-provider@0.6.8
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ ├── @babel/helper-compilation-targets@7.29.7 [deduped]
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ │ ├── @babel/helper-compilation-targets@7.29.13 [deduped]
 │ │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ │ │ ├── debug@4.4.3 [deduped]
 │ │ │ │ │ ├── lodash.debounce@4.0.8
@@ -95,62 +95,62 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │   └── supports-preserve-symlinks-flag@1.0.0
 │ │ │ │ └── semver@6.3.1
 │ │ │ ├─┬ babel-plugin-polyfill-corejs3@0.13.0
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-define-polyfill-provider@0.6.8 [deduped]
 │ │ │ │ └─┬ core-js-compat@3.50.0
 │ │ │ │   └── browserslist@4.29.0 [deduped]
 │ │ │ ├─┬ babel-plugin-polyfill-regenerator@0.6.8
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-define-polyfill-provider@0.6.8 [deduped]
 │ │ │ └── semver@6.3.1
-│ │ ├─┬ @babel/preset-env@7.29.7
+│ │ ├─┬ @babel/preset-env@7.29.14
 │ │ │ ├── @babel/compat-data@7.29.7
-│ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ ├── @babel/helper-compilation-targets@7.29.7 [deduped]
+│ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ ├── @babel/helper-compilation-targets@7.29.13 [deduped]
 │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├── @babel/helper-validator-option@7.29.7
 │ │ │ ├─┬ @babel/plugin-bugfix-firefox-class-in-computed-class-key@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-bugfix-safari-class-field-initializer-scope@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-bugfix-safari-id-destructuring-collision-in-function-expression@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-bugfix-safari-rest-destructuring-rhs-array@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├─┬ @babel/plugin-bugfix-safari-rest-destructuring-rhs-array@7.29.13
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └─┬ @babel/helper-skip-transparent-expression-wrappers@7.29.7
-│ │ │ │   ├── @babel/traverse@7.29.8 [deduped]
-│ │ │ │   └── @babel/types@7.29.8 [deduped]
+│ │ │ │ └─┬ @babel/helper-skip-transparent-expression-wrappers@7.29.13
+│ │ │ │   ├── @babel/traverse@7.29.16 [deduped]
+│ │ │ │   └── @babel/types@7.29.15 [deduped]
 │ │ │ ├─┬ @babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.7 [deduped]
+│ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
 │ │ │ │ └─┬ @babel/plugin-transform-optional-chaining@7.29.7
-│ │ │ │   ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │   ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │   ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │   └── @babel/helper-skip-transparent-expression-wrappers@7.29.7 [deduped]
+│ │ │ │   └── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
 │ │ │ ├─┬ @babel/plugin-bugfix-v8-static-class-fields-redefine-readonly@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-proposal-private-property-in-object@7.21.0-placeholder-for-preset-env.2
-│ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ ├─┬ @babel/plugin-syntax-import-assertions@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-syntax-import-attributes@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-syntax-unicode-sets-regex@7.18.6
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├─┬ @babel/helper-create-regexp-features-plugin@7.29.7
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-annotate-as-pure@7.29.7
-│ │ │ │ │ │ └── @babel/types@7.29.8 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.15 [deduped]
 │ │ │ │ │ ├─┬ regexpu-core@6.4.0
 │ │ │ │ │ │ ├── regenerate@1.4.2
 │ │ │ │ │ │ ├─┬ regenerate-unicode-properties@10.2.2
@@ -165,277 +165,278 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ └── semver@6.3.1
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-arrow-functions@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-async-generator-functions@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ │ ├─┬ @babel/helper-remap-async-to-generator@7.29.7
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-wrap-function@7.29.7
 │ │ │ │ │ │ ├── @babel/template@7.29.7 [deduped]
-│ │ │ │ │ │ ├── @babel/traverse@7.29.8 [deduped]
-│ │ │ │ │ │ └── @babel/types@7.29.8 [deduped]
-│ │ │ │ │ └── @babel/traverse@7.29.8 [deduped]
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ │ │ ├── @babel/traverse@7.29.16 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.15 [deduped]
+│ │ │ │ │ └── @babel/traverse@7.29.16 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-async-to-generator@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-module-imports@7.29.7 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ │ └── @babel/helper-remap-async-to-generator@7.29.7 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-block-scoped-functions@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-block-scoping@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-block-scoping@7.29.16
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-class-properties@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├─┬ @babel/helper-create-class-features-plugin@7.29.7
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├─┬ @babel/helper-create-class-features-plugin@7.29.16
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
-│ │ │ │ │ ├─┬ @babel/helper-member-expression-to-functions@7.29.7
-│ │ │ │ │ │ ├── @babel/traverse@7.29.8 [deduped]
-│ │ │ │ │ │ └── @babel/types@7.29.8 [deduped]
+│ │ │ │ │ ├─┬ @babel/helper-member-expression-to-functions@7.29.14
+│ │ │ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
+│ │ │ │ │ │ ├── @babel/traverse@7.29.16 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.15 [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-optimise-call-expression@7.29.7
-│ │ │ │ │ │ └── @babel/types@7.29.8 [deduped]
-│ │ │ │ │ ├─┬ @babel/helper-replace-supers@7.29.7
-│ │ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ │ │ ├── @babel/helper-member-expression-to-functions@7.29.7 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.15 [deduped]
+│ │ │ │ │ ├─┬ @babel/helper-replace-supers@7.29.16
+│ │ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ │ │ ├── @babel/helper-member-expression-to-functions@7.29.14 [deduped]
 │ │ │ │ │ │ ├── @babel/helper-optimise-call-expression@7.29.7 [deduped]
-│ │ │ │ │ │ └── @babel/traverse@7.29.8 [deduped]
-│ │ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.7 [deduped]
-│ │ │ │ │ ├── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ │ │ └── @babel/traverse@7.29.16 [deduped]
+│ │ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
+│ │ │ │ │ ├── @babel/traverse@7.29.16 [deduped]
 │ │ │ │ │ └── semver@6.3.1
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-class-static-block@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-create-class-features-plugin@7.29.7 [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-class-static-block@7.29.14
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-create-class-features-plugin@7.29.16 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-classes@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-classes@7.29.16
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
-│ │ │ │ ├── @babel/helper-compilation-targets@7.29.7 [deduped]
+│ │ │ │ ├── @babel/helper-compilation-targets@7.29.13 [deduped]
 │ │ │ │ ├── @babel/helper-globals@7.29.7
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ ├── @babel/helper-replace-supers@7.29.7 [deduped]
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ ├── @babel/helper-replace-supers@7.29.16 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-computed-properties@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ │ └── @babel/template@7.29.7 [deduped]
-│ │ │ ├─┬ @babel/plugin-transform-destructuring@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-destructuring@7.29.13
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-dotall-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-duplicate-keys@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-duplicate-named-capturing-groups-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-dynamic-import@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-explicit-resource-management@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/plugin-transform-destructuring@7.29.7 [deduped]
+│ │ │ │ └── @babel/plugin-transform-destructuring@7.29.13 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-exponentiation-operator@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-export-namespace-from@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-for-of@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-for-of@7.29.15
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/helper-skip-transparent-expression-wrappers@7.29.7 [deduped]
+│ │ │ │ └── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-function-name@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-compilation-targets@7.29.7 [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-compilation-targets@7.29.13 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-json-strings@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-literals@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-logical-assignment-operators@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-member-expression-literals@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-modules-amd@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-module-transforms@7.29.7 [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-modules-amd@7.29.16
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-module-transforms@7.29.16 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-modules-commonjs@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-module-transforms@7.29.7 [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-modules-commonjs@7.29.16
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-module-transforms@7.29.16 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-modules-systemjs@7.29.8
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-module-transforms@7.29.7 [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-module-transforms@7.29.16 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ │ ├── @babel/helper-validator-identifier@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
-│ │ │ ├─┬ @babel/plugin-transform-modules-umd@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-module-transforms@7.29.7 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-modules-umd@7.29.14
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-module-transforms@7.29.16 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-named-capturing-groups-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-new-target@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-nullish-coalescing-operator@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-numeric-separator@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-object-rest-spread@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-compilation-targets@7.29.7 [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-compilation-targets@7.29.13 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ ├── @babel/plugin-transform-destructuring@7.29.7 [deduped]
+│ │ │ │ ├── @babel/plugin-transform-destructuring@7.29.13 [deduped]
 │ │ │ │ ├─┬ @babel/plugin-transform-parameters@7.29.7
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/traverse@7.29.8 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-object-super@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/helper-replace-supers@7.29.7 [deduped]
+│ │ │ │ └── @babel/helper-replace-supers@7.29.16 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-optional-catch-binding@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├── @babel/plugin-transform-optional-chaining@7.29.7 [deduped]
 │ │ │ ├── @babel/plugin-transform-parameters@7.29.7 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-private-methods@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
-│ │ │ │ ├── @babel/helper-create-class-features-plugin@7.29.7 [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
+│ │ │ │ ├── @babel/helper-create-class-features-plugin@7.29.16 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-private-property-in-object@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
-│ │ │ │ ├── @babel/helper-create-class-features-plugin@7.29.7 [deduped]
+│ │ │ │ ├── @babel/helper-create-class-features-plugin@7.29.16 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-property-literals@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-regenerator@7.29.8
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-regexp-modifiers@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-reserved-words@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-shorthand-properties@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├─┬ @babel/plugin-transform-spread@7.29.8
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├─┬ @babel/plugin-transform-spread@7.29.16
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/helper-skip-transparent-expression-wrappers@7.29.7 [deduped]
+│ │ │ │ └── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-sticky-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-template-literals@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-typeof-symbol@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-unicode-escapes@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-unicode-property-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-unicode-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-unicode-sets-regex@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.7 [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/preset-modules@0.1.6-no-external-plugins
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ ├── @babel/types@7.29.8 [deduped]
+│ │ │ │ ├── @babel/types@7.29.15 [deduped]
 │ │ │ │ └── esutils@2.0.3
 │ │ │ ├── babel-plugin-polyfill-corejs2@0.4.17 [deduped]
 │ │ │ ├─┬ babel-plugin-polyfill-corejs3@0.14.2
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-define-polyfill-provider@0.6.8 [deduped]
 │ │ │ │ └── core-js-compat@3.50.0 [deduped]
 │ │ │ ├── babel-plugin-polyfill-regenerator@0.6.8 [deduped]
 │ │ │ ├── core-js-compat@3.50.0 [deduped]
 │ │ │ └── semver@6.3.1
 │ │ ├─┬ @babel/preset-react@7.29.7
-│ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├── @babel/helper-validator-option@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-react-display-name@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├─┬ @babel/plugin-transform-react-jsx@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
 │ │ │ │ ├── @babel/helper-module-imports@7.29.7 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ │ ├─┬ @babel/plugin-syntax-jsx@7.29.7
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ │ └── @babel/types@7.29.8 [deduped]
+│ │ │ │ └── @babel/types@7.29.15 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-react-jsx-development@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/plugin-transform-react-jsx@7.29.7 [deduped]
 │ │ │ └─┬ @babel/plugin-transform-react-pure-annotations@7.29.7
-│ │ │   ├── @babel/core@7.29.7 peer [deduped]
+│ │ │   ├── @babel/core@7.29.13 peer [deduped]
 │ │ │   ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
 │ │ │   └── @babel/helper-plugin-utils@7.29.7
 │ │ ├─┬ @babel/preset-typescript@7.29.7
-│ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ ├── @babel/helper-plugin-utils@7.29.7
 │ │ │ ├── @babel/helper-validator-option@7.29.7
 │ │ │ ├── @babel/plugin-syntax-jsx@7.29.7 [deduped]
-│ │ │ ├── @babel/plugin-transform-modules-commonjs@7.29.7 [deduped]
+│ │ │ ├── @babel/plugin-transform-modules-commonjs@7.29.16 [deduped]
 │ │ │ └─┬ @babel/plugin-transform-typescript@7.29.7
-│ │ │   ├── @babel/core@7.29.7 peer [deduped]
+│ │ │   ├── @babel/core@7.29.13 peer [deduped]
 │ │ │   ├── @babel/helper-annotate-as-pure@7.29.7 [deduped]
-│ │ │   ├── @babel/helper-create-class-features-plugin@7.29.7 [deduped]
+│ │ │   ├── @babel/helper-create-class-features-plugin@7.29.16 [deduped]
 │ │ │   ├── @babel/helper-plugin-utils@7.29.7
-│ │ │   ├── @babel/helper-skip-transparent-expression-wrappers@7.29.7 [deduped]
+│ │ │   ├── @babel/helper-skip-transparent-expression-wrappers@7.29.13 [deduped]
 │ │ │   └─┬ @babel/plugin-syntax-typescript@7.29.7
-│ │ │     ├── @babel/core@7.29.7 peer [deduped]
+│ │ │     ├── @babel/core@7.29.13 peer [deduped]
 │ │ │     └── @babel/helper-plugin-utils@7.29.7
-│ │ ├── @babel/runtime@7.29.7
-│ │ ├── @babel/traverse@7.29.8 [deduped]
+│ │ ├── @babel/runtime@7.29.15
+│ │ ├── @babel/traverse@7.29.16 [deduped]
 │ │ ├─┬ @docusaurus/fs@link:../../../docusaurus-fs
 │ │ │ ├─┬ @docusaurus/logger@link:../../../docusaurus-logger
 │ │ │ │ ├─┬ @docusaurus/types@link:../../../docusaurus-types
 │ │ │ │ │ ├─┬ @mdx-js/mdx@3.1.1
-│ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ @types/estree-jsx@1.0.5
-│ │ │ │ │ │ │ └── @types/estree@1.0.9
+│ │ │ │ │ │ │ └── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ @types/hast@3.0.5
 │ │ │ │ │ │ │ └── @types/unist@3.0.3
 │ │ │ │ │ │ ├── @types/mdx@2.0.14
@@ -445,12 +446,12 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ └── dequal@2.0.3
 │ │ │ │ │ │ ├── estree-util-is-identifier-name@3.0.0
 │ │ │ │ │ │ ├─┬ estree-util-scope@1.0.1
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ └── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ ├─┬ estree-walker@3.0.3
-│ │ │ │ │ │ │ └── @types/estree@1.0.9
+│ │ │ │ │ │ │ └── @types/estree@1.0.11
 │ │ │ │ │ │ ├─┬ hast-util-to-jsx-runtime@2.3.6
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ │ │ │ ├── @types/unist@3.0.3
 │ │ │ │ │ │ │ ├── comma-separated-tokens@2.0.3
@@ -616,7 +617,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ └── vfile-message@4.0.3 [deduped]
 │ │ │ │ │ │ ├── markdown-extensions@2.0.0
 │ │ │ │ │ │ ├─┬ recma-build-jsx@1.0.0
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ ├─┬ estree-util-build-jsx@3.0.1
 │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │ │ ├── devlop@1.1.0 [deduped]
@@ -634,7 +635,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ ├── astring@1.9.0
 │ │ │ │ │ │ │ │ └── source-map@0.7.6
 │ │ │ │ │ │ │ ├─┬ recma-parse@1.0.0
-│ │ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ │ ├─┬ esast-util-from-js@2.0.1
 │ │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │ │ │ ├── acorn@8.18.0
@@ -657,23 +658,23 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ │ │ ├─┬ recma-stringify@1.0.0
-│ │ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ │ ├── estree-util-to-js@2.0.0 [deduped]
 │ │ │ │ │ │ │ │ ├── unified@11.0.5 [deduped]
 │ │ │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ │ │ └── unified@11.0.5 [deduped]
 │ │ │ │ │ │ ├── recma-stringify@1.0.0 [deduped]
 │ │ │ │ │ │ ├─┬ rehype-recma@1.0.0
-│ │ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ │ │ │ └─┬ hast-util-to-estree@3.1.3
-│ │ │ │ │ │ │   ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │   ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ │ │ │   ├── comma-separated-tokens@2.0.3
 │ │ │ │ │ │ │   ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   ├─┬ estree-util-attach-comments@3.0.0
-│ │ │ │ │ │ │   │ └── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ └── @types/estree@1.0.11
 │ │ │ │ │ │ │   ├── estree-util-is-identifier-name@3.0.0
 │ │ │ │ │ │ │   ├── hast-util-whitespace@3.0.0 [deduped]
 │ │ │ │ │ │ │   ├── mdast-util-mdx-expression@2.0.1 [deduped]
@@ -695,15 +696,15 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │   ├── acorn@8.18.0
 │ │ │ │ │ │ │   ├── acorn-jsx@5.3.2 [deduped]
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-expression@3.0.1
-│ │ │ │ │ │ │   │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ ├─┬ micromark-factory-mdx-expression@2.0.3
-│ │ │ │ │ │ │   │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ │ ├── micromark-factory-space@2.0.1 [deduped]
 │ │ │ │ │ │ │   │ │ ├── micromark-util-character@2.1.1 [deduped]
 │ │ │ │ │ │ │   │ │ ├─┬ micromark-util-events-to-acorn@2.0.3
-│ │ │ │ │ │ │   │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ │ │ ├── @types/unist@3.0.3
 │ │ │ │ │ │ │   │ │ │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ │ │ ├── estree-util-visit@2.0.0 [deduped]
@@ -720,7 +721,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │   │ ├── micromark-util-symbol@2.0.1
 │ │ │ │ │ │ │   │ └── micromark-util-types@2.0.2
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-jsx@3.0.2
-│ │ │ │ │ │ │   │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ ├── estree-util-is-identifier-name@3.0.0
 │ │ │ │ │ │ │   │ ├── micromark-factory-mdx-expression@2.0.3 [deduped]
@@ -733,7 +734,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-md@2.0.0
 │ │ │ │ │ │ │   │ └── micromark-util-types@2.0.2
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdxjs-esm@3.0.0
-│ │ │ │ │ │ │   │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │   │ ├── devlop@1.1.0 [deduped]
 │ │ │ │ │ │ │   │ ├── micromark-core-commonmark@2.0.3 [deduped]
 │ │ │ │ │ │ │   │ ├── micromark-util-character@2.1.1 [deduped]
@@ -795,13 +796,13 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ ├── micromark-util-character@2.1.1 [deduped]
 │ │ │ │ │ │ ├── parse-entities@4.0.2 [deduped]
 │ │ │ │ │ │ └── stringify-entities@4.0.4 [deduped]
-│ │ │ │ │ ├── react@19.3.0
-│ │ │ │ │ ├─┬ react-dom@19.3.0
-│ │ │ │ │ │ ├── react@19.3.0 peer
+│ │ │ │ │ ├── react@19.3.1
+│ │ │ │ │ ├─┬ react-dom@19.3.1
+│ │ │ │ │ │ ├── react@19.3.1 peer
 │ │ │ │ │ │ └── scheduler@0.28.0
 │ │ │ │ │ ├── utility-types@3.11.0
 │ │ │ │ │ ├─┬ webpack@5.111.0
-│ │ │ │ │ │ ├── @types/estree@1.0.9
+│ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ ├── @types/json-schema@7.0.15
 │ │ │ │ │ │ ├─┬ @webassemblyjs/ast@1.14.1
 │ │ │ │ │ │ │ ├─┬ @webassemblyjs/helper-numbers@1.13.2
@@ -997,7 +998,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ │ │ │ │ └─┬ source-map-support@0.5.21
 │ │ │ │ │ │ │ │   ├── buffer-from@1.1.2
 │ │ │ │ │ │ │ │   └── source-map@0.6.1
-│ │ │ │ │ │ │ ├── uglify-js@3.19.3 peer
 │ │ │ │ │ │ │ └── webpack@5.111.0 peer
 │ │ │ │ │ │ ├── schema-utils@4.5.0 [deduped]
 │ │ │ │ │ │ ├── tapable@2.3.3
@@ -1029,81 +1029,18 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├── @docusaurus/fs@link:../../../docusaurus-fs [deduped]
 │ │ │ ├── @docusaurus/logger@link:../../../docusaurus-logger [deduped]
 │ │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
-│ │ │ ├─┬ execa@10.2.1
-│ │ │ │ ├── @sindresorhus/merge-streams@4.0.0
-│ │ │ │ ├─┬ figures@6.1.0
-│ │ │ │ │ └── is-unicode-supported@2.1.0
-│ │ │ │ ├─┬ get-stream@9.0.1
-│ │ │ │ │ ├── @sec-ant/readable-stream@0.4.1
-│ │ │ │ │ └── is-stream@4.0.1
-│ │ │ │ ├── human-signals@8.0.1
-│ │ │ │ ├── is-plain-obj@4.1.0
-│ │ │ │ ├── is-stream@4.0.1
-│ │ │ │ ├─┬ npm-run-path@6.0.0
-│ │ │ │ │ ├── path-key@4.0.0
-│ │ │ │ │ └── unicorn-magic@0.3.0
-│ │ │ │ ├─┬ pretty-ms@9.3.1
-│ │ │ │ │ └── parse-ms@4.0.0
-│ │ │ │ ├── signal-exit@4.1.0
-│ │ │ │ ├── strip-final-newline@4.0.0
-│ │ │ │ ├── which-command@0.1.0
-│ │ │ │ └── yoctocolors@2.2.0
 │ │ │ ├── github-slugger@2.0.0
 │ │ │ ├── jiti@2.7.0
 │ │ │ ├── js-yaml@5.5.0 [deduped]
 │ │ │ ├── lodash@4.18.1
 │ │ │ ├── p-queue@10.0.0
 │ │ │ ├── resolve-pathname@3.0.0
+│ │ │ ├── tinyexec@1.4.0
 │ │ │ ├── tslib@2.8.1
 │ │ │ └── webpack@5.111.0 [deduped]
-│ │ ├─┬ babel-plugin-dynamic-import-node@2.3.3
-│ │ │ └─┬ object.assign@4.1.7
-│ │ │   ├─┬ call-bind@1.0.9
-│ │ │   │ ├─┬ call-bind-apply-helpers@1.0.2
-│ │ │   │ │ ├── es-errors@1.3.0
-│ │ │   │ │ └── function-bind@1.1.2
-│ │ │   │ ├── es-define-property@1.0.1
-│ │ │   │ ├─┬ get-intrinsic@1.3.0
-│ │ │   │ │ ├── call-bind-apply-helpers@1.0.2 [deduped]
-│ │ │   │ │ ├── es-define-property@1.0.1
-│ │ │   │ │ ├── es-errors@1.3.0
-│ │ │   │ │ ├─┬ es-object-atoms@1.1.2
-│ │ │   │ │ │ └── es-errors@1.3.0
-│ │ │   │ │ ├── function-bind@1.1.2
-│ │ │   │ │ ├─┬ get-proto@1.0.1
-│ │ │   │ │ │ ├─┬ dunder-proto@1.0.1
-│ │ │   │ │ │ │ ├── call-bind-apply-helpers@1.0.2 [deduped]
-│ │ │   │ │ │ │ ├── es-errors@1.3.0
-│ │ │   │ │ │ │ └── gopd@1.2.0
-│ │ │   │ │ │ └── es-object-atoms@1.1.2 [deduped]
-│ │ │   │ │ ├── gopd@1.2.0
-│ │ │   │ │ ├── has-symbols@1.1.0
-│ │ │   │ │ ├── hasown@2.0.4 [deduped]
-│ │ │   │ │ └── math-intrinsics@1.1.0
-│ │ │   │ └─┬ set-function-length@1.2.2
-│ │ │   │   ├─┬ define-data-property@1.1.4
-│ │ │   │   │ ├── es-define-property@1.0.1
-│ │ │   │   │ ├── es-errors@1.3.0
-│ │ │   │   │ └── gopd@1.2.0
-│ │ │   │   ├── es-errors@1.3.0
-│ │ │   │   ├── function-bind@1.1.2
-│ │ │   │   ├── get-intrinsic@1.3.0 [deduped]
-│ │ │   │   ├── gopd@1.2.0
-│ │ │   │   └─┬ has-property-descriptors@1.0.2
-│ │ │   │     └── es-define-property@1.0.1
-│ │ │   ├─┬ call-bound@1.0.4
-│ │ │   │ ├── call-bind-apply-helpers@1.0.2 [deduped]
-│ │ │   │ └── get-intrinsic@1.3.0 [deduped]
-│ │ │   ├─┬ define-properties@1.2.1
-│ │ │   │ ├── define-data-property@1.1.4 [deduped]
-│ │ │   │ ├── has-property-descriptors@1.0.2 [deduped]
-│ │ │   │ └── object-keys@1.1.1
-│ │ │   ├── es-object-atoms@1.1.2 [deduped]
-│ │ │   ├── has-symbols@1.1.0
-│ │ │   └── object-keys@1.1.1
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/bundler@link:../../../docusaurus-bundler
-│ │ ├── @babel/core@7.29.7 [deduped]
+│ │ ├── @babel/core@7.29.13 [deduped]
 │ │ ├── @docusaurus/babel@link:../../../docusaurus-babel [deduped]
 │ │ ├── @docusaurus/logger@link:../../../docusaurus-logger [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
@@ -1210,7 +1147,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │     └── tslib@2.8.1
 │ │ ├── @swc/html@1.16.2 [deduped]
 │ │ ├─┬ babel-loader@10.1.1
-│ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ └─┬ find-up@5.0.0
 │ │ │   ├─┬ locate-path@6.0.0
 │ │ │   │ └─┬ p-locate@5.0.0
@@ -1323,13 +1260,13 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── astring@1.9.0
 │ │ ├── escape-html@1.0.3
 │ │ ├─┬ estree-util-value-to-estree@3.5.0
-│ │ │ └── @types/estree@1.0.9
+│ │ │ └── @types/estree@1.0.11
 │ │ ├── hast-util-to-estree@3.1.3 [deduped]
 │ │ ├── image-size@2.0.4
 │ │ ├── mdast-util-mdx@3.0.0 [deduped]
 │ │ ├── mdast-util-to-string@4.0.0 [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ rehype-raw@7.0.0
 │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ ├─┬ hast-util-raw@9.1.0
@@ -1498,18 +1435,18 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ react-loadable@npm:@docusaurus/react-loadable@6.0.0
 │ │ ├── @types/react@19.3.0 [deduped]
-│ │ └── react@19.3.0 peer
+│ │ └── react@19.3.1 peer
 │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ ├─┬ @mdx-js/react@3.1.1
 │ │ ├── @types/mdx@2.0.14
 │ │ ├── @types/react@19.3.0 peer [deduped]
-│ │ └── react@19.3.0 peer
+│ │ └── react@19.3.1 peer
 │ ├── @rspack/core@2.3.0 [deduped]
 │ ├── @rspack/dev-server@2.2.2 [deduped]
 │ ├─┬ react-helmet-async@npm:@slorber/react-helmet-async@1.3.0
-│ │ ├── @babel/runtime@7.29.7
+│ │ ├── @babel/runtime@7.29.15
 │ │ ├─┬ invariant@2.2.4
 │ │ │ └─┬ loose-envify@1.4.0
 │ │ │   └── js-tokens@4.0.0
@@ -1517,24 +1454,16 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├── loose-envify@1.4.0 [deduped]
 │ │ │ ├── object-assign@4.1.1
 │ │ │ └── react-is@16.13.1
-│ │ ├── react@19.3.0 peer
-│ │ ├── react-dom@19.3.0 peer [deduped]
+│ │ ├── react@19.3.1 peer
+│ │ ├── react-dom@19.3.1 peer [deduped]
 │ │ ├── react-fast-compare@3.2.2
 │ │ └── shallowequal@1.1.0
-│ ├─┬ cli-table3@0.6.5
-│ │ ├── @colors/colors@1.5.0
-│ │ └─┬ string-width@4.2.3
-│ │   ├── emoji-regex@8.0.0
-│ │   ├── is-fullwidth-code-point@3.0.0
-│ │   └─┬ strip-ansi@6.0.1
-│ │     └── ansi-regex@5.0.1
 │ ├── combine-promises@1.2.0
 │ ├── commander@15.1.0
 │ ├─┬ detect-port@2.1.0
 │ │ └── address@2.0.3
 │ ├── escape-html@1.0.3
 │ ├── eta@4.6.0
-│ ├── execa@10.2.1 [deduped]
 │ ├── html-tags@5.1.0
 │ ├── leven@4.1.0
 │ ├── lodash@4.18.1
@@ -1556,16 +1485,16 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ ├─┬ prompts@2.4.2
 │ │ ├── kleur@3.0.3
 │ │ └── sisteransi@1.0.5
-│ ├── react@19.3.0
-│ ├── react-dom@19.3.0 [deduped]
+│ ├── react@19.3.1
+│ ├── react-dom@19.3.1 [deduped]
 │ ├─┬ react-loadable-ssr-addon-v5-slorber@1.0.3
-│ │ ├── @babel/runtime@7.29.7
+│ │ ├── @babel/runtime@7.29.15
 │ │ ├── react-loadable@npm:@docusaurus/react-loadable@6.0.0 peer [deduped]
 │ │ └── webpack@5.111.0 peer [deduped]
 │ ├─┬ react-router@5.3.4
-│ │ ├── @babel/runtime@7.29.7
+│ │ ├── @babel/runtime@7.29.15
 │ │ ├─┬ history@4.10.1
-│ │ │ ├── @babel/runtime@7.29.7
+│ │ │ ├── @babel/runtime@7.29.15
 │ │ │ ├── loose-envify@1.4.0 [deduped]
 │ │ │ ├── resolve-pathname@3.0.0
 │ │ │ ├── tiny-invariant@1.3.3
@@ -1577,20 +1506,20 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├─┬ path-to-regexp@1.9.0
 │ │ │ └── isarray@0.0.1
 │ │ ├── prop-types@15.8.1 [deduped]
-│ │ ├── react@19.3.0 peer
+│ │ ├── react@19.3.1 peer
 │ │ ├── react-is@16.13.1
 │ │ ├── tiny-invariant@1.3.3
 │ │ └── tiny-warning@1.0.3
 │ ├─┬ react-router-config@5.1.1
-│ │ ├── @babel/runtime@7.29.7
-│ │ ├── react@19.3.0 peer
+│ │ ├── @babel/runtime@7.29.15
+│ │ ├── react@19.3.1 peer
 │ │ └── react-router@5.3.4 peer [deduped]
 │ ├─┬ react-router-dom@5.3.4
-│ │ ├── @babel/runtime@7.29.7
+│ │ ├── @babel/runtime@7.29.15
 │ │ ├── history@4.10.1 [deduped]
 │ │ ├── loose-envify@1.4.0 [deduped]
 │ │ ├── prop-types@15.8.1 [deduped]
-│ │ ├── react@19.3.0 peer
+│ │ ├── react@19.3.1 peer
 │ │ ├── react-router@5.3.4 [deduped]
 │ │ ├── tiny-invariant@1.3.3
 │ │ └── tiny-warning@1.0.3
@@ -1607,6 +1536,7 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── path-is-inside@1.0.2
 │ │ ├── path-to-regexp@3.3.0
 │ │ └── range-parser@1.2.0
+│ ├── tinyexec@1.4.0
 │ ├── tinypool@2.2.0
 │ ├── tslib@2.8.1
 │ ├── webpack@5.111.0 [deduped]
@@ -1637,8 +1567,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │ ├── @types/history@4.7.11
 │ │ │ │ ├── @types/react@19.3.0 [deduped]
 │ │ │ │ └── @types/react-router@5.1.20 [deduped]
-│ │ │ ├── react@19.3.0
-│ │ │ └── react-dom@19.3.0 [deduped]
+│ │ │ ├── react@19.3.1
+│ │ │ └── react-dom@19.3.1 [deduped]
 │ │ ├─┬ @docusaurus/theme-common@link:../../../docusaurus-theme-common
 │ │ │ ├── @docusaurus/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
 │ │ │ ├── @docusaurus/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
@@ -1652,9 +1582,9 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ ├─┬ prism-react-renderer@2.4.1
 │ │ │ │ ├── @types/prismjs@1.26.6
 │ │ │ │ ├── clsx@2.1.1
-│ │ │ │ └── react@19.3.0 peer
-│ │ │ ├── react@19.3.0
-│ │ │ ├── react-dom@19.3.0 [deduped]
+│ │ │ │ └── react@19.3.1 peer
+│ │ │ ├── react@19.3.1
+│ │ │ ├── react-dom@19.3.1 [deduped]
 │ │ │ ├── tslib@2.8.1
 │ │ │ └── utility-types@3.11.0
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
@@ -1667,8 +1597,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │   └── sax@1.6.1
 │ │ ├── lodash@4.18.1
 │ │ ├── parse5@7.3.0 [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ schema-dts@2.1.0
 │ │ │ └── schema-dts-lib@1.1.0
 │ │ ├── srcset@5.0.3
@@ -1692,8 +1622,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── combine-promises@1.2.0
 │ │ ├── js-yaml@5.5.0 [deduped]
 │ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── schema-dts@2.1.0 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ ├── utility-types@3.11.0
@@ -1706,8 +1636,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ @docusaurus/plugin-css-cascade-layers@link:../../../docusaurus-plugin-css-cascade-layers
@@ -1721,24 +1651,24 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ react-json-view-lite@2.5.0
-│ │ │ └── react@19.3.0 peer
+│ │ │ └── react@19.3.1 peer
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/plugin-google-gtag@link:../../../docusaurus-plugin-google-gtag
 │ │ ├── @docusaurus/core@link:../../../docusaurus [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/plugin-google-tag-manager@link:../../../docusaurus-plugin-google-tag-manager
 │ │ ├── @docusaurus/core@link:../../../docusaurus [deduped]
 │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ └── tslib@2.8.1
 │ ├─┬ @docusaurus/plugin-sitemap@link:../../../docusaurus-plugin-sitemap
 │ │ ├── @docusaurus/core@link:../../../docusaurus [deduped]
@@ -1750,8 +1680,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ sitemap@10.0.0
 │ │ │ ├── @types/node@26.6.1 [deduped]
 │ │ │ ├─┬ @types/sax@1.2.7
@@ -1764,33 +1694,33 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ │ ├─┬ @svgr/webpack@8.1.0
-│ │ │ ├── @babel/core@7.29.7 [deduped]
+│ │ │ ├── @babel/core@7.29.13 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-react-constant-elements@7.29.7
-│ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.7
-│ │ │ ├── @babel/preset-env@7.29.7 [deduped]
+│ │ │ ├── @babel/preset-env@7.29.14 [deduped]
 │ │ │ ├── @babel/preset-react@7.29.7 [deduped]
 │ │ │ ├── @babel/preset-typescript@7.29.7 [deduped]
 │ │ │ ├─┬ @svgr/core@8.1.0
-│ │ │ │ ├── @babel/core@7.29.7 [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 [deduped]
 │ │ │ │ ├─┬ @svgr/babel-preset@8.1.0
-│ │ │ │ │ ├── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ ├── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-add-jsx-attribute@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-remove-jsx-attribute@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-remove-jsx-empty-expression@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-replace-jsx-attribute-value@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-svg-dynamic-title@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-svg-em-dimensions@8.0.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ ├─┬ @svgr/babel-plugin-transform-react-native-svg@8.1.0
-│ │ │ │ │ │ └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │ │ └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ │ └─┬ @svgr/babel-plugin-transform-svg-component@8.0.0
-│ │ │ │ │   └── @babel/core@7.29.7 peer [deduped]
+│ │ │ │ │   └── @babel/core@7.29.13 peer [deduped]
 │ │ │ │ ├── camelcase@6.3.0
 │ │ │ │ ├─┬ cosmiconfig@8.3.6
 │ │ │ │ │ ├── import-fresh@3.3.1 [deduped]
@@ -1807,11 +1737,11 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │ │   │ └── tslib@2.8.1
 │ │ │ │   └── tslib@2.8.1
 │ │ │ ├─┬ @svgr/plugin-jsx@8.1.0
-│ │ │ │ ├── @babel/core@7.29.7 [deduped]
+│ │ │ │ ├── @babel/core@7.29.13 [deduped]
 │ │ │ │ ├── @svgr/babel-preset@8.1.0 [deduped]
 │ │ │ │ ├── @svgr/core@8.1.0 peer [deduped]
 │ │ │ │ ├─┬ @svgr/hast-util-to-babel-ast@8.0.0
-│ │ │ │ │ ├── @babel/types@7.29.8 [deduped]
+│ │ │ │ │ ├── @babel/types@7.29.15 [deduped]
 │ │ │ │ │ └── entities@4.5.0
 │ │ │ │ └── svg-parser@2.1.0
 │ │ │ └─┬ @svgr/plugin-svgo@8.1.0
@@ -1819,8 +1749,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ │   ├── cosmiconfig@8.3.6 [deduped]
 │ │ │   ├── deepmerge@4.3.1
 │ │ │   └── svgo@3.3.5 [deduped]
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ @docusaurus/theme-classic@link:../../../docusaurus-theme-classic
@@ -1847,8 +1777,8 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── postcss@8.5.28 [deduped]
 │ │ ├── prism-react-renderer@2.4.1 [deduped]
 │ │ ├── prismjs@1.30.0
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ rtlcss@4.3.0
 │ │ │ ├── escalade@3.2.0
 │ │ │ ├── picocolors@1.1.1
@@ -1948,17 +1878,17 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── clsx@2.1.1
 │ │ ├── eta@4.6.0
 │ │ ├── lodash@4.18.1
-│ │ ├── react@19.3.0
-│ │ ├── react-dom@19.3.0 [deduped]
+│ │ ├── react@19.3.1
+│ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├── tslib@2.8.1
 │ │ └── utility-types@3.11.0
 │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
-│ ├── react@19.3.0
-│ └── react-dom@19.3.0 [deduped]
+│ ├── react@19.3.1
+│ └── react-dom@19.3.1 [deduped]
 ├── @mdx-js/react@3.1.1 [deduped]
 ├── clsx@2.1.1
 ├── prism-react-renderer@2.4.1 [deduped]
-├── react@19.3.0
-└── react-dom@19.3.0 [deduped]
+├── react@19.3.1
+└── react-dom@19.3.1 [deduped]
 
-1957 packages
+1887 packages

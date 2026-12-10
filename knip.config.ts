@@ -96,7 +96,6 @@ const config: KnipConfig = ({
       ],
       ignoreBinaries: [
         // False positives, not binaries
-        'create',
         'typecheck',
       ],
     },
