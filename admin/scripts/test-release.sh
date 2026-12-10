@@ -46,18 +46,13 @@ pnpm build:packages
 
 # Version the monorepo
 # Private init templates are versioned too, create-docusaurus ships them
-npx --no-install lerna version "$NEW_VERSION" \
-  --exact \
-  --force-publish \
-  --yes \
-  --no-git-tag-version \
-  --no-push
+pnpm bumpVersion "$NEW_VERSION"
 
 # Publish the monorepo, private packages are skipped
 pnpm --recursive publish --registry "$CUSTOM_REGISTRY_URL" --no-git-checks
 
 # Revert version changes
-git restore -- '**/package.json' lerna.json pnpm-lock.yaml
+git restore -- package.json '**/package.json'
 
 
 # The website is generated outside the repo to minimize chances of pnpm resolving the wrong version

@@ -1,6 +1,6 @@
 nodeLinker: 'isolated'
 
-# Link init templates (which can't use workspace:*) to local packages
+# Link sites created in the workspace (like test-website-in-workspace) to local packages
 linkWorkspacePackages: true
 
 packages:
@@ -208,7 +208,6 @@ catalogs:
     jest-serializer-react-helmet-async: ^1.0.21
     jsdom: ^30.1.0
     knip: ^6.36.0
-    lerna: ^10.0.1
     lerna-changelog: ^2.2.0
     lint-staged: ^17.5.0
     npm-run-all2: ^9.0.3
@@ -262,5 +261,4 @@ allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
   fast-folder-size: false
-  nx: false
   sharp: false
