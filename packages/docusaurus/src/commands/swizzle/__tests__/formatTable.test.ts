@@ -115,6 +115,22 @@ describe('formatTable', () => {
       `);
     });
 
+    it('keeps the indentation of wrapped lines', () => {
+      const table = formatTable({
+        head: ['Name', 'Description'],
+        rows: [['A', 'Parent\n  - Child with a text that is too long']],
+        maxWidth: 30,
+      });
+
+      expect(table.split('\n')).toEqual([
+        'Name   Description',
+        '────   ───────────',
+        'A      Parent',
+        '         - Child with a text',
+        '       that is too long',
+      ]);
+    });
+
     it('does not wrap a last column that would be too narrow', () => {
       const table = formatTable({head, rows, maxWidth: 30});
 

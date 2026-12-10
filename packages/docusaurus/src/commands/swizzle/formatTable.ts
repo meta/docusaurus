@@ -79,11 +79,15 @@ function wrapText(text: string, maxWidth: number): string[] {
     return [text];
   }
 
+  const unindentedText = text.trimStart();
+  const indentation = text.slice(0, text.length - unindentedText.length);
+  const [firstWord = '', ...otherWords] = unindentedText.split(' ');
+
   const textLines: string[] = [];
-  let currentLine = '';
-  text.split(' ').forEach((word) => {
-    const extendedLine = currentLine ? `${currentLine} ${word}` : word;
-    if (currentLine && getVisibleWidth(extendedLine) > maxWidth) {
+  let currentLine = indentation + firstWord;
+  otherWords.forEach((word) => {
+    const extendedLine = `${currentLine} ${word}`;
+    if (getVisibleWidth(extendedLine) > maxWidth) {
       textLines.push(currentLine);
       currentLine = word;
     } else {
