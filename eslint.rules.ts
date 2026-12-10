@@ -131,7 +131,7 @@ export default defineConfig(
         })),
       ],
       'no-restricted-syntax': [
-        WARNING,
+        ERROR,
         // Copied from airbnb, removed for...of statement, added export all
         {
           selector: 'ForInStatement',
@@ -170,6 +170,14 @@ export default defineConfig(
           message:
             'Since React 19, render the context directly as its provider: use <MyContext value={v}> instead of <MyContext.Provider value={v}>, which React plans to deprecate.',
         },
+        ...[
+          'ImportSpecifier[imported.name=/Sync$/]',
+          'CallExpression[callee.property.name=/Sync$/]',
+          'CallExpression[callee.name=/Sync$/]',
+        ].map((selector) => ({
+          selector,
+          message: 'Do not use sync APIs.',
+        })),
       ],
       'no-template-curly-in-string': WARNING,
       'no-unused-expressions': OFF,

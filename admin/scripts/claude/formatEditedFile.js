@@ -11,6 +11,7 @@
 // oxfmt skips the files it doesn't support or ignores, like `pnpm format`,
 // and its errors are ignored: they must not interrupt Claude.
 
+// eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {text} from 'node:stream/consumers';
@@ -30,6 +31,7 @@ const isInProject =
   !path.isAbsolute(relativeFilePath);
 
 if (isInProject) {
+  // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
   spawnSync(
     process.execPath,
     [oxfmtBin, '--no-error-on-unmatched-pattern', relativeFilePath],

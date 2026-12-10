@@ -8,6 +8,7 @@
 import path from 'node:path';
 import os from 'node:os';
 import _ from 'lodash';
+// eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
 import {x, xSync, type Output} from 'tinyexec';
 import PQueue from 'p-queue';
 import logger from '@docusaurus/logger';
@@ -34,6 +35,7 @@ const GitCommandQueue = new PQueue({
 
 const realHasGitFn = () => {
   try {
+    // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
     return xSync('git', ['--version']).exitCode === 0;
   } catch {
     return false;

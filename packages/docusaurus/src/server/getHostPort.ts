@@ -6,6 +6,7 @@
  */
 
 import {
+  // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
   execSync,
   type ExecSyncOptionsWithStringEncoding,
 } from 'node:child_process';
@@ -27,16 +28,19 @@ function clearConsole(): void {
 
 function getProcessForPort(port: number): string | null {
   try {
+    // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
     const processId = execSync(
       `lsof -i:${port} -P -t -sTCP:LISTEN`,
       execOptions,
     )
       .split('\n')[0]!
       .trim();
+    // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
     const directory = execSync(
       `lsof -p ${processId} | awk '$4=="cwd" {for (i=9; i<=NF; i++) printf "%s ", $i}'`,
       execOptions,
     ).trim();
+    // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
     const command = execSync(
       `ps -o command -p ${processId} | sed -n 2p`,
       execOptions,

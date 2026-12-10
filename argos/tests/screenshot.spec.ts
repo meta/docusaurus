@@ -17,9 +17,9 @@ const stylesheetPath = './tests/screenshot.css';
 // Use ONLY_PATH="/docs/installation" to debug a specific page
 const onlyPath: string | undefined = process.env.ONLY_PATH;
 
-// eslint-disable-next-line no-restricted-properties
+// eslint-disable-next-line no-restricted-properties, no-restricted-syntax
 const sitemap = fs.readFileSync(sitemapPath).toString();
-// eslint-disable-next-line no-restricted-properties
+// eslint-disable-next-line no-restricted-properties, no-restricted-syntax
 const stylesheet = fs.readFileSync(stylesheetPath).toString();
 
 function extractSitemapUrls() {
