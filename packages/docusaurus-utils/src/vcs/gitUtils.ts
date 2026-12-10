@@ -34,8 +34,11 @@ const GitCommandQueue = new PQueue({
 
 const realHasGitFn = () => {
   try {
-    // nodePath: see runGit()
-    return xSync('git', ['--version'], {nodePath: false}).exitCode === 0;
+    const result = xSync('git', ['--version'], {
+      // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
+      nodePath: false,
+    });
+    return result.exitCode === 0;
   } catch {
     return false;
   }
@@ -463,7 +466,7 @@ export async function getGitRepositoryFilesInfo(
 async function runGit(args: string[], {cwd}: {cwd: string}): Promise<Output> {
   const result = await x('git', args, {
     nodeOptions: {cwd},
-    // Otherwise tinyexec first looks for Git in node_modules/.bin
+    // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
     nodePath: false,
   });
   if (result.exitCode !== 0) {

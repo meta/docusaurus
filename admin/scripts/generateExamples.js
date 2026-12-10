@@ -47,7 +47,7 @@ async function generateTemplateExample(template) {
       ],
       {
         nodeOptions: {stdio: 'inherit'},
-        // Otherwise tinyexec adds the monorepo node_modules/.bin to the PATH
+        // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
         nodePath: false,
         throwOnError: true,
       },

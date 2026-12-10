@@ -39,8 +39,10 @@ async function exec(
   const failfast = options?.failfast ?? true;
   const cmd = [file, ...args].join(' ');
   try {
-    // nodePath: otherwise tinyexec first looks for Git in node_modules/.bin
-    const result = await x(file, args, {nodePath: false});
+    const result = await x(file, args, {
+      // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
+      nodePath: false,
+    });
     if (log || debugMode) {
       logger.info`code=${obfuscateGitPass(
         cmd,

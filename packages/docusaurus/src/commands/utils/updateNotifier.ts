@@ -121,7 +121,7 @@ async function getYarnVersion(): Promise<number | undefined> {
   }
 
   const yarnVersionResult = await x('yarn', ['--version'], {
-    // Otherwise tinyexec first looks for Yarn in node_modules/.bin
+    // See https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
     nodePath: false,
     throwOnError: true,
   });
