@@ -135,7 +135,6 @@ yarn config set --json npmPreapprovedPackages '["create-docusaurus","@docusaurus
 Here's a full example script to initialize a new Docusaurus site with our most recent canary release:
 
 ```bash
-# pnpm caches create-docusaurus@canary for a day: PNPM_CONFIG_DLX_CACHE_MAX_AGE=0 gets the most recent one
 PNPM_CONFIG_DLX_CACHE_MAX_AGE=0 PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-docusaurus","@docusaurus/*"]' pnpm dlx create-docusaurus@canary my-canary-website classic --typescript
 
 cd my-canary-website
