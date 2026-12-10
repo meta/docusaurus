@@ -374,6 +374,8 @@ export async function getGitRepositoryFilesInfo(
   cwd: string,
 ): Promise<GitFileInfoMap> {
   // git --no-pager -c log.showSignature=false log --format=t:%ct,a:%an --name-status
+  // TODO use streaming to avoid a large buffer
+  // See https://github.com/withastro/starlight/issues/3154
   const result = await runGit(
     [
       '--no-pager',
@@ -390,8 +392,6 @@ export async function getGitRepositoryFilesInfo(
 
       // For creation info, should we use --follow --find-renames=100% ???
     ],
-    // TODO use streaming to avoid a large buffer
-    // See https://github.com/withastro/starlight/issues/3154
     {cwd},
   );
 
@@ -460,7 +460,6 @@ export async function getGitRepositoryFilesInfo(
 
 // Rejects with the Git error output, that tinyexec errors don't show
 async function runGit(args: string[], {cwd}: {cwd: string}): Promise<Output> {
-  // We considered "nodePath: false", see https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
   const result = await x('git', args, {nodeOptions: {cwd}});
   if (result.exitCode !== 0) {
     throw new Error(

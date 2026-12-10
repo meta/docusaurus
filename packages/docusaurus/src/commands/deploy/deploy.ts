@@ -39,7 +39,6 @@ async function exec(
   const failfast = options?.failfast ?? true;
   const cmd = [file, ...args].join(' ');
   try {
-    // We considered "nodePath: false", see https://github.com/meta/docusaurus/pull/13259#issuecomment-7592975952
     const result = await x(file, args);
     if (log || debugMode) {
       logger.info`code=${obfuscateGitPass(
