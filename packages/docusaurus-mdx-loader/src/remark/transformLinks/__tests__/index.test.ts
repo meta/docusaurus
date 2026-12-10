@@ -121,12 +121,14 @@ describe('transformLinks plugin', () => {
     }
 
     it.each(['md', 'mdx'] as const)(
-      'reports Markdown links but not GFM autolink literals in %s',
+      'reports Markdown links and GFM autolink literals in %s',
       async (format) => {
         const content = `www.example.com下开启控制台，然后写入Cookie：
 
 See http://www.example.com：literal and [link](http://www.example.com：link)`;
         await expect(getReportedURLs(content, format)).resolves.toEqual([
+          'http://www.example.com下开启控制台，然后写入Cookie：',
+          'http://www.example.com：literal',
           'http://www.example.com：link',
         ]);
       },
@@ -163,6 +165,7 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
         await expect(processContent(fixtures.urlInvalid)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
         `);
       });
@@ -223,7 +226,8 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
         expect(warn.mock.calls).toMatchInlineSnapshot(`
           [
             [
-              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
+              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
             ],
           ]
         `);
