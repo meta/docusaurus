@@ -12,7 +12,7 @@ import {posixPath} from '@docusaurus/utils';
 import {fs, pathExists} from '@docusaurus/fs';
 import {askComponentName} from './prompts';
 import {findClosestValue, findStringIgnoringCase} from './common';
-import {swizzleHelp, themeComponentsTable} from './tables';
+import {helpTables, themeComponentsTable} from './tables';
 import {SwizzleActions} from './actions';
 import type {
   SwizzleAction,
@@ -126,7 +126,7 @@ function listComponentNames(themeComponents: ThemeComponents): string {
   }
   return `${themeComponentsTable(themeComponents)}
 
-${swizzleHelp()}
+${helpTables()}
 `;
 }
 

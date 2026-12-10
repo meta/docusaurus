@@ -21,49 +21,76 @@ function getStatusLabel(status: SwizzleActionStatus): string {
   return actionStatusColor(status, actionStatusLabel(status));
 }
 
-function statusList(): string {
-  return `- ${tableStatusLabel('safe')}
-  This component is safe to swizzle and was designed for this purpose.
-  The swizzled component is retro-compatible with minor version upgrades.
+function statusTable(): string {
+  return formatTable({
+    head: ['Status', 'CLI option', 'Description'],
+    rows: [
+      [
+        tableStatusLabel('safe'),
+        '',
+        `This component is safe to swizzle and was designed for this purpose.
+The swizzled component is retro-compatible with minor version upgrades.
+`,
+      ],
+      [
+        tableStatusLabel('unsafe'),
+        logger.code('--danger'),
+        `This component is unsafe to swizzle, but you can still do it!
+Warning: we may release breaking changes within minor version upgrades.
+You will have to upgrade your component manually and maintain it over time.
 
-- ${tableStatusLabel('unsafe')} (CLI option: ${logger.code('--danger')})
-  This component is unsafe to swizzle, but you can still do it!
-  Warning: we may release breaking changes within minor version upgrades.
-  You will have to upgrade your component manually and maintain it over time.
-
-  ${logger.green(
-    'Tip',
-  )}: your customization can't be done in a ${tableStatusLabel('safe')} way?
-  Report it here: https://github.com/meta/docusaurus/discussions/5468
-
-- ${tableStatusLabel('forbidden')}
-  This component is not meant to be swizzled.`;
+${logger.green(
+  'Tip',
+)}: your customization can't be done in a ${tableStatusLabel('safe')} way?
+Report it here: https://github.com/meta/docusaurus/discussions/5468
+`,
+      ],
+      [
+        tableStatusLabel('forbidden'),
+        '',
+        `This component is not meant to be swizzled.`,
+      ],
+    ],
+    maxWidth: process.stdout.columns,
+  });
 }
 
-function actionsList(): string {
-  return `- ${logger.bold('Wrap')} (CLI option: ${logger.code('--wrap')})
-  Creates a wrapper around the original theme component.
-  Allows rendering other components before/after the original theme component.
+function actionsTable(): string {
+  return formatTable({
+    head: ['Actions', 'CLI option', 'Description'],
+    rows: [
+      [
+        logger.bold('Wrap'),
+        logger.code('--wrap'),
+        `Creates a wrapper around the original theme component.
+Allows rendering other components before/after the original theme component.
 
-  ${logger.green('Tip')}: prefer ${logger.code(
-    '--wrap',
-  )} whenever possible to reduce the amount of code to maintain.
+${logger.green('Tip')}: prefer ${logger.code(
+          '--wrap',
+        )} whenever possible to reduce the amount of code to maintain.
+`,
+      ],
+      [
+        logger.bold('Eject'),
+        logger.code('--eject'),
+        `Ejects the full source code of the original theme component.
+Allows overriding of the original component entirely with your own UI and logic.
 
-- ${logger.bold('Eject')} (CLI option: ${logger.code('--eject')})
-  Ejects the full source code of the original theme component.
-  Allows overriding of the original component entirely with your own UI and logic.
-
-  ${logger.green('Tip')}: ${logger.code(
-    '--eject',
-  )} can be useful for completely redesigning a component.`;
+${logger.green('Tip')}: ${logger.code(
+          '--eject',
+        )} can be useful for completely redesigning a component.`,
+      ],
+    ],
+    maxWidth: process.stdout.columns,
+  });
 }
 
-export function swizzleHelp(): string {
+export function helpTables(): string {
   return `${logger.bold('Swizzle actions')}:
-${actionsList()}
+${actionsTable()}
 
 ${logger.bold('Swizzle safety statuses')}:
-${statusList()}
+${statusTable()}
 
 ${logger.bold('Swizzle guide')}: https://docusaurus.io/docs/swizzling`;
 }
