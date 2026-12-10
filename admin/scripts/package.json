@@ -13,7 +13,6 @@
     "@docusaurus/fs": "workspace:*",
     "@docusaurus/logger": "workspace:*",
     "commander": "catalog:",
-    "execa": "catalog:",
     "image-size": "catalog:",
     "js-yaml": "catalog:",
     "lodash": "catalog:",

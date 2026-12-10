@@ -75,7 +75,6 @@ catalog:
   escape-html: ^1.0.3
   estree-util-value-to-estree: ^3.5.0
   eta: ^4.6.0
-  execa: ^10.0.1
   feed: ^6.0.0
   github-slugger: ^2.0.0
   hast-util-to-estree: ^3.1.3

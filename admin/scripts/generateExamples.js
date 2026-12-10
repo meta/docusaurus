@@ -8,7 +8,7 @@
 // @ts-check
 
 import fs from 'node:fs/promises';
-import {execa} from 'execa';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {readJSON} from '@docusaurus/fs';
 
 /**
@@ -30,7 +30,7 @@ async function generateTemplateExample(template) {
       : template;
     const templateFlag = isTypeScript ? '--typescript' : '--javascript';
 
-    await execa(
+    execFileSync(
       'yarn',
       // We use the published init script on purpose, because the local init is
       // too new and could generate upcoming/unavailable config options.
@@ -127,15 +127,15 @@ async function updateStarters() {
     // See https://stackoverflow.com/questions/33172857/how-do-i-force-a-subtree-push-to-overwrite-remote-changes
     try {
       console.log(`forcePushGitSubtree: splitting subtree ${subfolder}`);
-      const {stdout: splitCommit} = await execa(
+      const splitCommit = execFileSync(
         'git',
         ['subtree', 'split', '--prefix', subfolder],
-        {stderr: 'inherit'},
-      );
+        {encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit']},
+      ).trim();
       console.log(
         `forcePushGitSubtree: pushing ${splitCommit} to ${remote} ${remoteBranch}`,
       );
-      await execa(
+      execFileSync(
         'git',
         ['push', remote, `${splitCommit}:${remoteBranch}`, '--force'],
         {stdio: 'inherit'},
@@ -174,21 +174,18 @@ async function updateStarters() {
   console.log('');
 }
 
-const {stdout: branch} = await execa('git', [
-  'rev-parse',
-  '--abbrev-ref',
-  'HEAD',
-]);
+const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
+  encoding: 'utf8',
+}).trim();
 if (branch === 'main') {
   throw new Error(
     "Please don't generate Docusaurus examples from the main branch!\nWe are going to commit during this process!",
   );
 }
-const gitDiffResult = await execa('git', ['diff', '--exit-code'], {
+const gitDiffResult = spawnSync('git', ['diff', '--exit-code'], {
   stdio: 'inherit',
-  reject: false,
 });
-if (gitDiffResult.exitCode !== 0) {
+if (gitDiffResult.status !== 0) {
   throw new Error(
     'Please run the generate examples command with a clean Git state and no uncommitted local changes. git diff should display nothing!',
   );
@@ -219,8 +216,8 @@ for (const template of templates) {
   await generateTemplateExample(template);
 }
 console.log('Committing changes');
-await execa('git', ['add', 'examples'], {stdio: 'inherit'});
-await execa('git', ['commit', '-am', 'update examples', '--allow-empty'], {
+execFileSync('git', ['add', 'examples'], {stdio: 'inherit'});
+execFileSync('git', ['commit', '-am', 'update examples', '--allow-empty'], {
   stdio: 'inherit',
 });
 

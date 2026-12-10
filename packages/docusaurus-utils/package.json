@@ -36,7 +36,6 @@
   },
   "devDependencies": {
     "@types/react-dom": "catalog:",
-    "dedent": "catalog:dev",
-    "execa": "catalog:"
+    "dedent": "catalog:dev"
   }
 }

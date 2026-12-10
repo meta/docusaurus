@@ -9,7 +9,8 @@ import {describe, expect, it} from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {execa, type Options, type Result} from 'execa';
+import {exec as execCallback} from 'node:child_process';
+import {promisify} from 'node:util';
 
 import {
   getFileCommitDate,
@@ -22,6 +23,10 @@ import {
   getGitRepositoryFilesInfo,
 } from '../gitUtils';
 import {createVcsGitEagerConfig} from '../vcsGitEager';
+
+const exec = promisify(execCallback);
+
+type Options = {env: NodeJS.ProcessEnv};
 
 class Git {
   private dir: string;
@@ -40,11 +45,10 @@ class Git {
     args: string[];
     cmd: string;
     options?: Options;
-  }): Promise<Result> {
-    return execa(cmd, args, {
+  }): Promise<void> {
+    await exec([cmd, ...args].join(' '), {
       cwd,
-      shell: true,
-      ...options,
+      env: {...process.env, ...options?.env},
     });
   }
 
@@ -76,7 +80,7 @@ class Git {
     cmd: string,
     args: string[],
     options?: Options,
-  ): Promise<Result> {
+  ): Promise<void> {
     return Git.runOptimisticGitCommand({cwd: this.dir, cmd, args, options});
   }
 

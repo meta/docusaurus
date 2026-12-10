@@ -345,9 +345,6 @@ catalogs:
     eta:
       specifier: ^4.6.0
       version: 4.6.0
-    execa:
-      specifier: ^10.0.1
-      version: 10.2.1
     feed:
       specifier: ^6.0.0
       version: 6.0.0
@@ -984,9 +981,6 @@ importers:
       commander:
         specifier: 'catalog:'
         version: 15.1.0
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
       image-size:
         specifier: 'catalog:'
         version: 2.0.4
@@ -2731,9 +2725,6 @@ importers:
       dedent:
         specifier: catalog:dev
         version: 1.7.2
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
 
   packages/docusaurus-utils-common:
     dependencies:
