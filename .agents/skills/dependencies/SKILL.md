@@ -11,8 +11,11 @@ Before concluding that a dependency has no lighter replacement, or that the only
 
 - [replacements.fyi](https://replacements.fyi) has one page per package, like [`string-width`](https://replacements.fyi/string-width).
 - The [e18e](https://e18e.dev) community maintains a [list of module replacements](https://e18e.dev/docs/replacements/) ([repository](https://github.com/e18e/module-replacements)), and [resources](https://e18e.dev/learn/resources) to measure the cost of a package.
+- Search npm for other packages doing the same job.
 
-Report the candidates you found with their measured cost (install size, added packages), even when you recommend not adopting any. A lighter candidate existing is not a reason to add it.
+Report the candidates you found with their measured cost (install size, added packages), and suggest one if it is worth adopting. A lighter candidate existing is not a reason to add it.
+
+Never install a candidate without asking for approval first, in particular a recent or not widely used package.
 
 ## Lockfile
 
