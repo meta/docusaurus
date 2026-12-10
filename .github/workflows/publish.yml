@@ -135,12 +135,9 @@ jobs:
           NPM_VERSION: ${{ github.event.inputs.npm_version }}
           NPM_TAG: ${{ github.event.inputs.npm_tag }}
         run: |
-          pnpm lerna version "$NPM_VERSION" \
-            --force-publish \
-            --exact \
-            --loglevel verbose \
-            --yes \
-            --no-push
+          pnpm bumpVersion "$NPM_VERSION"
+          git commit --all --message "v$NPM_VERSION"
+          git tag --annotate "v$NPM_VERSION" --message "v$NPM_VERSION"
           pnpm --recursive publish --tag "$NPM_TAG" --no-git-checks
 
       # Only this step gets the token, from env to keep it out of the process list

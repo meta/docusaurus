@@ -9,9 +9,11 @@ import {describe, expect, it, vi} from 'vitest';
 import * as path from 'node:path';
 import {remark} from 'remark';
 import mdx from 'remark-mdx';
+import gfm from 'remark-gfm';
 import {read} from 'to-vfile';
 import plugin, {type PluginOptions} from '..';
 import transformImage from '../../transformImage';
+import type {OnBrokenMarkdownLinksFunction} from '@docusaurus/types';
 
 const siteDir = path.join(__dirname, `__fixtures__`);
 
@@ -107,9 +109,42 @@ describe('transformLinks plugin', () => {
     );
   });
 
+  describe('with invalid URLs and GFM', () => {
+    async function getReportedURLs(content: string, format: 'md' | 'mdx') {
+      const onBrokenMarkdownLinks = vi.fn<OnBrokenMarkdownLinksFunction>();
+      await remark()
+        .use(format === 'mdx' ? [mdx] : [])
+        .use(gfm)
+        .use(plugin, {siteDir, staticDirs, onBrokenMarkdownLinks})
+        .process({value: content, path: `${siteDir}/docs/myFile.${format}`});
+      return onBrokenMarkdownLinks.mock.calls.map(([params]) => params.url);
+    }
+
+    it.each(['md', 'mdx'] as const)(
+      'reports Markdown links and GFM autolink literals in %s',
+      async (format) => {
+        const content = `www.example.com下开启控制台，然后写入Cookie：
+
+See http://www.example.com：literal and [link](http://www.example.com：link)`;
+        await expect(getReportedURLs(content, format)).resolves.toEqual([
+          'http://www.example.com下开启控制台，然后写入Cookie：',
+          'http://www.example.com：literal',
+          'http://www.example.com：link',
+        ]);
+      },
+    );
+
+    it('reports CommonMark autolinks in md', async () => {
+      await expect(
+        getReportedURLs(`<http://www.example.com：autolink>`, 'md'),
+      ).resolves.toEqual(['http://www.example.com：autolink']);
+    });
+  });
+
   describe('onBrokenMarkdownLinks', () => {
     const fixtures = {
       urlEmpty: `[empty]()`,
+      urlInvalid: `[link](http://www.example.com：)`,
       fileDoesNotExistSiteAlias: `[file](@site/file.zip)`,
       directoryWithDotSiteAlias: `[dir](@site/dotted-directory.whatever)`,
     };
@@ -119,6 +154,15 @@ describe('transformLinks plugin', () => {
         await expect(processContent(fixtures.urlEmpty)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown link with empty URL found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
+        `);
+      });
+
+      it('if url is invalid', async () => {
+        await expect(processContent(fixtures.urlInvalid)).rejects
+          .toThrowErrorMatchingInlineSnapshot(`
+          [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
         `);
       });
@@ -156,6 +200,23 @@ describe('transformLinks plugin', () => {
           [
             [
               "[WARNING] Markdown link with empty URL found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
+            ],
+          ]
+        `);
+      });
+
+      it('if url is invalid', async () => {
+        using warn = vi.spyOn(console, 'warn');
+        const result = await processWarn(fixtures.urlInvalid);
+        expect(result).toMatchInlineSnapshot(
+          `"[link](http://www.example.com：)"`,
+        );
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
             ],
           ]
         `);
