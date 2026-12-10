@@ -57,6 +57,14 @@ async function main() {
 
 Unless the code is on a hot path where performance matters, favor readability over micro-optimizations and clever one-liners. Iterating over a list several times with well-named steps is fine when the list is small.
 
+## Asynchronous APIs by default
+
+When an API exists in both versions, use the asynchronous one, like `spawn()` rather than `spawnSync()`, or `fs.readFile()` rather than `fs.readFileSync()`.
+
+- A synchronous call (`execSync()`, `execFileSync()`, `spawnSync()`, sync `fs` methods…) is an exception: only use it when the code can't be asynchronous, and justify it in a comment. Convenience is not a reason, even in a script that runs its steps one after the other.
+- Never convert existing asynchronous code to synchronous code.
+- ESLint only reports the sync `fs` methods (`no-restricted-properties` in `eslint.rules.ts`): this rule also applies to the sync APIs it doesn't report.
+
 ## Mark retro-compatibility code for removal
 
 Code that only exists for retro-compatibility or to help users migrate must be cleaned up in the next major version. This includes deprecation warnings, `@deprecated` JSDoc tags, Joi `.forbidden()` schemas with a migration error message, `never` types for removed attributes, legacy code paths, escape hatches…
