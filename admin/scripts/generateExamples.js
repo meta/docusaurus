@@ -8,7 +8,9 @@
 // @ts-check
 
 import fs from 'node:fs/promises';
-import {execFileSync, spawnSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {text} from 'node:stream/consumers';
 import {readJSON} from '@docusaurus/fs';
 
 /**
@@ -30,7 +32,7 @@ async function generateTemplateExample(template) {
       : template;
     const templateFlag = isTypeScript ? '--typescript' : '--javascript';
 
-    execFileSync(
+    await runCommand(
       'yarn',
       // We use the published init script on purpose, because the local init is
       // too new and could generate upcoming/unavailable config options.
@@ -45,7 +47,6 @@ async function generateTemplateExample(template) {
         '--',
         templateFlag,
       ],
-      {stdio: 'inherit'},
     );
 
     const templatePackageJson =
@@ -127,19 +128,20 @@ async function updateStarters() {
     // See https://stackoverflow.com/questions/33172857/how-do-i-force-a-subtree-push-to-overwrite-remote-changes
     try {
       console.log(`forcePushGitSubtree: splitting subtree ${subfolder}`);
-      const splitCommit = execFileSync(
+      const splitCommit = await runCommand(
         'git',
         ['subtree', 'split', '--prefix', subfolder],
-        {encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit']},
-      ).trim();
+        {stdout: 'pipe'},
+      );
       console.log(
         `forcePushGitSubtree: pushing ${splitCommit} to ${remote} ${remoteBranch}`,
       );
-      execFileSync(
-        'git',
-        ['push', remote, `${splitCommit}:${remoteBranch}`, '--force'],
-        {stdio: 'inherit'},
-      );
+      await runCommand('git', [
+        'push',
+        remote,
+        `${splitCommit}:${remoteBranch}`,
+        '--force',
+      ]);
       console.log('forcePushGitSubtree success!');
     } catch (err) {
       console.error(
@@ -174,18 +176,22 @@ async function updateStarters() {
   console.log('');
 }
 
-const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
-  encoding: 'utf8',
-}).trim();
+const branch = await runCommand('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
+  stdout: 'pipe',
+});
 if (branch === 'main') {
   throw new Error(
     "Please don't generate Docusaurus examples from the main branch!\nWe are going to commit during this process!",
   );
 }
-const gitDiffResult = spawnSync('git', ['diff', '--exit-code'], {
-  stdio: 'inherit',
-});
-if (gitDiffResult.status !== 0) {
+const hasUncommittedChanges = await runCommand('git', [
+  'diff',
+  '--exit-code',
+]).then(
+  () => false,
+  () => true,
+);
+if (hasUncommittedChanges) {
   throw new Error(
     'Please run the generate examples command with a clean Git state and no uncommitted local changes. git diff should display nothing!',
   );
@@ -216,10 +222,8 @@ for (const template of templates) {
   await generateTemplateExample(template);
 }
 console.log('Committing changes');
-execFileSync('git', ['add', 'examples'], {stdio: 'inherit'});
-execFileSync('git', ['commit', '-am', 'update examples', '--allow-empty'], {
-  stdio: 'inherit',
-});
+await runCommand('git', ['add', 'examples']);
+await runCommand('git', ['commit', '-am', 'update examples', '--allow-empty']);
 
 // Update starters
 console.log(`
@@ -234,3 +238,24 @@ console.log(`
 Generate examples end!
 Don't forget to push and merge your pull request!
 `);
+
+/**
+ * Runs a command and prints its output, or returns it with `stdout: 'pipe'`
+ * @param {string} file
+ * @param {string[]} args
+ * @param {{stdout?: 'inherit' | 'pipe'}} options
+ * @returns {Promise<string>}
+ */
+async function runCommand(file, args, {stdout = 'inherit'} = {}) {
+  const child = spawn(file, args, {stdio: ['inherit', stdout, 'inherit']});
+  const [output, [exitCode]] = await Promise.all([
+    child.stdout ? text(child.stdout) : '',
+    once(child, 'close'),
+  ]);
+  if (exitCode !== 0) {
+    throw new Error(
+      `Command failed with exit code ${exitCode}: ${file} ${args.join(' ')}`,
+    );
+  }
+  return output.trim();
+}

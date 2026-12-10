@@ -122,8 +122,7 @@ async function getYarnVersion(): Promise<number | undefined> {
     return undefined;
   }
 
-  // In a shell: Node.js can't spawn the "yarn.cmd" file of Windows without one
-  // See https://nodejs.org/api/child_process.html#spawning-bat-and-cmd-files-on-windows
+  // Not execFile(): https://nodejs.org/api/child_process.html#spawning-bat-and-cmd-files-on-windows
   const yarnVersionResult = await exec('yarn --version');
   const majorVersion = parseInt(
     yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
