@@ -70,6 +70,36 @@ describe('formatTable', () => {
     `);
   });
 
+  describe('with a max width', () => {
+    const head = ['Name', 'Status', 'Description'];
+    const rows = [
+      ['A', 'Safe', 'A long description that does not fit the max width'],
+      ['B', 'Unsafe', 'First line that is too long\nSecond line'],
+      ['C', 'Unsafe', 'See https://example.com/a-long-url-that-can-not-wrap'],
+    ];
+
+    it('wraps the last column below itself', () => {
+      const table = formatTable({head, rows, maxWidth: 40});
+
+      expect(table).toMatchInlineSnapshot(`
+        "Name  Status  Description
+        A     Safe    A long description that
+                      does not fit the max width
+        B     Unsafe  First line that is too
+                      long
+                      Second line
+        C     Unsafe  See
+                      https://example.com/a-long-url-that-can-not-wrap"
+      `);
+    });
+
+    it('does not wrap a last column that would be too narrow', () => {
+      const table = formatTable({head, rows, maxWidth: 30});
+
+      expect(table).toBe(formatTable({head, rows}));
+    });
+  });
+
   describe('with colors', () => {
     beforeAll(() => {
       vi.stubEnv('FORCE_COLOR', '3');

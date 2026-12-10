@@ -88,6 +88,6 @@ export function themeComponentsTable(themeComponents: ThemeComponents): string {
       themeComponents.themeName,
     )}`,
   )}:
-${formatTable({head, rows})}
+${formatTable({head, rows, maxWidth: process.stdout.columns})}
 `;
 }

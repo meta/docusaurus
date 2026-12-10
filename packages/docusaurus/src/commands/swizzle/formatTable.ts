@@ -11,16 +11,73 @@ import logger from '@docusaurus/logger';
 
 type Row = string[];
 
-export function formatTable({head, rows}: {head: Row; rows: Row[]}): string {
+const ColumnSeparator = '  ';
+
+// Wrapping a narrower last column would be less readable than not wrapping it
+const LastColumnMinWidth = 20;
+
+export function formatTable({
+  head,
+  rows,
+  maxWidth = Infinity,
+}: {
+  head: Row;
+  rows: Row[];
+  maxWidth?: number;
+}): string {
   const allRows = [head.map((cell) => logger.bold(cell)), ...rows];
   const lines = allRows.flatMap(splitMultilineRow);
   const columnWidths = _.unzip(lines).map(getColumnWidth);
-  return lines.map((line) => formatLine(line, columnWidths)).join('\n');
+  const lastColumnMaxWidth = getLastColumnMaxWidth(columnWidths, maxWidth);
+  return lines
+    .flatMap((line) => wrapLastCell(line, lastColumnMaxWidth))
+    .map((line) => formatLine(line, columnWidths))
+    .join('\n');
 }
 
 function splitMultilineRow(row: Row): Row[] {
   const cellsLines = row.map((cell) => cell.split('\n'));
   return _.zip(...cellsLines).map((line) => line.map((cell) => cell ?? ''));
+}
+
+function getLastColumnMaxWidth(
+  columnWidths: number[],
+  maxWidth: number,
+): number {
+  const otherColumnWidths = columnWidths.slice(0, -1);
+  const lastColumnStart =
+    _.sum(otherColumnWidths) +
+    otherColumnWidths.length * ColumnSeparator.length;
+  const lastColumnMaxWidth = maxWidth - lastColumnStart;
+  return lastColumnMaxWidth < LastColumnMinWidth
+    ? Infinity
+    : lastColumnMaxWidth;
+}
+
+// The wrapped text continues on extra lines, below the last column
+function wrapLastCell(line: Row, maxWidth: number): Row[] {
+  const otherCells = line.slice(0, -1);
+  const emptyOtherCells = otherCells.map(() => '');
+  const [firstTextLine, ...otherTextLines] = wrapText(line.at(-1)!, maxWidth);
+  return [
+    [...otherCells, firstTextLine!],
+    ...otherTextLines.map((textLine) => [...emptyOtherCells, textLine]),
+  ];
+}
+
+function wrapText(text: string, maxWidth: number): string[] {
+  const textLines: string[] = [];
+  let currentLine = '';
+  text.split(' ').forEach((word) => {
+    const extendedLine = currentLine ? `${currentLine} ${word}` : word;
+    if (currentLine && getVisibleWidth(extendedLine) > maxWidth) {
+      textLines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = extendedLine;
+    }
+  });
+  return [...textLines, currentLine];
 }
 
 function getColumnWidth(columnCells: string[]): number {
@@ -30,7 +87,7 @@ function getColumnWidth(columnCells: string[]): number {
 function formatLine(line: Row, columnWidths: number[]): string {
   return line
     .map((cell, column) => padCell(cell, columnWidths[column]!))
-    .join('  ')
+    .join(ColumnSeparator)
     .trimEnd();
 }
 
