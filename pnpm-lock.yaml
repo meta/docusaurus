@@ -309,9 +309,6 @@ catalogs:
     chokidar:
       specifier: ^3.6.0
       version: 3.6.0
-    cli-table3:
-      specifier: ^0.6.5
-      version: 0.6.5
     clsx:
       specifier: ^2.1.1
       version: 2.1.1
@@ -1170,9 +1167,6 @@ importers:
       '@rspack/dev-server':
         specifier: 'catalog:'
         version: 2.2.2(@rspack/core@2.3.0)(selfsigned@5.5.0)
-      cli-table3:
-        specifier: 'catalog:'
-        version: 0.6.5
       combine-promises:
         specifier: 'catalog:'
         version: 1.2.0
@@ -3745,10 +3739,6 @@ packages:
 
   '@chevrotain/utils@13.2.0':
     resolution: {integrity: sha512-SzKYY68rseOrb9KILVzPsl6SjkQtdWw01SRGB5aCVI5kFcHltQsOYV3JB0Ffst72DgkvHCyDQ0NLwxtmCCf97Q==}
-
-  '@colors/colors@1.5.0':
-    resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
-    engines: {node: '>=0.1.90'}
 
   '@crowdin/cli-darwin-arm64@5.0.2':
     resolution: {integrity: sha512-gMNXyJYxkfgJF4cAXrss6mgkvPoFOkwRi4PO/93+wlOMTLOQ7ENlq45hbjQqxAsLbysYF1oHyzafaPNlC7JuMQ==}
@@ -6972,10 +6962,6 @@ packages:
   cli-spinners@3.4.0:
     resolution: {integrity: sha512-bXfOC4QcT1tKXGorxL3wbJm6XJPDqEnij2gQ2m7ESQuE+/z9YFIWnl/5RpTiKWbMq3EVKR4fRLJGn6DVfu0mpw==}
     engines: {node: '>=18.20'}
-
-  cli-table3@0.6.5:
-    resolution: {integrity: sha512-+W/5efTR7y5HRD7gACw9yQjqMVvEMLBHmboM/kPWam+H+Hmyrgjh6YncVKK122YZkXrLudzTuAukUw9FnMf7IQ==}
-    engines: {node: 10.* || >= 12.*}
 
   cliui@7.0.4:
     resolution: {integrity: sha512-OcRE68cOsVMXp1Yvonl/fzkQOyjLSu/8bhPDfQt0e0/Eb283TKP20Fs2MqoPsr9SwA595rRCA+QMzYc9nBP+JQ==}
@@ -12465,9 +12451,6 @@ snapshots:
 
   '@chevrotain/utils@13.2.0': {}
 
-  '@colors/colors@1.5.0':
-    optional: true
-
   '@crowdin/cli-darwin-arm64@5.0.2':
     optional: true
 
@@ -15522,12 +15505,6 @@ snapshots:
       yargs: 16.2.2
 
   cli-spinners@3.4.0: {}
-
-  cli-table3@0.6.5:
-    dependencies:
-      string-width: 4.2.3
-    optionalDependencies:
-      '@colors/colors': 1.5.0
 
   cliui@7.0.4:
     dependencies:

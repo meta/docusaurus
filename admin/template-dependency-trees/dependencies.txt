@@ -1476,13 +1476,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 │ │ ├── react-dom@19.3.1 peer [deduped]
 │ │ ├── react-fast-compare@3.2.2
 │ │ └── shallowequal@1.1.0
-│ ├─┬ cli-table3@0.6.5
-│ │ ├── @colors/colors@1.5.0
-│ │ └─┬ string-width@4.2.3
-│ │   ├── emoji-regex@8.0.0
-│ │   ├── is-fullwidth-code-point@3.0.0
-│ │   └─┬ strip-ansi@6.0.1
-│ │     └── ansi-regex@5.0.1
 │ ├── combine-promises@1.2.0
 │ ├── commander@15.1.0
 │ ├─┬ detect-port@2.1.0
@@ -1916,4 +1909,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1912 packages
+1905 packages
