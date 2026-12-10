@@ -49,14 +49,16 @@ function readPathsForNormalization() {
   // Can we get rid of this legacy sync FS function?
   function getRealPathSync(pathname: string): string {
     try {
-      // eslint-disable-next-line no-restricted-properties
+      // eslint-disable-next-line no-restricted-properties, no-restricted-syntax
       return fs.realpathSync(pathname);
     } catch {
       return pathname;
     }
   }
 
+  // eslint-disable-next-line no-restricted-syntax
   const tempDirReal = getRealPathSync(tempDir);
+  // eslint-disable-next-line no-restricted-syntax
   const homeDirReal = getRealPathSync(homeDir);
 
   return {

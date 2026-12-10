@@ -20,6 +20,7 @@
 //
 // Usage: format-gitignored-files [--oxfmt-option=value] <glob>...
 
+// eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -41,6 +42,7 @@ if (files.length === 0) {
 const batchSize = 100;
 for (let i = 0; i < files.length; i += batchSize) {
   const batch = files.slice(i, i + batchSize);
+  // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
   const {status} = spawnSync(
     process.execPath,
     [oxfmtBin, ...options, ...batch],

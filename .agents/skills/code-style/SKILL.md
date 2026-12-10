@@ -63,7 +63,7 @@ When an API exists in both versions, use the asynchronous one, like `spawn()` ra
 
 - A synchronous call (`execSync()`, `execFileSync()`, `spawnSync()`, sync `fs` methods…) is an exception: only use it when the code can't be asynchronous, and justify it in a comment. Convenience is not a reason, even in a script that runs its steps one after the other.
 - Never convert existing asynchronous code to synchronous code.
-- ESLint only reports the sync `fs` methods (`no-restricted-properties` in `eslint.rules.ts`): this rule also applies to the sync APIs it doesn't report.
+- ESLint reports the imports and calls whose name ends with `Sync` (`no-restricted-syntax` in `eslint.rules.ts`): this rule also applies to the sync APIs it doesn't report.
 
 ## Mark retro-compatibility code for removal
 
