@@ -14,17 +14,17 @@
     "write-heading-ids": "docusaurus write-heading-ids"
   },
   "dependencies": {
-    "@docusaurus/core": "4.0.0",
-    "@docusaurus/preset-classic": "4.0.0",
+    "@docusaurus/core": "workspace:*",
+    "@docusaurus/preset-classic": "workspace:*",
     "@mdx-js/react": "^3.1.1",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "4.0.0",
-    "@docusaurus/types": "4.0.0"
+    "@docusaurus/module-type-aliases": "workspace:*",
+    "@docusaurus/types": "workspace:*"
   },
   "browserslist": [
     "baseline widely available"

@@ -22,6 +22,7 @@ atrule
 autogenerating
 autohide
 Autolinks
+autolinks
 backgrounded
 Bartosz
 beforeinstallprompt
@@ -316,8 +317,8 @@ talata
 Teik
 Therox
 thisweekinreact
+tinyexec
 toplevel
-toposort
 Transifex
 transpiles
 Treeified
