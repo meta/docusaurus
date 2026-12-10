@@ -7,11 +7,14 @@
 
 import path from 'node:path';
 import os from 'node:os';
+import {execFile as execFileCallback, spawnSync} from 'node:child_process';
+import {promisify} from 'node:util';
 import _ from 'lodash';
-import {execa, execaSync} from 'execa';
 import PQueue from 'p-queue';
 import logger from '@docusaurus/logger';
 import {fs, pathExists} from '@docusaurus/fs';
+
+const execFile = promisify(execFileCallback);
 
 // Quite high/conservative concurrency value (it was previously "Infinity")
 // See https://github.com/meta/docusaurus/pull/10915
@@ -32,13 +35,7 @@ const GitCommandQueue = new PQueue({
   concurrency: GitCommandConcurrency,
 });
 
-const realHasGitFn = () => {
-  try {
-    return execaSync('git', ['--version']).exitCode === 0;
-  } catch {
-    return false;
-  }
-};
+const realHasGitFn = () => spawnSync('git', ['--version']).status === 0;
 
 // The hasGit call is synchronous IO so we memoize it
 // The user won't install Git in the middle of a build anyway...
@@ -134,7 +131,7 @@ export async function getFileCommitDate(
   const resultFormat = includeAuthor ? 'RESULT:%ct,%an' : 'RESULT:%ct';
 
   const result = await GitCommandQueue.add(() => {
-    return execa(
+    return execFile(
       'git',
       [
         // Do not include GPG signature in the log output
@@ -241,21 +238,15 @@ export async function getGitCreation(
 
 export async function isGitInsideWorktree(cwd: string): Promise<boolean> {
   try {
-    const result = await execa('git', ['rev-parse', '--is-inside-work-tree'], {
-      cwd,
-      reject: false,
-    });
-    return result.exitCode === 0;
-  } catch (error) {
-    throw new Error(
-      `Couldn't check if this directory is within a Git worktree: ${cwd}`,
-      {cause: error},
-    );
+    await execFile('git', ['rev-parse', '--is-inside-work-tree'], {cwd});
+    return true;
+  } catch {
+    return false;
   }
 }
 
 export async function getGitRepoRoot(cwd: string): Promise<string> {
-  const result = await execa('git', ['rev-parse', '--show-toplevel'], {
+  const result = await execFile('git', ['rev-parse', '--show-toplevel'], {
     cwd,
   }).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
@@ -278,7 +269,7 @@ The command executed throws an error: ${error.message}`,
 export async function getGitSuperProjectRoot(
   cwd: string,
 ): Promise<string | null> {
-  const result = await execa(
+  const result = await execFile(
     'git',
     ['rev-parse', '--show-superproject-working-tree'],
     {
@@ -307,7 +298,7 @@ The command executed throws an error: ${error.message}`,
 
 // See https://git-scm.com/book/en/v2/Git-Tools-Submodules
 export async function getGitSubmodulePaths(cwd: string): Promise<string[]> {
-  const result = await execa('git', ['submodule', 'status'], {
+  const result = await execFile('git', ['submodule', 'status'], {
     cwd,
   }).catch((error) => {
     // We enter this rejection when cwd is not a dir for example
@@ -382,7 +373,7 @@ export async function getGitRepositoryFilesInfo(
   cwd: string,
 ): Promise<GitFileInfoMap> {
   // git --no-pager -c log.showSignature=false log --format=t:%ct,a:%an --name-status
-  const result = await execa(
+  const result = await execFile(
     'git',
     [
       '--no-pager',

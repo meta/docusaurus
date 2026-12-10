@@ -22,7 +22,6 @@
     "@docusaurus/fs": "workspace:*",
     "@docusaurus/logger": "workspace:*",
     "@docusaurus/types": "workspace:*",
-    "execa": "catalog:",
     "github-slugger": "catalog:",
     "jiti": "catalog:",
     "js-yaml": "catalog:",
@@ -37,6 +36,7 @@
   },
   "devDependencies": {
     "@types/react-dom": "catalog:",
-    "dedent": "catalog:dev"
+    "dedent": "catalog:dev",
+    "execa": "catalog:"
   }
 }

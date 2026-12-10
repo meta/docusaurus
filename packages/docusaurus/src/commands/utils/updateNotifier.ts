@@ -6,8 +6,8 @@
  */
 
 import path from 'node:path';
-import {spawn} from 'node:child_process';
-import {execa} from 'execa';
+import {exec as execCallback, spawn} from 'node:child_process';
+import {promisify} from 'node:util';
 import semver from 'semver';
 import {logger} from '@docusaurus/logger';
 import {pathExists, readJSON} from '@docusaurus/fs';
@@ -19,6 +19,8 @@ type SitePackageJson = {
 };
 
 export type UpdateCheckCache = {lastCheck: number; latestVersion: string};
+
+const exec = promisify(execCallback);
 
 const CheckIntervalMs = 24 * 60 * 60 * 1000;
 
@@ -120,7 +122,9 @@ async function getYarnVersion(): Promise<number | undefined> {
     return undefined;
   }
 
-  const yarnVersionResult = await execa`yarn --version`;
+  // In a shell: Node.js can't spawn the "yarn.cmd" file of Windows without one
+  // See https://nodejs.org/api/child_process.html#spawning-bat-and-cmd-files-on-windows
+  const yarnVersionResult = await exec('yarn --version');
   const majorVersion = parseInt(
     yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
     10,

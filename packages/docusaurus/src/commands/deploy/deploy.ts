@@ -7,8 +7,8 @@
 
 import path from 'node:path';
 import os from 'node:os';
+import {execFile, type ExecFileException} from 'node:child_process';
 import logger from '@docusaurus/logger';
-import {execa} from 'execa';
 import {hasSSHProtocol, buildSshUrl, buildHttpsUrl} from '@docusaurus/utils';
 import {fs, realpath} from '@docusaurus/fs';
 import {loadContext, type LoadContextParams} from '../../server/site';
@@ -39,7 +39,7 @@ async function exec(
   const failfast = options?.failfast ?? true;
   const cmd = [file, ...args].join(' ');
   try {
-    const result = await execa(file, args, {reject: false});
+    const result = await runCommand(file, args);
     if (log || debugMode) {
       logger.info`code=${obfuscateGitPass(
         cmd,
@@ -64,6 +64,26 @@ In CWD code=${process.cwd()}`,
       {cause: err},
     );
   }
+}
+
+type CommandResult = {
+  exitCode: ExecFileException['code'];
+  stdout: string;
+  stderr: string;
+};
+
+// Never rejects: exitCode is not 0 when the command fails or can't run
+function runCommand(file: string, args: string[]): Promise<CommandResult> {
+  return new Promise((resolve) => {
+    execFile(
+      file,
+      args,
+      // Git prints one line per deployed file, more than the 1MB default
+      {maxBuffer: Infinity},
+      (error, stdout, stderr) =>
+        resolve({exitCode: error ? error.code : 0, stdout, stderr}),
+    );
+  });
 }
 
 async function hasGit() {

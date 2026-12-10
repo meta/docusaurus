@@ -531,12 +531,12 @@ describe('submodules APIs', () => {
         .toThrowErrorMatchingInlineSnapshot(`
         [Error: Couldn't find the git superproject root directory
         Failure while running \`git rev-parse --show-superproject-working-tree\` from cwd="<HOME_DIR>"
-        The command executed throws an error: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
-
-        fatal: not a git repository (or any of the parent directories): .git]
-        Cause: [ExecaError: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
-
-        fatal: not a git repository (or any of the parent directories): .git]
+        The command executed throws an error: Command failed: git rev-parse --show-superproject-working-tree
+        fatal: not a git repository (or any of the parent directories): .git
+        ]
+        Cause: [Error: Command failed: git rev-parse --show-superproject-working-tree
+        fatal: not a git repository (or any of the parent directories): .git
+        ]
       `);
     });
   });

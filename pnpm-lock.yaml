@@ -1197,9 +1197,6 @@ importers:
       eta:
         specifier: 'catalog:'
         version: 4.6.0
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
       html-tags:
         specifier: 'catalog:'
         version: 5.1.0
@@ -2709,9 +2706,6 @@ importers:
       '@docusaurus/types':
         specifier: workspace:*
         version: link:../docusaurus-types
-      execa:
-        specifier: 'catalog:'
-        version: 10.2.1
       github-slugger:
         specifier: 'catalog:'
         version: 2.0.0
@@ -2743,6 +2737,9 @@ importers:
       dedent:
         specifier: catalog:dev
         version: 1.7.2
+      execa:
+        specifier: 'catalog:'
+        version: 10.2.1
 
   packages/docusaurus-utils-common:
     dependencies:
