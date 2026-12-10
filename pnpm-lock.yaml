@@ -451,10 +451,10 @@ catalogs:
       specifier: ^4.0.2
       version: 4.0.2
     react:
-      specifier: ^19.3.0
+      specifier: ^19.3.1
       version: 19.3.1
     react-dom:
-      specifier: ^19.3.0
+      specifier: ^19.3.1
       version: 19.3.1
     react-helmet-async:
       specifier: npm:@slorber/react-helmet-async@1.3.0
@@ -1085,10 +1085,10 @@ importers:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
       react:
-        specifier: ^19.3.0
+        specifier: ^19.3.1
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.0
+        specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
@@ -1116,10 +1116,10 @@ importers:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)
       react:
-        specifier: ^19.3.0
+        specifier: ^19.3.1
         version: 19.3.1
       react-dom:
-        specifier: ^19.3.0
+        specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@docusaurus/module-type-aliases':
