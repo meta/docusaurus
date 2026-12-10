@@ -70,6 +70,19 @@ describe('formatTable', () => {
     `);
   });
 
+  it('keeps the indentation of multiline cells', () => {
+    const table = formatTable({
+      head: ['Name', 'Description'],
+      rows: [['A', 'Parent\n  Child']],
+    });
+
+    expect(table.split('\n')).toEqual([
+      'Name   Description',
+      'A      Parent',
+      '         Child',
+    ]);
+  });
+
   describe('with a max width', () => {
     const head = ['Name', 'Status', 'Description'];
     const rows = [

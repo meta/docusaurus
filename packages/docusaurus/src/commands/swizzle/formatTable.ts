@@ -66,6 +66,10 @@ function wrapLastCell(line: Row, maxWidth: number): Row[] {
 }
 
 function wrapText(text: string, maxWidth: number): string[] {
+  if (getVisibleWidth(text) <= maxWidth) {
+    return [text];
+  }
+
   const textLines: string[] = [];
   let currentLine = '';
   text.split(' ').forEach((word) => {
