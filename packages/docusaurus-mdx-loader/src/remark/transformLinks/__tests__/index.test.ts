@@ -174,6 +174,7 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
         await expect(processContent(fixtures.urlInvalidReference)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (3:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
         `);
       });
@@ -245,7 +246,8 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
         expect(warn.mock.calls).toMatchInlineSnapshot(`
           [
             [
-              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (3:1).",
+              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (3:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
             ],
           ]
         `);
