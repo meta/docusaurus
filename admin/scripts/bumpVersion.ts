@@ -45,8 +45,6 @@ async function setWorkspacePackagesVersion(version: string) {
     'version',
     version,
     '--recursive',
-    '--filter',
-    '!root',
     // Recursive mode doesn't commit
     '--no-git-checks',
   ]);

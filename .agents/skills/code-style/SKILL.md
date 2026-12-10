@@ -69,13 +69,13 @@ When an API exists in both versions, use the asynchronous one, like `spawn()` ra
 
 Code that only exists for retro-compatibility or to help users migrate must be cleaned up in the next major version. This includes deprecation warnings, `@deprecated` JSDoc tags, Joi `.forbidden()` schemas with a migration error message, `never` types for removed attributes, legacy code paths, escape hatches…
 
-When adding such code, always add a `TODO Docusaurus v<NextVersion>` comment next to it, saying what to clean up. `<NextVersion>` is the major version of `packages/docusaurus/package.json` plus one. It makes the code easy to find with a search when we start working on the next set of breaking changes.
+When adding such code, always add a `TODO Docusaurus v<NextVersion>` comment next to it, saying what to clean up. `<NextVersion>` is the major version of the root `package.json` plus one. It makes the code easy to find with a search when we start working on the next set of breaking changes.
 
 ```ts
 // TODO Docusaurus v5: remove this migration error
 ```
 
-While the major version of `packages/docusaurus/package.json` has no stable release yet (`npm view @docusaurus/core version` is still on the previous major), breaking changes are allowed, but keep major version upgrades easy:
+While the major version of the root `package.json` has no stable release yet (`npm view @docusaurus/core version` is still on the previous major), breaking changes are allowed, but keep major version upgrades easy:
 
 - Minimize the impact of each breaking change on users. If it stays disruptive, ask a maintainer to validate it.
 - Don't add fallbacks, shims or legacy code paths that only keep the behavior of older versions working, even marked with a `TODO Docusaurus v<NextVersion>` comment, unless a maintainer asks for it.
