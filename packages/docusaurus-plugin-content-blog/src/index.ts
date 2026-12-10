@@ -200,8 +200,9 @@ export default async function pluginContentBlog(
         .map(addTrailingPathSeparator),
       oneOf: [
         {
-          // Blog list pages compile posts a second time, truncated
-          // Only the full post reports the Markdown problems, see PR TODO
+          // Blog list pages compile posts a second time, truncated:
+          // only the full post reports the Markdown problems
+          // See https://github.com/meta/docusaurus/pull/13262
           resourceQuery: /truncated=true/,
           use: createBlogLoaders({reportMarkdownProblems: false}),
         },
