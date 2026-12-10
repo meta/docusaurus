@@ -306,9 +306,6 @@ catalogs:
     babel-loader:
       specifier: ^10.1.1
       version: 10.1.1
-    babel-plugin-dynamic-import-node:
-      specifier: ^2.3.3
-      version: 2.3.3
     browserslist:
       specifier: ^4.29.0
       version: 4.29.0
@@ -1336,9 +1333,6 @@ importers:
       '@docusaurus/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
-      babel-plugin-dynamic-import-node:
-        specifier: 'catalog:'
-        version: 2.3.3
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -7179,9 +7173,6 @@ packages:
         optional: true
       webpack:
         optional: true
-
-  babel-plugin-dynamic-import-node@2.3.3:
-    resolution: {integrity: sha512-jZVI+s9Zg3IqA/kdi0i6UDCybUI3aSBLnglhYbSSjKlV7yF1F/5LWv8MakQmvYpnbJDS6fcBL2KzHSxNCMtWSQ==}
 
   babel-plugin-polyfill-corejs2@0.4.17:
     resolution: {integrity: sha512-aTyf30K/rqAsNwN76zYrdtx8obu0E4KoUME29B1xj+B3WxgvWkp943vYQ+z8Mv3lw9xHXMHpvSPOBxzAkIa94w==}
@@ -16694,10 +16685,6 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.3.0
       webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
-
-  babel-plugin-dynamic-import-node@2.3.3:
-    dependencies:
-      object.assign: 4.1.7
 
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
