@@ -8,8 +8,7 @@
 import path from 'node:path';
 import os from 'node:os';
 import _ from 'lodash';
-// eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
-import {x, xSync, type Output} from 'tinyexec';
+import {x, type Output} from 'tinyexec';
 import PQueue from 'p-queue';
 import logger from '@docusaurus/logger';
 import {fs, pathExists} from '@docusaurus/fs';
@@ -33,16 +32,16 @@ const GitCommandQueue = new PQueue({
   concurrency: GitCommandConcurrency,
 });
 
-const realHasGitFn = () => {
+async function realHasGitFn(): Promise<boolean> {
   try {
-    // eslint-disable-next-line no-restricted-syntax -- TODO use the asynchronous API
-    return xSync('git', ['--version']).exitCode === 0;
+    const result = await x('git', ['--version']);
+    return result.exitCode === 0;
   } catch {
     return false;
   }
-};
+}
 
-// The hasGit call is synchronous IO so we memoize it
+// The hasGit call spawns a process so we memoize it
 // The user won't install Git in the middle of a build anyway...
 const hasGit =
   process.env.NODE_ENV === 'test' ? realHasGitFn : _.memoize(realHasGitFn);
@@ -119,7 +118,7 @@ export async function getFileCommitDate(
   timestamp: number;
   author?: string;
 } | null> {
-  if (!hasGit()) {
+  if (!(await hasGit())) {
     throw new Error(
       `Failed to retrieve git history for "${file}" because git is not installed.`,
     );
@@ -198,7 +197,7 @@ async function getGitCommitInfo(
   if (!filePath) {
     return null;
   }
-  if (!hasGit()) {
+  if (!(await hasGit())) {
     if (!showedGitRequirementWarning) {
       logger.warn('Sorry, the last update options require Git.');
       showedGitRequirementWarning = true;
