@@ -290,6 +290,52 @@ Body
     expect(result.content).toMatchSnapshot();
   });
 
+  it('extracts explicit heading ID from HTML comment with mdx1Compat.comments', async () => {
+    const options = createOptions({
+      markdownConfig: {
+        format: 'md',
+        mdx1Compat: {comments: true},
+      },
+    });
+    const result = await processContent(
+      '## Hello World <!-- #my-explicit-id -->',
+      options,
+    );
+    expect(result.content).toContain('id: "my-explicit-id"');
+    expect(result.content).toContain('"value": "Hello World"');
+    expect(result.content).not.toContain('hello-world');
+  });
+
+  it('strips classic heading ID when followed by an HTML comment with mdx1Compat.comments', async () => {
+    const options = createOptions({
+      markdownConfig: {
+        format: 'md',
+        mdx1Compat: {comments: true},
+      },
+    });
+    const result = await processContent(
+      '## Heading {#custom}<!-- note -->',
+      options,
+    );
+    expect(result.content).toContain('id: "custom"');
+    expect(result.content).not.toContain('{#custom}');
+  });
+
+  it('keeps default admonition title when label has only an HTML comment with mdx1Compat.comments', async () => {
+    const html = await renderContent(
+      ':::note[<!-- hidden -->]\nBody\n:::',
+      createOptions({
+        markdownConfig: {
+          format: 'md',
+          mdx1Compat: {comments: true},
+        },
+      }),
+    );
+    expect(html).toBe(
+      '<aside data-type="note"><header>Default title</header><p>Body</p></aside>',
+    );
+  });
+
   it('preserves legacy heading IDs', async () => {
     const options = createOptions();
     const result = await processContent('## Heading {#custom-id}', options);
