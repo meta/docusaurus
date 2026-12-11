@@ -6,8 +6,8 @@
  */
 
 import {useMemo} from 'react';
+import {mergeFacetFilters} from '@docsearch/react/utils';
 import {useAlgoliaContextualFacetFilters} from './useAlgoliaContextualFacetFilters';
-import {mergeFacetFilters} from './utils';
 import type {DocSearchProps} from './types';
 import type {FacetFilters} from 'algoliasearch/lite';
 
