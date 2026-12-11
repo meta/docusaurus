@@ -773,7 +773,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
 │ │ │ │ │ ├── @types/history@4.7.11
 │ │ │ │ │ ├── @types/mdast@4.0.4 [deduped]
-│ │ │ │ │ ├─┬ @types/react@19.3.0
+│ │ │ │ │ ├─┬ @types/react@19.3.3
 │ │ │ │ │ │ └── csstype@3.2.3
 │ │ │ │ │ ├── commander@15.1.0
 │ │ │ │ │ ├─┬ joi@18.3.2
@@ -1434,14 +1434,14 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ ├── vfile@6.0.3 [deduped]
 │ │ └── webpack@5.111.0 [deduped]
 │ ├─┬ react-loadable@npm:@docusaurus/react-loadable@6.0.0
-│ │ ├── @types/react@19.3.0 [deduped]
+│ │ ├── @types/react@19.3.3 [deduped]
 │ │ └── react@19.3.1 peer
 │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ ├─┬ @mdx-js/react@3.1.1
 │ │ ├── @types/mdx@2.0.14
-│ │ ├── @types/react@19.3.0 peer [deduped]
+│ │ ├── @types/react@19.3.3 peer [deduped]
 │ │ └── react@19.3.1 peer
 │ ├── @rspack/core@2.3.0 [deduped]
 │ ├── @rspack/dev-server@2.2.2 [deduped]
@@ -1554,18 +1554,18 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ │ ├── react-helmet-async@npm:@slorber/react-helmet-async@1.3.0 [deduped]
 │ │ │ ├── @types/history@4.7.11
-│ │ │ ├── @types/react@19.3.0 [deduped]
+│ │ │ ├── @types/react@19.3.3 [deduped]
 │ │ │ ├─┬ @types/react-dom@19.3.0
-│ │ │ │ └── @types/react@19.3.0 peer [deduped]
+│ │ │ │ └── @types/react@19.3.3 peer [deduped]
 │ │ │ ├─┬ @types/react-router-config@5.0.11
 │ │ │ │ ├── @types/history@4.7.11
-│ │ │ │ ├── @types/react@19.3.0 [deduped]
+│ │ │ │ ├── @types/react@19.3.3 [deduped]
 │ │ │ │ └─┬ @types/react-router@5.1.20
 │ │ │ │   ├── @types/history@4.7.11
-│ │ │ │   └── @types/react@19.3.0 [deduped]
+│ │ │ │   └── @types/react@19.3.3 [deduped]
 │ │ │ ├─┬ @types/react-router-dom@5.3.3
 │ │ │ │ ├── @types/history@4.7.11
-│ │ │ │ ├── @types/react@19.3.0 [deduped]
+│ │ │ │ ├── @types/react@19.3.3 [deduped]
 │ │ │ │ └── @types/react-router@5.1.20 [deduped]
 │ │ │ ├── react@19.3.1
 │ │ │ └── react-dom@19.3.1 [deduped]
@@ -1575,7 +1575,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ │ │ ├── @types/history@4.7.11
-│ │ │ ├── @types/react@19.3.0 [deduped]
+│ │ │ ├── @types/react@19.3.3 [deduped]
 │ │ │ ├── @types/react-router-config@5.0.11 [deduped]
 │ │ │ ├── clsx@2.1.1
 │ │ │ ├── parse-numeric-range@1.3.0
