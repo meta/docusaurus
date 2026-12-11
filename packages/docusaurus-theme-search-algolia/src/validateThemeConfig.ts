@@ -6,6 +6,7 @@
  */
 
 import {Joi} from '@docusaurus/utils-validation';
+import type {DocSearchIndex} from '@docsearch/react';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 import type {
   ThemeConfig,
@@ -16,7 +17,6 @@ export const DEFAULT_CONFIG = {
   // Enabled by default, as it makes sense in most cases
   // see also https://github.com/meta/docusaurus/issues/5880
   contextualSearch: true,
-  searchParameters: {},
   searchPagePath: 'search',
 } satisfies Partial<ThemeConfigAlgolia>;
 
@@ -27,6 +27,28 @@ const FacetFiltersSchema = Joi.array().items(
 const SearchParametersSchema = Joi.object({
   facetFilters: FacetFiltersSchema.optional(),
 }).unknown(true);
+
+// TODO Docusaurus v5: remove these migration errors
+const RemovedOptionsSchema = {
+  indexName: Joi.forbidden().messages({
+    'any.unknown':
+      '"algolia.indexName" is not supported anymore. Use "algolia.indices" instead, for example: indices: [\'YOUR_INDEX_NAME\']',
+  }),
+  searchParameters: Joi.forbidden().messages({
+    'any.unknown':
+      '"algolia.searchParameters" is not supported anymore. Move it to the "searchParameters" of an index of "algolia.indices".',
+  }),
+};
+
+// Ask AI uses the first index by default
+function getFirstIndex(indices: ThemeConfigAlgolia['indices']): DocSearchIndex {
+  const firstIndex = indices[0]!;
+  return typeof firstIndex === 'string' ? {name: firstIndex} : firstIndex;
+}
+
+function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
+  return typeof index === 'string' ? index : index.name;
+}
 
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
@@ -39,10 +61,21 @@ const Schema = Joi.object<ThemeConfig>({
         '"algolia.appId" is required. If you haven\'t migrated to the new DocSearch infra, please refer to the blog post for instructions: https://docusaurus.io/blog/2021/11/21/algolia-docsearch-migration',
     }),
     apiKey: Joi.string().required(),
-    indexName: Joi.string().required(),
-    searchParameters: SearchParametersSchema.default(
-      DEFAULT_CONFIG.searchParameters,
-    ),
+    ...RemovedOptionsSchema,
+    indices: Joi.array()
+      .items(
+        Joi.alternatives().try(
+          Joi.string(),
+          Joi.object({
+            name: Joi.string().required(),
+            searchParameters: SearchParametersSchema,
+          }),
+        ),
+      )
+      .min(1)
+      // DocSearch throws when it searches the same index twice
+      .unique((a, b) => getIndexName(a) === getIndexName(b))
+      .required(),
     searchPagePath: Joi.alternatives()
       .try(Joi.boolean().invalid(true), Joi.string())
       .allow(null)
@@ -87,11 +120,12 @@ const Schema = Joi.object<ThemeConfig>({
             return askAiInput;
           }
           const algolia: ThemeConfigAlgolia = helpers.state.ancestors[0];
-          const algoliaFacetFilters = algolia.searchParameters?.facetFilters;
+          const firstIndex = getFirstIndex(algolia.indices);
+          const algoliaFacetFilters = firstIndex.searchParameters?.facetFilters;
           if (typeof askAiInput === 'string') {
             return {
               assistantId: askAiInput,
-              indexName: algolia.indexName,
+              indexName: firstIndex.name,
               apiKey: algolia.apiKey,
               appId: algolia.appId,
               ...(algoliaFacetFilters
@@ -105,7 +139,7 @@ const Schema = Joi.object<ThemeConfig>({
           }
 
           // Fill in missing fields with the top-level Algolia config
-          askAiInput.indexName = askAiInput.indexName ?? algolia.indexName;
+          askAiInput.indexName = askAiInput.indexName ?? firstIndex.name;
           askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
           askAiInput.appId = askAiInput.appId ?? algolia.appId;
           if (

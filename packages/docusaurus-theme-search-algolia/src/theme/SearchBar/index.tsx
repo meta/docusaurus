@@ -14,11 +14,10 @@ import Link from '@docusaurus/Link';
 import {useHistory} from '@docusaurus/router';
 import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import {
-  useAlgoliaContextualFacetFilters,
   useSearchResultUrlProcessor,
   useAlgoliaAskAi,
-  mergeFacetFilters,
   useSearchLinkCreator,
+  useNormalizeIndices,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -34,7 +33,6 @@ import type {
 import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
-import type {FacetFilters} from 'algoliasearch/lite';
 
 let DocSearchModal: typeof DocSearchModalType | null = null;
 
@@ -144,31 +142,9 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
   );
 }
 
-function useSearchParameters({
-  contextualSearch,
-  ...props
-}: DocSearchProps): DocSearchProps['searchParameters'] {
-  const contextualSearchFacetFilters = useAlgoliaContextualFacetFilters();
-
-  const configFacetFilters: FacetFilters =
-    props.searchParameters?.facetFilters ?? [];
-
-  const facetFilters: FacetFilters = contextualSearch
-    ? // Merge contextual search filters with config filters
-      mergeFacetFilters(contextualSearchFacetFilters, configFacetFilters)
-    : // ... or use config facetFilters
-      configFacetFilters;
-
-  // We let users override default searchParameters if they want to
-  return {
-    ...props.searchParameters,
-    facetFilters,
-  };
-}
-
 function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const navigator = useNavigator({externalUrlRegex});
-  const searchParameters = useSearchParameters(props);
+  const indices = useNormalizeIndices({...props});
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
 
@@ -270,7 +246,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
             placeholder={currentPlaceholder}
             {...(props as any)}
             translations={props.translations?.modal ?? translations.modal}
-            searchParameters={searchParameters}
+            indices={indices}
             {...extraAskAiProps}
           />,
 
@@ -282,7 +258,25 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   );
 }
 
+// TODO Docusaurus v5: remove these migration errors
+const RemovedPropsErrors: {[propName: string]: string} = {
+  indexName:
+    'The SearchBar "indexName" prop is not supported anymore. Use the "indices" prop instead, for example: indices={[\'YOUR_INDEX_NAME\']}',
+  searchParameters:
+    'The SearchBar "searchParameters" prop is not supported anymore. Move it to the "searchParameters" of an index of the "indices" prop.',
+};
+
+function throwIfRemovedProps(props: {[propName: string]: unknown}): void {
+  Object.entries(RemovedPropsErrors).forEach(([propName, errorMessage]) => {
+    if (props[propName] !== undefined) {
+      throw new Error(errorMessage);
+    }
+  });
+}
+
 export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
+  throwIfRemovedProps(props);
+
   const {siteConfig} = useDocusaurusContext();
 
   const docSearchProps: DocSearchProps = {

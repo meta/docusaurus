@@ -18,7 +18,6 @@ import type {FacetFilters} from 'algoliasearch/lite';
 
 // The minimal props the hook needs from DocSearch v4 props
 interface DocSearchV4PropsLite {
-  indexName: string;
   apiKey: string;
   appId: string;
   placeholder?: string;

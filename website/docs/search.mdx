@@ -104,7 +104,8 @@ export default {
       // Public API key: it is safe to commit it
       apiKey: 'YOUR_SEARCH_API_KEY',
 
-      indexName: 'YOUR_INDEX_NAME',
+      // The indices to search: names, or {name, searchParameters} objects
+      indices: ['YOUR_INDEX_NAME'],
 
       // Optional: see doc section below
       contextualSearch: true,
@@ -117,9 +118,6 @@ export default {
         from: '/docs/', // or as RegExp: /\/docs\//
         to: '/',
       },
-
-      // Optional: Algolia search parameters
-      searchParameters: {},
 
       // Optional: path for search page that enabled by default (`false` to disable it)
       searchPagePath: 'search',
@@ -139,9 +137,12 @@ export default {
 
 :::info
 
-The `searchParameters` option used to be named `algoliaOptions` in Docusaurus v1.
+Refer to the [official DocSearch documentation](https://docsearch.algolia.com/docs/api#indices) for the possible `searchParameters` of an index.
 
-Refer to its [official DocSearch documentation](https://docsearch.algolia.com/docs/api#searchparameters) for possible values.
+With multiple indices:
+
+- The search modal searches all of them, the search page only the first one.
+- [Contextual search](#contextual-search) filters apply to all of them: an index without the `language` and `docusaurus_tag` attributes returns no results.
 
 :::
 
@@ -186,7 +187,7 @@ To solve this problem, the contextual search feature understands that you are br
 
 :::info
 
-When using `contextualSearch: true` (default), the contextual facet filters will be merged with the ones provided with `algolia.searchParameters.facetFilters` .
+When using `contextualSearch: true` (default), the contextual facet filters will be merged with the `searchParameters.facetFilters` of each index.
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
@@ -198,9 +199,14 @@ export default {
     // highlight-start
     algolia: {
       contextualSearch: false,
-      searchParameters: {
-        facetFilters: ['language:en', ['filter1', 'filter2'], 'filter3'],
-      },
+      indices: [
+        {
+          name: 'YOUR_INDEX_NAME',
+          searchParameters: {
+            facetFilters: ['language:en', ['filter1', 'filter2'], 'filter3'],
+          },
+        },
+      ],
     },
     // highlight-end
   },
@@ -323,7 +329,7 @@ export default {
     // ...
     algolia: {
       apiKey: 'YOUR_API_KEY',
-      indexName: 'YOUR_INDEX_NAME',
+      indices: ['YOUR_INDEX_NAME'],
       // Options...
     },
   },
