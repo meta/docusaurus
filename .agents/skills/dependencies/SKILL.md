@@ -56,7 +56,7 @@ Some packages must always be upgraded together. They are declared as `groups` in
 
 Packages belong to a group when, for example:
 
-- One package pins an exact version of the other (`@svgr/webpack` pins `@svgr/core` and `@svgr/plugin-*`).
+- One package pins an exact version of the other (`@svgr/core` and `@svgr/plugin-jsx` pin `@svgr/babel-preset`).
 - One package has a peer dependency on the exact same version of the other (`@types/react-dom` and `@types/react`).
 - The packages check at runtime that their versions match (`react` and `react-dom`).
 - Mixing versions duplicates a singleton package (`react-router` and `react-router-dom`).
