@@ -189,7 +189,7 @@ catalogs:
     '@types/webpack-env': ^1.18.8
     '@typescript-eslint/rule-tester': ^8.71.0
     '@vitejs/plugin-react': ^6.1.1
-    '@vitest/eslint-plugin': ^1.6.27
+    '@vitest/eslint-plugin': ^1.6.28
     cross-env: ^10.1.0
     cspell: ^10.3.3
     dedent: ^1.7.2
