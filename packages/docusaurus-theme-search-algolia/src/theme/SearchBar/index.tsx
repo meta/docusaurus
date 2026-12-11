@@ -258,7 +258,25 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   );
 }
 
+// TODO Docusaurus v5: remove these migration errors
+const RemovedPropsErrors: {[propName: string]: string} = {
+  indexName:
+    'The SearchBar "indexName" prop is not supported anymore. Use the "indices" prop instead, for example: indices={[\'YOUR_INDEX_NAME\']}',
+  searchParameters:
+    'The SearchBar "searchParameters" prop is not supported anymore. Move it to the "searchParameters" of an index of the "indices" prop.',
+};
+
+function throwIfRemovedProps(props: {[propName: string]: unknown}): void {
+  Object.entries(RemovedPropsErrors).forEach(([propName, errorMessage]) => {
+    if (props[propName] !== undefined) {
+      throw new Error(errorMessage);
+    }
+  });
+}
+
 export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
+  throwIfRemovedProps(props);
+
   const {siteConfig} = useDocusaurusContext();
 
   const docSearchProps: DocSearchProps = {
