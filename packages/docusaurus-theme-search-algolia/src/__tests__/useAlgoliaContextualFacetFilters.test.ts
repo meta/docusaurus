@@ -13,9 +13,10 @@ vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({i18n: {currentLocale: 'en'}}),
 }));
 
+const docsTags = ['docs-default-current'];
+
 vi.mock('@docusaurus/plugin-content-docs/client', () => ({
-  // Like the real hook, returns a new array on each render
-  useDocsContextualSearchTags: () => ['docs-default-current'],
+  useDocsContextualSearchTags: () => docsTags,
 }));
 
 describe('useAlgoliaContextualFacetFilters', () => {
