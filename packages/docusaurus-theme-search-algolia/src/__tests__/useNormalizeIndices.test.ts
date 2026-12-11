@@ -14,6 +14,8 @@ import {
 import type {DocSearchProps} from '../client/types';
 import type {FacetFilters} from 'algoliasearch/lite';
 
+type Index = DocSearchProps['indices'][number];
+
 const contextualFacetFilters: FacetFilters = [
   'language:en',
   ['docusaurus_tag:default', 'docusaurus_tag:docs-default-current'],
@@ -76,7 +78,8 @@ describe('useNormalizeIndices', () => {
 
 describe('normalizeIndex', () => {
   describe('without contextual search', () => {
-    const normalize = normalizeIndex(contextualFacetFilters);
+    const normalize = (index: Index) =>
+      normalizeIndex(index, {contextualFacetFilters});
 
     it('normalizes an index name string', () => {
       expect(normalize('my-index')).toEqual({
@@ -122,7 +125,8 @@ describe('normalizeIndex', () => {
   });
 
   describe('with contextual search', () => {
-    const normalize = normalizeIndex(contextualFacetFilters, true);
+    const normalize = (index: Index) =>
+      normalizeIndex(index, {contextualFacetFilters, contextualSearch: true});
 
     it('uses the contextual facetFilters for an index name string', () => {
       expect(normalize('my-index')).toEqual({
@@ -189,7 +193,12 @@ describe('normalizeIndex', () => {
     });
 
     it('returns empty facetFilters when contextual and config ones are empty', () => {
-      expect(normalizeIndex([], true)('my-index')).toEqual({
+      expect(
+        normalizeIndex('my-index', {
+          contextualFacetFilters: [],
+          contextualSearch: true,
+        }),
+      ).toEqual({
         name: 'my-index',
         searchParameters: {facetFilters: []},
       });
@@ -226,8 +235,12 @@ describe('normalizeIndex', () => {
   });
 
   it('ignores contextual facetFilters when contextual search is false', () => {
-    const normalize = normalizeIndex(contextualFacetFilters, false);
-    expect(normalize('my-index')).toEqual({
+    expect(
+      normalizeIndex('my-index', {
+        contextualFacetFilters,
+        contextualSearch: false,
+      }),
+    ).toEqual({
       name: 'my-index',
       searchParameters: {facetFilters: []},
     });
@@ -235,7 +248,11 @@ describe('normalizeIndex', () => {
 
   it('normalizes multiple indices', () => {
     const indices = ['index-1', {name: 'index-2'}];
-    expect(indices.map(normalizeIndex(contextualFacetFilters, true))).toEqual([
+    expect(
+      indices.map((index) =>
+        normalizeIndex(index, {contextualFacetFilters, contextualSearch: true}),
+      ),
+    ).toEqual([
       {
         name: 'index-1',
         searchParameters: {facetFilters: contextualFacetFilters},
