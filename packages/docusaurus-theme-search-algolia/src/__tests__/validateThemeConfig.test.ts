@@ -89,7 +89,7 @@ describe('validateThemeConfig', () => {
     );
   });
 
-  it('missing indexName config', () => {
+  it('missing indexName and indices config', () => {
     // @ts-expect-error: expected type error!
     const algolia: AlgoliaInput = {
       apiKey: 'apiKey',
@@ -98,7 +98,7 @@ describe('validateThemeConfig', () => {
     expect(() =>
       testValidateThemeConfig(algolia),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[ValidationError: "algolia.indexName" is required]`,
+      `[ValidationError: "themeConfig.algolia" must contain at least one of [indexName, indices]]`,
     );
   });
 
@@ -220,6 +220,116 @@ describe('validateThemeConfig', () => {
         ...DEFAULT_CONFIG,
         ...algolia,
       },
+    });
+  });
+
+  describe('indices config', () => {
+    it('accepts string and object indices', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          'primary-index',
+          {
+            name: 'secondary-index',
+            searchParameters: {
+              facetFilters: [
+                'language:en',
+                ['version:current', 'version:next'],
+              ],
+              hitsPerPage: 5,
+            },
+          },
+        ],
+      };
+      expect(testValidateThemeConfig(algolia)).toEqual({
+        algolia: {
+          ...DEFAULT_CONFIG,
+          ...algolia,
+          indexName: 'primary-index',
+        },
+      });
+    });
+
+    it('describes the first index with indexName and searchParameters', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          {
+            name: 'primary-index',
+            searchParameters: {facetFilters: ['version:1.0']},
+          },
+          'secondary-index',
+        ],
+      };
+      expect(testValidateThemeConfig(algolia)).toEqual({
+        algolia: {
+          ...DEFAULT_CONFIG,
+          ...algolia,
+          indexName: 'primary-index',
+          searchParameters: {facetFilters: ['version:1.0']},
+        },
+      });
+    });
+
+    it('rejects an empty indices array', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [],
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.indices" must contain at least 1 items]`,
+      );
+    });
+
+    it('rejects an index object without a name', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          // @ts-expect-error: expected type error!
+          {searchParameters: {facetFilters: ['language:en']}},
+        ],
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.indices[0].name" is required]`,
+      );
+    });
+
+    it('rejects indexName together with indices', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indexName: 'index',
+        // @ts-expect-error: expected type error!
+        indices: ['index'],
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "themeConfig.algolia" contains a conflict between exclusive peers [indexName, indices]]`,
+      );
+    });
+
+    it('rejects top-level searchParameters together with indices', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: ['index'],
+        // @ts-expect-error: expected type error!
+        searchParameters: {facetFilters: ['language:en']},
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "themeConfig.algolia" contains a conflict between optional exclusive peers [searchParameters, indices]]`,
+      );
     });
   });
 
@@ -440,6 +550,58 @@ describe('validateThemeConfig', () => {
               },
             },
           },
+        });
+      });
+    });
+
+    describe('Ask AI with indices', () => {
+      it('falls back to the first index name and facet filters', () => {
+        const algolia = {
+          appId: 'BH4D9OD16A',
+          apiKey: 'apiKey',
+          indices: [
+            {
+              name: 'primary-index',
+              searchParameters: {facetFilters: ['version:1.0']},
+            },
+            'secondary-index',
+          ],
+          askAi: 'my-assistant-id',
+        } satisfies AlgoliaInput;
+
+        expect(testValidateThemeConfig(algolia).algolia.askAi).toEqual({
+          indexName: 'primary-index',
+          apiKey: algolia.apiKey,
+          appId: algolia.appId,
+          assistantId: 'my-assistant-id',
+          searchParameters: {
+            facetFilters: ['version:1.0'],
+          },
+        });
+      });
+
+      it('accepts distinct Ask AI index name and facet filters', () => {
+        const algolia = {
+          appId: 'BH4D9OD16A',
+          apiKey: 'apiKey',
+          indices: [
+            {
+              name: 'primary-index',
+              searchParameters: {facetFilters: ['version:1.0']},
+            },
+            'secondary-index',
+          ],
+          askAi: {
+            assistantId: 'my-assistant-id',
+            indexName: 'ai-index',
+            searchParameters: {facetFilters: ['version:2.0']},
+          },
+        } satisfies AlgoliaInput;
+
+        expect(testValidateThemeConfig(algolia).algolia.askAi).toEqual({
+          ...algolia.askAi,
+          apiKey: algolia.apiKey,
+          appId: algolia.appId,
         });
       });
     });
