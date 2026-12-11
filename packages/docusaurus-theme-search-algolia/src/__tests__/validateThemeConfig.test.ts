@@ -302,6 +302,22 @@ describe('validateThemeConfig', () => {
       );
     });
 
+    it('rejects duplicate index names', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          'index',
+          {name: 'index', searchParameters: {facetFilters: ['language:en']}},
+        ],
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.indices[1]" contains a duplicate value]`,
+      );
+    });
+
     it('rejects indexName together with indices', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',

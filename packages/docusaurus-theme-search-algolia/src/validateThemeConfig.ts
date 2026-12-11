@@ -54,7 +54,9 @@ const Schema = Joi.object<ThemeConfig>({
           }),
         ),
       )
-      .min(1),
+      .min(1)
+      // DocSearch v4 can't query the same index twice
+      .unique((a, b) => toIndexObject(a).name === toIndexObject(b).name),
     searchPagePath: Joi.alternatives()
       .try(Joi.boolean().invalid(true), Joi.string())
       .allow(null)
@@ -174,6 +176,9 @@ function getFirstIndex({
   if (!indices) {
     return {name: indexName, searchParameters};
   }
-  const firstIndex = indices[0]!;
-  return typeof firstIndex === 'string' ? {name: firstIndex} : firstIndex;
+  return toIndexObject(indices[0]!);
+}
+
+function toIndexObject(index: DocSearchIndex | string): DocSearchIndex {
+  return typeof index === 'string' ? {name: index} : index;
 }
