@@ -440,7 +440,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ ├─┬ @types/hast@3.0.5
 │ │ │ │ │ │ │ └── @types/unist@3.0.3
 │ │ │ │ │ │ ├── @types/mdx@2.0.14
-│ │ │ │ │ │ ├── acorn@8.18.0
+│ │ │ │ │ │ ├── acorn@8.19.0
 │ │ │ │ │ │ ├── collapse-white-space@2.1.0
 │ │ │ │ │ │ ├─┬ devlop@1.1.0
 │ │ │ │ │ │ │ └── dequal@2.0.3
@@ -627,9 +627,9 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ │   ├── @types/unist@3.0.3
 │ │ │ │ │ │ │   └── vfile-message@4.0.3 [deduped]
 │ │ │ │ │ │ ├─┬ recma-jsx@1.0.1
-│ │ │ │ │ │ │ ├── acorn@8.18.0 peer
+│ │ │ │ │ │ │ ├── acorn@8.19.0 peer
 │ │ │ │ │ │ │ ├─┬ acorn-jsx@5.3.2
-│ │ │ │ │ │ │ │ └── acorn@8.18.0 peer
+│ │ │ │ │ │ │ │ └── acorn@8.19.0 peer
 │ │ │ │ │ │ │ ├─┬ estree-util-to-js@2.0.0
 │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │ │ ├── astring@1.9.0
@@ -638,7 +638,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ │ │ ├── @types/estree@1.0.11
 │ │ │ │ │ │ │ │ ├─┬ esast-util-from-js@2.0.1
 │ │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
-│ │ │ │ │ │ │ │ │ ├── acorn@8.18.0
+│ │ │ │ │ │ │ │ │ ├── acorn@8.19.0
 │ │ │ │ │ │ │ │ │ ├─┬ esast-util-from-estree@2.0.0
 │ │ │ │ │ │ │ │ │ │ ├── @types/estree-jsx@1.0.5 [deduped]
 │ │ │ │ │ │ │ │ │ │ ├── devlop@1.1.0 [deduped]
@@ -693,7 +693,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ │ │ ├── mdast-util-mdxjs-esm@2.0.1 [deduped]
 │ │ │ │ │ │ │ │ └── mdast-util-to-markdown@2.2.0 [deduped]
 │ │ │ │ │ │ │ └─┬ micromark-extension-mdxjs@3.0.0
-│ │ │ │ │ │ │   ├── acorn@8.18.0
+│ │ │ │ │ │ │   ├── acorn@8.19.0
 │ │ │ │ │ │ │   ├── acorn-jsx@5.3.2 [deduped]
 │ │ │ │ │ │ │   ├─┬ micromark-extension-mdx-expression@3.0.1
 │ │ │ │ │ │ │   │ ├── @types/estree@1.0.11
@@ -993,7 +993,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ │ │ ├─┬ @jridgewell/source-map@0.3.11
 │ │ │ │ │ │ │ │ │ ├── @jridgewell/gen-mapping@0.3.13 [deduped]
 │ │ │ │ │ │ │ │ │ └── @jridgewell/trace-mapping@0.3.31 [deduped]
-│ │ │ │ │ │ │ │ ├── acorn@8.18.0
+│ │ │ │ │ │ │ │ ├── acorn@8.19.0
 │ │ │ │ │ │ │ │ ├── commander@2.20.3
 │ │ │ │ │ │ │ │ └─┬ source-map-support@0.5.21
 │ │ │ │ │ │ │ │   ├── buffer-from@1.1.2
