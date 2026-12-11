@@ -24,6 +24,10 @@ const FacetFiltersSchema = Joi.array().items(
   Joi.alternatives().try(Joi.string(), Joi.array().items(Joi.string())),
 );
 
+const SearchParametersSchema = Joi.object({
+  facetFilters: FacetFiltersSchema.optional(),
+}).unknown(true);
+
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
     // Docusaurus attributes
@@ -36,11 +40,9 @@ const Schema = Joi.object<ThemeConfig>({
     }),
     apiKey: Joi.string().required(),
     indexName: Joi.string().required(),
-    searchParameters: Joi.object({
-      facetFilters: FacetFiltersSchema.optional(),
-    })
-      .default(DEFAULT_CONFIG.searchParameters)
-      .unknown(),
+    searchParameters: SearchParametersSchema.default(
+      DEFAULT_CONFIG.searchParameters,
+    ),
     searchPagePath: Joi.alternatives()
       .try(Joi.boolean().invalid(true), Joi.string())
       .allow(null)
