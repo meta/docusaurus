@@ -14,6 +14,7 @@ import {
   findAsyncSequential,
   createAssetRequest,
   parseURLOrPath,
+  canParseURLOrPath,
   parseLocalURLPath,
 } from '@docusaurus/utils';
 import logger from '@docusaurus/logger';
@@ -58,7 +59,14 @@ function asFunction(
 
     return ({sourceFilePath, url: linkUrl, node}) => {
       const relativePath = toMessageRelativeFilePath(sourceFilePath);
-      if (linkUrl) {
+      if (!canParseURLOrPath(linkUrl)) {
+        logger.report(
+          onBrokenMarkdownLinks,
+        )`Markdown link with invalid URL code=${linkUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
+          node,
+        )}.
+If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit code=${'[label](url)'} link.${extraHelp}`;
+      } else if (linkUrl) {
         logger.report(
           onBrokenMarkdownLinks,
         )`Markdown link with URL code=${linkUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
@@ -207,7 +215,7 @@ async function getLocalFileAbsolutePath(
 
 async function processLinkNode(target: Target, context: Context) {
   const [node] = target;
-  if (!node.url) {
+  if (!node.url || !canParseURLOrPath(node.url)) {
     node.url =
       context.onBrokenMarkdownLinks({
         url: node.url,

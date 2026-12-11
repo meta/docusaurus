@@ -11,9 +11,9 @@
 // the lockfile, no need to install a site.
 // See https://github.com/meta/docusaurus/pull/13202
 
-import {execSync} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {x} from 'tinyexec';
 
 const RootDir = path.resolve(import.meta.dirname, '../..');
 const TreesDir = path.join(RootDir, 'admin/template-dependency-trees');
@@ -28,9 +28,13 @@ await writeDependencyTree('prod', 'dependencies.txt');
 await writeDependencyTree('dev', 'devDependencies.txt');
 
 async function writeDependencyTree(type: 'prod' | 'dev', fileName: string) {
-  const tree = execSync(
-    `pnpm list --${type} --lockfile-only --depth Infinity`,
-    {cwd: TemplateDir, encoding: 'utf8'},
+  const {stdout: tree} = await x(
+    'pnpm',
+    ['list', `--${type}`, '--lockfile-only', '--depth', 'Infinity'],
+    {
+      nodeOptions: {cwd: TemplateDir, stdio: ['pipe', 'pipe', 'inherit']},
+      throwOnError: true,
+    },
   );
   // pnpm prints the absolute path of the template, different on each machine
   const portableTree = tree.replaceAll(TemplateDir, TemplatePath);
