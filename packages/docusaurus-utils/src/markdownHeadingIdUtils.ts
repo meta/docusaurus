@@ -79,6 +79,18 @@ export function escapeMarkdownHeadingIds(content: string): string {
   );
 }
 
+// Unwrap links
+// "[ Hello](https://example.com) World " => "Hello world"
+function getHeadingText(headingContent: string): string {
+  return headingContent
+    .replace(/\[(?<alt>[^\]]+)\]\([^)]+\)/g, (_match, p1: string) => p1)
+    .trim();
+}
+
+function hasEmptySlug(headingText: string, maintainCase: boolean): boolean {
+  return !createSlugger().slug(headingText, {maintainCase});
+}
+
 function addHeadingId(
   line: string,
   slugger: Slugger,
@@ -99,15 +111,11 @@ function addHeadingId(
     if (headingId) {
       return headingId;
     }
-    // Unwrap links
-    // "[ Hello](https://example.com) World " => "Hello world"
-    const headingText = headingContent
-      .replace(/\[(?<alt>[^\]]+)\]\([^)]+\)/g, (_match, p1: string) => p1)
-      .trim();
+    const headingText = getHeadingText(headingContent);
 
     // A shared slugger turns a repeated empty slug into "-1", "-2"..., so check
     // the base slug with a fresh one first.
-    if (!createSlugger().slug(headingText, {maintainCase})) {
+    if (hasEmptySlug(headingText, maintainCase)) {
       return '';
     }
 
@@ -183,6 +191,26 @@ export function writeMarkdownHeadingId(
     lines.forEach((line) => {
       const parsedHeading = parseHeadingIdAnySyntax(line);
       if (parsedHeading.id) {
+        slugger.slug(parsedHeading.id);
+      }
+    });
+  }
+
+  // In overwrite mode, headings with an empty slug are kept as is, along with
+  // their existing ID: reserve it so that no other heading regenerates it.
+  if (overwrite) {
+    lines.forEach((line) => {
+      if (!line.startsWith('##')) {
+        return;
+      }
+      const parsedHeading = parseHeadingIdAnySyntax(line);
+      if (
+        parsedHeading.id &&
+        hasEmptySlug(
+          getHeadingText(parsedHeading.text.replace(/^#+/, '')),
+          maintainCase,
+        )
+      ) {
         slugger.slug(parsedHeading.id);
       }
     });

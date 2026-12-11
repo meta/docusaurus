@@ -408,6 +408,12 @@ describe('writeMarkdownHeadingId', () => {
       );
     });
 
+    it('does not regenerate an id kept by a heading without slug characters', () => {
+      expect(
+        write('## 🎉\n\n## 🎊 {#hello}\n\n## Hello', {overwrite: true}),
+      ).toBe('## 🎉\n\n## 🎊 {#hello}\n\n## Hello {#hello-1}');
+    });
+
     it('respects existing heading', () => {
       expect(write('## New heading {#old-heading}')).toBe(
         '## New heading {#old-heading}',
@@ -633,6 +639,12 @@ describe('writeMarkdownHeadingId', () => {
       expect(write('## 🎉 {/* #party */}', {overwrite: true})).toBe(
         '## 🎉 {/* #party */}',
       );
+    });
+
+    it('does not regenerate an id kept by a heading without slug characters', () => {
+      expect(
+        write('## 🎉\n\n## 🎊 {/* #hello */}\n\n## Hello', {overwrite: true}),
+      ).toBe('## 🎉\n\n## 🎊 {/* #hello */}\n\n## Hello {/* #hello-1 */}');
     });
 
     it('respects existing heading', () => {
