@@ -128,7 +128,7 @@ export default {
       insights: false,
 
       // Optional: whether you want to use the new Ask AI feature (undefined by default)
-      askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+      askAi: 'YOUR_ALGOLIA_AGENT_ID',
 
       //... other Algolia params
     },
@@ -186,7 +186,7 @@ To solve this problem, the contextual search feature understands that you are br
 
 :::info
 
-When using `contextualSearch: true` (default), the contextual facet filters will be merged with the ones provided with `algolia.searchParameters.facetFilters` .
+When using `contextualSearch: true` (default), the contextual facet filters will be merged with the ones provided with `algolia.searchParameters.facetFilters`. Filters on the same facet are combined with an `OR`, filters on different facets with an `AND`, and negated filters (such as `language:-fr`) are always combined with an `AND`. For example, adding `language:fr` on the English site returns results in both English and French.
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
@@ -239,14 +239,13 @@ export default {
     // ...
     algolia: {
       // highlight-start
-      askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+      askAi: 'YOUR_ALGOLIA_AGENT_ID',
       // highlight-end
 
       // highlight-start
       // OR with custom parameters
       askAi: {
-        assistantId: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
-        indexName: 'YOUR_ALGOLIA_INDEX_NAME',
+        agentId: 'YOUR_ALGOLIA_AGENT_ID',
         apiKey: 'YOUR_ALGOLIA_API_KEY',
         appId: 'YOUR_ALGOLIA_APP_ID',
         suggestedQuestions: true, // Optional: enable suggested questions (default: false)
@@ -261,7 +260,7 @@ export default {
 
 :::info
 
-To use Ask AI, you need to have an Algolia index with the Ask AI assistant enabled. Learn more about [how to setup Ask AI](https://docsearch.algolia.com/docs/v4/askai).
+To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to setup Ask AI](https://docsearch.algolia.com/docs/agent-studio/getting-started).
 
 :::
 
