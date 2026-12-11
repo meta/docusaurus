@@ -14,28 +14,29 @@ import type {FacetFilters} from 'algoliasearch/lite';
 type Index = DocSearchProps['indices'][number];
 
 export function normalizeIndex(
-  contextualFacetFilters: FacetFilters,
-  contextualSearch?: boolean,
-) {
-  return (index: Index): Index => {
-    const normalizedIndex =
-      typeof index === 'string' ? {name: index, searchParameters: {}} : index;
-    const configFacetFilters: FacetFilters =
-      normalizedIndex.searchParameters?.facetFilters ?? [];
+  index: Index,
+  {
+    contextualFacetFilters,
+    contextualSearch,
+  }: {contextualFacetFilters: FacetFilters; contextualSearch?: boolean},
+): Index {
+  const normalizedIndex =
+    typeof index === 'string' ? {name: index, searchParameters: {}} : index;
+  const configFacetFilters: FacetFilters =
+    normalizedIndex.searchParameters?.facetFilters ?? [];
 
-    const facetFilters: FacetFilters = contextualSearch
-      ? // Merge contextual search filters with config filters
-        (mergeFacetFilters(contextualFacetFilters, configFacetFilters) ?? [])
-      : // ... or use config facetFilters
-        configFacetFilters;
+  const facetFilters: FacetFilters = contextualSearch
+    ? // Merge contextual search filters with config filters
+      (mergeFacetFilters(contextualFacetFilters, configFacetFilters) ?? [])
+    : // ... or use config facetFilters
+      configFacetFilters;
 
-    return {
-      name: normalizedIndex.name,
-      searchParameters: {
-        ...normalizedIndex.searchParameters,
-        facetFilters,
-      },
-    };
+  return {
+    name: normalizedIndex.name,
+    searchParameters: {
+      ...normalizedIndex.searchParameters,
+      facetFilters,
+    },
   };
 }
 
@@ -44,13 +45,13 @@ export function useNormalizeIndices({
   contextualSearch,
   ...props
 }: DocSearchProps): Index[] {
-  const contextualSearchFacetFilters = useAlgoliaContextualFacetFilters();
+  const contextualFacetFilters = useAlgoliaContextualFacetFilters();
 
   return useMemo(
     () =>
-      props.indices.map(
-        normalizeIndex(contextualSearchFacetFilters, contextualSearch),
+      props.indices.map((index) =>
+        normalizeIndex(index, {contextualFacetFilters, contextualSearch}),
       ),
-    [props.indices, contextualSearchFacetFilters, contextualSearch],
+    [props.indices, contextualFacetFilters, contextualSearch],
   );
 }
