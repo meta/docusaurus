@@ -8,7 +8,7 @@
 declare module '@docusaurus/theme-search-algolia' {
   import type {DeepPartial, Overwrite, Optional} from 'utility-types';
 
-  import type {DocSearchProps, DocSearchIndex} from '@docsearch/react';
+  import type {DocSearchProps} from '@docsearch/react';
   import type {FacetFilters} from 'algoliasearch/lite';
 
   // The config after normalization (e.g. AskAI string -> object)
@@ -30,7 +30,6 @@ declare module '@docusaurus/theme-search-algolia' {
     | 'appId'
     | 'apiKey'
     | 'indexName'
-    | 'indices'
     | 'placeholder'
     | 'translations'
     | 'searchParameters'
@@ -42,7 +41,7 @@ declare module '@docusaurus/theme-search-algolia' {
   };
 
   export type ThemeConfigAlgolia = DocusaurusDocSearchProps & {
-    // The name of the first index
+    // TODO Docusaurus v4: upgrade to DocSearch v4, migrate indexName to indices
     indexName: string;
 
     // Docusaurus custom options, not coming from DocSearch
@@ -59,34 +58,20 @@ declare module '@docusaurus/theme-search-algolia' {
     algolia: ThemeConfigAlgolia;
   };
 
-  type UserAlgoliaConfig = Overwrite<
-    DeepPartial<
-      Omit<ThemeConfigAlgolia, 'indexName' | 'searchParameters' | 'indices'>
-    >,
-    {
-      // Required fields:
-      appId: ThemeConfigAlgolia['appId'];
-      apiKey: ThemeConfigAlgolia['apiKey'];
-      // askAi also accepts a shorter string form
-      askAi?: string | Optional<AskAiConfig, 'indexName' | 'appId' | 'apiKey'>;
-    }
-  > &
-    // Single index shorthand, or multiple indices (exclusive)
-    (
-      | {
-          indexName: string;
-          searchParameters?: DocSearchIndex['searchParameters'];
-          indices?: never;
-        }
-      | {
-          indices: Array<DocSearchIndex | string>;
-          indexName?: never;
-          searchParameters?: never;
-        }
-    );
-
   export type UserThemeConfig = {
-    algolia?: UserAlgoliaConfig;
+    algolia?: Overwrite<
+      DeepPartial<ThemeConfigAlgolia>,
+      {
+        // Required fields:
+        appId: ThemeConfigAlgolia['appId'];
+        apiKey: ThemeConfigAlgolia['apiKey'];
+        indexName: ThemeConfigAlgolia['indexName'];
+        // askAi also accepts a shorter string form
+        askAi?:
+          | string
+          | Optional<AskAiConfig, 'indexName' | 'appId' | 'apiKey'>;
+      }
+    >;
   };
 }
 

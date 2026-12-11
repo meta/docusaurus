@@ -217,43 +217,6 @@ If you only get search results when Contextual Search is disabled, this is very 
 
 :::
 
-### Multiple indices {/* #multiple-indices */}
-
-To search several indices of your Algolia application, replace `indexName` and `searchParameters` with `indices`:
-
-```js title="docusaurus.config.js"
-export default {
-  // ...
-  themeConfig: {
-    // ...
-    algolia: {
-      appId: 'YOUR_APP_ID',
-      apiKey: 'YOUR_SEARCH_API_KEY',
-      // highlight-start
-      indices: [
-        'YOUR_INDEX_NAME',
-        {
-          name: 'YOUR_OTHER_INDEX_NAME',
-          // Optional: Algolia search parameters of this index
-          searchParameters: {
-            facetFilters: ['type:content'],
-          },
-        },
-      ],
-      // highlight-end
-    },
-  },
-};
-```
-
-Each index has its own `searchParameters`. The [contextual search](#contextual-search) filters are merged with the `facetFilters` of every index: an index without the `language` and `docusaurus_tag` attributes returns no results unless you disable `contextualSearch`.
-
-:::info
-
-The search page only searches the first index, which is also the default index of [Ask AI](#ask-ai).
-
-:::
-
 ### Ask AI {/* #ask-ai */}
 
 Ask AI is a new feature that allows you to ask questions about your documentation.
