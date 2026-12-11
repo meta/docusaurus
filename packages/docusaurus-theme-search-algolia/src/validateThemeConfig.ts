@@ -42,6 +42,10 @@ const RemovedOptionsSchema = {
   }),
 };
 
+function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
+  return typeof index === 'string' ? index : index.name;
+}
+
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
     // Docusaurus attributes
@@ -65,6 +69,8 @@ const Schema = Joi.object<ThemeConfig>({
         ),
       )
       .min(1)
+      // DocSearch throws when it searches the same index twice
+      .unique((a, b) => getIndexName(a) === getIndexName(b))
       .required(),
     searchPagePath: Joi.alternatives()
       .try(Joi.boolean().invalid(true), Joi.string())
