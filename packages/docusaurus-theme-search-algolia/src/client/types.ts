@@ -13,9 +13,9 @@ import type {
 
 export type DocSearchProps = Omit<
   DocSearchModalProps,
-  'onClose' | 'initialScrollY' | 'indexName' | 'askAi' | 'translations'
+  'onClose' | 'initialScrollY' | 'indices' | 'askAi' | 'translations'
 > & {
-  indexName: string;
+  indices: ThemeConfigAlgolia['indices'];
   contextualSearch?: boolean;
   externalUrlRegex?: string;
   searchPagePath: boolean | string;
