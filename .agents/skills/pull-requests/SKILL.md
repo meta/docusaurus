@@ -1,6 +1,6 @@
 ---
 name: pull-requests
-description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
+description: Create, update, check the CI of, or merge a meta/docusaurus pull request. Use before running `gh pr create`, extracting a preliminary PR from a larger one, pushing commits to an existing PR, applying its review suggestions, reading its CI checks or bot comments, or merging it. Docusaurus maintainers only.
 ---
 
 # Pull requests
@@ -60,6 +60,18 @@ Don't credit a suggestion that barely influenced the final change.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
 - After the bottom PR is merged, GitHub rebases the upper PR onto `main` and force-pushes it: `git fetch` before rebasing it locally.
+
+## Preliminary PRs
+
+A preliminary PR lands part of a larger PR early, to make it smaller. It must be entirely safe to merge alone, and reduce the review of the larger PR.
+
+- Only extract hunks that are safe to merge alone and already in the form the larger PR ends with. Take them as verbatim as possible, so that they disappear from the larger PR's diff once merged.
+- Never add an intermediate design, a compatibility layer or a different normalization that the larger PR will replace: refactoring in one direction now and in another later doubles the review instead of reducing it.
+- Extract the safest parts first, one risk level per PR: type-only changes and pure refactors with a proof (like an identical compiled output), then tests capturing the current behavior, and behavior changes last.
+- When a part only works alone by diverging from the larger PR (it depends on its breaking change, a dependency upgrade…), don't redesign it to fit. Before writing code, report what can be extracted, what can't, and why. Never mention a divergence only afterwards, as a decision to confirm.
+- When a constraint of the request (like "no breaking change") conflicts with staying identical to the larger PR, ask the maintainer before choosing.
+- When the safe remainder is only a few lines, say so, and let the maintainer choose between a tiny PR and none.
+- In the description, compare each part to the larger PR: same, adapted (and why), or new. Reviewers must not have to diff the two PRs.
 
 ## Dependabot PRs
 
