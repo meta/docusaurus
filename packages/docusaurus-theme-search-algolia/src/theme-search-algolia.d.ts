@@ -23,6 +23,8 @@ declare module '@docusaurus/theme-search-algolia' {
     | 'insights'
     | 'initialQuery'
     | 'indices'
+    | 'facets'
+    | 'resultBadgeKey'
   > & {
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
