@@ -8,7 +8,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── @docusaurus/types@link:../../../docusaurus-types
 ├─┬ @types/node@26.6.1
 │ └── undici-types@8.9.0
-├─┬ @types/react@19.3.0
+├─┬ @types/react@19.3.3
 │ └── csstype@3.2.3
 └─┬ typescript@7.0.2
   ├── @typescript/typescript-aix-ppc64@7.0.2
