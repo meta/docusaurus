@@ -11,18 +11,20 @@ import type {DocSearchProps} from './types';
 import type {DocSearchIndex} from '@docsearch/react';
 import type {FacetFilters} from 'algoliasearch/lite';
 
-// The indices to search, each with the contextual search filters
-export function useNormalizeIndices({
-  contextualSearch,
-  indexName,
-  searchParameters,
-  indices,
-}: Pick<
+type IndicesProps = Pick<
   DocSearchProps,
   'contextualSearch' | 'indexName' | 'searchParameters' | 'indices'
->): DocSearchIndex[] {
-  const contextualSearchFacetFilters = useAlgoliaContextualFacetFilters();
+>;
 
+export function useNormalizeIndices(props: IndicesProps): DocSearchIndex[] {
+  return normalizeIndices(props, useAlgoliaContextualFacetFilters());
+}
+
+// The indices to search, each with the contextual search filters
+export function normalizeIndices(
+  {contextualSearch, indexName, searchParameters, indices}: IndicesProps,
+  contextualSearchFacetFilters: FacetFilters,
+): DocSearchIndex[] {
   const configIndices = indices ?? [{name: indexName, searchParameters}];
 
   return configIndices.map((index) =>
