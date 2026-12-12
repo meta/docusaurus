@@ -187,7 +187,7 @@ To solve this problem, the contextual search feature understands that you are br
 
 :::info
 
-When using `contextualSearch: true` (default), the contextual facet filters will be merged with the `searchParameters.facetFilters` of each index. Filters on the same facet are combined with an `OR`, filters on different facets with an `AND`, and negated filters (such as `language:-fr`) are always combined with an `AND`. For example, adding `language:fr` on the English site returns results in both English and French.
+When using `contextualSearch: true` (default), the contextual facet filters will be merged with the `searchParameters.facetFilters` of each index. Filters on the same facet are combined with an `OR`, filters on different facets with an `AND`, and negated filters (such as `language:-fr`) are always combined with an `AND`. For example, adding `language:fr` on the English site returns results in both English and French. Several separate filters on the same facet (`['language:fr', 'language:de']`) stay combined with an `AND`: group them in a nested array (`[['language:fr', 'language:de']]`) to combine them with an `OR`.
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
