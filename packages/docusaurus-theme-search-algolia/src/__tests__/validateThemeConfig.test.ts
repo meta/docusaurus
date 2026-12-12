@@ -478,6 +478,7 @@ describe('validateThemeConfig', () => {
         appId: 'BH4D9OD16A',
         indices: ['index'],
         apiKey: 'apiKey',
+        // @ts-expect-error: expected type error: missing key
         facets: [{label: 'Language'}],
       };
 
