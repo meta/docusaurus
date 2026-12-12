@@ -7,16 +7,19 @@
 
 import {translate} from '@docusaurus/Translate';
 
-import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
+import type {DocSearchAITranslations} from '@docsearch/react';
 
-// We use our own type because the exported one is Partial<>
-// TS should ensure we have translated everything exhaustively
-type DocSearchTranslations = {
-  button: ButtonTranslations;
-  modal: ModalTranslations;
+// Using the "AI" translations type as it covers both search only and AI
+type RuntimeDocSearchAITranslations = DocSearchAITranslations & {
+  modal?: {
+    askAiScreen?: {
+      // Used by DocSearch v5 but missing from its published types
+      feedbackCancelButtonText?: string;
+    };
+  };
 };
 
-const translations: DocSearchTranslations = {
+const translations: RuntimeDocSearchAITranslations = {
   button: {
     buttonText: translate({
       id: 'theme.SearchBar.label',

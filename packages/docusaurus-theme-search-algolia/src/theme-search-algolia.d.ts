@@ -8,39 +8,27 @@
 declare module '@docusaurus/theme-search-algolia' {
   import type {DeepPartial, Overwrite, Optional} from 'utility-types';
 
-  import type {DocSearchProps, DocSearchIndex} from '@docsearch/react';
-  import type {FacetFilters} from 'algoliasearch/lite';
+  import type {
+    DocSearchProps,
+    DocSearchAskAi,
+    DocSearchAITranslations,
+  } from '@docsearch/react';
 
-  // The config after normalization (e.g. AskAI string -> object)
-  // This matches DocSearch v4.3+ AskAi configuration
-  export type AskAiConfig = {
-    indexName: string;
-    apiKey: string;
-    appId: string;
-    assistantId: string;
-    searchParameters?: {
-      facetFilters?: FacetFilters;
-    };
-    suggestedQuestions?: boolean;
-  };
+  // `tools` won't currently work as they require functions
+  export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
   // DocSearch props that Docusaurus exposes directly through props forwarding
   type DocusaurusDocSearchProps = Pick<
     DocSearchProps,
-    | 'appId'
-    | 'apiKey'
-    | 'placeholder'
-    | 'translations'
-    | 'insights'
-    | 'initialQuery'
+    'appId' | 'apiKey' | 'placeholder' | 'insights' | 'initialQuery' | 'indices'
   > & {
+    // The DocSearchProps translations don't include the Ask AI ones
+    translations?: DocSearchAITranslations;
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
   };
 
   export type ThemeConfigAlgolia = DocusaurusDocSearchProps & {
-    indices: Array<DocSearchIndex | string>;
-
     // Docusaurus custom options, not coming from DocSearch
     contextualSearch: boolean;
     externalUrlRegex?: string;
@@ -66,7 +54,10 @@ declare module '@docusaurus/theme-search-algolia' {
         // askAi also accepts a shorter string form
         askAi?:
           | string
-          | Optional<AskAiConfig, 'indexName' | 'appId' | 'apiKey'>;
+          | Optional<
+              AskAiConfig,
+              'indices' | 'appId' | 'apiKey' | 'searchParameters'
+            >;
       }
     >;
   };
@@ -85,8 +76,8 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchTranslations} from '@docsearch/react';
+  import type {DocSearchAITranslations} from '@docsearch/react';
 
-  const translations: DocSearchTranslations;
+  const translations: DocSearchAITranslations;
   export default translations;
 }

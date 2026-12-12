@@ -8,7 +8,7 @@
 /* eslint-disable jsx-a11y/no-autofocus */
 
 import {type ReactNode, useEffect, useReducer, useRef, useState} from 'react';
-import clsx from 'clsx';
+import {clsx} from 'clsx';
 
 import algoliaSearchHelper from 'algoliasearch-helper';
 import {liteClient} from 'algoliasearch/lite';

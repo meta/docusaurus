@@ -6,7 +6,6 @@
  */
 
 import {Joi} from '@docusaurus/utils-validation';
-import type {DocSearchIndex} from '@docsearch/react';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 import type {
   ThemeConfig,
@@ -20,8 +19,11 @@ export const DEFAULT_CONFIG = {
   searchPagePath: 'search',
 } satisfies Partial<ThemeConfigAlgolia>;
 
-const FacetFiltersSchema = Joi.array().items(
-  Joi.alternatives().try(Joi.string(), Joi.array().items(Joi.string())),
+const FacetFiltersSchema = Joi.alternatives().try(
+  Joi.string(),
+  Joi.array().items(
+    Joi.alternatives().try(Joi.string(), Joi.array().items(Joi.string())),
+  ),
 );
 
 const SearchParametersSchema = Joi.object({
@@ -39,12 +41,6 @@ const RemovedOptionsSchema = {
       '"algolia.searchParameters" is not supported anymore. Move it to the "searchParameters" of an index of "algolia.indices".',
   }),
 };
-
-// Ask AI uses the first index by default
-function getFirstIndex(indices: ThemeConfigAlgolia['indices']): DocSearchIndex {
-  const firstIndex = indices[0]!;
-  return typeof firstIndex === 'string' ? {name: firstIndex} : firstIndex;
-}
 
 function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
@@ -93,22 +89,45 @@ const Schema = Joi.object<ThemeConfig>({
       }).required(),
       to: Joi.string().required(),
     }).optional(),
-    // Ask AI configuration (DocSearch v4 only)
+    // Optional Ask AI configuration
     askAi: Joi.alternatives()
       .try(
-        // Simple string format (assistantId only)
+        // Simple string format (agentId only)
         Joi.string(),
         // Full configuration object
         Joi.object({
-          assistantId: Joi.string().required(),
+          agentId: Joi.string().required(),
           // Optional Ask AI configuration
-          indexName: Joi.string().optional(),
+          indices: Joi.array().items(Joi.string()).optional(),
           apiKey: Joi.string().optional(),
           appId: Joi.string().optional(),
-          searchParameters: Joi.object({
-            facetFilters: FacetFiltersSchema.optional(),
-          }).optional(),
+          searchParameters: Joi.object()
+            .pattern(
+              Joi.string(),
+              Joi.object({
+                facetFilters: FacetFiltersSchema.optional(),
+                filters: Joi.string().optional(),
+                attributesToRetrieve: Joi.array()
+                  .items(Joi.string())
+                  .optional(),
+                restrictSearchableAttributes: Joi.array()
+                  .items(Joi.string())
+                  .optional(),
+                distinct: Joi.alternatives()
+                  .try(Joi.boolean(), Joi.number(), Joi.string())
+                  .optional(),
+              }).unknown(),
+            )
+            .optional(),
           suggestedQuestions: Joi.boolean().optional(),
+          memory: Joi.object({
+            enabled: Joi.bool().optional().default(false),
+            userToken: Joi.string().optional(),
+          }).optional(),
+          promptSuggestions: Joi.object({
+            indexName: Joi.string().min(1).required(),
+            hitsPerPage: Joi.number().positive().optional().default(3),
+          }).optional(),
         }),
       )
       .custom(
@@ -120,35 +139,21 @@ const Schema = Joi.object<ThemeConfig>({
             return askAiInput;
           }
           const algolia: ThemeConfigAlgolia = helpers.state.ancestors[0];
-          const firstIndex = getFirstIndex(algolia.indices);
-          const algoliaFacetFilters = firstIndex.searchParameters?.facetFilters;
           if (typeof askAiInput === 'string') {
             return {
-              assistantId: askAiInput,
-              indexName: firstIndex.name,
+              agentId: askAiInput,
               apiKey: algolia.apiKey,
               appId: algolia.appId,
-              ...(algoliaFacetFilters
-                ? {
-                    searchParameters: {
-                      facetFilters: algoliaFacetFilters,
-                    },
-                  }
-                : {}),
             } satisfies ThemeConfigAlgolia['askAi'];
           }
 
           // Fill in missing fields with the top-level Algolia config
-          askAiInput.indexName = askAiInput.indexName ?? firstIndex.name;
+          // NOTE: `indices` should only be used in specific cases for
+          // Agent Studio (dynamic indices), so instead of inheriting the root
+          // `algolia.indices` we ignore them
+          askAiInput.indices = askAiInput.indices ?? undefined;
           askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
           askAiInput.appId = askAiInput.appId ?? algolia.appId;
-          if (
-            askAiInput.searchParameters?.facetFilters === undefined &&
-            algoliaFacetFilters
-          ) {
-            askAiInput.searchParameters = askAiInput.searchParameters ?? {};
-            askAiInput.searchParameters.facetFilters = algoliaFacetFilters;
-          }
 
           return askAiInput;
         },
@@ -156,7 +161,7 @@ const Schema = Joi.object<ThemeConfig>({
       .optional()
       .messages({
         'alternatives.types':
-          'askAi must be either a string (assistantId) or an object with indexName, apiKey, appId, and assistantId',
+          'askAi must be either a string (agentId) or an object with apiKey, appId, and agentId',
       }),
   })
     .label('themeConfig.algolia')
