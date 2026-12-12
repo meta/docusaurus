@@ -89,6 +89,15 @@ const Schema = Joi.object<ThemeConfig>({
       }).required(),
       to: Joi.string().required(),
     }).optional(),
+    facets: Joi.array()
+      .items(
+        Joi.object({
+          key: Joi.string().required(),
+          label: Joi.string().optional(),
+        }).unknown(false),
+      )
+      .optional(),
+    resultBadgeKey: Joi.string().optional(),
     // Optional Ask AI configuration
     askAi: Joi.alternatives()
       .try(
