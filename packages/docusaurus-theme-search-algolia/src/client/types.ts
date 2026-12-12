@@ -5,12 +5,18 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {DocSearchAskAi, DocSearchModalProps} from '@docsearch/react';
+import type {
+  DocSearchAITranslations,
+  DocSearchAskAi,
+  DocSearchModalProps,
+} from '@docsearch/react';
 
 export type DocSearchProps = Omit<
   DocSearchModalProps,
-  'onClose' | 'initialScrollY'
+  'onClose' | 'initialScrollY' | 'translations'
 > & {
+  // The DocSearchModalProps translations don't include the Ask AI ones
+  translations?: DocSearchAITranslations;
   contextualSearch?: boolean;
   externalUrlRegex?: string;
   searchPagePath: boolean | string;

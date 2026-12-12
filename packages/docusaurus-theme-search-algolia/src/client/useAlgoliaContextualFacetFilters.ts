@@ -15,24 +15,22 @@ import type {FacetFilters} from 'algoliasearch/lite';
 function useSearchTags() {
   // only docs have custom search tags per version
   const docsTags = useDocsContextualSearchTags();
-  return [DEFAULT_SEARCH_TAG, ...docsTags];
+  return useMemo(() => [DEFAULT_SEARCH_TAG, ...docsTags], [docsTags]);
 }
 
 // Translate search-engine agnostic search tags to Algolia search filters
 export function useAlgoliaContextualFacetFilters(): FacetFilters {
   const locale = useDocusaurusContext().i18n.currentLocale;
-  const tagsKey = useSearchTags().join('\n');
+  const tags = useSearchTags();
 
   return useMemo(() => {
     // Seems safe to convert locale->language, see AlgoliaSearchMetadata comment
     const languageFilter = `language:${locale}`;
 
-    const tagsFilter = tagsKey
-      .split('\n')
-      .map((tag) => `docusaurus_tag:${tag}`);
+    const tagsFilter = tags.map((tag) => `docusaurus_tag:${tag}`);
 
     return [languageFilter, tagsFilter];
-  }, [locale, tagsKey]);
+  }, [locale, tags]);
 }
 
 export function useAlgoliaContextualFacetFiltersIfEnabled():
