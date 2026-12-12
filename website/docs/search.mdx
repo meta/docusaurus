@@ -187,7 +187,9 @@ To solve this problem, the contextual search feature understands that you are br
 
 :::info
 
-When using `contextualSearch: true` (default), the contextual facet filters will be merged with the `searchParameters.facetFilters` of each index. Filters on the same facet are combined with an `OR`, filters on different facets with an `AND`, and negated filters (such as `language:-fr`) are always combined with an `AND`. For example, adding `language:fr` on the English site returns results in both English and French. Several separate filters on the same facet (`['language:fr', 'language:de']`) stay combined with an `AND`: group them in a nested array (`[['language:fr', 'language:de']]`) to combine them with an `OR`.
+When using `contextualSearch: true` (default), the contextual facet filters will be merged with the `searchParameters.facetFilters` of each index. Filters on the same facet are combined with an `OR`, filters on different facets with an `AND`. For example, adding `language:fr` on the English site returns results in both English and French.
+
+DocSearch has a known limitation ([algolia/docsearch#3094](https://github.com/algolia/docsearch/issues/3094)): of several separate filters on the same facet, it only sends the last one. A negated filter (`language:-fr`), or several filters such as `['language:fr', 'language:de']`, replace the contextual filter of that facet: group positive filters in a nested array (`[['language:fr', 'language:de']]`) instead. With multiple indices, the `facetFilters` of an index also apply to the other indices.
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
