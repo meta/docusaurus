@@ -242,6 +242,24 @@ describe('validateThemeConfig', () => {
     });
   });
 
+  it('translations config with Ask AI translations', () => {
+    const algolia: AlgoliaInput = {
+      appId: 'BH4D9OD16A',
+      indices: ['index'],
+      apiKey: 'apiKey',
+      translations: {
+        button: {buttonText: 'Search'},
+        modal: {searchBox: {placeholderTextAskAi: 'Ask a question'}},
+      },
+    };
+    expect(testValidateThemeConfig(algolia)).toEqual({
+      algolia: {
+        ...DEFAULT_CONFIG,
+        ...algolia,
+      },
+    });
+  });
+
   it('externalUrlRegex config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',

@@ -8,7 +8,11 @@
 declare module '@docusaurus/theme-search-algolia' {
   import type {DeepPartial, Overwrite, Optional} from 'utility-types';
 
-  import type {DocSearchProps, DocSearchAskAi} from '@docsearch/react';
+  import type {
+    DocSearchProps,
+    DocSearchAskAi,
+    DocSearchAITranslations,
+  } from '@docsearch/react';
 
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
@@ -16,14 +20,10 @@ declare module '@docusaurus/theme-search-algolia' {
   // DocSearch props that Docusaurus exposes directly through props forwarding
   type DocusaurusDocSearchProps = Pick<
     DocSearchProps,
-    | 'appId'
-    | 'apiKey'
-    | 'placeholder'
-    | 'translations'
-    | 'insights'
-    | 'initialQuery'
-    | 'indices'
+    'appId' | 'apiKey' | 'placeholder' | 'insights' | 'initialQuery' | 'indices'
   > & {
+    // The DocSearchProps translations don't include the Ask AI ones
+    translations?: DocSearchAITranslations;
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
   };
