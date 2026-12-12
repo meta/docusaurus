@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useMemo} from 'react';
 import {
   useAllDocsData,
   useActivePluginAndVersion,
@@ -34,24 +35,33 @@ export function useDocsContextualSearchTags(): string[] {
   const activePluginAndVersion = useActivePluginAndVersion();
   const docsPreferredVersionByPluginId = useDocsPreferredVersionByPluginId();
 
-  // This can't use more specialized hooks because we are mapping over all
-  // plugin instances.
-  function getDocPluginTags(pluginId: string) {
-    const activeVersion =
-      activePluginAndVersion?.activePlugin.pluginId === pluginId
-        ? activePluginAndVersion.activeVersion
-        : undefined;
+  // activePluginAndVersion is a new object on each render
+  const activePluginId = activePluginAndVersion?.activePlugin.pluginId;
+  const activePluginVersion = activePluginAndVersion?.activeVersion;
 
-    const preferredVersion = docsPreferredVersionByPluginId[pluginId];
+  return useMemo(() => {
+    // This can't use more specialized hooks because we are mapping over all
+    // plugin instances.
+    function getDocPluginTags(pluginId: string) {
+      const activeVersion =
+        activePluginId === pluginId ? activePluginVersion : undefined;
 
-    const latestVersion = allDocsData[pluginId]!.versions.find(
-      (v) => v.isLast,
-    )!;
+      const preferredVersion = docsPreferredVersionByPluginId[pluginId];
 
-    const version = activeVersion ?? preferredVersion ?? latestVersion;
+      const latestVersion = allDocsData[pluginId]!.versions.find(
+        (v) => v.isLast,
+      )!;
 
-    return getDocsVersionSearchTag(pluginId, version.name);
-  }
+      const version = activeVersion ?? preferredVersion ?? latestVersion;
 
-  return [...Object.keys(allDocsData).map(getDocPluginTags)];
+      return getDocsVersionSearchTag(pluginId, version.name);
+    }
+
+    return [...Object.keys(allDocsData).map(getDocPluginTags)];
+  }, [
+    allDocsData,
+    activePluginId,
+    activePluginVersion,
+    docsPreferredVersionByPluginId,
+  ]);
 }
