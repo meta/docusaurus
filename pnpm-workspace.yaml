@@ -131,7 +131,7 @@ catalog:
   resolve-pathname: ^3.0.0
   rtlcss: ^4.3.0
   schema-dts: ^2.1.0
-  semver: ^7.8.5
+  semver: ^7.8.6
   serve-handler: ^6.1.8
   sharp: ^0.35.1
   sitemap: ^10.0.0
