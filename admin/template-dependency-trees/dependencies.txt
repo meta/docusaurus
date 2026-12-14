@@ -871,20 +871,20 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ │ │ │ ├── @swc/counter@0.1.3
 │ │ │ │ │ │ │ │ └─┬ @swc/types@0.1.28
 │ │ │ │ │ │ │ │   └── @swc/counter@0.1.3
-│ │ │ │ │ │ │ ├─┬ @swc/html@1.16.2 peer
+│ │ │ │ │ │ │ ├─┬ @swc/html@1.16.30 peer
 │ │ │ │ │ │ │ │ ├── @swc/counter@0.1.3
-│ │ │ │ │ │ │ │ ├── @swc/html-darwin-arm64@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-darwin-x64@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-arm-gnueabihf@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-arm64-gnu@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-arm64-musl@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-ppc64-gnu@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-s390x-gnu@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-x64-gnu@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-linux-x64-musl@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-win32-arm64-msvc@1.16.2
-│ │ │ │ │ │ │ │ ├── @swc/html-win32-ia32-msvc@1.16.2
-│ │ │ │ │ │ │ │ └── @swc/html-win32-x64-msvc@1.16.2
+│ │ │ │ │ │ │ │ ├── @swc/html-darwin-arm64@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-darwin-x64@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-arm-gnueabihf@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-arm64-gnu@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-arm64-musl@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-ppc64-gnu@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-s390x-gnu@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-x64-gnu@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-linux-x64-musl@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-win32-arm64-msvc@1.16.30
+│ │ │ │ │ │ │ │ ├── @swc/html-win32-ia32-msvc@1.16.30
+│ │ │ │ │ │ │ │ └── @swc/html-win32-x64-msvc@1.16.30
 │ │ │ │ │ │ │ ├─┬ csso@5.0.5 peer
 │ │ │ │ │ │ │ │ └─┬ css-tree@2.2.1
 │ │ │ │ │ │ │ │   ├── mdn-data@2.0.28
@@ -1146,7 +1146,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │     ├── pvtsutils@1.3.6 [deduped]
 │ │ │     ├── pvutils@1.2.0
 │ │ │     └── tslib@2.8.1
-│ │ ├── @swc/html@1.16.2 [deduped]
+│ │ ├── @swc/html@1.16.30 [deduped]
 │ │ ├─┬ babel-loader@10.1.1
 │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ └─┬ find-up@5.0.0
