@@ -414,6 +414,18 @@ describe('writeMarkdownHeadingId', () => {
       ).toBe('## 🎉\n\n## 🎊 {#hello}\n\n## Hello {#hello-1}');
     });
 
+    it('reserves a kept id as written, and ignores ids in code blocks', () => {
+      expect(
+        write('## 🎊 {#Hello}\n\n## Hello', {
+          overwrite: true,
+          maintainCase: true,
+        }),
+      ).toBe('## 🎊 {#Hello}\n\n## Hello {#Hello-1}');
+      expect(
+        write('```\n## 🎉 {#hello}\n```\n\n## Hello', {overwrite: true}),
+      ).toBe('```\n## 🎉 {#hello}\n```\n\n## Hello {#hello}');
+    });
+
     it('respects existing heading', () => {
       expect(write('## New heading {#old-heading}')).toBe(
         '## New heading {#old-heading}',

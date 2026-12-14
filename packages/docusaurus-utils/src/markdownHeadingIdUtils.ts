@@ -199,8 +199,12 @@ export function writeMarkdownHeadingId(
   // In overwrite mode, headings with an empty slug are kept as is, along with
   // their existing ID: reserve it so that no other heading regenerates it.
   if (overwrite) {
+    let inCodeBlock = false;
     lines.forEach((line) => {
-      if (!line.startsWith('##')) {
+      if (line.startsWith('```')) {
+        inCodeBlock = !inCodeBlock;
+      }
+      if (inCodeBlock || !line.startsWith('##')) {
         return;
       }
       const parsedHeading = parseHeadingIdAnySyntax(line);
@@ -211,7 +215,8 @@ export function writeMarkdownHeadingId(
           maintainCase,
         )
       ) {
-        slugger.slug(parsedHeading.id);
+        // The ID stays as written, so reserve it without lowercasing.
+        slugger.slug(parsedHeading.id, {maintainCase: true});
       }
     });
   }
