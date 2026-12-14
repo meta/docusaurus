@@ -56,7 +56,8 @@ updates:
         patterns:
           - 'react'
           - 'react-dom'
-      # @types/react-dom has a peer dependency on the same @types/react version
+      # @types/react-dom has a peer dependency on the same @types/react minor
+      # Their patch versions differ: DefinitelyTyped publishes them separately
       react-types:
         patterns:
           - '@types/react'
