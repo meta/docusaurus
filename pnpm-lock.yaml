@@ -743,8 +743,8 @@ catalogs:
       specifier: ^9.0.3
       version: 9.1.0
     pkg-pr-new:
-      specifier: ^0.0.93
-      version: 0.0.93
+      specifier: ^0.0.95
+      version: 0.0.95
     rehype-stringify:
       specifier: ^10.0.1
       version: 10.0.1
@@ -924,7 +924,7 @@ importers:
         version: 0.78.0
       pkg-pr-new:
         specifier: catalog:dev
-        version: 0.0.93
+        version: 0.0.95
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -9690,8 +9690,8 @@ packages:
     resolution: {integrity: sha512-wQ0b/W4Fr01qtpHlqSqspcj3EhBvimsdh0KlHhH8HRZnMsEa0ea2fTULOXOS9ccQr3om+GcGRk4e+isrZWV8qQ==}
     engines: {node: '>=16.20.0'}
 
-  pkg-pr-new@0.0.93:
-    resolution: {integrity: sha512-JH3HEO+m8sNFpalNAeGrNKjdwxNcXT3yuEuGMU/65dvLojPo+Ofnmc8la2v2ceisjXTOKQw/738Pj4KNFY7F+w==}
+  pkg-pr-new@0.0.95:
+    resolution: {integrity: sha512-rpuo5k4FIEHW7A84KBGE4iNTbBxX1+ehtKSKOeRXWuxdIEQCOhSg1X8Wop0Hpn+/YYH1AoKTkHg7RZqsdsZ2zQ==}
     hasBin: true
 
   pkijs@3.4.0:
@@ -18883,7 +18883,7 @@ snapshots:
 
   pkce-challenge@5.0.1: {}
 
-  pkg-pr-new@0.0.93: {}
+  pkg-pr-new@0.0.95: {}
 
   pkijs@3.4.0:
     dependencies:
