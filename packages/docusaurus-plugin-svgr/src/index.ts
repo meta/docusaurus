@@ -15,11 +15,12 @@ export default function pluginSVGR(
 ): Plugin {
   return {
     name: 'docusaurus-plugin-svgr',
-    configureWebpack: (config, isServer) => {
+    configureWebpack: (config, isServer, {getJSLoader}) => {
       enhanceConfig(config, {
         siteDir: context.siteDir,
         isServer,
         svgrConfig: options.svgrConfig,
+        getJSLoader,
       });
     },
   };

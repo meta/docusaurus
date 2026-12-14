@@ -44,7 +44,9 @@ catalog:
   '@rspack/core': ^2.3.0
   '@rspack/dev-server': ^2.2.2
   '@slorber/remark-comment': ^1.0.0
-  '@svgr/webpack': ^8.1.0
+  '@svgr/core': ^8.1.0
+  '@svgr/plugin-jsx': ^8.1.0
+  '@svgr/plugin-svgo': ^8.1.0
   '@swc/core': ^1.16.2
   '@swc/html': ^1.16.2
   '@types/history': ^4.7.11
@@ -161,9 +163,6 @@ catalogs:
     '@ai-sdk/react': ^4.0.152
     '@crowdin/cli': ^5.0.2
     '@eslint/js': ^10.0.1
-    '@svgr/core': ^8.1.0
-    '@svgr/plugin-jsx': ^8.1.0
-    '@svgr/plugin-svgo': ^8.1.0
     '@testing-library/dom': ^10.4.1
     '@testing-library/jest-dom': ^7.0.1
     '@testing-library/react': ^16.3.3

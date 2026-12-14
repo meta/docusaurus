@@ -72,7 +72,7 @@ updates:
       workbox:
         patterns:
           - 'workbox-*'
-      # @svgr/webpack pins exact @svgr/core and @svgr/plugin-* versions
+      # @svgr/core and @svgr/plugin-jsx pin the same exact @svgr/babel-preset version
       svgr:
         patterns:
           - '@svgr/*'

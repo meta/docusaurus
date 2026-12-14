@@ -13,6 +13,7 @@ import {
   simpleHash,
 } from '@docusaurus/utils';
 
+import type {ConfigureWebpackUtils} from '@docusaurus/types';
 import type {SVGRConfig, SVGOConfig} from './options';
 import type {Configuration, RuleSetRule} from 'webpack';
 
@@ -83,7 +84,12 @@ function createDefaultSVGRConfig({siteDir}: {siteDir: string}): SVGRConfig {
   };
 }
 
-type Params = {siteDir: string; isServer: boolean; svgrConfig: SVGRConfig};
+type Params = {
+  siteDir: string;
+  isServer: boolean;
+  svgrConfig: SVGRConfig;
+  getJSLoader: ConfigureWebpackUtils['getJSLoader'];
+};
 
 export function createSVGRConfig({
   siteDir,
@@ -97,7 +103,7 @@ export function createSVGRConfig({
 
 function createSVGRRule(params: Params): RuleSetRule {
   return {
-    loader: require.resolve('@svgr/webpack'),
+    loader: path.resolve(__dirname, './loader.js'),
     options: createSVGRConfig(params),
   };
 }
@@ -123,7 +129,11 @@ export function enhanceConfig(config: Configuration, params: Params): void {
     with: {type: {not: 'text'}},
     oneOf: [
       {
-        use: [createSVGRRule(params)],
+        use: [
+          // Compiles the JSX that the SVGR loader outputs
+          params.getJSLoader({isServer: params.isServer}),
+          createSVGRRule(params),
+        ],
         // SVGR components are JS modules, not assets
         type: 'javascript/auto',
         // new URL('./img.svg', import.meta.url) references the SVG asset URL
