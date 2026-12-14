@@ -457,8 +457,8 @@ catalogs:
       specifier: ^3.7.0
       version: 3.7.0
     react-live:
-      specifier: ^5.0.0
-      version: 5.0.0
+      specifier: ^5.0.1
+      version: 5.0.1
     react-loadable:
       specifier: npm:@docusaurus/react-loadable@6.0.0
       version: 6.0.0
@@ -2495,7 +2495,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-live:
         specifier: 'catalog:'
-        version: 5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 5.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -9910,8 +9910,8 @@ packages:
       react: '>=18.2.0'
       react-dom: '>=18.2.0'
 
-  react-live@5.0.0:
-    resolution: {integrity: sha512-7bedhRQx8DmF1tppVijaKAu6El99x+fKDYB2/h5oIwaJK6DBzshuJtq4IHRYEuAVGXg6f+xUOi4vPcNwS0f8HQ==}
+  react-live@5.0.1:
+    resolution: {integrity: sha512-DWx3NEsTLClPbluciIopnaaq+wlcKE5nV3oyIuipSnfYmU4JfGdPDFrhpp75bFCbMMzXzRlKMsbLk0aT7tYJ5Q==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -19079,7 +19079,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-live@5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-live@5.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       prism-react-renderer: 2.4.1(react@19.3.1)
       react: 19.3.1
