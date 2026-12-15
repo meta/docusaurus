@@ -259,8 +259,8 @@ catalogs:
       specifier: ^1.16.2
       version: 1.16.2
     '@swc/html':
-      specifier: ^1.16.2
-      version: 1.16.2
+      specifier: ^1.16.30
+      version: 1.16.30
     '@types/history':
       specifier: ^4.7.11
       version: 4.7.11
@@ -1214,7 +1214,7 @@ importers:
         version: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
       react-loadable-ssr-addon-v5-slorber:
         specifier: 'catalog:'
-        version: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       react-router:
         specifier: 'catalog:'
         version: 5.3.4(react@19.3.1)
@@ -1241,7 +1241,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
       webpack-merge:
         specifier: 'catalog:'
         version: 6.0.1
@@ -1284,7 +1284,7 @@ importers:
         version: 3.11.0
       webpack-dev-server:
         specifier: 'catalog:'
-        version: 6.0.0(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 6.0.0(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
 
   packages/docusaurus-babel:
     dependencies:
@@ -1360,31 +1360,31 @@ importers:
         version: 2.2.2(@rspack/core@2.3.0)(selfsigned@5.5.0)
       '@swc/html':
         specifier: 'catalog:'
-        version: 1.16.2
+        version: 1.16.30
       babel-loader:
         specifier: 'catalog:'
-        version: 10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       browserslist:
         specifier: 'catalog:'
         version: 4.29.0
       css-loader:
         specifier: 'catalog:'
-        version: 7.1.5(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 7.1.5(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       lightningcss:
         specifier: 'catalog:'
         version: 1.33.0
       mini-css-extract-plugin:
         specifier: 'catalog:'
-        version: 2.10.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 2.10.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       minimizer-webpack-plugin:
         specifier: 'catalog:'
-        version: 5.13.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 5.13.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       postcss:
         specifier: 'catalog:'
         version: 8.5.28
       postcss-loader:
         specifier: 'catalog:'
-        version: 8.2.1(@rspack/core@2.3.0)(postcss@8.5.28)(typescript@6.0.3)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 8.2.1(@rspack/core@2.3.0)(postcss@8.5.28)(typescript@6.0.3)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       semver:
         specifier: 'catalog:'
         version: 7.8.6
@@ -1393,7 +1393,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@swc/core':
         specifier: 'catalog:'
@@ -1523,7 +1523,7 @@ importers:
         version: 6.0.3
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@docusaurus/types':
         specifier: workspace:*
@@ -1714,7 +1714,7 @@ importers:
         version: 3.11.0
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@mdx-js/mdx':
         specifier: 'catalog:'
@@ -1802,7 +1802,7 @@ importers:
         version: 3.11.0
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@total-typescript/shoehorn':
         specifier: catalog:dev
@@ -1857,7 +1857,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   packages/docusaurus-plugin-css-cascade-layers:
     dependencies:
@@ -1998,7 +1998,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: workspace:*
@@ -2047,7 +2047,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
       workbox-build:
         specifier: 'catalog:'
         version: 7.4.1(@types/babel__core@7.20.5)(supports-color@10.2.2)
@@ -2081,7 +2081,7 @@ importers:
         version: 2.0.0(@rspack/core@2.3.0)(@types/node@26.6.1)
       '@rsdoctor/webpack-plugin':
         specifier: 'catalog:'
-        version: 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -2170,7 +2170,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: workspace:*
@@ -2672,7 +2672,7 @@ importers:
         version: 3.11.0
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
       webpack-merge:
         specifier: 'catalog:'
         version: 6.0.1
@@ -2717,7 +2717,7 @@ importers:
         version: 2.8.1
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     devDependencies:
       '@types/react-dom':
         specifier: 'catalog:'
@@ -2795,7 +2795,7 @@ importers:
     devDependencies:
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   packages/stylelint-copyright:
     dependencies:
@@ -2891,7 +2891,7 @@ importers:
         version: 2.4.1(react@19.3.1)
       raw-loader:
         specifier: 'catalog:'
-        version: 4.0.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+        version: 4.0.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -2918,7 +2918,7 @@ importers:
         version: 5.1.0
       webpack:
         specifier: 'catalog:'
-        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+        version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
       workbox-routing:
         specifier: 'catalog:'
         version: 7.4.1
@@ -5761,86 +5761,86 @@ packages:
   '@swc/counter@0.1.3':
     resolution: {integrity: sha512-e2BR4lsJkkRlKZ/qCHPw9ZaSxc0MVUd7gtbtaB7aMvHeJVYe8sOB8DBZkP2DtISHGSku9sCK6T6cnY0CtXrOCQ==}
 
-  '@swc/html-darwin-arm64@1.16.2':
-    resolution: {integrity: sha512-SNBUxkxLBXD0ATwnOG1rF8mpSrRtFDfqWnEUmbm/g4KwmCt7NuHHv9YYqA3lqfq90Ucc+Xlk7afx8KAW/utz4A==}
+  '@swc/html-darwin-arm64@1.16.30':
+    resolution: {integrity: sha512-Mgm99/qAgMkh33NggGJ8lcs1mNJUuWqxcHLYJ+ao09Pn0BKaYHPqn7y2qzQb+7FYZXfB5WNP4Yo+tla3dNZaxw==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@swc/html-darwin-x64@1.16.2':
-    resolution: {integrity: sha512-WVBgn6yrBPMZu+DL95/XGAXYcgd1nhd67Ml1UjMtFoFMVKY+VRpCq8JpTZTMXhWbVoRENUHk+3PHu0nNjlE/Fg==}
+  '@swc/html-darwin-x64@1.16.30':
+    resolution: {integrity: sha512-IheyqUuy7M+MbBcJ3KqCKK0/grkI4nDvZniUjuZfYepkLeRaasIJhSNuPW3B/mppcYE9atn5cDwSgBHlkQ2Kpw==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [darwin]
 
-  '@swc/html-linux-arm-gnueabihf@1.16.2':
-    resolution: {integrity: sha512-V9F/Akd2TXrf5nUhdLgdy3FoVFxQbw8pA2AOyqnEOa2Mbm1R7DZJJ0GdShEMcoyMyMDB9r/4pWuWfxNtP4mFHA==}
+  '@swc/html-linux-arm-gnueabihf@1.16.30':
+    resolution: {integrity: sha512-utyxhT6sQIyo0sACgQ+5pvW2NMZUNU6vkBgDp1ZYB1lZQ8kt1NxdGAfI7EZM/D3WpvvFS5NKyTl2tz/L6h8K0Q==}
     engines: {node: '>=10'}
     cpu: [arm]
     os: [linux]
 
-  '@swc/html-linux-arm64-gnu@1.16.2':
-    resolution: {integrity: sha512-jonZVtHc6BesMjC/muUEJGzE1L2kVdgiPVuHc7CL79MrUm0Hjf8LS4Wmtjqe2bLTfRcaMfaYl/60ZcRXHCaYSQ==}
+  '@swc/html-linux-arm64-gnu@1.16.30':
+    resolution: {integrity: sha512-7Kkb1v7Gq6qWz1fcpA20F8e4mUX26F1A9aPMwSt0PBm6hBtajn6B8LRt2+14P7AFoCkR54njecGTQtZdeYVrZg==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@swc/html-linux-arm64-musl@1.16.2':
-    resolution: {integrity: sha512-dvki9/sgacHk9ouORmnIok5FbpeE9zUE8yqGGhL1kitNJi6/TKzfnMOpRxSxeDk1/ccvJTAdjRGDIGkT45+b3Q==}
+  '@swc/html-linux-arm64-musl@1.16.30':
+    resolution: {integrity: sha512-7ShLbWaEYzHIsOyRlF2czAXsv0NNuwrQlnfY2eh4/rvMy2hME4c1z+NnnxuCj8QtT7kKcKcFXJLhw2JobAgKaQ==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@swc/html-linux-ppc64-gnu@1.16.2':
-    resolution: {integrity: sha512-6m0vVWHl9MW7cmWKVgKlFW6yhRv0uahMEaDxNIvXrPC3LdbbiiYZui+ryhyQGIYeVps3OMujzUjc0GihNz/afQ==}
+  '@swc/html-linux-ppc64-gnu@1.16.30':
+    resolution: {integrity: sha512-zIy/wk1ItGlctzBEFr21JARUXE3vMwIjNvN8KKrqfVxFSbYbpQ6ZJUjEkgHXwwxiG4LWGzLY7TwXcL6ps81T5Q==}
     engines: {node: '>=10'}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@swc/html-linux-s390x-gnu@1.16.2':
-    resolution: {integrity: sha512-TOlz6wgKyZjg4THJsNZfDz/rAMO+rBa0s2eewTeHEfuJhI+jGu7H6Co6bdbMpN3oyDvTMG7N1f1ktSbkE0erAg==}
+  '@swc/html-linux-s390x-gnu@1.16.30':
+    resolution: {integrity: sha512-HXkkPoauowMEVAu8l+OPKOKylfZFfMt/1/yxvYrfcQfvi/+SrzjZLk4jpss5LrgTgrjiLowr40t8E2pi8GLSXA==}
     engines: {node: '>=10'}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@swc/html-linux-x64-gnu@1.16.2':
-    resolution: {integrity: sha512-5EduoVpsnuAAkG9BW8COxcIKAe5swgNAEo+BVkAJCOy1ZMZm0krQYBdvlaDCsGGE9yLDKVPm7rpYIi7vTTZTbA==}
+  '@swc/html-linux-x64-gnu@1.16.30':
+    resolution: {integrity: sha512-92mcJ74r10o/cFTT28D+nA2Xcn89l35YNW7dB1Lr67O7EsMZPkXgMIP6U46eesPVGtRoDGL3a2hs6DTt4uNtBg==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@swc/html-linux-x64-musl@1.16.2':
-    resolution: {integrity: sha512-c0Z84dvBd0oh1ZcBHnM18itmvJFLbCZBKFF2lEDHsGBSLQ/1sPbggEKsVO4KgWkkhwQV2l9AB4jnsw1HrwZJCg==}
+  '@swc/html-linux-x64-musl@1.16.30':
+    resolution: {integrity: sha512-0zHWUq3Uik6iI3xiyQE6IrtDiPzzZ8QmxiyT3zJJ5+YaakSqzohdTwlqd4ZCGGadDe2K+5kkR82P+m8toCpgKQ==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@swc/html-win32-arm64-msvc@1.16.2':
-    resolution: {integrity: sha512-Aq7V2B5gS23X59DzV2z892c4NBHYtJbwhvsCjJN1MBMx723htjgNE9KVIJp9dQaJBr2PrNfb/u3QFwnWV2tAoQ==}
+  '@swc/html-win32-arm64-msvc@1.16.30':
+    resolution: {integrity: sha512-2kZd8huNbb5jL3z3CeOvTJ0Zv3ZUZDW09wpLA9zij3iY8puybJGJiJHjg+oFatw4dSm2U9EvNtf0bJz84X1ZpA==}
     engines: {node: '>=10'}
     cpu: [arm64]
     os: [win32]
 
-  '@swc/html-win32-ia32-msvc@1.16.2':
-    resolution: {integrity: sha512-9gslPcsfXxKvAZtOvDkxGuEbM7lqBrONzLAyRsyUtw8KxFcSYkGIO48RDTstGWOkgTgKjjAq/WWqt9qr/NcE3A==}
+  '@swc/html-win32-ia32-msvc@1.16.30':
+    resolution: {integrity: sha512-kI06y5Bsz8a2y9BrytLSKlXQeHP9HXWMxy0OkgOzoss9H/wPewbziHjoLzkKBpet1ZXfU767btZ4uCkHDxCRgg==}
     engines: {node: '>=10'}
     cpu: [ia32]
     os: [win32]
 
-  '@swc/html-win32-x64-msvc@1.16.2':
-    resolution: {integrity: sha512-Kdb4VdC8FyF5s1MQaFUNeASLckHECrb/oYy/6OCtU+hbgxQ/o/JCgE4uCe8YAg0LCWSOjhx73PCZDGwPf1TpKw==}
+  '@swc/html-win32-x64-msvc@1.16.30':
+    resolution: {integrity: sha512-aRZNSPHA/SRpt6naEjs44tO2ULtY0AsjH/nnziwutjdq4wmV57hRe8BEAL04KOidBxqGsTwTBfAbma/CS6YqsQ==}
     engines: {node: '>=10'}
     cpu: [x64]
     os: [win32]
 
-  '@swc/html@1.16.2':
-    resolution: {integrity: sha512-RmWH8m5dePWDFpHpmFKquZCRe5SyD/Sb0FBPxWcWv/tsjtlJl6oHeaxBsTL2edvaHuW385Fy5nPuTjDD/a+GEA==}
+  '@swc/html@1.16.30':
+    resolution: {integrity: sha512-5lYa/TvENSKXGJIbAV77FLOKwpDj+ZyKWIdL1GEjo4FROzYY85/s9MHqsB/J4OkLkg9+z1+aQO6m/OBj5hTQPA==}
     engines: {node: '>=14'}
 
   '@swc/types@0.1.28':
@@ -13712,13 +13712,13 @@ snapshots:
 
   '@rsdoctor/client@2.0.0': {}
 
-  '@rsdoctor/core@1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
+  '@rsdoctor/core@1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
     dependencies:
       '@rsbuild/plugin-check-syntax': 1.6.1
-      '@rsdoctor/graph': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/sdk': 1.6.3(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/graph': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/sdk': 1.6.3(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       '@rspack/resolver': 0.2.8(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
       browserslist-load-config: 1.0.3
       es-toolkit: 1.52.0
@@ -13748,10 +13748,10 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@rsdoctor/graph@1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
+  '@rsdoctor/graph@1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
     dependencies:
-      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       es-toolkit: 1.52.0
       path-browserify: 1.0.1
       source-map: 0.7.6
@@ -13759,12 +13759,12 @@ snapshots:
       - '@rspack/core'
       - webpack
 
-  '@rsdoctor/sdk@1.6.3(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
+  '@rsdoctor/sdk@1.6.3(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
     dependencies:
       '@rsdoctor/client': 1.6.3
-      '@rsdoctor/graph': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/graph': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       launch-editor: 2.14.2
       safer-buffer: 2.1.2
       socket.io: 4.8.1(supports-color@10.2.2)
@@ -13788,7 +13788,7 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.3.0
 
-  '@rsdoctor/types@1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
+  '@rsdoctor/types@1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
     dependencies:
       '@types/connect': 3.4.38
       '@types/estree': 1.0.5
@@ -13796,12 +13796,12 @@ snapshots:
       source-map: 0.7.6
     optionalDependencies:
       '@rspack/core': 2.3.0
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
-  '@rsdoctor/utils@1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
+  '@rsdoctor/utils@1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
     dependencies:
       '@babel/code-frame': 7.26.2
-      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       '@types/estree': 1.0.5
       acorn: 8.18.0
       acorn-import-attributes: 1.9.5(acorn@8.18.0)
@@ -13819,14 +13819,14 @@ snapshots:
       - '@rspack/core'
       - webpack
 
-  '@rsdoctor/webpack-plugin@1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
+  '@rsdoctor/webpack-plugin@1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))':
     dependencies:
-      '@rsdoctor/core': 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/graph': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/sdk': 1.6.3(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      '@rsdoctor/core': 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/graph': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/sdk': 1.6.3(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/types': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      '@rsdoctor/utils': 1.6.3(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
@@ -14142,58 +14142,58 @@ snapshots:
 
   '@swc/counter@0.1.3': {}
 
-  '@swc/html-darwin-arm64@1.16.2':
+  '@swc/html-darwin-arm64@1.16.30':
     optional: true
 
-  '@swc/html-darwin-x64@1.16.2':
+  '@swc/html-darwin-x64@1.16.30':
     optional: true
 
-  '@swc/html-linux-arm-gnueabihf@1.16.2':
+  '@swc/html-linux-arm-gnueabihf@1.16.30':
     optional: true
 
-  '@swc/html-linux-arm64-gnu@1.16.2':
+  '@swc/html-linux-arm64-gnu@1.16.30':
     optional: true
 
-  '@swc/html-linux-arm64-musl@1.16.2':
+  '@swc/html-linux-arm64-musl@1.16.30':
     optional: true
 
-  '@swc/html-linux-ppc64-gnu@1.16.2':
+  '@swc/html-linux-ppc64-gnu@1.16.30':
     optional: true
 
-  '@swc/html-linux-s390x-gnu@1.16.2':
+  '@swc/html-linux-s390x-gnu@1.16.30':
     optional: true
 
-  '@swc/html-linux-x64-gnu@1.16.2':
+  '@swc/html-linux-x64-gnu@1.16.30':
     optional: true
 
-  '@swc/html-linux-x64-musl@1.16.2':
+  '@swc/html-linux-x64-musl@1.16.30':
     optional: true
 
-  '@swc/html-win32-arm64-msvc@1.16.2':
+  '@swc/html-win32-arm64-msvc@1.16.30':
     optional: true
 
-  '@swc/html-win32-ia32-msvc@1.16.2':
+  '@swc/html-win32-ia32-msvc@1.16.30':
     optional: true
 
-  '@swc/html-win32-x64-msvc@1.16.2':
+  '@swc/html-win32-x64-msvc@1.16.30':
     optional: true
 
-  '@swc/html@1.16.2':
+  '@swc/html@1.16.30':
     dependencies:
       '@swc/counter': 0.1.3
     optionalDependencies:
-      '@swc/html-darwin-arm64': 1.16.2
-      '@swc/html-darwin-x64': 1.16.2
-      '@swc/html-linux-arm-gnueabihf': 1.16.2
-      '@swc/html-linux-arm64-gnu': 1.16.2
-      '@swc/html-linux-arm64-musl': 1.16.2
-      '@swc/html-linux-ppc64-gnu': 1.16.2
-      '@swc/html-linux-s390x-gnu': 1.16.2
-      '@swc/html-linux-x64-gnu': 1.16.2
-      '@swc/html-linux-x64-musl': 1.16.2
-      '@swc/html-win32-arm64-msvc': 1.16.2
-      '@swc/html-win32-ia32-msvc': 1.16.2
-      '@swc/html-win32-x64-msvc': 1.16.2
+      '@swc/html-darwin-arm64': 1.16.30
+      '@swc/html-darwin-x64': 1.16.30
+      '@swc/html-linux-arm-gnueabihf': 1.16.30
+      '@swc/html-linux-arm64-gnu': 1.16.30
+      '@swc/html-linux-arm64-musl': 1.16.30
+      '@swc/html-linux-ppc64-gnu': 1.16.30
+      '@swc/html-linux-s390x-gnu': 1.16.30
+      '@swc/html-linux-x64-gnu': 1.16.30
+      '@swc/html-linux-x64-musl': 1.16.30
+      '@swc/html-win32-arm64-msvc': 1.16.30
+      '@swc/html-win32-ia32-msvc': 1.16.30
+      '@swc/html-win32-x64-msvc': 1.16.30
 
   '@swc/types@0.1.28':
     dependencies:
@@ -15171,13 +15171,13 @@ snapshots:
 
   axobject-query@4.1.0: {}
 
-  babel-loader@10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  babel-loader@10.1.1(@babel/core@7.29.17(supports-color@10.2.2))(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       find-up: 5.0.0
     optionalDependencies:
       '@rspack/core': 2.3.0
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.29.17(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
@@ -15712,7 +15712,7 @@ snapshots:
 
   css-functions-list@3.3.3: {}
 
-  css-loader@7.1.5(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  css-loader@7.1.5(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.28)
       postcss: 8.5.28
@@ -15724,7 +15724,7 @@ snapshots:
       semver: 7.8.6
     optionalDependencies:
       '@rspack/core': 2.3.0
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   css-select@5.2.2:
     dependencies:
@@ -18433,11 +18433,11 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  mini-css-extract-plugin@2.10.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  mini-css-extract-plugin@2.10.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       schema-utils: 4.5.0
       tapable: 2.3.3
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   minimatch@10.2.6:
     dependencies:
@@ -18458,16 +18458,16 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.13.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  minimizer-webpack-plugin@5.13.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.5.0
       terser: 5.51.4
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     optionalDependencies:
       '@swc/core': 1.16.2
-      '@swc/html': 1.16.2
+      '@swc/html': 1.16.30
       csso: 5.0.5
       lightningcss: 1.33.0
       postcss: 8.5.28
@@ -18912,7 +18912,7 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-loader@8.2.1(@rspack/core@2.3.0)(postcss@8.5.28)(typescript@6.0.3)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  postcss-loader@8.2.1(@rspack/core@2.3.0)(postcss@8.5.28)(typescript@6.0.3)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       cosmiconfig: 9.0.2(typescript@6.0.3)
       jiti: 2.7.0
@@ -18920,7 +18920,7 @@ snapshots:
       semver: 7.8.6
     optionalDependencies:
       '@rspack/core': 2.3.0
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     transitivePeerDependencies:
       - typescript
 
@@ -19045,11 +19045,11 @@ snapshots:
       iconv-lite: 0.7.3
       unpipe: 1.0.0
 
-  raw-loader@4.0.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  raw-loader@4.0.2(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       loader-utils: 2.0.4
       schema-utils: 3.3.0
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   react-dom@16.14.0(react@16.14.0):
     dependencies:
@@ -19087,11 +19087,11 @@ snapshots:
       sucrase: 3.35.1
       use-editable: 2.3.3(react@19.3.1)
 
-  react-loadable-ssr-addon-v5-slorber@1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  react-loadable-ssr-addon-v5-slorber@1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       '@babel/runtime': 7.29.17
       react-loadable: '@docusaurus/react-loadable@6.0.0(react@19.3.1)'
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
   react-medium-image-zoom@5.4.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
@@ -20479,7 +20479,7 @@ snapshots:
 
   webidl-conversions@8.0.1: {}
 
-  webpack-dev-middleware@8.3.0(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  webpack-dev-middleware@8.3.0(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       ansi-html-community: 0.0.8
       memfs: 4.71.0
@@ -20487,9 +20487,9 @@ snapshots:
       range-parser: 1.3.0
       schema-utils: 4.5.0
     optionalDependencies:
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
 
-  webpack-dev-server@6.0.0(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
+  webpack-dev-server@6.0.0(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)):
     dependencies:
       '@types/bonjour': 3.5.13
       '@types/connect-history-api-fallback': 1.5.4
@@ -20514,10 +20514,10 @@ snapshots:
       selfsigned: 5.5.0
       serve-index: 1.9.2(supports-color@10.2.2)
       tinyglobby: 0.2.17
-      webpack-dev-middleware: 8.3.0(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      webpack-dev-middleware: 8.3.0(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       ws: 8.23.0
     optionalDependencies:
-      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
+      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -20531,7 +20531,7 @@ snapshots:
 
   webpack-sources@3.5.1: {}
 
-  webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5):
+  webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5):
     dependencies:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
@@ -20545,7 +20545,7 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.11
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.13.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+      minimizer-webpack-plugin: 5.13.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
       schema-utils: 4.5.0
       tapable: 2.3.3
       watchpack: 2.5.2
