@@ -112,7 +112,7 @@ catalog:
   react-helmet-async: npm:@slorber/react-helmet-async@1.3.0
   react-json-view-lite: ^2.5.0
   react-lite-youtube-embed: ^3.7.0
-  react-live: ^5.0.0
+  react-live: ^5.0.1
   react-loadable: npm:@docusaurus/react-loadable@6.0.0
   react-loadable-ssr-addon-v5-slorber: ^1.0.3
   react-medium-image-zoom: ^5.4.9
