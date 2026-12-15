@@ -18,6 +18,10 @@ import {addTrailingSlash, removeTrailingSlash} from '@docusaurus/utils-common';
 import type {RouteConfig, ReportingSeverity} from '@docusaurus/types';
 
 function isPathnameMatchingRoute(pathname: string, route: RouteConfig) {
+  // Like matchRoutes(), a pathless route always matches
+  if (!route.path) {
+    return true;
+  }
   // @ts-expect-error: React router types RouteConfig with an actual React
   // component, but we load route components with string paths.
   // We don't actually access component here, so it's fine.
