@@ -106,6 +106,15 @@ describe('handleBrokenLinks', () => {
     });
   });
 
+  it('accepts any link when a leaf route has an empty path', async () => {
+    await testBrokenLinks({
+      routes: [{path: '/page1'}, {path: '', exact: true}],
+      collectedLinks: {
+        '/page1': {links: ['/uncollected'], anchors: []},
+      },
+    });
+  });
+
   it('accepts valid link to uncollected page', async () => {
     await testBrokenLinks({
       routes: [{path: '/page1'}, {path: '/page2'}],
@@ -943,6 +952,7 @@ describe('handleBrokenLinks', () => {
 
   it('is performant and minimize calls to matchPath', async () => {
     const matchPathMock = vi.mocked(reactRouterDom.matchPath);
+    matchPathMock.mockClear();
 
     const scale = 100;
 
@@ -1000,6 +1010,13 @@ describe('handleBrokenLinks', () => {
       matchPathMock.mock.calls.map(([pathname]) => pathname),
     );
     expect(matchedPathnames.size).toBe(scale * 2);
+    // We expect each pathname to be matched at most once against each route
+    const callsPerPathname = new Map<string, number>();
+    matchPathMock.mock.calls.forEach(([pathname]) => {
+      callsPerPathname.set(pathname, (callsPerPathname.get(pathname) ?? 0) + 1);
+    });
+    const maxCallsPerPathname = Math.max(...callsPerPathname.values());
+    expect(maxCallsPerPathname).toBeLessThanOrEqual(scale * 2);
     // We expect pathnames to be matched against a reduced number of routes
     const matchedRoutePaths = new Set(
       matchPathMock.mock.calls.map(
