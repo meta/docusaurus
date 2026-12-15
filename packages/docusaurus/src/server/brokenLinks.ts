@@ -7,7 +7,7 @@
 
 import _ from 'lodash';
 import logger from '@docusaurus/logger';
-import {matchRoutes as reactRouterMatchRoutes} from 'react-router-config';
+import {matchPath} from 'react-router-dom';
 import {
   parseURLPath,
   serializeURLPath,
@@ -17,11 +17,11 @@ import {
 import {addTrailingSlash, removeTrailingSlash} from '@docusaurus/utils-common';
 import type {RouteConfig, ReportingSeverity} from '@docusaurus/types';
 
-function matchRoutes(routeConfig: RouteConfig[], pathname: string) {
+function isPathnameMatchingRoute(pathname: string, route: RouteConfig) {
   // @ts-expect-error: React router types RouteConfig with an actual React
   // component, but we load route components with string paths.
   // We don't actually access component here, so it's fine.
-  return reactRouterMatchRoutes(routeConfig, pathname);
+  return matchPath(pathname, route) !== null;
 }
 
 type BrokenLink = {
@@ -105,11 +105,13 @@ function createBrokenLinksHelper({
   })();
 
   function isPathnameMatchingAnyRoute(pathname: string): boolean {
-    if (matchRoutes(remainingRoutes, pathname).length > 0) {
+    if (
+      remainingRoutes.some((route) => isPathnameMatchingRoute(pathname, route))
+    ) {
       // IMPORTANT: this is an optimization
       // See https://github.com/meta/docusaurus/issues/9754
       // Large Docusaurus sites have many routes!
-      // We try to minimize calls to a possibly expensive matchRoutes function
+      // We try to minimize calls to a possibly expensive route matching
       validPathnames.add(pathname);
       return true;
     }

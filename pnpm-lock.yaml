@@ -468,12 +468,6 @@ catalogs:
     react-medium-image-zoom:
       specifier: ^5.4.9
       version: 5.4.9
-    react-router:
-      specifier: ^5.3.4
-      version: 5.3.4
-    react-router-config:
-      specifier: ^5.1.1
-      version: 5.1.1
     react-router-dom:
       specifier: ^5.3.4
       version: 5.3.4
@@ -1215,12 +1209,6 @@ importers:
       react-loadable-ssr-addon-v5-slorber:
         specifier: 'catalog:'
         version: 1.0.3(@docusaurus/react-loadable@6.0.0(react@19.3.1))(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
-      react-router:
-        specifier: 'catalog:'
-        version: 5.3.4(react@19.3.1)
-      react-router-config:
-        specifier: 'catalog:'
-        version: 5.1.1(react-router@5.3.4(react@19.3.1))(react@19.3.1)
       react-router-dom:
         specifier: 'catalog:'
         version: 5.3.4(react@19.3.1)
@@ -9928,12 +9916,6 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  react-router-config@5.1.1:
-    resolution: {integrity: sha512-DuanZjaD8mQp1ppHjgnnUnyOlqYXZVjnov/JzFhjLEwd3Z4dYjMSnqrEzzGThH47vpCOqPPwJM2FtthLeJ8Pbg==}
-    peerDependencies:
-      react: '>=15'
-      react-router: '>=5'
 
   react-router-dom@5.3.4:
     resolution: {integrity: sha512-m4EqFMHv/Ih4kpcBCONHbkT68KoAeHN4p3lAGoNryfHi0dMy0kCzEZakiKRsvg5wHZ/JLrLW8o8KomWiz/qbYQ==}
@@ -19097,12 +19079,6 @@ snapshots:
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-
-  react-router-config@5.1.1(react-router@5.3.4(react@19.3.1))(react@19.3.1):
-    dependencies:
-      '@babel/runtime': 7.29.17
-      react: 19.3.1
-      react-router: 5.3.4(react@19.3.1)
 
   react-router-dom@5.3.4(react@19.3.1):
     dependencies:
