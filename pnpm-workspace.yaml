@@ -194,7 +194,7 @@ catalogs:
     cspell: ^10.3.3
     dedent: ^1.7.2
     eslint: ^9.39.5
-    eslint-config-prettier: ^10.1.8
+    eslint-config-prettier: ^10.1.9
     eslint-plugin-eslint-plugin: ^7.6.2
     eslint-plugin-header: ^3.1.1
     eslint-plugin-import: ^2.32.0
