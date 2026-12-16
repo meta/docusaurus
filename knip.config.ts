@@ -218,6 +218,9 @@ const config: KnipConfig = ({
         'raw-loader',
         // Peer dependency of raw-loader
         'webpack',
+        // MDX content mapper remark plugins, see tsconfig.mdx.json
+        'remark-directive',
+        'remark-gfm',
       ],
     },
   },

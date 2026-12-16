@@ -34,7 +34,8 @@
     "netlify:crowdin:downloadTranslationsFailSafe": "pnpm netlify:crowdin:wait && (pnpm --dir .. crowdin:download:website || echo 'Crowdin translation download failure (only internal PRs have access to the Crowdin env token)')",
     "netlify:crowdin:uploadSources": "pnpm --dir .. crowdin:upload:website",
     "netlify:test": "pnpm netlify:build:deployPreview && pnpm dlx --package netlify-cli netlify dev -- --debug",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "typecheck:mdx": "tsc --project tsconfig.mdx.json --runExternalCode"
   },
   "dependencies": {
     "@crowdin/crowdin-api-client": "catalog:",
@@ -82,6 +83,7 @@
   ],
   "devDependencies": {
     "@docusaurus/tsconfig": "workspace:*",
+    "@mdx-js/content-mapper": "catalog:dev",
     "@mdx-js/react": "catalog:",
     "@types/color": "catalog:dev",
     "@types/history": "catalog:",
@@ -94,6 +96,8 @@
     "lodash": "catalog:",
     "mdast-util-mdx": "catalog:",
     "prismjs": "catalog:",
+    "remark-directive": "catalog:",
+    "remark-gfm": "catalog:",
     "rimraf": "catalog:dev",
     "unified": "catalog:",
     "utility-types": "catalog:"
