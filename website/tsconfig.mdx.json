@@ -1,6 +1,6 @@
 {
   // Experimental: type check MDX files with the MDX content mapper (TS 7.1+)
-  // See https://github.com/meta/docusaurus/pull/__PR__
+  // See https://github.com/meta/docusaurus/pull/13300
   "extends": "./tsconfig.json",
   "contentMappers": [
     {
