@@ -60,6 +60,8 @@
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Försök sök efter",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Fråga AI: ",
   "theme.SearchModal.resultsScreen.askAiResultsTitle": "Ask AI Assistant",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
+  "theme.SearchModal.resultsScreen.recentConversationTimestampFallback": "A while ago",
   "theme.SearchModal.resultsScreen.resultBadgeLabelText": "Category",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Tillbaka till sökordssökning",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Tillbaka till sökordssökning",

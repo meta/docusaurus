@@ -60,6 +60,8 @@
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Probeer om te zoeken op",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
   "theme.SearchModal.resultsScreen.askAiResultsTitle": "Ask AI Assistant",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
+  "theme.SearchModal.resultsScreen.recentConversationTimestampFallback": "A while ago",
   "theme.SearchModal.resultsScreen.resultBadgeLabelText": "Category",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",

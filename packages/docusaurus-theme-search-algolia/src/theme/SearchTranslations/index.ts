@@ -9,17 +9,34 @@ import {translate} from '@docusaurus/Translate';
 
 import type {DocSearchAITranslations} from '@docsearch/react';
 
-// Using the "AI" translations type as it covers both search only and AI
-type RuntimeDocSearchAITranslations = DocSearchAITranslations & {
-  modal?: {
-    askAiScreen?: {
-      // Used by DocSearch v5 but missing from its published types
-      feedbackCancelButtonText?: string;
-    };
-  };
-};
+type NotRenderedKeys =
+  // Not a label, it replaces the default rendering
+  | 'aggregatedToolCallNode'
+  // Declared by DocSearch 5.2.0 but never rendered
+  | 'resultsSectionTitle'
+  | 'feedbackCloseButtonTitle'
+  | 'feedbackDisclaimerText';
 
-const translations: RuntimeDocSearchAITranslations = {
+// DocSearch types make every label optional: require them all to translate them
+type AllLabels<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends object
+    ? {[K in Exclude<keyof T, NotRenderedKeys>]-?: AllLabels<T[K]>}
+    : T;
+
+// Using the "AI" translations type as it covers both search only and AI
+type DocSearchTranslations = AllLabels<
+  DocSearchAITranslations & {
+    modal?: {
+      askAiScreen?: {
+        // Used by DocSearch v5 but missing from its published types
+        feedbackCancelButtonText?: string;
+      };
+    };
+  }
+>;
+
+const translations: DocSearchTranslations = {
   button: {
     buttonText: translate({
       id: 'theme.SearchBar.label',
@@ -223,6 +240,18 @@ const translations: RuntimeDocSearchAITranslations = {
         id: 'theme.SearchModal.resultsScreen.resultBadgeLabelText',
         message: 'Category',
         description: 'The screen reader label for a search result badge',
+      }),
+      noResultsAskAiPlaceholder: translate({
+        id: 'theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder',
+        message: "Didn't find it in the docs? Ask AI to help: ",
+        description:
+          'The placeholder text for Ask AI input when the search has no results',
+      }),
+      recentConversationTimestampFallback: translate({
+        id: 'theme.SearchModal.resultsScreen.recentConversationTimestampFallback',
+        message: 'A while ago',
+        description:
+          'The date of a recent AI conversation when its exact date is unknown',
       }),
     },
     newConversation: {

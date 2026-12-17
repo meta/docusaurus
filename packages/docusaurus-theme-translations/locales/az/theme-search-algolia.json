@@ -60,6 +60,8 @@
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Bunu axtarmağa cəhd edin:",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Süni intellektdən soruş: ",
   "theme.SearchModal.resultsScreen.askAiResultsTitle": "Ask AI Assistant",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
+  "theme.SearchModal.resultsScreen.recentConversationTimestampFallback": "A while ago",
   "theme.SearchModal.resultsScreen.resultBadgeLabelText": "Category",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Açar söz axtarışına qayıt",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Açar söz axtarışına qayıt",

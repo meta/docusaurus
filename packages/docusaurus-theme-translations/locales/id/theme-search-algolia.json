@@ -60,6 +60,8 @@
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Coba lakukan pencarian untuk",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Tanya AI: ",
   "theme.SearchModal.resultsScreen.askAiResultsTitle": "Ask AI Assistant",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
+  "theme.SearchModal.resultsScreen.recentConversationTimestampFallback": "A while ago",
   "theme.SearchModal.resultsScreen.resultBadgeLabelText": "Category",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Kembali ke pencarian kata kunci",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Kembali ke pencarian kata kunci",
