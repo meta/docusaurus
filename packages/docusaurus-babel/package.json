@@ -40,7 +40,6 @@
     "@docusaurus/logger": "workspace:*",
     "@docusaurus/types": "workspace:*",
     "@docusaurus/utils": "workspace:*",
-    "babel-plugin-dynamic-import-node": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {

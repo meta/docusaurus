@@ -158,6 +158,41 @@ describe('validateThemeConfig', () => {
     });
   });
 
+  describe('searchPagePath config', () => {
+    it.each([false, null, 'custom-search'] as const)(
+      'accepts %j',
+      (searchPagePath) => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indexName: 'index',
+          apiKey: 'apiKey',
+          searchPagePath,
+        };
+
+        expect(testValidateThemeConfig(algolia)).toEqual({
+          algolia: {
+            ...DEFAULT_CONFIG,
+            ...algolia,
+          },
+        });
+      },
+    );
+
+    it('rejects true', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indexName: 'index',
+        apiKey: 'apiKey',
+        // @ts-expect-error: expected type error
+        searchPagePath: true,
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        '"algolia.searchPagePath" contains an invalid value',
+      );
+    });
+  });
+
   describe('replaceSearchResultPathname', () => {
     it('escapes from string', () => {
       const algolia: AlgoliaInput = {
@@ -204,6 +239,36 @@ describe('validateThemeConfig', () => {
         },
       });
     });
+
+    it('rejects an invalid from value', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indexName: 'index',
+        apiKey: 'apiKey',
+        replaceSearchResultPathname: {
+          // @ts-expect-error: expected type error
+          from: 42,
+          to: '/abc',
+        },
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        /it should be a RegExp or a string, but received 42/,
+      );
+    });
+
+    it('rejects a missing to value', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indexName: 'index',
+        apiKey: 'apiKey',
+        replaceSearchResultPathname: {from: '/docs'},
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        '"algolia.replaceSearchResultPathname.to" is required',
+      );
+    });
   });
 
   it('searchParameters.facetFilters search config', () => {
@@ -221,6 +286,17 @@ describe('validateThemeConfig', () => {
         ...algolia,
       },
     });
+  });
+
+  it('rejects invalid facetFilters', () => {
+    expect(() =>
+      testValidateThemeConfig({
+        appId: 'BH4D9OD16A',
+        indexName: 'index',
+        apiKey: 'apiKey',
+        searchParameters: {facetFilters: 42 as unknown as string},
+      }),
+    ).toThrow();
   });
 
   describe('askAi config validation', () => {

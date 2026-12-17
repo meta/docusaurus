@@ -75,7 +75,6 @@ const config: KnipConfig = ({
   ],
   ignoreBinaries: [
     // System binaries
-    'awk',
     'openssl',
     // Not installed, expected to be run through npx
     'serve',
@@ -96,7 +95,6 @@ const config: KnipConfig = ({
       ],
       ignoreBinaries: [
         // False positives, not binaries
-        'create',
         'typecheck',
       ],
     },

@@ -5,19 +5,19 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {
-  execSync,
-  type ExecSyncOptionsWithStringEncoding,
-} from 'node:child_process';
+import {exec} from 'node:child_process';
+import {promisify} from 'node:util';
 import logger from '@docusaurus/logger';
 import detect from 'detect-port';
 import {DEFAULT_PORT} from '@docusaurus/utils';
 import prompts from 'prompts';
 
-const execOptions: ExecSyncOptionsWithStringEncoding = {
-  encoding: 'utf8',
-  stdio: [/* stdin */ 'pipe', /* stdout */ 'pipe', /* stderr */ 'ignore'],
-};
+const execAsync = promisify(exec);
+
+async function execShellCommand(command: string): Promise<string> {
+  const {stdout} = await execAsync(command, {encoding: 'utf8'});
+  return stdout;
+}
 
 function clearConsole(): void {
   process.stdout.write(
@@ -25,21 +25,20 @@ function clearConsole(): void {
   );
 }
 
-function getProcessForPort(port: number): string | null {
+async function getProcessForPort(port: number): Promise<string | null> {
   try {
-    const processId = execSync(
-      `lsof -i:${port} -P -t -sTCP:LISTEN`,
-      execOptions,
+    const processId = (
+      await execShellCommand(`lsof -i:${port} -P -t -sTCP:LISTEN`)
     )
       .split('\n')[0]!
       .trim();
-    const directory = execSync(
-      `lsof -p ${processId} | awk '$4=="cwd" {for (i=9; i<=NF; i++) printf "%s ", $i}'`,
-      execOptions,
+    const directory = (
+      await execShellCommand(
+        `lsof -p ${processId} | awk '$4=="cwd" {for (i=9; i<=NF; i++) printf "%s ", $i}'`,
+      )
     ).trim();
-    const command = execSync(
-      `ps -o command -p ${processId} | sed -n 2p`,
-      execOptions,
+    const command = (
+      await execShellCommand(`ps -o command -p ${processId} | sed -n 2p`)
     ).replace(/\n$/, '');
     return logger.interpolate`code=${command} subdue=${`(pid ${processId})`} in path=${directory}`;
   } catch {
@@ -75,7 +74,7 @@ async function choosePort(
       return null;
     }
     clearConsole();
-    const existingProcess = getProcessForPort(defaultPort);
+    const existingProcess = await getProcessForPort(defaultPort);
     const {shouldChangePort} = (await prompts({
       type: 'confirm',
       name: 'shouldChangePort',

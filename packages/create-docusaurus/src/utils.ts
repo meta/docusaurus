@@ -27,17 +27,50 @@ export function siteNameToPackageName(siteName: string): string {
   return siteName;
 }
 
+type PackageJson = {[key: string]: unknown};
+type Dependencies = {[name: string]: string};
+
 export async function updatePkg(
   pkgPath: string,
-  obj: {[key: string]: unknown},
+  update: (pkg: PackageJson) => PackageJson,
 ): Promise<void> {
-  const pkg = JSON.parse(await fs.readFile(pkgPath, 'utf8')) as {
-    [key: string]: unknown;
-  };
-  const newPkg = Object.assign(pkg, obj);
+  const pkg = JSON.parse(await fs.readFile(pkgPath, 'utf8')) as PackageJson;
+  const newPkg = update(pkg);
 
   await fs.mkdir(path.dirname(pkgPath), {recursive: true});
   await fs.writeFile(pkgPath, `${JSON.stringify(newPkg, null, 2)}\n`);
+}
+
+const DependencyFields = [
+  'dependencies',
+  'devDependencies',
+  'peerDependencies',
+  'optionalDependencies',
+];
+
+export function pinWorkspaceDependencies(
+  pkg: PackageJson,
+  version: string,
+): PackageJson {
+  const pinnedFields = DependencyFields.filter((field) => field in pkg).map(
+    (field) => [
+      field,
+      pinWorkspaceSpecifiers(pkg[field] as Dependencies, version),
+    ],
+  );
+  return {...pkg, ...Object.fromEntries(pinnedFields)};
+}
+
+function pinWorkspaceSpecifiers(
+  dependencies: Dependencies,
+  version: string,
+): Dependencies {
+  return Object.fromEntries(
+    Object.entries(dependencies).map(([name, specifier]) => [
+      name,
+      specifier === 'workspace:*' ? version : specifier,
+    ]),
+  );
 }
 
 export function printPackageManagerHelp({

@@ -22,6 +22,7 @@ atrule
 autogenerating
 autohide
 Autolinks
+autolinks
 backgrounded
 Bartosz
 beforeinstallprompt
@@ -175,7 +176,6 @@ Milnes
 Mindmap
 mindmap
 mixedcase
-mkdirs
 mkdn
 mkdocs
 mkdown
@@ -315,8 +315,8 @@ Tagkey
 Teik
 Therox
 thisweekinreact
+tinyexec
 toplevel
-toposort
 Transifex
 transpiles
 Treeified

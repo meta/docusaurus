@@ -41,6 +41,7 @@ export {
   parseURLPath,
   parseLocalURLPath,
   parseURLOrPath,
+  canParseURLOrPath,
   toURLPath,
   serializeURLPath,
   hasSSHProtocol,

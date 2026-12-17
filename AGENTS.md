@@ -11,10 +11,7 @@ Overview:
 - Extensive plugin architecture
 - Uses itself to build its own sites & dogfood
 
-Monorepo based on:
-
-- Lerna
-- pnpm workspaces
+Monorepo based on pnpm workspaces.
 
 ### Monorepo
 
@@ -33,8 +30,8 @@ Packages depend on each other.
 
 Use:
 
-- `pnpm lerna list --toposort` to know in which order to build them
 - `pnpm --filter <package-name> build` to build one in particular
+- `pnpm --filter "<package-name>..." build` to build one after the packages it depends on
 - `pnpm build:packages` to build them all in the correct order
 
 ### Website structure
@@ -129,8 +126,8 @@ To fix CSpell unknown words, don't run `pnpm lint:spelling:fix`: it checks the w
 Task-specific instructions live in skills, following the [Agent Skills](https://agentskills.io) format. Read the matching `SKILL.md` before starting one of these tasks:
 
 - [`code-style`](.agents/skills/code-style/SKILL.md) - Write or modify code that humans can easily review
-- [`dependencies`](.agents/skills/dependencies/SKILL.md) - Add, remove or upgrade npm dependencies, keep dependency groups in sync
-- [`pull-requests`](.agents/skills/pull-requests/SKILL.md) - Create, update, check the CI of, or merge a PR (maintainers only)
+- [`dependencies`](.agents/skills/dependencies/SKILL.md) - Add, remove, replace or upgrade npm dependencies, keep dependency groups in sync
+- [`pull-requests`](.agents/skills/pull-requests/SKILL.md) - Create, update, check the CI of, or merge a PR, extract a preliminary PR from a larger one (maintainers only)
 - [`verification`](.agents/skills/verification/SKILL.md) - Prove how code behaves before reporting it, including on another platform (like Windows from macOS), reproduce a bug before fixing it, and post visual diffs in PRs
 
 ## Conventions

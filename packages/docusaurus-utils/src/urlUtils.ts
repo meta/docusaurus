@@ -172,6 +172,10 @@ export function parseURLOrPath(str: string, base?: string | URL): URL {
   throw new Error(`Can't parse URL ${str}${base ? ` with base ${base}` : ''}`);
 }
 
+export function canParseURLOrPath(str: string): boolean {
+  return URL.canParse(str, 'https://example.com');
+}
+
 export type URLPath = {pathname: string; search?: string; hash?: string};
 
 export function toURLPath(url: URL): URLPath {
@@ -229,10 +233,13 @@ export function parseLocalURLPath(urlPath: string): URLPath | null {
   // Workaround because URL("") requires a protocol
   const unspecifiedProtocol = 'unspecified:';
 
-  const url = parseURLOrPath(urlPath, `${unspecifiedProtocol}//`);
+  // Only URLs with a protocol or host can fail to parse, so they're not local
+  // See https://github.com/meta/docusaurus/issues/8641
+  const url = URL.parse(urlPath, `${unspecifiedProtocol}//`);
   // Ignore links with specified protocol / host
   // (usually fully qualified links starting with https://)
   if (
+    !url ||
     url.protocol !== unspecifiedProtocol ||
     url.host !== '' ||
     url.username !== '' ||

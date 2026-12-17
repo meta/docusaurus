@@ -84,10 +84,6 @@ jobs:
           # It increases the chance of a compromised release being publish
           # See https://github.com/actions/setup-node/issues/1445#issuecomment-4040130833
           cache: false
-      - name: Prepare git
-        run: |
-          git config --global user.name "Docusaurus"
-          git config --global user.email "github@docusaurus.io"
 
       - name: Publish Canary release
         if: steps.canary-check.outputs.skip != 'true'
@@ -135,12 +131,11 @@ jobs:
           NPM_VERSION: ${{ github.event.inputs.npm_version }}
           NPM_TAG: ${{ github.event.inputs.npm_tag }}
         run: |
-          pnpm lerna version "$NPM_VERSION" \
-            --force-publish \
-            --exact \
-            --loglevel verbose \
-            --yes \
-            --no-push
+          pnpm bumpVersion "$NPM_VERSION" --allow-same-version
+          # No release commit when the packages already have this version
+          # See https://github.com/meta/docusaurus/pull/13270
+          git diff --quiet || git commit --all --message "v$NPM_VERSION"
+          git tag --annotate "v$NPM_VERSION" --message "v$NPM_VERSION"
           pnpm --recursive publish --tag "$NPM_TAG" --no-git-checks
 
       # Only this step gets the token, from env to keep it out of the process list

@@ -66,11 +66,6 @@ function getTransformOptions(isServer: boolean): TransformOptions {
           absoluteRuntime: absoluteRuntimePath,
         },
       ],
-      // Transforms import() to a deferred require() for the server bundle
-      // Client bundle: import() is parsed by default and left to the bundler
-      ...(isServer
-        ? [require.resolve('babel-plugin-dynamic-import-node')]
-        : []),
     ],
   };
 }

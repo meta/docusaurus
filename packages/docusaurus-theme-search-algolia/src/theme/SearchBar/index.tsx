@@ -30,24 +30,11 @@ import type {
   StoredDocSearchHit,
   DocSearchTransformClient,
   DocSearchHit,
-  DocSearchTranslations,
 } from '@docsearch/react';
+import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
 import type {FacetFilters} from 'algoliasearch/lite';
-import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
-
-type DocSearchProps = Omit<
-  DocSearchModalProps,
-  'onClose' | 'initialScrollY' | 'indexName' | 'askAi' | 'translations'
-> & {
-  indexName: string;
-  contextualSearch?: string;
-  externalUrlRegex?: string;
-  searchPagePath: boolean | string;
-  askAi?: ThemeConfigAlgolia['askAi'];
-  translations?: DocSearchTranslations;
-};
 
 let DocSearchModal: typeof DocSearchModalType | null = null;
 

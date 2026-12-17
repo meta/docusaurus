@@ -7,9 +7,6 @@
 
 import type {RcFile} from 'syncpack';
 
-// const lernaJson = await fs.readJSON('./lerna.json');
-// const CurrentDocusaurusVersion = lernaJson.version;
-
 export default {
   source: [
     'package.json',
@@ -60,17 +57,6 @@ export default {
 
     {
       label:
-        'Templates should use pinned versions, not the workspace:* protocol',
-      packages: [
-        'docusaurus-2-classic-template',
-        'docusaurus-2-classic-typescript-template',
-      ],
-      dependencies: ['@docusaurus/**'],
-      pinVersion: '4.0.0', // TODO make this dynamic
-    },
-
-    {
-      label:
         'Internal @docusaurus/* monorepo packages use the workspace:* protocol',
       dependencies: [
         '@docusaurus/**',
@@ -92,8 +78,8 @@ export default {
       label:
         "Templates can't use catalogs, lintCatalogs.js checks their versions against the catalogs",
       packages: [
-        'docusaurus-2-classic-template',
-        'docusaurus-2-classic-typescript-template',
+        'docusaurus-classic-template',
+        'docusaurus-classic-typescript-template',
       ],
       isIgnored: true,
     },

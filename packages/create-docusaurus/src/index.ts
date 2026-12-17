@@ -14,7 +14,7 @@ import path from 'node:path';
 // TODO try to remove these third-party dependencies if possible
 import {logger} from '@docusaurus/logger';
 import {type Choice} from 'prompts';
-import {fs, pathExists} from '@docusaurus/fs';
+import {fs, pathExists, readJSON} from '@docusaurus/fs';
 import {
   LockfileNames,
   PackageManagers,
@@ -33,6 +33,7 @@ import {
 import {
   siteNameToPackageName,
   updatePkg,
+  pinWorkspaceDependencies,
   printPackageManagerHelp,
 } from './utils.js';
 import {askPreferredLanguage, prompt} from './prompts.js';
@@ -135,6 +136,9 @@ async function getPackageManager(
 const recommendedTemplate = 'classic';
 const typeScriptTemplateSuffix = '-typescript';
 const templatesDir = fileURLToPath(new URL('../templates', import.meta.url));
+const createDocusaurusPackageJsonPath = fileURLToPath(
+  new URL('../package.json', import.meta.url),
+);
 
 async function readTemplates(): Promise<Template[]> {
   const dirContents = await fs.readdir(templatesDir);
@@ -192,6 +196,21 @@ async function copyTemplate(
     // to prevent errors during local testing
     filter: async (filePath) => !(await fs.lstat(filePath)).isSymbolicLink(),
   });
+
+  // Templates depend on the monorepo packages with workspace:*
+  // See https://github.com/meta/docusaurus/pull/13267
+  const docusaurusVersion = await readCreateDocusaurusVersion();
+  await updatePkg(path.join(dest, 'package.json'), (pkg) =>
+    pinWorkspaceDependencies(pkg, docusaurusVersion),
+  );
+}
+
+// All the monorepo packages are released together with the same version
+async function readCreateDocusaurusVersion(): Promise<string> {
+  const packageJson = (await readJSON(createDocusaurusPackageJsonPath)) as {
+    version: string;
+  };
+  return packageJson.version;
 }
 
 function createTemplateChoices(templates: Template[]): Choice[] {
@@ -529,11 +548,12 @@ export default async function init(
 
   // Update package.json info.
   try {
-    await updatePkg(path.join(dest, 'package.json'), {
+    await updatePkg(path.join(dest, 'package.json'), (pkg) => ({
+      ...pkg,
       name: siteNameToPackageName(siteName),
       version: '0.0.0',
       private: true,
-    });
+    }));
   } catch (err) {
     throw new Error('Failed to update package.json.', {cause: err});
   }
