@@ -8,6 +8,8 @@
 import type {CodeTranslations, TranslationFile} from './i18n';
 import type {RuleSetRule, Configuration as WebpackConfiguration} from 'webpack';
 // Load the devServer augmentation of webpack.Configuration.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- @ts-expect-error fails when it is installed
+// @ts-ignore: optional peer dependency, so the import must not fail without it
 import type {} from 'webpack-dev-server';
 import type {CustomizeRuleString} from 'webpack-merge/dist/types';
 import type {Command} from 'commander';

@@ -22,11 +22,19 @@
     "mdast-util-directive": "catalog:",
     "utility-types": "catalog:",
     "webpack": "catalog:",
-    "webpack-dev-server": "catalog:",
     "webpack-merge": "catalog:"
+  },
+  "devDependencies": {
+    "webpack-dev-server": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "webpack-dev-server": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "webpack-dev-server": {
+      "optional": true
+    }
   }
 }
