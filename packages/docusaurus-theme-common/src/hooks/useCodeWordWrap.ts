@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 import type {RefObject} from 'react';
-import {useState, useCallback, useEffect, useRef} from 'react';
+import {useState, useCallback, useEffect, useMemo, useRef} from 'react';
 import {useMutationObserver} from './useMutationObserver';
 
 // Callback fires when the "hidden" attribute of a tabpanel changes
@@ -103,5 +103,8 @@ export function useCodeWordWrap(): WordWrap {
     };
   }, [updateCodeIsScrollable]);
 
-  return {codeBlockRef, isEnabled, isCodeScrollable, toggle};
+  return useMemo(
+    () => ({codeBlockRef, isEnabled, isCodeScrollable, toggle}),
+    [codeBlockRef, isEnabled, isCodeScrollable, toggle],
+  );
 }
