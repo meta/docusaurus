@@ -288,6 +288,42 @@ describe('validateThemeConfig', () => {
     });
   });
 
+  it('searchParameters.facetFilters string search config', () => {
+    const algolia: AlgoliaInput = {
+      appId: 'BH4D9OD16A',
+      indexName: 'index',
+      apiKey: 'apiKey',
+      searchParameters: {facetFilters: 'version:1.0'},
+    };
+    expect(testValidateThemeConfig(algolia)).toEqual({
+      algolia: {
+        ...DEFAULT_CONFIG,
+        ...algolia,
+      },
+    });
+  });
+
+  it('askAi.searchParameters.facetFilters string config', () => {
+    const algolia: AlgoliaInput = {
+      appId: 'BH4D9OD16A',
+      indexName: 'index',
+      apiKey: 'apiKey',
+      askAi: {
+        assistantId: 'agent',
+        indexName: 'index',
+        apiKey: 'apiKey',
+        appId: 'BH4D9OD16A',
+        searchParameters: {facetFilters: 'version:1.0'},
+      },
+    };
+    expect(testValidateThemeConfig(algolia)).toEqual({
+      algolia: {
+        ...DEFAULT_CONFIG,
+        ...algolia,
+      },
+    });
+  });
+
   it('rejects invalid facetFilters', () => {
     expect(() =>
       testValidateThemeConfig({
