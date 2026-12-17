@@ -9,12 +9,18 @@ import {translate} from '@docusaurus/Translate';
 
 import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
 
-// We use our own type because the exported one is Partial<>
-// TS should ensure we have translated everything exhaustively
-type DocSearchTranslations = {
+// DocSearch types make every label optional: require them all to translate them
+// aggregatedToolCallNode is not a label, it replaces the default rendering
+type AllLabels<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends object
+    ? {[K in Exclude<keyof T, 'aggregatedToolCallNode'>]-?: AllLabels<T[K]>}
+    : T;
+
+type DocSearchTranslations = AllLabels<{
   button: ButtonTranslations;
   modal: ModalTranslations;
-};
+}>;
 
 const translations: DocSearchTranslations = {
   button: {
@@ -32,22 +38,22 @@ const translations: DocSearchTranslations = {
   modal: {
     searchBox: {
       clearButtonTitle: translate({
-        id: 'theme.SearchModal.searchBox.resetButtonTitle',
+        id: 'theme.SearchModal.searchBox.clearButtonTitle',
         message: 'Clear the query',
         description: 'The label and ARIA label for search box reset button',
       }),
       clearButtonAriaLabel: translate({
-        id: 'theme.SearchModal.searchBox.resetButtonTitle',
+        id: 'theme.SearchModal.searchBox.clearButtonTitle',
         message: 'Clear the query',
         description: 'The label and ARIA label for search box reset button',
       }),
       closeButtonText: translate({
-        id: 'theme.SearchModal.searchBox.cancelButtonText',
+        id: 'theme.SearchModal.searchBox.closeButtonText',
         message: 'Cancel',
         description: 'The label and ARIA label for search box cancel button',
       }),
       closeButtonAriaLabel: translate({
-        id: 'theme.SearchModal.searchBox.cancelButtonText',
+        id: 'theme.SearchModal.searchBox.closeButtonText',
         message: 'Cancel',
         description: 'The label and ARIA label for search box cancel button',
       }),
@@ -91,6 +97,32 @@ const translations: DocSearchTranslations = {
         id: 'theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel',
         message: 'Back to keyword search',
         description: 'The ARIA label for back to keyword search button',
+      }),
+      newConversationPlaceholder: translate({
+        id: 'theme.SearchModal.searchBox.newConversationPlaceholder',
+        message: 'Ask a question',
+        description: 'The placeholder text for a new AI conversation',
+      }),
+      conversationHistoryTitle: translate({
+        id: 'theme.SearchModal.searchBox.conversationHistoryTitle',
+        message: 'My conversation history',
+        description: 'The title for AI conversation history',
+      }),
+      startNewConversationText: translate({
+        id: 'theme.SearchModal.searchBox.startNewConversationText',
+        message: 'Start a new conversation',
+        description: 'The label for starting a new AI conversation',
+      }),
+      viewConversationHistoryText: translate({
+        id: 'theme.SearchModal.searchBox.viewConversationHistoryText',
+        message: 'Conversation history',
+        description: 'The label for opening AI conversation history',
+      }),
+      threadDepthErrorPlaceholder: translate({
+        id: 'theme.SearchModal.searchBox.threadDepthErrorPlaceholder',
+        message: 'Conversation limit reached',
+        description:
+          'The search box placeholder when the AI conversation limit is reached',
       }),
     },
     startScreen: {
@@ -152,6 +184,25 @@ const translations: DocSearchTranslations = {
         id: 'theme.SearchModal.resultsScreen.askAiPlaceholder',
         message: 'Ask AI: ',
         description: 'The placeholder text for Ask AI input',
+      }),
+      noResultsAskAiPlaceholder: translate({
+        id: 'theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder',
+        message: "Didn't find it in the docs? Ask AI to help: ",
+        description:
+          'The placeholder text for Ask AI input when the search has no results',
+      }),
+    },
+    newConversation: {
+      newConversationTitle: translate({
+        id: 'theme.SearchModal.newConversation.newConversationTitle',
+        message: 'How can I help you today?',
+        description: 'The title for a new AI conversation',
+      }),
+      newConversationDescription: translate({
+        id: 'theme.SearchModal.newConversation.newConversationDescription',
+        message:
+          'I search through your documentation to help you find setup guides, feature details and troubleshooting tips, fast.',
+        description: 'The description for a new AI conversation',
       }),
     },
     askAiScreen: {
@@ -216,6 +267,40 @@ const translations: DocSearchTranslations = {
         message: 'Searched for',
         description: 'The text after tool call',
       }),
+      stoppedStreamingText: translate({
+        id: 'theme.SearchModal.askAiScreen.stoppedStreamingText',
+        message: 'You stopped this response',
+        description: 'The text after stopping a streaming AI response',
+      }),
+      errorTitleText: translate({
+        id: 'theme.SearchModal.askAiScreen.errorTitleText',
+        message: 'Chat error',
+        description: 'The title for an AI chat error',
+      }),
+      startNewConversationButtonText: translate({
+        id: 'theme.SearchModal.askAiScreen.startNewConversationButtonText',
+        message: 'Start a new conversation',
+        description:
+          'The button label for starting a new AI conversation after reaching the conversation limit',
+      }),
+      aggregatedToolCallText: () => ({
+        before: translate({
+          id: 'theme.SearchModal.askAiScreen.aggregatedToolCallText.before',
+          message: 'Searched for ',
+          description: 'The text before a list of AI search tool queries',
+        }),
+        separator: translate({
+          id: 'theme.SearchModal.askAiScreen.aggregatedToolCallText.separator',
+          message: ', ',
+          description: 'The separator between AI search tool queries',
+        }),
+        lastSeparator: translate({
+          id: 'theme.SearchModal.askAiScreen.aggregatedToolCallText.lastSeparator',
+          message: ' and ',
+          description: 'The separator before the last AI search tool query',
+        }),
+        after: '',
+      }),
     },
     footer: {
       selectText: translate({
@@ -259,7 +344,7 @@ const translations: DocSearchTranslations = {
         description: 'The ARIA label for close key in footer',
       }),
       poweredByText: translate({
-        id: 'theme.SearchModal.footer.searchByText',
+        id: 'theme.SearchModal.footer.poweredByText',
         message: 'Powered by',
         description: "The 'Powered by' text for footer",
       }),
