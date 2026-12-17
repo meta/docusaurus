@@ -195,6 +195,8 @@ const config: KnipConfig = ({
         'src/plugins/featureRequests/FeatureRequestsPlugin.js!',
         'src/plugins/featureRequests/FeatureRequestsPage.tsx!',
         'src/sw.js!',
+        // MDX content mapper providerImportSource, see tsconfig.mdx.json
+        'mdx-components.d.ts',
       ],
       ignore: [
         // Intentionally broken files for testing purposes

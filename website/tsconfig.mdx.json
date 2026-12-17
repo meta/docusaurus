@@ -7,6 +7,7 @@
       "package": "@mdx-js/content-mapper",
       "options": {
         "checkMdx": true,
+        "providerImportSource": "./mdx-components",
         // Parser-level plugins, resolved from the website node_modules
         "remarkPlugins": ["remark-directive", "remark-gfm", "remark-math"]
       }
