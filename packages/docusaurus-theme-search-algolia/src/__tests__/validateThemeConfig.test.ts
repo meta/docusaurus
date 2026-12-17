@@ -389,9 +389,10 @@ describe('validateThemeConfig', () => {
   it('searchParameters.facetFilters string search config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: [
+        {name: 'index', searchParameters: {facetFilters: 'version:1.0'}},
+      ],
       apiKey: 'apiKey',
-      searchParameters: {facetFilters: 'version:1.0'},
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
       algolia: {
@@ -404,7 +405,7 @@ describe('validateThemeConfig', () => {
   it('askAi.searchParameters.facetFilters string config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: ['index'],
       apiKey: 'apiKey',
       askAi: {
         assistantId: 'agent',
