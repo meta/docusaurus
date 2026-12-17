@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it} from 'vitest';
 import {render, act, fireEvent} from '@testing-library/react';
 import {Details} from '../index';
 
@@ -18,23 +18,17 @@ function renderDetails(props: {open?: boolean} = {}) {
   return container.querySelector('details')!;
 }
 
-// jsdom doesn't fire the native toggle event on open changes: simulate the
-// browser behavior manually
-function setOpenExternally(details: HTMLDetailsElement, open: boolean) {
-  act(() => {
+async function setOpenExternally(details: HTMLDetailsElement, open: boolean) {
+  await act(async () => {
+    const toggled = new Promise((resolve) => {
+      details.addEventListener('toggle', resolve, {once: true});
+    });
     details.open = open;
-    details.dispatchEvent(new Event('toggle'));
+    await toggled;
   });
 }
 
 describe('Details', () => {
-  // Fix jsdom not implementing matchMedia()
-  // See https://github.com/jsdom/jsdom/issues/3522
-  // Used through Details > Collapsible > getAutoHeightDuration()
-  vi.stubGlobal('matchMedia', () => {
-    return {matches: true};
-  });
-
   it('renders collapsed by default', () => {
     const details = renderDetails();
     expect(details.open).toBe(false);
@@ -54,17 +48,17 @@ describe('Details', () => {
     expect(details.dataset.collapsed).toBe('false');
   });
 
-  it('expands when the open attribute is set externally', () => {
+  it('expands when the open attribute is set externally', async () => {
     // See https://github.com/facebook/docusaurus/issues/10140
     const details = renderDetails();
-    setOpenExternally(details, true);
+    await setOpenExternally(details, true);
     expect(details.open).toBe(true);
     expect(details.dataset.collapsed).toBe('false');
   });
 
-  it('collapses when the open attribute is removed externally', () => {
+  it('collapses when the open attribute is removed externally', async () => {
     const details = renderDetails({open: true});
-    setOpenExternally(details, false);
+    await setOpenExternally(details, false);
     expect(details.open).toBe(false);
     expect(details.dataset.collapsed).toBe('true');
   });
