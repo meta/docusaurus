@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useMemo} from 'react';
 import {useLocation} from '@docusaurus/router';
 import {
   useAllPluginInstancesData,
@@ -151,7 +152,13 @@ export function useActivePlugin(
 ): ActivePlugin | undefined {
   const data = useAllDocsData();
   const {pathname} = useLocation();
-  return getActivePlugin(data, pathname, options);
+  const activePlugin = getActivePlugin(data, pathname, options);
+  const pluginId = activePlugin?.pluginId;
+  const pluginData = activePlugin?.pluginData;
+  return useMemo(
+    () => (pluginId && pluginData ? {pluginId, pluginData} : undefined),
+    [pluginId, pluginData],
+  );
 }
 
 export function useActivePluginAndVersion(
@@ -161,14 +168,12 @@ export function useActivePluginAndVersion(
   | undefined {
   const activePlugin = useActivePlugin(options);
   const {pathname} = useLocation();
-  if (!activePlugin) {
-    return undefined;
-  }
-  const activeVersion = getActiveVersion(activePlugin.pluginData, pathname);
-  return {
-    activePlugin,
-    activeVersion,
-  };
+  const activeVersion =
+    activePlugin && getActiveVersion(activePlugin.pluginData, pathname);
+  return useMemo(
+    () => (activePlugin ? {activePlugin, activeVersion} : undefined),
+    [activePlugin, activeVersion],
+  );
 }
 
 /** Versions are returned ordered (most recent first). */
