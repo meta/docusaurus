@@ -228,18 +228,20 @@ export function useDocsPreferredVersionByPluginId(): {
   const allDocsData = useAllDocsData();
   const [state] = useDocsPreferredVersionContext();
 
-  function getPluginIdPreferredVersion(pluginId: string) {
-    const docsData = allDocsData[pluginId]!;
-    const {preferredVersionName} = state[pluginId]!;
+  return useMemo(() => {
+    function getPluginIdPreferredVersion(pluginId: string) {
+      const docsData = allDocsData[pluginId]!;
+      const {preferredVersionName} = state[pluginId]!;
 
-    return (
-      docsData.versions.find(
-        (version) => version.name === preferredVersionName,
-      ) ?? null
+      return (
+        docsData.versions.find(
+          (version) => version.name === preferredVersionName,
+        ) ?? null
+      );
+    }
+    const pluginIds = Object.keys(allDocsData);
+    return Object.fromEntries(
+      pluginIds.map((id) => [id, getPluginIdPreferredVersion(id)]),
     );
-  }
-  const pluginIds = Object.keys(allDocsData);
-  return Object.fromEntries(
-    pluginIds.map((id) => [id, getPluginIdPreferredVersion(id)]),
-  );
+  }, [allDocsData, state]);
 }
