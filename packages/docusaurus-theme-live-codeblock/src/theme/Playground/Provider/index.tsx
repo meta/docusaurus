@@ -30,14 +30,19 @@ function LiveProviderComponent({code, children, ...props}: Props): ReactNode {
   );
 }
 
+function isSSREnabled(props: Props): boolean {
+  return props.ssr ?? props.metastring?.split(/\s+/).includes('ssr') ?? false;
+}
+
 export default function PlaygroundProvider(props: Props): ReactNode {
   const [resetKey, setResetKey] = useState(0);
   const reset = useCallback(() => setResetKey((prev) => prev + 1), []);
-  const value = useMemo(() => ({reset}), [reset]);
+  const ssr = isSSREnabled(props);
+  const value = useMemo(() => ({reset, ssr}), [reset, ssr]);
 
   return (
     <PlaygroundProviderComponent key={resetKey} value={value}>
-      <LiveProviderComponent {...props} />
+      <LiveProviderComponent {...props} ssr={ssr} />
     </PlaygroundProviderComponent>
   );
 }

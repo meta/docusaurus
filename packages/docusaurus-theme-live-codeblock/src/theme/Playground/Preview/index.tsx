@@ -7,6 +7,7 @@
 
 import type {ReactNode} from 'react';
 import {LiveError, LivePreview} from 'react-live';
+import {usePlayground} from '@docusaurus/theme-live-codeblock/client';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import {ErrorBoundaryErrorMessageFallback} from '@docusaurus/theme-common';
 import ErrorBoundary from '@docusaurus/ErrorBoundary';
@@ -21,22 +22,30 @@ function Loader() {
   return <div>Loading...</div>;
 }
 
+function PlaygroundLivePreviewContent(): ReactNode {
+  return (
+    <>
+      <ErrorBoundary
+        fallback={(params) => (
+          <ErrorBoundaryErrorMessageFallback {...params} />
+        )}>
+        <LivePreview />
+      </ErrorBoundary>
+      <LiveError />
+    </>
+  );
+}
+
 function PlaygroundLivePreview(): ReactNode {
-  // No SSR for the live preview
+  const {ssr} = usePlayground();
+  if (ssr) {
+    return <PlaygroundLivePreviewContent />;
+  }
+  // No SSR for the live preview by default
   // See https://github.com/meta/docusaurus/issues/5747
   return (
     <BrowserOnly fallback={<Loader />}>
-      {() => (
-        <>
-          <ErrorBoundary
-            fallback={(params) => (
-              <ErrorBoundaryErrorMessageFallback {...params} />
-            )}>
-            <LivePreview />
-          </ErrorBoundary>
-          <LiveError />
-        </>
-      )}
+      {() => <PlaygroundLivePreviewContent />}
     </BrowserOnly>
   );
 }

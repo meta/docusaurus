@@ -609,6 +609,38 @@ render(
 </BrowserWindow>
 ````
 
+### Server-side rendering (ssr) {/* #server-side-rendering-ssr */}
+
+By default, the result of an interactive code block only renders in the browser: the static HTML of the page contains a loading placeholder. Add the `ssr` option to render the result at build time, so that it is part of the static HTML.
+
+````md
+```jsx live ssr
+<p>
+  Hello from the <strong>server-rendered</strong> preview!
+</p>
+```
+````
+
+```mdx-code-block
+<BrowserWindow>
+```
+
+```jsx live ssr
+<p>
+  Hello from the <strong>server-rendered</strong> preview!
+</p>
+```
+
+```mdx-code-block
+</BrowserWindow>
+```
+
+:::warning
+
+The code runs during the build: only use `ssr` for code that renders the same result on the server and in the browser, without using browser APIs like `window` or `document` while rendering. A component that throws while rendering fails the build.
+
+:::
+
 ## Using JSX markup in code blocks {/* #using-jsx-markup */}
 
 Code blocks in Markdown always preserve their content as plain text, meaning you can't do something like:

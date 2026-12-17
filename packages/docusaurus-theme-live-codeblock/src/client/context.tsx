@@ -9,6 +9,7 @@ import {createContext, useContext, type ReactNode} from 'react';
 
 type PlaygroundContextValue = {
   reset: () => void;
+  ssr: boolean;
 };
 
 const PlaygroundContext = createContext<PlaygroundContextValue | null>(null);

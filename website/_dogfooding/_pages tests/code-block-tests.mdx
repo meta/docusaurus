@@ -544,3 +544,23 @@ Empty live code block
 ```js live
 
 ```
+
+## Server-rendered live code blocks
+
+Inline live code block with `ssr`
+
+```jsx live ssr
+<p>
+  Hello from the <strong>server-rendered</strong> preview!
+</p>
+```
+
+`noInline` live code block with `ssr`
+
+```jsx live noInline ssr
+const project = 'Docusaurus';
+
+const Greeting = () => <p>Hello {project}, from the server!</p>;
+
+render(<Greeting />);
+```
