@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Вярвате, че тази заявка трябва да върне резултати?",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Опитайте да потърсите",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",
   "theme.SearchModal.searchBox.clearButtonTitle": "Изчистване на заявката",

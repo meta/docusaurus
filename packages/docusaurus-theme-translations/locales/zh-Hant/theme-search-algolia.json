@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "認為這個查詢應該有結果？",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "試試搜尋",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",
   "theme.SearchModal.searchBox.clearButtonTitle": "清除查詢",

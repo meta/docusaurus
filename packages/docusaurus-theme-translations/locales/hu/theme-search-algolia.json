@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Úgy gondolja, hogy ez a keresés eredményt kellene adnia?",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Próbálja meg keresni",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",
   "theme.SearchModal.searchBox.clearButtonTitle": "Keresési kérés törlése",

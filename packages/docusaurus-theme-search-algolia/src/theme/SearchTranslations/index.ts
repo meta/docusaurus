@@ -9,12 +9,18 @@ import {translate} from '@docusaurus/Translate';
 
 import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
 
-// We use our own type because the exported one is Partial<>
-// TS should ensure we have translated everything exhaustively
-type DocSearchTranslations = {
+// DocSearch types make every label optional: require them all to translate them
+// aggregatedToolCallNode is not a label, it replaces the default rendering
+type AllLabels<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends object
+    ? {[K in Exclude<keyof T, 'aggregatedToolCallNode'>]-?: AllLabels<T[K]>}
+    : T;
+
+type DocSearchTranslations = AllLabels<{
   button: ButtonTranslations;
   modal: ModalTranslations;
-};
+}>;
 
 const translations: DocSearchTranslations = {
   button: {
@@ -178,6 +184,12 @@ const translations: DocSearchTranslations = {
         id: 'theme.SearchModal.resultsScreen.askAiPlaceholder',
         message: 'Ask AI: ',
         description: 'The placeholder text for Ask AI input',
+      }),
+      noResultsAskAiPlaceholder: translate({
+        id: 'theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder',
+        message: "Didn't find it in the docs? Ask AI to help: ",
+        description:
+          'The placeholder text for Ask AI input when the search has no results',
       }),
     },
     newConversation: {

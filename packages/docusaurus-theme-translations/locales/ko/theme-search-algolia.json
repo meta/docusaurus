@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "검색 결과가 없는 것이 오류라고 생각되십니까?",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "다른 추천 검색어",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "AI에게 질문: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "키워드 검색으로 돌아가기",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "키워드 검색으로 돌아가기",
   "theme.SearchModal.searchBox.clearButtonTitle": "검색어 초기화",

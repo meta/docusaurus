@@ -76,6 +76,8 @@
   "theme.SearchModal.noResultsScreen.suggestedQueryText___DESCRIPTION": "The text for suggested query",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Ask AI: ",
   "theme.SearchModal.resultsScreen.askAiPlaceholder___DESCRIPTION": "The placeholder text for Ask AI input",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder___DESCRIPTION": "The placeholder text for Ask AI input when the search has no results",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Back to keyword search",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel___DESCRIPTION": "The ARIA label for back to keyword search button",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Back to keyword search",

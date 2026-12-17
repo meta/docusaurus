@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Мислите дека ова барање треба да врати резултати?",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Обидете се да пребарате",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Прашај ја ВИ: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Назад кон пребарување по клучни зборови",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Назад кон пребарување по клучни зборови",
   "theme.SearchModal.searchBox.clearButtonTitle": "Исчисти го барањето",
