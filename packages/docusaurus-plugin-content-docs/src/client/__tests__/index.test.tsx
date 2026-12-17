@@ -182,6 +182,24 @@ describe('useActiveDocContext', () => {
     expect(result.current.value).toBe(firstValue);
   });
 
+  it('returns the same object after navigating between non-doc pages', () => {
+    const {result, navigate} = renderHookWithHistory(() =>
+      useActiveDocContext('default'),
+    );
+
+    navigate('/blog');
+    const nonDocValue = result.current.value;
+    expect(nonDocValue).toEqual({
+      activeVersion: undefined,
+      activeDoc: undefined,
+      alternateDocVersions: {},
+    });
+
+    navigate('/about');
+
+    expect(result.current.value).toBe(nonDocValue);
+  });
+
   it('returns a new object after navigating to another doc', () => {
     const {result, navigate} = renderHookWithHistory(() =>
       useActiveDocContext('default'),
@@ -211,6 +229,34 @@ describe('useDocVersionSuggestions', () => {
     rerender();
 
     expect(result.current.value).toBe(firstValue);
+  });
+
+  it('returns the same object after navigating to a doc with the same suggestions', () => {
+    const {result, navigate} = renderHookWithHistory(() =>
+      useDocVersionSuggestions('default'),
+    );
+    const firstValue = result.current.value;
+
+    navigate('/docs/intro');
+
+    expect(result.current.value).toBe(firstValue);
+  });
+
+  it('returns the same object after navigating between non-doc pages', () => {
+    const {result, navigate} = renderHookWithHistory(() =>
+      useDocVersionSuggestions('default'),
+    );
+
+    navigate('/blog');
+    const nonDocValue = result.current.value;
+    expect(nonDocValue).toEqual({
+      latestVersionSuggestion: docsData.versions[1],
+      latestDocSuggestion: undefined,
+    });
+
+    navigate('/about');
+
+    expect(result.current.value).toBe(nonDocValue);
   });
 
   it('returns a new object after navigating to another doc', () => {
