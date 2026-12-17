@@ -72,6 +72,15 @@ describe('useActivePlugin', () => {
     expect(result.current.value).toBe(firstValue);
   });
 
+  it('returns the same object after navigating within the same plugin', () => {
+    const {result, navigate} = renderHookWithHistory(() => useActivePlugin());
+    const firstValue = result.current.value;
+
+    navigate('/docs/intro');
+
+    expect(result.current.value).toBe(firstValue);
+  });
+
   it('returns a new object after navigating to another plugin', () => {
     const {result, navigate} = renderHookWithHistory(() => useActivePlugin());
     const firstValue = result.current.value;
@@ -98,6 +107,17 @@ describe('useActivePluginAndVersion', () => {
     });
 
     rerender();
+
+    expect(result.current.value).toBe(firstValue);
+  });
+
+  it('returns the same object after navigating within the same version', () => {
+    const {result, navigate} = renderHookWithHistory(() =>
+      useActivePluginAndVersion(),
+    );
+    const firstValue = result.current.value;
+
+    navigate('/docs/next/other-doc');
 
     expect(result.current.value).toBe(firstValue);
   });

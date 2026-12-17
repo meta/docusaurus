@@ -152,10 +152,12 @@ export function useActivePlugin(
 ): ActivePlugin | undefined {
   const data = useAllDocsData();
   const {pathname} = useLocation();
-  const {failfast} = options;
+  const activePlugin = getActivePlugin(data, pathname, options);
+  const pluginId = activePlugin?.pluginId;
+  const pluginData = activePlugin?.pluginData;
   return useMemo(
-    () => getActivePlugin(data, pathname, {failfast}),
-    [data, pathname, failfast],
+    () => (pluginId && pluginData ? {pluginId, pluginData} : undefined),
+    [pluginId, pluginData],
   );
 }
 
@@ -166,16 +168,12 @@ export function useActivePluginAndVersion(
   | undefined {
   const activePlugin = useActivePlugin(options);
   const {pathname} = useLocation();
-  return useMemo(() => {
-    if (!activePlugin) {
-      return undefined;
-    }
-    const activeVersion = getActiveVersion(activePlugin.pluginData, pathname);
-    return {
-      activePlugin,
-      activeVersion,
-    };
-  }, [activePlugin, pathname]);
+  const activeVersion =
+    activePlugin && getActiveVersion(activePlugin.pluginData, pathname);
+  return useMemo(
+    () => (activePlugin ? {activePlugin, activeVersion} : undefined),
+    [activePlugin, activeVersion],
+  );
 }
 
 /** Versions are returned ordered (most recent first). */
