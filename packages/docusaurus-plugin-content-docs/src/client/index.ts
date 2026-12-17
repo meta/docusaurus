@@ -16,7 +16,8 @@ import {
   getActivePlugin,
   getLatestVersion,
   getActiveVersion,
-  getActiveDocContext,
+  getActiveVersionAndDoc,
+  getAlternateDocVersions,
   getDocVersionSuggestions,
 } from './docsClientUtils';
 import type {UseDataOptions} from '@docusaurus/types';
@@ -204,7 +205,18 @@ export function useActiveDocContext(
 ): ActiveDocContext {
   const data = useDocsData(pluginId);
   const {pathname} = useLocation();
-  return getActiveDocContext(data, pathname);
+  const {activeVersion, activeDoc} = useMemo(
+    () => getActiveVersionAndDoc(data, pathname),
+    [data, pathname],
+  );
+  const alternateDocVersions = useMemo(
+    () => getAlternateDocVersions(data, activeDoc),
+    [data, activeDoc],
+  );
+  return useMemo(
+    () => ({activeVersion, activeDoc, alternateDocVersions}),
+    [activeVersion, activeDoc, alternateDocVersions],
+  );
 }
 /**
  * Useful to say "hey, you are not on the latest docs version, please switch"
@@ -214,5 +226,12 @@ export function useDocVersionSuggestions(
 ): DocVersionSuggestions {
   const data = useDocsData(pluginId);
   const {pathname} = useLocation();
-  return getDocVersionSuggestions(data, pathname);
+  const {latestVersionSuggestion, latestDocSuggestion} = useMemo(
+    () => getDocVersionSuggestions(data, pathname),
+    [data, pathname],
+  );
+  return useMemo(
+    () => ({latestVersionSuggestion, latestDocSuggestion}),
+    [latestVersionSuggestion, latestDocSuggestion],
+  );
 }
