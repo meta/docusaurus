@@ -97,15 +97,26 @@ import PwaInstallButton from '@theme/PwaInstallButton';
 <PwaInstallButton />
 ```
 
-To render it in the navbar, [swizzle](../../swizzling.mdx) the `NavbarItem/ComponentTypes` theme component to register a custom navbar item type:
+To render it in the navbar, [swizzle](../../swizzling.mdx) the `NavbarItem/ComponentTypes` theme component to register a custom navbar item type. The mobile sidebar renders navbar items in a list, so wrap the button in a list item there:
 
-```js title="src/theme/NavbarItem/ComponentTypes.js"
+```jsx title="src/theme/NavbarItem/ComponentTypes.js"
 import ComponentTypes from '@theme-original/NavbarItem/ComponentTypes';
 import PwaInstallButton from '@theme/PwaInstallButton';
 
+function PwaInstallNavbarItem({mobile}) {
+  const button = (
+    <PwaInstallButton className="button button--secondary button--sm" />
+  );
+  return mobile ? (
+    <li className="menu__list-item">{button}</li>
+  ) : (
+    <div className="navbar__item">{button}</div>
+  );
+}
+
 export default {
   ...ComponentTypes,
-  'custom-pwaInstallButton': PwaInstallButton,
+  'custom-pwaInstallButton': PwaInstallNavbarItem,
 };
 ```
 
