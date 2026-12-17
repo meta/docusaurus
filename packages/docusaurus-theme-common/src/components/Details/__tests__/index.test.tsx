@@ -6,7 +6,7 @@
  */
 // @vitest-environment jsdom
 import {describe, expect, it} from 'vitest';
-import {render, act, fireEvent} from '@testing-library/react';
+import {render, fireEvent, waitFor} from '@testing-library/react';
 import {Details} from '../index';
 
 function renderDetails(props: {open?: boolean} = {}) {
@@ -16,16 +16,6 @@ function renderDetails(props: {open?: boolean} = {}) {
     </Details>,
   );
   return container.querySelector('details')!;
-}
-
-async function setOpenExternally(details: HTMLDetailsElement, open: boolean) {
-  await act(async () => {
-    const toggled = new Promise((resolve) => {
-      details.addEventListener('toggle', resolve, {once: true});
-    });
-    details.open = open;
-    await toggled;
-  });
 }
 
 describe('Details', () => {
@@ -51,15 +41,15 @@ describe('Details', () => {
   it('expands when the open attribute is set externally', async () => {
     // See https://github.com/facebook/docusaurus/issues/10140
     const details = renderDetails();
-    await setOpenExternally(details, true);
+    details.open = true;
+    await waitFor(() => expect(details.dataset.collapsed).toBe('false'));
     expect(details.open).toBe(true);
-    expect(details.dataset.collapsed).toBe('false');
   });
 
   it('collapses when the open attribute is removed externally', async () => {
     const details = renderDetails({open: true});
-    await setOpenExternally(details, false);
+    details.open = false;
+    await waitFor(() => expect(details.dataset.collapsed).toBe('true'));
     expect(details.open).toBe(false);
-    expect(details.dataset.collapsed).toBe('true');
   });
 });
