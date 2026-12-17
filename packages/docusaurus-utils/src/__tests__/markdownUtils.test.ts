@@ -184,6 +184,33 @@ describe('createExcerpt', () => {
     );
   });
 
+  it('creates excerpt preserving IPv6 addresses and colon-delimited identifiers while removing emoji shortcodes', () => {
+    expect(
+      createExcerpt(
+        'Connect to 2001:100:abcd::1 or [2001:100:abcd::1] :+1: and fe80::1:100:2.',
+      ),
+    ).toBe(
+      'Connect to 2001:100:abcd::1 or [2001:100:abcd::1] and fe80::1:100:2.',
+    );
+    expect(
+      createExcerpt(
+        'Addresses 2001:db8::1, 2001:100::1, fe80::cafe:1, ::100:1, and https://[2001:100:abcd::1]:8080/status work :100:.',
+      ),
+    ).toBe(
+      'Addresses 2001:db8::1, 2001:100::1, fe80::cafe:1, ::100:1, and https://[2001:100:abcd::1]:8080/status work.',
+    );
+    expect(
+      createExcerpt(
+        'Server localhost:1234 and foo:100:bar and std::vector: guide :-1:.',
+      ),
+    ).toBe('Server localhost:1234 and foo:100:bar and std::vector: guide.');
+    expect(
+      createExcerpt(
+        ':wink: Leading, (:100:) parenthesized, consecutive :+1::1234: and :e-mail: :1st_place_medal:!',
+      ),
+    ).toBe('Leading, () parenthesized, consecutive and!');
+  });
+
   it('creates excerpt for content with imports/exports declarations, with CRLF line endings', () => {
     expect(
       createExcerpt(
