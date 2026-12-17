@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Yakin pencarian ini seharusnya memberikan hasil?",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Coba lakukan pencarian untuk",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Tanya AI: ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Kembali ke pencarian kata kunci",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Kembali ke pencarian kata kunci",
   "theme.SearchModal.searchBox.cancelButtonText": "Batalkan",

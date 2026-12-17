@@ -38,6 +38,7 @@
   "theme.SearchModal.noResultsScreen.reportMissingResultsText": "Vous pensez que cette requête doit donner des résultats ?",
   "theme.SearchModal.noResultsScreen.suggestedQueryText": "Essayez de chercher",
   "theme.SearchModal.resultsScreen.askAiPlaceholder": "Demander à l'IA : ",
+  "theme.SearchModal.resultsScreen.noResultsAskAiPlaceholder": "Didn't find it in the docs? Ask AI to help: ",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonAriaLabel": "Retour à la recherche par mots-clés",
   "theme.SearchModal.searchBox.backToKeywordSearchButtonText": "Retour à la recherche par mots-clés",
   "theme.SearchModal.searchBox.cancelButtonText": "Annuler",
