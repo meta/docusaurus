@@ -5,21 +5,44 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {describe, expect, it} from 'vitest';
-import type {ReactNode} from 'react';
-import {act, renderHook} from '@testing-library/react';
+import {describe, expect, it, vi} from 'vitest';
+import {memo, type ReactNode} from 'react';
+import {act, render, renderHook} from '@testing-library/react';
 import {MemoryRouter, useHistory} from 'react-router-dom';
 import {fromPartial} from '@total-typescript/shoehorn';
 import {Context} from '@docusaurus/core/src/client/docusaurusContext';
-import {useActivePlugin, useActivePluginAndVersion} from '../index';
+import {
+  useActiveDocContext,
+  useActivePlugin,
+  useActivePluginAndVersion,
+  useDocVersionSuggestions,
+  useDocsPreferredVersion,
+  DocsPreferredVersionContextProvider,
+} from '../index';
 import type {GlobalPluginData} from '../index';
 import type {DocusaurusContext} from '@docusaurus/types';
 
 const docsData: GlobalPluginData = fromPartial({
   path: '/docs',
   versions: [
-    {name: 'current', path: '/docs/next'},
-    {name: '1.0.0', path: '/docs'},
+    {
+      name: 'current',
+      path: '/docs/next',
+      isLast: false,
+      docs: [
+        {id: 'intro', path: '/docs/next/intro'},
+        {id: 'guide', path: '/docs/next/guide'},
+      ],
+    },
+    {
+      name: '1.0.0',
+      path: '/docs',
+      isLast: true,
+      docs: [
+        {id: 'intro', path: '/docs/intro'},
+        {id: 'guide', path: '/docs/guide'},
+      ],
+    },
   ],
 });
 
@@ -30,6 +53,7 @@ const communityData: GlobalPluginData = fromPartial({
 
 // Must be stable, like in a real site, or the hooks can't return stable values
 const docusaurusContext: DocusaurusContext = fromPartial({
+  siteConfig: {themeConfig: {docs: {versionPersistence: 'localStorage'}}},
   globalData: {
     'docusaurus-plugin-content-docs': {
       default: docsData,
@@ -115,5 +139,98 @@ describe('useActivePluginAndVersion', () => {
       activePlugin: {pluginId: 'default', pluginData: docsData},
       activeVersion: docsData.versions[1],
     });
+  });
+});
+
+describe('useActiveDocContext', () => {
+  it('returns the same object across re-renders', () => {
+    const {result, rerender} = renderHookWithHistory(() =>
+      useActiveDocContext('default'),
+    );
+    const firstValue = result.current.value;
+    expect(firstValue).toEqual({
+      activeVersion: docsData.versions[0],
+      activeDoc: docsData.versions[0]!.docs[0],
+      alternateDocVersions: {
+        current: docsData.versions[0]!.docs[0],
+        '1.0.0': docsData.versions[1]!.docs[0],
+      },
+    });
+
+    rerender();
+
+    expect(result.current.value).toBe(firstValue);
+  });
+
+  it('returns a new object after navigating to another doc', () => {
+    const {result, navigate} = renderHookWithHistory(() =>
+      useActiveDocContext('default'),
+    );
+    const firstValue = result.current.value;
+
+    navigate('/docs/next/guide');
+
+    expect(result.current.value).not.toBe(firstValue);
+    expect(result.current.value.activeDoc).toEqual(
+      docsData.versions[0]!.docs[1],
+    );
+  });
+});
+
+describe('useDocVersionSuggestions', () => {
+  it('returns the same object across re-renders', () => {
+    const {result, rerender} = renderHookWithHistory(() =>
+      useDocVersionSuggestions('default'),
+    );
+    const firstValue = result.current.value;
+    expect(firstValue).toEqual({
+      latestVersionSuggestion: docsData.versions[1],
+      latestDocSuggestion: docsData.versions[1]!.docs[0],
+    });
+
+    rerender();
+
+    expect(result.current.value).toBe(firstValue);
+  });
+
+  it('returns a new object after navigating to another doc', () => {
+    const {result, navigate} = renderHookWithHistory(() =>
+      useDocVersionSuggestions('default'),
+    );
+    const firstValue = result.current.value;
+
+    navigate('/docs/next/guide');
+
+    expect(result.current.value).not.toBe(firstValue);
+    expect(result.current.value.latestDocSuggestion).toEqual(
+      docsData.versions[1]!.docs[1],
+    );
+  });
+});
+
+function PreferredVersionConsumer({onRender}: {onRender: () => void}) {
+  useDocsPreferredVersion('default');
+  onRender();
+  return null;
+}
+const MemoizedPreferredVersionConsumer = memo(PreferredVersionConsumer);
+
+describe('DocsPreferredVersionContextProvider', () => {
+  it('does not re-render memoized consumers when re-rendered', () => {
+    const onConsumerRender = vi.fn();
+    // A new element on each call, or React skips the re-render
+    const renderTree = () => (
+      <TestProviders>
+        <DocsPreferredVersionContextProvider>
+          <MemoizedPreferredVersionConsumer onRender={onConsumerRender} />
+        </DocsPreferredVersionContextProvider>
+      </TestProviders>
+    );
+    const {rerender} = render(renderTree());
+    const mountRenderCount = onConsumerRender.mock.calls.length;
+
+    rerender(renderTree());
+
+    expect(onConsumerRender).toHaveBeenCalledTimes(mountRenderCount);
   });
 });

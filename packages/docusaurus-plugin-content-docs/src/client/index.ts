@@ -206,7 +206,7 @@ export function useActiveDocContext(
 ): ActiveDocContext {
   const data = useDocsData(pluginId);
   const {pathname} = useLocation();
-  return getActiveDocContext(data, pathname);
+  return useMemo(() => getActiveDocContext(data, pathname), [data, pathname]);
 }
 /**
  * Useful to say "hey, you are not on the latest docs version, please switch"
@@ -216,5 +216,8 @@ export function useDocVersionSuggestions(
 ): DocVersionSuggestions {
   const data = useDocsData(pluginId);
   const {pathname} = useLocation();
-  return getDocVersionSuggestions(data, pathname);
+  return useMemo(
+    () => getDocVersionSuggestions(data, pathname),
+    [data, pathname],
+  );
 }
