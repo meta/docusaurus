@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useMemo} from 'react';
 import {
   useAllDocsData,
   useActivePluginAndVersion,
@@ -34,24 +35,26 @@ export function useDocsContextualSearchTags(): string[] {
   const activePluginAndVersion = useActivePluginAndVersion();
   const docsPreferredVersionByPluginId = useDocsPreferredVersionByPluginId();
 
-  // This can't use more specialized hooks because we are mapping over all
-  // plugin instances.
-  function getDocPluginTags(pluginId: string) {
-    const activeVersion =
-      activePluginAndVersion?.activePlugin.pluginId === pluginId
-        ? activePluginAndVersion.activeVersion
-        : undefined;
+  return useMemo(() => {
+    // This can't use more specialized hooks because we are mapping over all
+    // plugin instances.
+    function getDocPluginTags(pluginId: string) {
+      const activeVersion =
+        activePluginAndVersion?.activePlugin.pluginId === pluginId
+          ? activePluginAndVersion.activeVersion
+          : undefined;
 
-    const preferredVersion = docsPreferredVersionByPluginId[pluginId];
+      const preferredVersion = docsPreferredVersionByPluginId[pluginId];
 
-    const latestVersion = allDocsData[pluginId]!.versions.find(
-      (v) => v.isLast,
-    )!;
+      const latestVersion = allDocsData[pluginId]!.versions.find(
+        (v) => v.isLast,
+      )!;
 
-    const version = activeVersion ?? preferredVersion ?? latestVersion;
+      const version = activeVersion ?? preferredVersion ?? latestVersion;
 
-    return getDocsVersionSearchTag(pluginId, version.name);
-  }
+      return getDocsVersionSearchTag(pluginId, version.name);
+    }
 
-  return [...Object.keys(allDocsData).map(getDocPluginTags)];
+    return [...Object.keys(allDocsData).map(getDocPluginTags)];
+  }, [allDocsData, activePluginAndVersion, docsPreferredVersionByPluginId]);
 }

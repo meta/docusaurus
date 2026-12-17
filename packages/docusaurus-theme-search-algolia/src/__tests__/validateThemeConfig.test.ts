@@ -5,16 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it} from 'vitest';
 import {DEFAULT_CONFIG, validateThemeConfig} from '../validateThemeConfig';
 import type {Joi} from '@docusaurus/utils-validation';
 import type {
   ThemeConfig,
   UserThemeConfig,
 } from '@docusaurus/theme-search-algolia';
-
-// mock DocSearch to a v4 version to allow AskAI tests to pass
-vi.mock('@docsearch/react', () => ({version: '4.0.0'}));
 
 type AlgoliaInput = UserThemeConfig['algolia'];
 
@@ -278,6 +275,42 @@ describe('validateThemeConfig', () => {
       apiKey: 'apiKey',
       searchParameters: {
         facetFilters: ['version:1.0'],
+      },
+    };
+    expect(testValidateThemeConfig(algolia)).toEqual({
+      algolia: {
+        ...DEFAULT_CONFIG,
+        ...algolia,
+      },
+    });
+  });
+
+  it('searchParameters.facetFilters string search config', () => {
+    const algolia: AlgoliaInput = {
+      appId: 'BH4D9OD16A',
+      indexName: 'index',
+      apiKey: 'apiKey',
+      searchParameters: {facetFilters: 'version:1.0'},
+    };
+    expect(testValidateThemeConfig(algolia)).toEqual({
+      algolia: {
+        ...DEFAULT_CONFIG,
+        ...algolia,
+      },
+    });
+  });
+
+  it('askAi.searchParameters.facetFilters string config', () => {
+    const algolia: AlgoliaInput = {
+      appId: 'BH4D9OD16A',
+      indexName: 'index',
+      apiKey: 'apiKey',
+      askAi: {
+        assistantId: 'agent',
+        indexName: 'index',
+        apiKey: 'apiKey',
+        appId: 'BH4D9OD16A',
+        searchParameters: {facetFilters: 'version:1.0'},
       },
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
