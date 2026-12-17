@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "Закрыть",
   "theme.PwaReloadPopup.info": "Доступна новая версия",
   "theme.PwaReloadPopup.refreshButtonText": "Обновить"

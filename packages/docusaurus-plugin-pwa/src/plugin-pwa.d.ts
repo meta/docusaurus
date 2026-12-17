@@ -88,3 +88,15 @@ declare module '@theme/PwaReloadPopup' {
   }
   export default function PwaReloadPopup(props: Props): ReactNode;
 }
+
+declare module '@theme/PwaInstallButton' {
+  import type {ReactNode} from 'react';
+
+  export interface Props {
+    /**
+     * Class names of the button. Defaults to an Infima secondary button.
+     */
+    readonly className?: string;
+  }
+  export default function PwaInstallButton(props: Props): ReactNode;
+}

@@ -76,6 +76,49 @@ App installation requires the HTTPS protocol and a valid manifest.
 
 Give your manifest an [`id`](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id): browsers use it to identify the installed app. Without it, they use the `start_url`, and changing the `start_url` turns your site into a different app. If users already installed your site, set the `id` to the path of your current `start_url` (like `/index.html`), so that browsers still recognize their installed app.
 
+### Install button {/* #install-button */}
+
+The `@theme/PwaInstallButton` component renders a button that opens the browser's app installation dialog, using the [`navigator.install()` API](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/install). It renders nothing when the browser doesn't support this API, or when the site already runs as an installed app. This API requires a manifest `id`.
+
+```mdx-code-block
+import PwaInstallButton from '@theme/PwaInstallButton';
+import BrowserWindow from '@site/src/components/BrowserWindow';
+
+<BrowserWindow>
+  <PwaInstallButton />
+</BrowserWindow>
+```
+
+Render it anywhere in your site, like in an MDX page:
+
+```mdx
+import PwaInstallButton from '@theme/PwaInstallButton';
+
+<PwaInstallButton />
+```
+
+To render it in the navbar, [swizzle](../../swizzling.mdx) the `NavbarItem/ComponentTypes` theme component to register a custom navbar item type:
+
+```js title="src/theme/NavbarItem/ComponentTypes.js"
+import ComponentTypes from '@theme-original/NavbarItem/ComponentTypes';
+import PwaInstallButton from '@theme/PwaInstallButton';
+
+export default {
+  ...ComponentTypes,
+  'custom-pwaInstallButton': PwaInstallButton,
+};
+```
+
+```js title="docusaurus.config.js"
+export default {
+  themeConfig: {
+    navbar: {
+      items: [{type: 'custom-pwaInstallButton', position: 'right'}],
+    },
+  },
+};
+```
+
 ## Offline mode (precaching) {/* #offline-mode-precaching */}
 
 We enable users to browse a Docusaurus site offline, by using service-worker precaching.

@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "Luk",
   "theme.PwaReloadPopup.info": "Ny version er tilgængelig",
   "theme.PwaReloadPopup.refreshButtonText": "Genopfrisk"
