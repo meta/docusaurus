@@ -195,6 +195,8 @@ const config: KnipConfig = ({
         'src/plugins/featureRequests/FeatureRequestsPlugin.js!',
         'src/plugins/featureRequests/FeatureRequestsPage.tsx!',
         'src/sw.js!',
+        // Loaded by admin/scripts/benchmarkMarkdownParsers.ts
+        'src/remark/markdownParsers.ts',
       ],
       ignore: [
         // Intentionally broken files for testing purposes
