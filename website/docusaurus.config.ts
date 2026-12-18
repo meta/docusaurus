@@ -650,6 +650,8 @@ export default async function createConfigAsync() {
         indices: ['docusaurus-2'],
         askAi: {
           agentId: 'a68b3c4a-0df2-44c8-a370-1de6bfcfa801',
+          // The agent's index, for contextual search, see /docs/search#ask-ai-contextual-search
+          searchParameters: {'docusaurus-2': {}},
         },
         replaceSearchResultPathname:
           isDev || isDeployPreview

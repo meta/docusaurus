@@ -270,6 +270,37 @@ To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to 
 
 :::
 
+#### Ask AI contextual search {/* #ask-ai-contextual-search */}
+
+Ask AI only applies the [contextual search](#contextual-search) filters to the indices that your `askAi` config names: Docusaurus doesn't know which index your agent searches. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, answers can come from any docs version and language.
+
+To keep answers in the docs version and language of the current page, add the index of your agent's Algolia Search tool to `askAi.searchParameters`:
+
+```js title="docusaurus.config.js"
+export default {
+  themeConfig: {
+    algolia: {
+      indices: ['YOUR_INDEX_NAME'],
+      askAi: {
+        agentId: 'YOUR_ALGOLIA_AGENT_ID',
+        searchParameters: {
+          // highlight-next-line
+          YOUR_AGENT_INDEX_NAME: {},
+        },
+      },
+    },
+  },
+};
+```
+
+Docusaurus adds the contextual filters to the `facetFilters` of that index. The index needs the `language` and `docusaurus_tag` attributes for faceting. Agent Studio rejects the request if the index isn't one of the indices of the agent's search tool.
+
+:::warning
+
+Use either contextual search or the filtering rules of your agent, not both. If the index description or the prompt of your agent tells it to filter on the language or the docs version, the agent can add a filter that conflicts with the contextual one, such as `language:en` on a French page, and find nothing.
+
+:::
+
 ### Styling your Algolia search {/* #styling-your-algolia-search */}
 
 By default, DocSearch comes with a fine-tuned theme that was designed for accessibility, making sure that colors and contrasts respect standards.
