@@ -69,7 +69,9 @@ export function buildAskAiSearchParameters(
   };
 }
 
-export function useAlgoliaAskAi(props: DocSearchProps): UseAskAiResult {
+export function useAlgoliaAskAi(
+  props: Pick<DocSearchProps, 'askAi' | 'placeholder'>,
+): UseAskAiResult {
   const [isAskAiActive, setIsAskAiActive] = useState(false);
   const contextualSearchFilters = useAlgoliaContextualFacetFiltersIfEnabled();
 

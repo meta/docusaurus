@@ -233,7 +233,7 @@ function getSearchPageTitle(searchQuery: string | undefined): string {
       });
 }
 
-function getIndexName(indices: Array<string | DocSearchIndex>): string {
+function getFirstIndexName(indices: Array<string | DocSearchIndex>): string {
   const first = indices[0]!;
   return typeof first === 'string' ? first : first.name;
 }
@@ -305,7 +305,7 @@ function SearchPageContent(): ReactNode {
     : [];
 
   // The algoliasearch-helper only allows a single index: use the first one
-  const indexName = getIndexName(indices);
+  const indexName = getFirstIndexName(indices);
 
   const algoliaClient = liteClient(appId, apiKey);
   const algoliaHelper = algoliaSearchHelper(algoliaClient, indexName, {
