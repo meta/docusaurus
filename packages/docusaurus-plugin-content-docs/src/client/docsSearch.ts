@@ -35,16 +35,14 @@ export function useDocsContextualSearchTags(): string[] {
   const activePluginAndVersion = useActivePluginAndVersion();
   const docsPreferredVersionByPluginId = useDocsPreferredVersionByPluginId();
 
-  // activePluginAndVersion is a new object on each render
-  const activePluginId = activePluginAndVersion?.activePlugin.pluginId;
-  const activePluginVersion = activePluginAndVersion?.activeVersion;
-
   return useMemo(() => {
     // This can't use more specialized hooks because we are mapping over all
     // plugin instances.
     function getDocPluginTags(pluginId: string) {
       const activeVersion =
-        activePluginId === pluginId ? activePluginVersion : undefined;
+        activePluginAndVersion?.activePlugin.pluginId === pluginId
+          ? activePluginAndVersion.activeVersion
+          : undefined;
 
       const preferredVersion = docsPreferredVersionByPluginId[pluginId];
 
@@ -58,10 +56,5 @@ export function useDocsContextualSearchTags(): string[] {
     }
 
     return [...Object.keys(allDocsData).map(getDocPluginTags)];
-  }, [
-    allDocsData,
-    activePluginId,
-    activePluginVersion,
-    docsPreferredVersionByPluginId,
-  ]);
+  }, [allDocsData, activePluginAndVersion, docsPreferredVersionByPluginId]);
 }

@@ -29,7 +29,7 @@
     "@docusaurus/types": "workspace:*",
     "@types/node": "^26.6.1",
     "@types/react": "^19.3.3",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   },
   "browserslist": [
     "baseline widely available"
