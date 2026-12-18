@@ -774,14 +774,18 @@ export default function MyReactPage() {
 }
 ```
 
+{/* ESM keeps the indentation that MDX strips from multiline JSX expressions */}
+
+export const helloCodeTitleSource = `function HelloCodeTitle(props) {
+  return <h1>Hello, {props.name}</h1>;
+}`;
+
 <BrowserWindow>
   <CodeBlock
     language="jsx"
     title="/src/components/HelloCodeTitle.js"
     showLineNumbers>
-    {`function HelloCodeTitle(props) {
-  return <h1>Hello, {props.name}</h1>;
-}`}
+    {helloCodeTitleSource}
   </CodeBlock>
 </BrowserWindow>
 
