@@ -5,22 +5,24 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useEffect, useRef, type ReactNode} from 'react';
-import ErrorBoundary from '@docusaurus/ErrorBoundary';
-import {ErrorBoundaryErrorMessageFallback} from '@docusaurus/theme-common';
+import {Suspense, useEffect, useRef, type ReactNode} from 'react';
+import {ErrorBoundaryError} from '@docusaurus/theme-common';
 import {
   MermaidContainerClassName,
-  useMermaidRenderResult,
+  useMermaidConfigs,
+  useMermaidRenderOutcome,
 } from '@docusaurus/theme-mermaid/client';
 import type {Props} from '@theme/Mermaid';
-import type {RenderResult} from 'mermaid';
+import type {MermaidConfig, RenderResult} from 'mermaid';
 
 import styles from './styles.module.css';
 
 function MermaidRenderResult({
   renderResult,
+  className,
 }: {
   renderResult: RenderResult;
+  className?: string;
 }): ReactNode {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -32,25 +34,54 @@ function MermaidRenderResult({
   return (
     <div
       ref={ref}
-      className={`${MermaidContainerClassName} ${styles.container}`}
+      className={`${MermaidContainerClassName} ${styles.container} ${className ?? ''}`}
       dangerouslySetInnerHTML={{__html: renderResult.svg}}
     />
   );
 }
 
-function MermaidRenderer({value}: Props): ReactNode {
-  const renderResult = useMermaidRenderResult({text: value});
-  if (renderResult === null) {
-    return null;
+function MermaidColorMode({
+  value,
+  config,
+  className,
+}: {
+  value: string;
+  config: MermaidConfig;
+  className?: string;
+}): ReactNode {
+  const {result, error} = useMermaidRenderOutcome({text: value, config});
+  if (error) {
+    return <ErrorBoundaryError error={error} />;
   }
-  return <MermaidRenderResult renderResult={renderResult} />;
+  return <MermaidRenderResult renderResult={result} className={className} />;
+}
+
+function MermaidRenderer({value}: Props): ReactNode {
+  const configs = useMermaidConfigs();
+  // Same theme for both color modes: render a single diagram
+  if (configs.light.theme === configs.dark.theme) {
+    return <MermaidColorMode value={value} config={configs.light} />;
+  }
+  return (
+    <>
+      <MermaidColorMode
+        value={value}
+        config={configs.light}
+        className={styles.lightOnly}
+      />
+      <MermaidColorMode
+        value={value}
+        config={configs.dark}
+        className={styles.darkOnly}
+      />
+    </>
+  );
 }
 
 export default function Mermaid(props: Props): ReactNode {
   return (
-    <ErrorBoundary
-      fallback={(params) => <ErrorBoundaryErrorMessageFallback {...params} />}>
+    <Suspense fallback={null}>
       <MermaidRenderer {...props} />
-    </ErrorBoundary>
+    </Suspense>
   );
 }
