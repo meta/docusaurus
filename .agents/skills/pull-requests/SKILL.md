@@ -15,6 +15,7 @@ Write the description from the GitHub pull request template in `.github/PULL_REQ
 - Remove all the HTML comments of the template.
 - Remove the `## Related issues/PRs` section if there is nothing relevant to link.
 - If the PR fixes an issue, write `Fixes #<ISSUE-NUMBER>` in the `## Related issues/PRs` section: GitHub links the issue and closes it when the PR is merged.
+- In descriptions and commit messages, only put a closing keyword (`close`, `fix`, `resolve` and their `-s`/`-d` forms) right before a reference (`#N`, `owner/repo#N` or a GitHub URL, with or without a colon) when merging should close it. Keywords also close pull requests, in other repositories too. Otherwise, separate them, like `fix in <URL>` or `upstream PR: <URL>`.
 - If a benchmark is useful to review the change (performance, bundle size…), add a `## Benchmark` section right after `## Motivation`.
 - If there are breaking changes, start with a `## Breaking Changes` section explaining:
   - The breaking change.
