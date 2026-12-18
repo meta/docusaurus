@@ -5,7 +5,10 @@ description: "Docusaurus' routing system follows single-page application convent
 # Routing
 
 import Link from '@docusaurus/Link';
-import {useLatestVersion, useActiveDocContext} from '@docusaurus/plugin-content-docs/client';
+import {
+  useLatestVersion,
+  useActiveDocContext,
+} from '@docusaurus/plugin-content-docs/client';
 import {useLocation} from '@docusaurus/router';
 import BrowserWindow from '@site/src/components/BrowserWindow';
 
@@ -76,8 +79,15 @@ export const URLPath = () => <code>{useLocation().pathname}</code>;
 
 export const FilePath = () => {
   const currentVersion = useActiveDocContext('default').activeVersion.name;
-  return <code>{currentVersion === 'current' ? './docs/' : `./versioned_docs/version-${currentVersion}/`}advanced/routing.md</code>;
-}
+  return (
+    <code>
+      {currentVersion === 'current'
+        ? './docs/'
+        : `./versioned_docs/version-${currentVersion}/`}
+      advanced/routing.md
+    </code>
+  );
+};
 
 The individual docs are rendered in the remaining space after the navbar, footer, sidebar, etc. have all been provided by the `DocPage` component. For example, this page, <URLPath />, is generated from the file at <FilePath />. The component used is `@theme/DocItem`.
 

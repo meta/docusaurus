@@ -31,6 +31,7 @@ import TabItem from '@theme/TabItem';
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs>
     <TabItem value="apple" label="Apple">This is an apple 🍎</TabItem>
@@ -57,6 +58,7 @@ It is also possible to provide `values` and `defaultValue` props to `Tabs`:
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs
     defaultValue="apple"
@@ -94,6 +96,7 @@ It is also possible to provide `values` and `defaultValue` props to `Tabs`:
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs
     defaultValue="apple"
@@ -142,6 +145,7 @@ You may want choices of the same kind of tabs to sync with each other. For examp
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs groupId="operating-systems">
     <TabItem value="win" label="Windows">Use Ctrl + C to copy.</TabItem>
@@ -170,6 +174,7 @@ For all tab groups that have the same `groupId`, the possible values do not need
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs groupId="operating-systems">
     <TabItem value="win" label="Windows">I am Windows.</TabItem>
@@ -196,6 +201,7 @@ Tab choices with different group IDs will not interfere with each other:
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs groupId="operating-systems">
     <TabItem value="win" label="Windows">Windows in windows.</TabItem>
@@ -221,6 +227,7 @@ You might want to customize the appearance of a certain set of tabs. You can pas
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs className="unique-tabs">
     <TabItem value="Apple">This is an apple 🍎</TabItem>
@@ -278,10 +285,16 @@ import styles from './styles.module.css';
     <TabItem value="apple" label="Apple" attributes={{className: styles.red}}>
       This is an apple 🍎
     </TabItem>
-    <TabItem value="orange" label="Orange" attributes={{className: styles.orange}}>
+    <TabItem
+      value="orange"
+      label="Orange"
+      attributes={{className: styles.orange}}>
       This is an orange 🍊
     </TabItem>
-    <TabItem value="banana" label="Banana" attributes={{className: styles.yellow}}>
+    <TabItem
+      value="banana"
+      label="Banana"
+      attributes={{className: styles.yellow}}>
       This is a banana 🍌
     </TabItem>
   </Tabs>
@@ -317,6 +330,7 @@ Use the `queryString` prop to enable this feature and define the search param na
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs queryString='current-os'>
     <TabItem value="android" label="Android">Android</TabItem>
@@ -344,6 +358,7 @@ For convenience, when the `queryString` prop is `true`, the `groupId` value will
 </Tabs>
 ```
 
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs queryString groupId="current-os">
     <TabItem value="android" label="Android">Android</TabItem>

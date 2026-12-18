@@ -554,15 +554,11 @@ You will need to explicitly call `render()` at the end of your code to display t
 <BrowserWindow>
 
 ```jsx live noInline
-const project = "Docusaurus";
+const project = 'Docusaurus';
 
-const Greeting = () => (
-  <p>Hello {project}!</p>
-);
+const Greeting = () => <p>Hello {project}!</p>;
 
-render(
-  <Greeting />
-);
+render(<Greeting />);
 ```
 
 </BrowserWindow>
