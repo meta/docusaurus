@@ -45,7 +45,8 @@ async function main() {
 - Start the comment of a temporary workaround, like one for an upstream bug that will probably be fixed, with `TODO`, and link the issue tracking the fix.
 - When you come across a `TODO` linking an issue, check whether the issue is fixed. If it is, suggest removing the workaround, upgrading the dependency if needed.
 - Prefer linking the PR that adds the comment over older references: its description can hold all the context, and link to those older issues and PRs.
-- When moving an existing comment, keep its wording: fix typos, don't rephrase it.
+- When moving, extracting or refactoring code, recheck each comment against the code it now sits on: delete it if the new names, signature or code already say it, and move it if it no longer applies to the line below it.
+- When moving a comment that is still needed, keep its wording: fix typos, don't rephrase it.
 - Put each comment on the code it applies to, never floating between unrelated lines. To explain why an option keeps its default value, write that option with its default value, like `trailingSlash: undefined`, and comment it.
 
 ```ts
