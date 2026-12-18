@@ -56,6 +56,60 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
 
+// Optional Ask AI configuration
+const AskAiSchema = Joi.alternatives()
+  .try(
+    // Simple string format (agentId only)
+    Joi.string(),
+    // Full configuration object
+    Joi.object({
+      agentId: Joi.string().required(),
+      // Optional Ask AI configuration
+      indices: Joi.array().items(Joi.string()).optional(),
+      apiKey: Joi.string().optional(),
+      appId: Joi.string().optional(),
+      searchParameters: Joi.object()
+        .pattern(Joi.string(), AskAiSearchParametersSchema)
+        .optional(),
+      suggestedQuestions: Joi.boolean().optional(),
+      memory: Joi.object({
+        enabled: Joi.bool().optional().default(false),
+        userToken: Joi.string().optional(),
+      }).optional(),
+      promptSuggestions: Joi.object({
+        indexName: Joi.string().min(1).required(),
+        hitsPerPage: Joi.number().positive().optional().default(3),
+      }).optional(),
+    }),
+  )
+  .custom(
+    (askAiInput: string | ThemeConfigAlgolia['askAi'] | undefined, helpers) => {
+      if (!askAiInput) {
+        return askAiInput;
+      }
+      const algolia: ThemeConfigAlgolia = helpers.state.ancestors[0];
+      if (typeof askAiInput === 'string') {
+        return {
+          agentId: askAiInput,
+          apiKey: algolia.apiKey,
+          appId: algolia.appId,
+        } satisfies ThemeConfigAlgolia['askAi'];
+      }
+
+      // Fill in missing fields with the top-level Algolia config
+      // Not `indices`: the agent defines the indices it searches
+      askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
+      askAiInput.appId = askAiInput.appId ?? algolia.appId;
+
+      return askAiInput;
+    },
+  )
+  .optional()
+  .messages({
+    'alternatives.types':
+      'askAi must be either a string (agentId) or an object with apiKey, appId, and agentId',
+  });
+
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
     // Docusaurus attributes
@@ -112,62 +166,7 @@ const Schema = Joi.object<ThemeConfig>({
       )
       .optional(),
     resultBadgeKey: Joi.string().optional(),
-    // Optional Ask AI configuration
-    askAi: Joi.alternatives()
-      .try(
-        // Simple string format (agentId only)
-        Joi.string(),
-        // Full configuration object
-        Joi.object({
-          agentId: Joi.string().required(),
-          // Optional Ask AI configuration
-          indices: Joi.array().items(Joi.string()).optional(),
-          apiKey: Joi.string().optional(),
-          appId: Joi.string().optional(),
-          searchParameters: Joi.object()
-            .pattern(Joi.string(), AskAiSearchParametersSchema)
-            .optional(),
-          suggestedQuestions: Joi.boolean().optional(),
-          memory: Joi.object({
-            enabled: Joi.bool().optional().default(false),
-            userToken: Joi.string().optional(),
-          }).optional(),
-          promptSuggestions: Joi.object({
-            indexName: Joi.string().min(1).required(),
-            hitsPerPage: Joi.number().positive().optional().default(3),
-          }).optional(),
-        }),
-      )
-      .custom(
-        (
-          askAiInput: string | ThemeConfigAlgolia['askAi'] | undefined,
-          helpers,
-        ) => {
-          if (!askAiInput) {
-            return askAiInput;
-          }
-          const algolia: ThemeConfigAlgolia = helpers.state.ancestors[0];
-          if (typeof askAiInput === 'string') {
-            return {
-              agentId: askAiInput,
-              apiKey: algolia.apiKey,
-              appId: algolia.appId,
-            } satisfies ThemeConfigAlgolia['askAi'];
-          }
-
-          // Fill in missing fields with the top-level Algolia config
-          // Not `indices`: the agent defines the indices it searches
-          askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
-          askAiInput.appId = askAiInput.appId ?? algolia.appId;
-
-          return askAiInput;
-        },
-      )
-      .optional()
-      .messages({
-        'alternatives.types':
-          'askAi must be either a string (agentId) or an object with apiKey, appId, and agentId',
-      }),
+    askAi: AskAiSchema,
   })
     .label('themeConfig.algolia')
     .required()
