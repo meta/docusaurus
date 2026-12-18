@@ -207,7 +207,7 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: "algolia.indices[1]" contains a duplicate value]`,
+        `[ValidationError: "algolia.indices" can only contain each index name once: DocSearch can't search the same index twice.]`,
       );
     });
 
