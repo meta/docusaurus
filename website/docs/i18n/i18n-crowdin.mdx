@@ -328,59 +328,37 @@ Crowdin does not support well multiple concurrent uploads/downloads: it is prefe
 
 ### MDX {/* #mdx */}
 
-:::warning
-
-Pay special attention to the JSX fragments in MDX documents!
-
-:::
-
-Crowdin **does not support officially MDX**, but they added **support for the `.mdx` extension**, and interpret such files as Markdown (instead of plain text).
+Crowdin parses `.mdx` files with its own MDX parser. Pin its version with the `type` of your MDX sources in `crowdin.yml` (like `type: mdx_v2_4`): a new parser version can handle your files differently.
 
 #### MDX problems {/* #mdx-problems */}
 
-Crowdin thinks that the JSX syntax is embedded HTML and can mess up with the JSX markup when you download the translations, leading to a site that fails to build due to invalid JSX.
+Crowdin rejects the files its parser can't read, with an `MDX file is invalid` error on upload. Its parser doesn't support all the syntax that Docusaurus supports, like:
 
-Simple JSX fragments using simple string props like `<Username name="Sebastien"/>` will work fine; more complex JSX fragments using object/array props like `<User person={{name: "Sebastien"}}/>` are more likely to fail due to a syntax that does not look like HTML.
+- import attributes: `import config from './config.yaml' with {type: 'text'};`
+- directive attributes: `:::note[Title]{.my-class}`
+
+Crowdin also reformats the JSX of the translated files: it changes indentation and line breaks. It usually renders the same, except for the indentation of multi-line strings, like the code that you pass to `<CodeBlock>`. Declare such strings in an `export const` instead.
 
 #### MDX solutions {/* #mdx-solutions */}
 
-We recommend extracting the complex embedded JSX code as separate standalone components. We also added an `mdx-code-block` escape hatch syntax:
+Wrap the syntax that Crowdin can't parse in an `mdx-code-block` escape hatch:
 
 `````text
-# How to deploy Docusaurus
-
-To deploy Docusaurus, run the following command:
-
 ````mdx-code-block 
-
-import Tabs from '@theme/Tabs';
-
-import TabItem from '@theme/TabItem';
-
-<Tabs>
-  <TabItem value="bash" label="Bash">
-
-  ```bash
-  GIT_USER=<GITHUB_USERNAME> yarn deploy
-  ```
-
-  </TabItem>
-  <TabItem value="windows" label="Windows">
-
-  ```batch
-  cmd /C "set "GIT_USER=<GITHUB_USERNAME>" && yarn deploy"
-  ```
-
-  </TabItem>
-</Tabs>
+import CodeBlock from '@theme/CodeBlock';
+import ThemeConfig from './themeConfig.yaml' with {type: 'text'};
 ````
+
+<CodeBlock language="yaml">{ThemeConfig}</CodeBlock>
 `````
 
 This will:
 
-- be interpreted by Crowdin as code blocks (and not mess-up with the markup on download)
-- be interpreted by Docusaurus as regular JSX (as if it was not wrapped by any code block)
+- be interpreted by Crowdin as a code block, that it doesn't parse
+- be interpreted by Docusaurus as regular MDX (as if it was not wrapped by any code block)
 - unfortunately opt-out of MDX tooling (IDE syntax highlighting, Prettier...)
+
+Keep these fences as small as possible: Crowdin handles their content as code.
 
 ### Docs versioning {/* #docs-versioning */}
 
