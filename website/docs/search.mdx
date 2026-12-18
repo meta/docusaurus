@@ -274,7 +274,7 @@ To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to 
 
 Ask AI only applies the [contextual search](#contextual-search) filters to the indices that your `askAi` config names: Docusaurus doesn't know which index your agent searches. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, answers can come from any docs version and language.
 
-To keep answers in the docs version and language of the current page, add the index of your agent's Algolia Search tool to `askAi.searchParameters`:
+We recommend an agent whose Algolia Search tool searches a Markdown index in `static` mode, as described in [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration). To keep answers in the docs version and language of the current page, add that index to `askAi.searchParameters`:
 
 ```js title="docusaurus.config.js"
 export default {
@@ -285,7 +285,7 @@ export default {
         agentId: 'YOUR_ALGOLIA_AGENT_ID',
         searchParameters: {
           // highlight-next-line
-          YOUR_AGENT_INDEX_NAME: {},
+          YOUR_MARKDOWN_INDEX_NAME: {},
         },
       },
     },
@@ -297,7 +297,7 @@ Docusaurus adds the contextual filters to the `facetFilters` of that index. The 
 
 :::warning
 
-Use either contextual search or the filtering rules of your agent, not both. If the index description or the prompt of your agent tells it to filter on the language or the docs version, the agent can add a filter that conflicts with the contextual one, such as `language:en` on a French page, and find nothing.
+Use either contextual search or the filtering rules of your agent, not both. If the index description or the prompt of your agent tells it to filter on the language or the docs version, the agent can add a filter that conflicts with the contextual one, such as `language:en` on a French page, and find nothing. Remove these rules from your agent, or disable `contextualSearch`.
 
 :::
 
