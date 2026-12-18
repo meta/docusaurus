@@ -9,21 +9,10 @@ import {useCallback, useMemo, useState} from 'react';
 import translations from '@theme/SearchTranslations';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
 import {mergeFacetFilters} from './utils';
+import type {DocSearchProps} from './types';
 import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
-import type {
-  DocSearchModalProps,
-  DocSearchTranslations,
-} from '@docsearch/react';
+import type {DocSearchModalProps} from '@docsearch/react';
 import type {FacetFilters} from 'algoliasearch/lite';
-
-// The minimal props the hook needs from DocSearch v4 props
-interface DocSearchV4PropsLite {
-  apiKey: string;
-  appId: string;
-  placeholder?: string;
-  translations?: DocSearchTranslations;
-  askAi?: AskAiConfig;
-}
 
 type UseAskAiResult = {
   canHandleAskAi: boolean;
@@ -65,7 +54,9 @@ function applyAskAiContextualSearch(
   };
 }
 
-export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
+export function useAlgoliaAskAi(
+  props: Pick<DocSearchProps, 'askAi' | 'placeholder'>,
+): UseAskAiResult {
   const [isAskAiActive, setIsAskAiActive] = useState(false);
   const contextualSearchFilters = useAlgoliaContextualFacetFiltersIfEnabled();
 
