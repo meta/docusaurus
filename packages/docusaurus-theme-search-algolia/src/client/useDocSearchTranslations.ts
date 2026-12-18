@@ -6,15 +6,15 @@
  */
 
 import {useMemo} from 'react';
-import defaultTranslations from '@theme/SearchTranslations';
+import defaultTranslations, {
+  type SearchTranslations,
+} from '@theme/SearchTranslations';
 import type {DocSearchProps} from './types';
-
-type Translations = NonNullable<DocSearchProps['translations']>;
 
 export function useDocSearchTranslations({
   placeholder,
   translations,
-}: Pick<DocSearchProps, 'placeholder' | 'translations'>): Translations {
+}: Pick<DocSearchProps, 'placeholder' | 'translations'>): SearchTranslations {
   return useMemo(() => {
     const defaults = applyPlaceholder(defaultTranslations, placeholder);
     return mergeTranslations(defaults, translations);
@@ -23,9 +23,9 @@ export function useDocSearchTranslations({
 
 // DocSearch ignores its placeholder prop when there is a placeholderText
 function applyPlaceholder(
-  translations: Translations,
+  translations: SearchTranslations,
   placeholder: string | undefined,
-): Translations {
+): SearchTranslations {
   if (!placeholder) {
     return translations;
   }
@@ -34,7 +34,7 @@ function applyPlaceholder(
     modal: {
       ...translations.modal,
       searchBox: {
-        ...translations.modal?.searchBox,
+        ...translations.modal.searchBox,
         placeholderText: placeholder,
       },
     },
@@ -47,6 +47,9 @@ function mergeTranslations<T extends object>(
 ): T {
   const result = {...defaults} as {[key: string]: unknown};
   Object.entries(translations ?? {}).forEach(([key, value]) => {
+    if (value === undefined) {
+      return;
+    }
     const defaultValue = result[key];
     result[key] =
       isPlainObject(defaultValue) && isPlainObject(value)

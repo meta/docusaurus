@@ -26,8 +26,8 @@ describe('useDocSearchTranslations', () => {
     const translations = renderUseDocSearchTranslations({
       placeholder: 'Custom placeholder',
     });
-    expect(translations.modal?.searchBox).toEqual({
-      ...defaultTranslations.modal?.searchBox,
+    expect(translations.modal.searchBox).toEqual({
+      ...defaultTranslations.modal.searchBox,
       placeholderText: 'Custom placeholder',
     });
     expect(translations.button).toEqual(defaultTranslations.button);
@@ -37,8 +37,8 @@ describe('useDocSearchTranslations', () => {
     const translations = renderUseDocSearchTranslations({
       placeholder: 'Custom placeholder',
     });
-    expect(translations.modal?.searchBox?.placeholderTextAskAi).toBe(
-      defaultTranslations.modal?.searchBox?.placeholderTextAskAi,
+    expect(translations.modal.searchBox.placeholderTextAskAi).toBe(
+      defaultTranslations.modal.searchBox.placeholderTextAskAi,
     );
   });
 
@@ -54,7 +54,7 @@ describe('useDocSearchTranslations', () => {
       modal: {
         ...defaultTranslations.modal,
         footer: {
-          ...defaultTranslations.modal?.footer,
+          ...defaultTranslations.modal.footer,
           selectText: 'Custom select',
         },
       },
@@ -71,10 +71,19 @@ describe('useDocSearchTranslations', () => {
     const translations = renderUseDocSearchTranslations({
       translations: {modal: {askAiScreen: {aggregatedToolCallText}}},
     });
-    expect(translations.modal?.askAiScreen).toEqual({
-      ...defaultTranslations.modal?.askAiScreen,
+    expect(translations.modal.askAiScreen).toEqual({
+      ...defaultTranslations.modal.askAiScreen,
       aggregatedToolCallText,
     });
+  });
+
+  it('keeps the default translations of undefined site translations', () => {
+    const translations = renderUseDocSearchTranslations({
+      translations: {
+        modal: {searchBox: undefined, footer: {selectText: undefined}},
+      },
+    });
+    expect(translations).toEqual(defaultTranslations);
   });
 
   it('prefers the site placeholder translation over the placeholder', () => {
@@ -84,8 +93,8 @@ describe('useDocSearchTranslations', () => {
         modal: {searchBox: {placeholderText: 'Custom placeholder translation'}},
       },
     });
-    expect(translations.modal?.searchBox).toEqual({
-      ...defaultTranslations.modal?.searchBox,
+    expect(translations.modal.searchBox).toEqual({
+      ...defaultTranslations.modal.searchBox,
       placeholderText: 'Custom placeholder translation',
     });
   });
@@ -95,8 +104,8 @@ describe('useDocSearchTranslations', () => {
       placeholder: 'Custom placeholder',
       translations: {modal: {searchBox: {closeButtonText: 'Custom close'}}},
     });
-    expect(translations.modal?.searchBox).toEqual({
-      ...defaultTranslations.modal?.searchBox,
+    expect(translations.modal.searchBox).toEqual({
+      ...defaultTranslations.modal.searchBox,
       placeholderText: 'Custom placeholder',
       closeButtonText: 'Custom close',
     });
