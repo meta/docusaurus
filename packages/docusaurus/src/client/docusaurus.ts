@@ -10,7 +10,7 @@ import routes from '@generated/routes';
 import {matchRoutes} from './matchRoutes';
 import prefetchHelper from './prefetch';
 import preloadHelper from './preload';
-import flat from './flat';
+import {groupChunkNamesByRoutePath} from './routeChunkNames';
 
 const fetched = new Set<string>();
 const loaded = new Set<string>();
@@ -33,16 +33,12 @@ const canPrefetch = (routePath: string) =>
 const canPreload = (routePath: string) =>
   !isSlowConnection() && !loaded.has(routePath);
 
-const getChunkNamesToLoad = (path: string): string[] =>
-  Object.entries(routesChunkNames)
-    .filter(
-      // Remove the last part containing the route hash
-      // input: /blog/2018/12/14/Happy-First-Birthday-Slash-fe9
-      // output: /blog/2018/12/14/Happy-First-Birthday-Slash
-      ([routeNameWithHash]) =>
-        routeNameWithHash.replace(/-[^-]+$/, '') === path,
-    )
-    .flatMap(([, routeChunks]) => Object.values(flat(routeChunks)));
+let chunkNamesByRoutePath: Map<string, string[]> | undefined;
+
+const getChunkNamesToLoad = (path: string): string[] => {
+  chunkNamesByRoutePath ??= groupChunkNamesByRoutePath(routesChunkNames);
+  return chunkNamesByRoutePath.get(path) ?? [];
+};
 
 type Docusaurus = Window['docusaurus'];
 
