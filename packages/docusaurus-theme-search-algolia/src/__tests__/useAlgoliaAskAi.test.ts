@@ -16,17 +16,6 @@ import type {DocSearchProps} from '../client/types';
 import type {FacetFilters} from 'algoliasearch/lite';
 import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
 
-vi.mock('@theme/SearchTranslations', () => ({
-  default: {
-    modal: {
-      searchBox: {
-        placeholderText: 'Search docs',
-        placeholderTextAskAi: 'Ask AI',
-      },
-    },
-  },
-}));
-
 vi.mock('../client/useAlgoliaContextualFacetFilters', () => ({
   useAlgoliaContextualFacetFiltersIfEnabled: vi.fn(),
 }));
@@ -262,20 +251,17 @@ describe('useAlgoliaAskAi', () => {
     });
   });
 
-  it('toggles Ask AI and its placeholder', () => {
+  it('toggles Ask AI', () => {
     const {result} = renderUseAlgoliaAskAi({
       askAi: {agentId: 'agent'},
     });
     expect(result.current.isAskAiActive).toBe(false);
-    expect(result.current.currentPlaceholder).toBe('Search docs');
 
     act(() => result.current.onAskAiToggle(true));
     expect(result.current.isAskAiActive).toBe(true);
     expect(result.current.extraAskAiProps.isAskAiActive).toBe(true);
-    expect(result.current.currentPlaceholder).toBe('Ask AI');
 
     act(() => result.current.onAskAiToggle(false));
     expect(result.current.isAskAiActive).toBe(false);
-    expect(result.current.currentPlaceholder).toBe('Search docs');
   });
 });

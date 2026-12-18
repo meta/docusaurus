@@ -7,61 +7,9 @@
 
 import {translate} from '@docusaurus/Translate';
 
-import type {DocSearchAITranslations} from '@docsearch/react';
+import type {SearchTranslations} from '@theme/SearchTranslations';
 
-// Using the "AI" translations type as it covers both search only and AI
-type RuntimeDocSearchAITranslations = DocSearchAITranslations & {
-  modal?: {
-    askAiScreen?: {
-      // Used by DocSearch v5 but missing from its published types
-      feedbackCancelButtonText?: string;
-    };
-  };
-};
-
-type NotRenderedKeys =
-  // Not a label, it replaces the default rendering
-  | 'aggregatedToolCallNode'
-  // Declared by DocSearch 5.3.0 but never rendered
-  | 'resultsSectionTitle'
-  | 'feedbackCloseButtonTitle'
-  | 'feedbackDisclaimerText';
-
-// TODO translate the new DocSearch v5 labels
-//  See https://github.com/meta/docusaurus/pull/13281
-type UntranslatedLabels =
-  | 'askAiResultsTitle'
-  | 'facets'
-  | 'feedbackCancelButtonText'
-  | 'feedbackDetailsPlaceholder'
-  | 'feedbackPanelTitle'
-  | 'feedbackSubmitButtonText'
-  | 'feedbackTagIncorrect'
-  | 'feedbackTagNotWhatIAsked'
-  | 'feedbackTagOther'
-  | 'feedbackTagSafetyOrLegal'
-  | 'feedbackTagSlowOrBuggy'
-  | 'feedbackTagStyleOrTone'
-  | 'memoryToolResultText'
-  | 'recentConversationTimestampFallback'
-  | 'relatedSourcesTextPlural'
-  | 'resultBadgeLabelText'
-  | 'savedMemoryToolResultText'
-  | 'suggestedPromptsTitleText'
-  | 'threadDepthExceededMessage';
-
-// DocSearch types make every label optional: require them all to translate them
-type AllLabels<T> = T extends (...args: never[]) => unknown
-  ? T
-  : T extends object
-    ? {
-        [
-          K in Exclude<keyof T, NotRenderedKeys | UntranslatedLabels>
-        ]-?: AllLabels<T[K]>;
-      }
-    : T;
-
-const translations: AllLabels<RuntimeDocSearchAITranslations> = {
+const translations: SearchTranslations = {
   button: {
     buttonText: translate({
       id: 'theme.SearchBar.label',

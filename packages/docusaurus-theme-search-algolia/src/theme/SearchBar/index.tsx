@@ -18,6 +18,7 @@ import {
   useAlgoliaAskAi,
   useSearchLinkCreator,
   useNormalizeIndices,
+  useDocSearchTranslations,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -30,7 +31,6 @@ import {
   type DocSearchTransformClient,
   type DocSearchHit,
 } from '@docsearch/react';
-import translations from '@theme/SearchTranslations';
 import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
@@ -159,6 +159,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
+  const translations = useDocSearchTranslations(props);
 
   const searchContainer = useRef<HTMLDivElement | null>(null);
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -167,13 +168,8 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     undefined,
   );
 
-  const {
-    isAskAiActive,
-    currentPlaceholder,
-    onAskAiToggle,
-    extraAskAiProps,
-    canHandleAskAi,
-  } = useAlgoliaAskAi(props);
+  const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
+    useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
     if (!searchContainer.current) {
@@ -248,7 +244,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
         onMouseOver={loadModal}
         onClick={openModal}
         ref={searchButtonRef}
-        translations={props.translations?.button ?? translations.button}
+        translations={translations.button}
       />
 
       {isOpen &&
@@ -268,9 +264,8 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
             {...(props.searchPagePath && {
               resultsFooterComponent,
             })}
-            placeholder={currentPlaceholder}
             {...(props as any)}
-            translations={props.translations?.modal ?? translations.modal}
+            translations={translations.modal}
             indices={indices}
             {...extraAskAiProps}
           />,
