@@ -51,7 +51,11 @@ function MermaidColorMode({
 }): ReactNode {
   const {result, error} = useMermaidRenderOutcome({text: value, config});
   if (error) {
-    return <ErrorBoundaryError error={error} />;
+    return (
+      <div className={className}>
+        <ErrorBoundaryError error={error} />
+      </div>
+    );
   }
   return <MermaidRenderResult renderResult={result} className={className} />;
 }
