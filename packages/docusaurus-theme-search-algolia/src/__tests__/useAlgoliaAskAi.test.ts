@@ -48,7 +48,7 @@ describe('buildAskAiSearchParameters', () => {
       buildAskAiSearchParameters(
         {
           agentId: 'agent',
-          indices: ['index-1'],
+          indices: ['index-1', 'index-2'],
           searchParameters: {'index-2': {facetFilters: ['type:content']}},
         },
         undefined,
@@ -86,22 +86,16 @@ describe('buildAskAiSearchParameters', () => {
     });
   });
 
-  it('adds the indices only declared in searchParameters', () => {
+  it('adds the contextual facetFilters to the searchParameters indices', () => {
     expect(
       buildAskAiSearchParameters(
-        {
-          agentId: 'agent',
-          indices: ['index-1'],
-          searchParameters: {'index-2': {distinct: false}},
-        },
+        {agentId: 'agent', searchParameters: {'index-1': {distinct: false}}},
         contextualFacetFilters,
       ),
     ).toEqual({
       agentId: 'agent',
-      indices: ['index-1', 'index-2'],
       searchParameters: {
-        'index-1': {facetFilters: contextualFacetFilters},
-        'index-2': {distinct: false, facetFilters: contextualFacetFilters},
+        'index-1': {distinct: false, facetFilters: contextualFacetFilters},
       },
     });
   });
