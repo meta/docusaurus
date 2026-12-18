@@ -22,7 +22,6 @@ interface DocSearchV4PropsLite {
   appId: string;
   placeholder?: string;
   translations?: DocSearchTranslations;
-  searchParameters?: DocSearchModalProps['searchParameters'];
   askAi?: AskAiConfig;
 }
 
