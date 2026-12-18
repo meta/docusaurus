@@ -18,10 +18,10 @@ import {
   useAlgoliaAskAi,
   useSearchLinkCreator,
   useNormalizeIndices,
+  useDocSearchTranslations,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import translations from '@theme/SearchTranslations';
 import type {
   InternalDocSearchHit,
   DocSearchModal as DocSearchModalType,
@@ -147,6 +147,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
+  const translations = useDocSearchTranslations(props);
 
   const searchContainer = useRef<HTMLDivElement | null>(null);
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -223,7 +224,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
         onMouseOver={importDocSearchModalIfNeeded}
         onClick={openModal}
         ref={searchButtonRef}
-        translations={props.translations?.button ?? translations.button}
+        translations={translations.button}
       />
 
       {isOpen &&
@@ -245,7 +246,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
             })}
             placeholder={currentPlaceholder}
             {...(props as any)}
-            translations={props.translations?.modal ?? translations.modal}
+            translations={translations.modal}
             indices={indices}
             {...extraAskAiProps}
           />,
