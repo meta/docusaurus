@@ -58,6 +58,10 @@ async function main() {
 
 Unless the code is on a hot path where performance matters, favor readability over micro-optimizations and clever one-liners. Iterating over a list several times with well-named steps is fine when the list is small.
 
+## Judge changes on the code only
+
+Judge a code change (a review finding, a cleanup, a refactor…) on the code only. Never skip, defer or question one because of its CI cost (new CI runs, Argos builds to approve, waiting time), and don't mention that cost to the maintainer.
+
 ## Asynchronous APIs by default
 
 When an API exists in both versions, use the asynchronous one, like `spawn()` rather than `spawnSync()`, or `fs.readFile()` rather than `fs.readFileSync()`.
