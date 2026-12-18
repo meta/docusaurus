@@ -5,28 +5,20 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 import type {
+  DocSearchAITranslations,
+  DocSearchAskAi,
   DocSearchModalProps,
-  DocSearchTranslations,
 } from '@docsearch/react';
 
 export type DocSearchProps = Omit<
   DocSearchModalProps,
-  | 'onClose'
-  | 'initialScrollY'
-  | 'indices'
-  | 'askAi'
-  | 'translations'
-  // TODO remove with the DocSearch v5 upgrade: it removes these props
-  //  See https://github.com/meta/docusaurus/pull/13279
-  | 'indexName'
-  | 'searchParameters'
+  'onClose' | 'initialScrollY' | 'translations'
 > & {
-  indices: ThemeConfigAlgolia['indices'];
+  // The DocSearchModalProps translations don't include the Ask AI ones
+  translations?: DocSearchAITranslations;
   contextualSearch?: boolean;
   externalUrlRegex?: string;
   searchPagePath: boolean | string;
-  askAi?: ThemeConfigAlgolia['askAi'];
-  translations?: DocSearchTranslations;
+  askAi?: DocSearchAskAi;
 };
