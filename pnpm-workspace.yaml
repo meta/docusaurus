@@ -27,12 +27,12 @@ catalog:
   '@argos-ci/playwright': ^7.5.0
   '@babel/core': ^7.29.17
   '@babel/generator': ^7.29.17
-  '@babel/plugin-transform-runtime': ^7.29.17
+  '@babel/plugin-transform-runtime': ^7.29.18
   '@babel/preset-env': ^7.29.17
   '@babel/preset-react': ^7.29.17
   '@babel/preset-typescript': ^7.29.17
   '@babel/runtime': ^7.29.17
-  '@babel/traverse': ^7.29.17
+  '@babel/traverse': ^7.29.18
   '@crowdin/crowdin-api-client': ^1.57.0
   '@docsearch/react': ^4.7.0
   '@docusaurus/responsive-loader': ^1.7.1
