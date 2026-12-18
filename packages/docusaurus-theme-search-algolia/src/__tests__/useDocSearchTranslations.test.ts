@@ -42,7 +42,7 @@ describe('useDocSearchTranslations', () => {
     );
   });
 
-  it('uses the site translations', () => {
+  it('merges the site translations over the default translations', () => {
     const translations = renderUseDocSearchTranslations({
       translations: {
         button: {buttonText: 'Custom button'},
@@ -50,8 +50,55 @@ describe('useDocSearchTranslations', () => {
       },
     });
     expect(translations).toEqual({
-      button: {buttonText: 'Custom button'},
-      modal: {footer: {selectText: 'Custom select'}},
+      button: {...defaultTranslations.button, buttonText: 'Custom button'},
+      modal: {
+        ...defaultTranslations.modal,
+        footer: {
+          ...defaultTranslations.modal?.footer,
+          selectText: 'Custom select',
+        },
+      },
+    });
+  });
+
+  it('replaces default translation functions', () => {
+    const aggregatedToolCallText = () => ({
+      before: 'Custom before',
+      separator: 'Custom separator',
+      lastSeparator: 'Custom last separator',
+      after: 'Custom after',
+    });
+    const translations = renderUseDocSearchTranslations({
+      translations: {modal: {askAiScreen: {aggregatedToolCallText}}},
+    });
+    expect(translations.modal?.askAiScreen).toEqual({
+      ...defaultTranslations.modal?.askAiScreen,
+      aggregatedToolCallText,
+    });
+  });
+
+  it('prefers the site placeholder translation over the placeholder', () => {
+    const translations = renderUseDocSearchTranslations({
+      placeholder: 'Custom placeholder',
+      translations: {
+        modal: {searchBox: {placeholderText: 'Custom placeholder translation'}},
+      },
+    });
+    expect(translations.modal?.searchBox).toEqual({
+      ...defaultTranslations.modal?.searchBox,
+      placeholderText: 'Custom placeholder translation',
+    });
+  });
+
+  it('merges the site translations over the placeholder', () => {
+    const translations = renderUseDocSearchTranslations({
+      placeholder: 'Custom placeholder',
+      translations: {modal: {searchBox: {closeButtonText: 'Custom close'}}},
+    });
+    expect(translations.modal?.searchBox).toEqual({
+      ...defaultTranslations.modal?.searchBox,
+      placeholderText: 'Custom placeholder',
+      closeButtonText: 'Custom close',
     });
   });
 });

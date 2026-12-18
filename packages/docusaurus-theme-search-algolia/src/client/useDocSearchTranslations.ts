@@ -19,10 +19,7 @@ export function useDocSearchTranslations({
 >): DocSearchTranslations {
   return useMemo(() => {
     const defaults = applyPlaceholder(defaultTranslations, placeholder);
-    return {
-      button: translations?.button ?? defaults.button,
-      modal: translations?.modal ?? defaults.modal,
-    };
+    return mergeTranslations(defaults, translations);
   }, [placeholder, translations]);
 }
 
@@ -44,4 +41,24 @@ function applyPlaceholder(
       },
     },
   };
+}
+
+// Site translations only replace the labels they define, at any depth
+function mergeTranslations<T extends object>(
+  defaults: T,
+  translations: object | undefined,
+): T {
+  const result: {[key: string]: unknown} = {...defaults};
+  Object.entries(translations ?? {}).forEach(([key, value]) => {
+    const defaultValue = result[key];
+    result[key] =
+      isPlainObject(defaultValue) && isPlainObject(value)
+        ? mergeTranslations(defaultValue, value)
+        : value;
+  });
+  return result as T;
+}
+
+function isPlainObject(value: unknown): value is object {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
