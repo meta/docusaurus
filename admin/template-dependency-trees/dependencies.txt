@@ -1853,7 +1853,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │   └── @algolia/requester-node-http@5.57.0 [deduped]
 │ │ │ │ └── search-insights@2.17.3 peer
 │ │ │ └── @algolia/autocomplete-shared@1.19.10 [deduped]
-│ │ ├─┬ @docsearch/react@5.2.0
+│ │ ├─┬ @docsearch/react@5.3.0
 │ │ │ ├─┬ @ai-sdk/react@3.0.348
 │ │ │ │ ├─┬ @ai-sdk/provider-utils@4.0.69
 │ │ │ │ │ ├─┬ @ai-sdk/provider@3.0.19
@@ -1906,8 +1906,8 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── react@19.3.1 peer
 │ │ │ │ ├── react-dom@19.3.1 peer [deduped]
 │ │ │ │ └── use-sync-external-store@1.7.0 [deduped]
-│ │ │ ├── @docsearch/core@5.2.0
-│ │ │ ├── @docsearch/css@5.2.0
+│ │ │ ├── @docsearch/core@5.3.0
+│ │ │ ├── @docsearch/css@5.3.0
 │ │ │ ├── ai@6.0.345 [deduped]
 │ │ │ ├── algoliasearch@5.57.0 [deduped]
 │ │ │ ├── marked@16.4.2
