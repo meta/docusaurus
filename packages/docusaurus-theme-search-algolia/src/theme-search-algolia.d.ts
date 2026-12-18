@@ -14,6 +14,16 @@ declare module '@docusaurus/theme-search-algolia' {
     DocSearchAITranslations,
   } from '@docsearch/react';
 
+  // Using the "AI" translations type as it covers both search only and AI
+  export type DocSearchTranslations = DocSearchAITranslations & {
+    modal?: {
+      askAiScreen?: {
+        // Used by DocSearch v5 but missing from its published types
+        feedbackCancelButtonText?: string;
+      };
+    };
+  };
+
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
@@ -30,7 +40,7 @@ declare module '@docusaurus/theme-search-algolia' {
     | 'resultBadgeKey'
   > & {
     // The DocSearchProps translations don't include the Ask AI ones
-    translations?: DocSearchAITranslations;
+    translations?: DocSearchTranslations;
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
   };
@@ -85,8 +95,8 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchAITranslations} from '@docsearch/react';
+  import type {DocSearchTranslations} from '@docusaurus/theme-search-algolia';
 
-  const translations: DocSearchAITranslations;
+  const translations: DocSearchTranslations;
   export default translations;
 }

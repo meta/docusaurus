@@ -7,7 +7,7 @@
 
 import {translate} from '@docusaurus/Translate';
 
-import type {DocSearchAITranslations} from '@docsearch/react';
+import type {DocSearchTranslations} from '@docusaurus/theme-search-algolia';
 
 type NotRenderedKeys =
   // Not a label, it replaces the default rendering
@@ -24,19 +24,7 @@ type AllLabels<T> = T extends (...args: never[]) => unknown
     ? {[K in Exclude<keyof T, NotRenderedKeys>]-?: AllLabels<T[K]>}
     : T;
 
-// Using the "AI" translations type as it covers both search only and AI
-type DocSearchTranslations = AllLabels<
-  DocSearchAITranslations & {
-    modal?: {
-      askAiScreen?: {
-        // Used by DocSearch v5 but missing from its published types
-        feedbackCancelButtonText?: string;
-      };
-    };
-  }
->;
-
-const translations: DocSearchTranslations = {
+const translations: AllLabels<DocSearchTranslations> = {
   button: {
     buttonText: translate({
       id: 'theme.SearchBar.label',
