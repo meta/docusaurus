@@ -13,12 +13,14 @@ import type {FacetFilters} from 'algoliasearch/lite';
 
 type Index = DocSearchProps['indices'][number];
 
+type NormalizeOptions = {
+  contextualFacetFilters: FacetFilters;
+  contextualSearch?: boolean;
+};
+
 export function normalizeIndex(
   index: Index,
-  {
-    contextualFacetFilters,
-    contextualSearch,
-  }: {contextualFacetFilters: FacetFilters; contextualSearch?: boolean},
+  {contextualFacetFilters, contextualSearch}: NormalizeOptions,
 ): Index {
   const normalizedIndex =
     typeof index === 'string' ? {name: index, searchParameters: {}} : index;
@@ -41,17 +43,21 @@ export function normalizeIndex(
 }
 
 // Normalizes `indices` with configured and merged search parameters
+export function normalizeIndices(
+  indices: Index[],
+  options: NormalizeOptions,
+): Index[] {
+  return indices.map((index) => normalizeIndex(index, options));
+}
+
 export function useNormalizeIndices({
+  indices,
   contextualSearch,
-  ...props
 }: DocSearchProps): Index[] {
   const contextualFacetFilters = useAlgoliaContextualFacetFilters();
 
   return useMemo(
-    () =>
-      props.indices.map((index) =>
-        normalizeIndex(index, {contextualFacetFilters, contextualSearch}),
-      ),
-    [props.indices, contextualFacetFilters, contextualSearch],
+    () => normalizeIndices(indices, {contextualFacetFilters, contextualSearch}),
+    [indices, contextualFacetFilters, contextualSearch],
   );
 }

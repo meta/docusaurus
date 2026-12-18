@@ -156,7 +156,7 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
 
 function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const navigator = useNavigator({externalUrlRegex});
-  const indices = useNormalizeIndices({...props});
+  const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
 
