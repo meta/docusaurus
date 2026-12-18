@@ -9,6 +9,7 @@ import {describe, expect, it, vi} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {
   normalizeIndex,
+  normalizeIndices,
   useNormalizeIndices,
 } from '../client/useNormalizeIndices';
 import type {DocSearchProps} from '../client/types';
@@ -245,13 +246,15 @@ describe('normalizeIndex', () => {
       searchParameters: {facetFilters: []},
     });
   });
+});
 
+describe('normalizeIndices', () => {
   it('normalizes multiple indices', () => {
-    const indices = ['index-1', {name: 'index-2'}];
     expect(
-      indices.map((index) =>
-        normalizeIndex(index, {contextualFacetFilters, contextualSearch: true}),
-      ),
+      normalizeIndices(['index-1', {name: 'index-2'}], {
+        contextualFacetFilters,
+        contextualSearch: true,
+      }),
     ).toEqual([
       {
         name: 'index-1',
