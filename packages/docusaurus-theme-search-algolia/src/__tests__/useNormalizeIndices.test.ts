@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 import {describe, expect, it, vi} from 'vitest';
-import {normalizeIndex} from '../client/useNormalizeIndices';
+import {normalizeIndex, normalizeIndices} from '../client/useNormalizeIndices';
 import type {DocSearchProps} from '../client/types';
 import type {FacetFilters} from 'algoliasearch/lite';
 
@@ -160,13 +160,15 @@ describe('normalizeIndex', () => {
       searchParameters: {facetFilters: []},
     });
   });
+});
 
+describe('normalizeIndices', () => {
   it('normalizes multiple indices', () => {
-    const indices = ['index-1', {name: 'index-2'}];
     expect(
-      indices.map((index) =>
-        normalizeIndex(index, {contextualFacetFilters, contextualSearch: true}),
-      ),
+      normalizeIndices(['index-1', {name: 'index-2'}], {
+        contextualFacetFilters,
+        contextualSearch: true,
+      }),
     ).toEqual([
       {
         name: 'index-1',
