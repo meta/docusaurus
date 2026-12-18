@@ -12,7 +12,7 @@ import type {DocSearchAITranslations} from '@docsearch/react';
 type NotRenderedKeys =
   // Not a label, it replaces the default rendering
   | 'aggregatedToolCallNode'
-  // Declared by DocSearch 5.2.0 but never rendered
+  // Declared by DocSearch 5.3.0 but never rendered
   | 'resultsSectionTitle'
   | 'feedbackCloseButtonTitle'
   | 'feedbackDisclaimerText';
