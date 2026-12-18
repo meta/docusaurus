@@ -16,6 +16,9 @@ export async function renderToHtml(app: ReactNode): Promise<string> {
   return new Promise((resolve, reject) => {
     const passThrough = new PassThrough();
     const {pipe} = renderToPipeableStream(app, {
+      // Inline every resolved Suspense boundary instead of moving it in place
+      // with a script: SSG content must not depend on JS
+      progressiveChunkSize: Infinity,
       onError(error) {
         reject(error);
       },
