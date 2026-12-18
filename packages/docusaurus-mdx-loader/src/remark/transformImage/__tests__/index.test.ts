@@ -92,6 +92,9 @@ describe('transformImage plugin', () => {
       doesNotExistSiteAlias: `![img](@site/doesNotExist.png)`,
       urlEmpty: `![img]()`,
       urlInvalid: `![img](http://www.example.com：/img.png)`,
+      urlInvalidReference: `![img][ref], ![ref][] and ![ref]
+
+[ref]: http://www.example.com：/img.png`,
     };
 
     describe('throws', () => {
@@ -131,6 +134,14 @@ describe('transformImage plugin', () => {
         await expect(processContent(fixtures.urlInvalid)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
+        `);
+      });
+
+      it('if image reference definition url invalid', async () => {
+        await expect(processContent(fixtures.urlInvalidReference)).rejects
+          .toThrowErrorMatchingInlineSnapshot(`
+          [Error: Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (3:1).
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
         `);
       });
@@ -225,6 +236,25 @@ describe('transformImage plugin', () => {
           ]
         `);
       });
+
+      it('if image reference definition url invalid', async () => {
+        using warn = vi.spyOn(console, 'warn');
+        const result = await processWarn(fixtures.urlInvalidReference);
+        expect(result).toMatchInlineSnapshot(`
+          "![img][ref], ![ref][] and ![ref]
+
+          [ref]: http://www.example.com：/img.png
+          "
+        `);
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "[WARNING] Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (3:1).",
+            ],
+          ]
+        `);
+      });
     });
 
     describe('function form', () => {
@@ -233,7 +263,9 @@ describe('transformImage plugin', () => {
           onBrokenMarkdownImages: (params) => {
             console.log('onBrokenMarkdownImages called for ', params);
             // We can alter the AST Node
-            params.node.alt = 'new 404 alt';
+            if (params.node.type === 'image') {
+              params.node.alt = 'new 404 alt';
+            }
             params.node.url = 'ignored, less important than returned value';
             // Or return a new URL
             return '/404.png';
@@ -400,6 +432,63 @@ describe('transformImage plugin', () => {
           ]
         `);
       });
+
+      it('if image reference definition url invalid', async () => {
+        using log = vi.spyOn(console, 'log');
+        const result = await processWarn(fixtures.urlInvalidReference);
+        expect(result).toMatchInlineSnapshot(`
+          "![img][ref], ![ref][] and ![ref]
+
+          [ref]: /404.png
+          "
+        `);
+        expect(log).toHaveBeenCalledTimes(1);
+        expect(log.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "onBrokenMarkdownImages called for ",
+              {
+                "node": {
+                  "identifier": "ref",
+                  "label": "ref",
+                  "position": {
+                    "end": {
+                      "column": 39,
+                      "line": 3,
+                      "offset": 72,
+                    },
+                    "start": {
+                      "column": 1,
+                      "line": 3,
+                      "offset": 34,
+                    },
+                  },
+                  "title": null,
+                  "type": "definition",
+                  "url": "/404.png",
+                },
+                "sourceFilePath": "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx",
+                "url": "http://www.example.com：/img.png",
+              },
+            ],
+          ]
+        `);
+      });
+    });
+
+    it('ignores definitions not used by image references', async () => {
+      const result = await processContent(`[link][link]
+
+[link]: http://www.example.com：/link
+[unused]: http://www.example.com：/unused`);
+      expect(result).toMatchInlineSnapshot(`
+        "[link][link]
+
+        [link]: http://www.example.com：/link
+
+        [unused]: http://www.example.com：/unused
+        "
+      `);
     });
   });
 });

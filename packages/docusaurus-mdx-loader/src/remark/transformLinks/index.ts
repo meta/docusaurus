@@ -22,12 +22,13 @@ import {fs} from '@docusaurus/fs';
 import {
   assetRequireAttributeValue,
   formatNodePositionExtraMessage,
+  getUsedDefinitions,
   transformNode,
 } from '../utils';
 import type {Plugin, Transformer} from 'unified';
 import type {MdxJsxTextElement} from 'mdast-util-mdx';
 import type {Parent} from 'unist';
-import type {Link, Root} from 'mdast';
+import type {Definition, Link, Root} from 'mdast';
 import type {
   MarkdownConfig,
   OnBrokenMarkdownLinksFunction,
@@ -263,6 +264,17 @@ async function processLinkNode(target: Target, context: Context) {
   }
 }
 
+function processDefinitionNode(node: Definition, context: Context) {
+  if (!canParseURLOrPath(node.url)) {
+    node.url =
+      context.onBrokenMarkdownLinks({
+        url: node.url,
+        sourceFilePath: context.filePath,
+        node,
+      }) ?? node.url;
+  }
+}
+
 const plugin: Plugin<PluginOptions[], Root> = function plugin(
   options,
 ): Transformer<Root> {
@@ -283,6 +295,10 @@ const plugin: Plugin<PluginOptions[], Root> = function plugin(
       promises.push(processLinkNode([node, index, parent], context));
     });
     await Promise.all(promises);
+
+    getUsedDefinitions(root, 'linkReference').forEach((node) =>
+      processDefinitionNode(node, context),
+    );
   };
 };
 
