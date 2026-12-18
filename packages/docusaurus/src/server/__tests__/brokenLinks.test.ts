@@ -6,18 +6,19 @@
  */
 
 import {describe, expect, it, vi} from 'vitest';
-import * as reactRouterConfig from 'react-router-config';
+import * as reactRouterDom from 'react-router-dom';
 import {handleBrokenLinks} from '../brokenLinks';
 import type {RouteConfig} from '@docusaurus/types';
 
-vi.mock('react-router-config', async () => {
-  const actual = await vi.importActual<typeof import('react-router-config')>(
-    'react-router-config',
-  );
+vi.mock('react-router-dom', async () => {
+  const actual =
+    await vi.importActual<typeof import('react-router-dom')>(
+      'react-router-dom',
+    );
 
   return {
     ...actual,
-    matchRoutes: vi.fn(actual.matchRoutes),
+    matchPath: vi.fn(actual.matchPath),
   };
 });
 
@@ -101,6 +102,15 @@ describe('handleBrokenLinks', () => {
           links: ['/page1', '/page1/', '/page2', '/page2/'],
           anchors: [],
         },
+      },
+    });
+  });
+
+  it('accepts any link when a leaf route has an empty path', async () => {
+    await testBrokenLinks({
+      routes: [{path: '/page1'}, {path: '', exact: true}],
+      collectedLinks: {
+        '/page1': {links: ['/uncollected'], anchors: []},
       },
     });
   });
@@ -940,8 +950,9 @@ describe('handleBrokenLinks', () => {
     `);
   });
 
-  it('is performant and minimize calls to matchRoutes', async () => {
-    const matchRoutesMock = vi.mocked(reactRouterConfig.matchRoutes);
+  it('is performant and minimize calls to matchPath', async () => {
+    const matchPathMock = vi.mocked(reactRouterDom.matchPath);
+    matchPathMock.mockClear();
 
     const scale = 100;
 
@@ -989,15 +1000,31 @@ describe('handleBrokenLinks', () => {
     });
     // console.timeEnd('testBrokenLinks');
 
-    // Idiomatic code calling matchRoutes multiple times is not performant
+    // Idiomatic code matching routes multiple times is not performant
     // We try to minimize the calls to this expensive function
     // Otherwise large sites will have super long execution times
     // See https://github.com/facebook/docusaurus/issues/9754
     // See https://x.com/sebastienlorber/status/1749392773415858587
-    // We expect no more matchRoutes calls than number of dynamic route links
-    expect(matchRoutesMock).toHaveBeenCalledTimes(scale * 2);
-    // We expect matchRoutes to be called with a reduced number of routes
-    expect(routes).toHaveLength(scale * 3);
-    expect(matchRoutesMock.mock.calls[0]![0]).toHaveLength(scale * 2);
+    // We expect no more matched pathnames than number of dynamic route links
+    const matchedPathnames = new Set(
+      matchPathMock.mock.calls.map(([pathname]) => pathname),
+    );
+    expect(matchedPathnames.size).toBe(scale * 2);
+    // We expect each pathname to be matched at most once against each route
+    const callsPerPathname = new Map<string, number>();
+    matchPathMock.mock.calls.forEach(([pathname]) => {
+      callsPerPathname.set(pathname, (callsPerPathname.get(pathname) ?? 0) + 1);
+    });
+    const maxCallsPerPathname = Math.max(...callsPerPathname.values());
+    expect(maxCallsPerPathname).toBeLessThanOrEqual(scale * 2);
+    // We expect pathnames to be matched against a reduced number of routes
+    const matchedRoutePaths = new Set(
+      matchPathMock.mock.calls.map(
+        ([, options]) => (options as {path: string}).path,
+      ),
+    );
+    const exactRoutePaths = routes.filter((r) => r.exact).map((r) => r.path);
+    expect(exactRoutePaths).toHaveLength(scale);
+    expect(exactRoutePaths.filter((p) => matchedRoutePaths.has(p))).toEqual([]);
   });
 });
