@@ -41,12 +41,11 @@ function applyPlaceholder(
   };
 }
 
-// Site translations only replace the labels they define, at any depth
 function mergeTranslations<T extends object>(
   defaults: T,
   translations: object | undefined,
 ): T {
-  const result: {[key: string]: unknown} = {...defaults};
+  const result = {...defaults} as {[key: string]: unknown};
   Object.entries(translations ?? {}).forEach(([key, value]) => {
     const defaultValue = result[key];
     result[key] =
