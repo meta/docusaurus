@@ -53,7 +53,7 @@ export function normalizeIndices(
 export function useNormalizeIndices({
   indices,
   contextualSearch,
-}: DocSearchProps): DocSearchIndex[] {
+}: Pick<DocSearchProps, 'indices' | 'contextualSearch'>): DocSearchIndex[] {
   const contextualFacetFilters = useAlgoliaContextualFacetFilters();
 
   return useMemo(
