@@ -47,7 +47,7 @@ function mergeTranslations<T extends object>(
 ): T {
   const result = {...defaults} as {[key: string]: unknown};
   Object.entries(translations ?? {}).forEach(([key, value]) => {
-    if (value === undefined) {
+    if (value === undefined || value === null) {
       return;
     }
     const defaultValue = result[key];
