@@ -13,6 +13,7 @@ Copyright (c) React Training 2016-2018
  */
 
 import {matchPath, Router} from 'react-router-dom';
+import {findMatchingRouteIndex} from './routeIndex';
 import type {match as Match} from 'react-router-dom';
 import type {RouteConfig, MatchedRoute} from 'react-router-config';
 
@@ -27,14 +28,12 @@ export function matchRoutes<TRouteConfig extends RouteConfig = RouteConfig>(
   pathname: string,
   branch: MatchedRoute<Params, TRouteConfig>[] = [],
 ): MatchedRoute<Params, TRouteConfig>[] {
-  for (const route of routes) {
-    const match = computeMatch(route, pathname, branch);
-    if (match) {
-      branch.push({route, match});
-      if (route.routes) {
-        matchRoutes(route.routes as TRouteConfig[], pathname, branch);
-      }
-      return branch;
+  const index = findMatchingRouteIndex(routes, pathname);
+  if (index >= 0) {
+    const route = routes[index]!;
+    branch.push({route, match: computeMatch(route, pathname, branch)!});
+    if (route.routes) {
+      matchRoutes(route.routes as TRouteConfig[], pathname, branch);
     }
   }
   return branch;
