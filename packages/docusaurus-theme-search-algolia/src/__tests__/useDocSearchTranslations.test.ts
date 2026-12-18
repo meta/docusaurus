@@ -27,7 +27,7 @@ describe('useDocSearchTranslations', () => {
       placeholder: 'Custom placeholder',
     });
     expect(translations.modal?.searchBox).toEqual({
-      ...defaultTranslations.modal?.searchBox,
+      ...defaultTranslations.modal.searchBox,
       placeholderText: 'Custom placeholder',
     });
     expect(translations.button).toEqual(defaultTranslations.button);
@@ -38,7 +38,7 @@ describe('useDocSearchTranslations', () => {
       placeholder: 'Custom placeholder',
     });
     expect(translations.modal?.searchBox?.placeholderTextAskAi).toBe(
-      defaultTranslations.modal?.searchBox?.placeholderTextAskAi,
+      defaultTranslations.modal.searchBox.placeholderTextAskAi,
     );
   });
 

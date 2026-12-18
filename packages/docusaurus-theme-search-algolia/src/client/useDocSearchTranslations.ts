@@ -6,7 +6,9 @@
  */
 
 import {useMemo} from 'react';
-import defaultTranslations from '@theme/SearchTranslations';
+import defaultTranslations, {
+  type SearchTranslations,
+} from '@theme/SearchTranslations';
 import type {DocSearchProps} from './types';
 
 type Translations = NonNullable<DocSearchProps['translations']>;
@@ -26,9 +28,9 @@ export function useDocSearchTranslations({
 
 // DocSearch ignores its placeholder prop when there is a placeholderText
 function applyPlaceholder(
-  translations: Translations,
+  translations: SearchTranslations,
   placeholder: string | undefined,
-): Translations {
+): SearchTranslations {
   if (!placeholder) {
     return translations;
   }
@@ -37,7 +39,7 @@ function applyPlaceholder(
     modal: {
       ...translations.modal,
       searchBox: {
-        ...translations.modal?.searchBox,
+        ...translations.modal.searchBox,
         placeholderText: placeholder,
       },
     },

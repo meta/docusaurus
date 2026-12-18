@@ -85,8 +85,25 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchTranslations} from '@docsearch/react';
+  import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
 
-  const translations: DocSearchTranslations;
+  // DocSearch types make every label optional: require them all to translate them
+  // aggregatedToolCallNode is not a label, it replaces the default rendering
+  type AllLabels<T> = T extends (...args: never[]) => unknown
+    ? T
+    : T extends object
+      ? {
+          [K in Exclude<keyof T, 'aggregatedToolCallNode'>]-?: AllLabels<
+            NonNullable<T[K]>
+          >;
+        }
+      : T;
+
+  export type SearchTranslations = AllLabels<{
+    button: ButtonTranslations;
+    modal: ModalTranslations;
+  }>;
+
+  const translations: SearchTranslations;
   export default translations;
 }
