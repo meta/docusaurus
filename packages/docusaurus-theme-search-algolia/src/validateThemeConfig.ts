@@ -55,6 +55,69 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
 
+// Ask AI configuration (DocSearch v4 only)
+const AskAiSchema = Joi.alternatives()
+  .try(
+    // Simple string format (assistantId only)
+    Joi.string(),
+    // Full configuration object
+    Joi.object({
+      assistantId: Joi.string().required(),
+      // Optional Ask AI configuration
+      indexName: Joi.string().optional(),
+      apiKey: Joi.string().optional(),
+      appId: Joi.string().optional(),
+      searchParameters: Joi.object({
+        facetFilters: FacetFiltersSchema.optional(),
+      }).optional(),
+      suggestedQuestions: Joi.boolean().optional(),
+    }),
+  )
+  .custom(
+    (askAiInput: string | ThemeConfigAlgolia['askAi'] | undefined, helpers) => {
+      if (!askAiInput) {
+        return askAiInput;
+      }
+      const algolia: ThemeConfigAlgolia = helpers.state.ancestors[0];
+      const firstIndex = getFirstIndex(algolia.indices);
+      const algoliaFacetFilters = firstIndex.searchParameters?.facetFilters;
+      if (typeof askAiInput === 'string') {
+        return {
+          assistantId: askAiInput,
+          indexName: firstIndex.name,
+          apiKey: algolia.apiKey,
+          appId: algolia.appId,
+          ...(algoliaFacetFilters
+            ? {
+                searchParameters: {
+                  facetFilters: algoliaFacetFilters,
+                },
+              }
+            : {}),
+        } satisfies ThemeConfigAlgolia['askAi'];
+      }
+
+      // Fill in missing fields with the top-level Algolia config
+      askAiInput.indexName = askAiInput.indexName ?? firstIndex.name;
+      askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
+      askAiInput.appId = askAiInput.appId ?? algolia.appId;
+      if (
+        askAiInput.searchParameters?.facetFilters === undefined &&
+        algoliaFacetFilters
+      ) {
+        askAiInput.searchParameters = askAiInput.searchParameters ?? {};
+        askAiInput.searchParameters.facetFilters = algoliaFacetFilters;
+      }
+
+      return askAiInput;
+    },
+  )
+  .optional()
+  .messages({
+    'alternatives.types':
+      'askAi must be either a string (assistantId) or an object with indexName, apiKey, appId, and assistantId',
+  });
+
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
     // Docusaurus attributes
@@ -102,71 +165,7 @@ const Schema = Joi.object<ThemeConfig>({
       }).required(),
       to: Joi.string().required(),
     }).optional(),
-    // Ask AI configuration (DocSearch v4 only)
-    askAi: Joi.alternatives()
-      .try(
-        // Simple string format (assistantId only)
-        Joi.string(),
-        // Full configuration object
-        Joi.object({
-          assistantId: Joi.string().required(),
-          // Optional Ask AI configuration
-          indexName: Joi.string().optional(),
-          apiKey: Joi.string().optional(),
-          appId: Joi.string().optional(),
-          searchParameters: Joi.object({
-            facetFilters: FacetFiltersSchema.optional(),
-          }).optional(),
-          suggestedQuestions: Joi.boolean().optional(),
-        }),
-      )
-      .custom(
-        (
-          askAiInput: string | ThemeConfigAlgolia['askAi'] | undefined,
-          helpers,
-        ) => {
-          if (!askAiInput) {
-            return askAiInput;
-          }
-          const algolia: ThemeConfigAlgolia = helpers.state.ancestors[0];
-          const firstIndex = getFirstIndex(algolia.indices);
-          const algoliaFacetFilters = firstIndex.searchParameters?.facetFilters;
-          if (typeof askAiInput === 'string') {
-            return {
-              assistantId: askAiInput,
-              indexName: firstIndex.name,
-              apiKey: algolia.apiKey,
-              appId: algolia.appId,
-              ...(algoliaFacetFilters
-                ? {
-                    searchParameters: {
-                      facetFilters: algoliaFacetFilters,
-                    },
-                  }
-                : {}),
-            } satisfies ThemeConfigAlgolia['askAi'];
-          }
-
-          // Fill in missing fields with the top-level Algolia config
-          askAiInput.indexName = askAiInput.indexName ?? firstIndex.name;
-          askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
-          askAiInput.appId = askAiInput.appId ?? algolia.appId;
-          if (
-            askAiInput.searchParameters?.facetFilters === undefined &&
-            algoliaFacetFilters
-          ) {
-            askAiInput.searchParameters = askAiInput.searchParameters ?? {};
-            askAiInput.searchParameters.facetFilters = algoliaFacetFilters;
-          }
-
-          return askAiInput;
-        },
-      )
-      .optional()
-      .messages({
-        'alternatives.types':
-          'askAi must be either a string (assistantId) or an object with indexName, apiKey, appId, and assistantId',
-      }),
+    askAi: AskAiSchema,
   })
     .label('themeConfig.algolia')
     .required()
