@@ -24,7 +24,7 @@ catalog:
   '@11ty/gray-matter': ^3.0.0
   '@algolia/autocomplete-core': ^1.19.10
   '@argos-ci/cli': ^6.9.2
-  '@argos-ci/playwright': ^7.5.0
+  '@argos-ci/playwright': ^7.10.5
   '@babel/core': ^7.29.17
   '@babel/generator': ^7.29.17
   '@babel/plugin-transform-runtime': ^7.29.17
