@@ -186,9 +186,8 @@ const config: KnipConfig = ({
         '_dogfooding/{clientModuleExample,migrateStorageNamespace}.ts!',
         '_dogfooding/_{docs,blog,pages} tests/**/*.{js,jsx,ts,tsx}!',
         '**/*.mdx!',
-        // Knip ignores MDX imports in ```mdx-code-block fences
-        'src/components/**/*.{js,jsx,ts,tsx}!',
-        'blog/**/*.{js,jsx,ts,tsx}!',
+        // Imported by the src/remark/configTabs.js plugin
+        'src/components/ConfigTabs.tsx!',
         'src/theme/**/*.{js,jsx,ts,tsx}!',
         'src/plugins/changelog/index.ts!',
         'src/plugins/changelog/theme/**/*.{js,jsx,ts,tsx}!',
