@@ -9,6 +9,7 @@ import {useMemo} from 'react';
 import {useAlgoliaContextualFacetFilters} from './useAlgoliaContextualFacetFilters';
 import {mergeFacetFilters} from './utils';
 import type {DocSearchProps} from './types';
+import type {DocSearchIndex} from '@docsearch/react';
 import type {FacetFilters} from 'algoliasearch/lite';
 
 type Index = DocSearchProps['indices'][number];
@@ -21,7 +22,7 @@ type NormalizeOptions = {
 export function normalizeIndex(
   index: Index,
   {contextualFacetFilters, contextualSearch}: NormalizeOptions,
-): Index {
+): DocSearchIndex {
   const normalizedIndex =
     typeof index === 'string' ? {name: index, searchParameters: {}} : index;
   const configFacetFilters: FacetFilters =
@@ -45,14 +46,14 @@ export function normalizeIndex(
 export function normalizeIndices(
   indices: Index[],
   options: NormalizeOptions,
-): Index[] {
+): DocSearchIndex[] {
   return indices.map((index) => normalizeIndex(index, options));
 }
 
 export function useNormalizeIndices({
   indices,
   contextualSearch,
-}: DocSearchProps): Index[] {
+}: DocSearchProps): DocSearchIndex[] {
   const contextualFacetFilters = useAlgoliaContextualFacetFilters();
 
   return useMemo(
