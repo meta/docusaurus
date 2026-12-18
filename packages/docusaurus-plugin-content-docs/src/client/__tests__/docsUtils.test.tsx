@@ -10,6 +10,7 @@ import {renderHook} from '@testing-library/react';
 import {StaticRouter} from 'react-router-dom';
 import {Context} from '@docusaurus/core/src/client/docusaurusContext';
 import {RouteContextProvider} from '@docusaurus/core/src/client/routeContext';
+import type {Props as DocRootProps} from '@theme/DocRoot';
 import {
   findFirstSidebarItemLink,
   isActiveSidebarItem,
@@ -19,6 +20,7 @@ import {
   useCurrentSidebarSiblings,
   useSidebarBreadcrumbs,
   isVisibleSidebarItem,
+  useDocRootMetadata,
 } from '../docsUtils';
 import {DocsSidebarProvider} from '../docsSidebar';
 import type {
@@ -1002,5 +1004,58 @@ describe('useCurrentSidebarSiblings', () => {
     ).toThrowErrorMatchingInlineSnapshot(
       `[Error: Unexpected: cant find current sidebar in context]`,
     );
+  });
+});
+
+describe('useDocRootMetadata', () => {
+  const sidebar = [testLink({href: '/docs/doc1', docId: 'doc1'})];
+  const version = testVersion({docsSidebars: {sidebar1: sidebar}});
+  const route = {
+    path: '/docs',
+    routes: [
+      {path: '/docs/doc1', exact: true, sidebar: 'sidebar1'},
+      {path: '/docs/doc2', exact: true},
+    ],
+  } as unknown as DocRootProps['route'];
+
+  function renderUseDocRootMetadata(location: string) {
+    return renderHook(() => useDocRootMetadata({route} as DocRootProps), {
+      wrapper: ({children}) => (
+        <StaticRouter location={location}>
+          <RouteContextProvider
+            value={{
+              plugin: {id: 'default', name: 'docusaurus-plugin-content-docs'},
+              data: {docsVersion: version},
+            }}>
+            {children}
+          </RouteContextProvider>
+        </StaticRouter>
+      ),
+    }).result.current;
+  }
+
+  it('returns the sidebar of the matching doc', () => {
+    expect(renderUseDocRootMetadata('/docs/doc1')).toEqual(
+      expect.objectContaining({sidebarName: 'sidebar1', sidebarItems: sidebar}),
+    );
+  });
+
+  it('matches doc paths with a trailing slash and another case', () => {
+    expect(renderUseDocRootMetadata('/Docs/Doc1/')?.sidebarName).toBe(
+      'sidebar1',
+    );
+  });
+
+  it('returns no sidebar for a doc without sidebar', () => {
+    expect(renderUseDocRootMetadata('/docs/doc2')).toEqual(
+      expect.objectContaining({
+        sidebarName: undefined,
+        sidebarItems: undefined,
+      }),
+    );
+  });
+
+  it('returns null for an unknown doc', () => {
+    expect(renderUseDocRootMetadata('/docs/unknown')).toBeNull();
   });
 });
