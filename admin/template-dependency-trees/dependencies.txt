@@ -11,11 +11,11 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── js-tokens@4.0.0
 │ │ │ │ └── picocolors@1.1.1
 │ │ │ ├─┬ @babel/generator@7.29.17
-│ │ │ │ ├─┬ @babel/parser@7.29.17
-│ │ │ │ │ └─┬ @babel/types@7.29.17
+│ │ │ │ ├─┬ @babel/parser@7.29.19
+│ │ │ │ │ └─┬ @babel/types@7.29.18
 │ │ │ │ │   ├── @babel/helper-string-parser@7.29.17
 │ │ │ │ │   └── @babel/helper-validator-identifier@7.29.17
-│ │ │ │ ├── @babel/types@7.29.17 [deduped]
+│ │ │ │ ├── @babel/types@7.29.18 [deduped]
 │ │ │ │ ├─┬ @jridgewell/gen-mapping@0.3.13
 │ │ │ │ │ ├── @jridgewell/sourcemap-codec@1.6.0
 │ │ │ │ │ └─┬ @jridgewell/trace-mapping@0.3.31
@@ -41,29 +41,29 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @babel/helper-module-transforms@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer
 │ │ │ │ ├─┬ @babel/helper-module-imports@7.29.17
-│ │ │ │ │ ├─┬ @babel/traverse@7.29.17
+│ │ │ │ │ ├─┬ @babel/traverse@7.29.18
 │ │ │ │ │ │ ├── @babel/code-frame@7.29.17 [deduped]
 │ │ │ │ │ │ ├── @babel/generator@7.29.17 [deduped]
 │ │ │ │ │ │ ├── @babel/helper-globals@7.29.17
-│ │ │ │ │ │ ├── @babel/parser@7.29.17 [deduped]
+│ │ │ │ │ │ ├── @babel/parser@7.29.19 [deduped]
 │ │ │ │ │ │ ├─┬ @babel/template@7.29.17
 │ │ │ │ │ │ │ ├── @babel/code-frame@7.29.17 [deduped]
-│ │ │ │ │ │ │ ├── @babel/parser@7.29.17 [deduped]
-│ │ │ │ │ │ │ └── @babel/types@7.29.17 [deduped]
-│ │ │ │ │ │ ├── @babel/types@7.29.17 [deduped]
+│ │ │ │ │ │ │ ├── @babel/parser@7.29.19 [deduped]
+│ │ │ │ │ │ │ └── @babel/types@7.29.18 [deduped]
+│ │ │ │ │ │ ├── @babel/types@7.29.18 [deduped]
 │ │ │ │ │ │ └─┬ debug@4.4.3
 │ │ │ │ │ │   ├── ms@2.1.3
 │ │ │ │ │ │   └── supports-color@10.2.2 peer
-│ │ │ │ │ └── @babel/types@7.29.17 [deduped]
+│ │ │ │ │ └── @babel/types@7.29.18 [deduped]
 │ │ │ │ ├── @babel/helper-validator-identifier@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/helpers@7.29.17
 │ │ │ │ ├── @babel/template@7.29.17 [deduped]
-│ │ │ │ └── @babel/types@7.29.17 [deduped]
-│ │ │ ├── @babel/parser@7.29.17 [deduped]
+│ │ │ │ └── @babel/types@7.29.18 [deduped]
+│ │ │ ├── @babel/parser@7.29.19 [deduped]
 │ │ │ ├── @babel/template@7.29.17 [deduped]
-│ │ │ ├── @babel/traverse@7.29.17 [deduped]
-│ │ │ ├── @babel/types@7.29.17 [deduped]
+│ │ │ ├── @babel/traverse@7.29.18 [deduped]
+│ │ │ ├── @babel/types@7.29.18 [deduped]
 │ │ │ ├─┬ @jridgewell/remapping@2.3.5
 │ │ │ │ ├── @jridgewell/gen-mapping@0.3.13 [deduped]
 │ │ │ │ └── @jridgewell/trace-mapping@0.3.31 [deduped]
@@ -73,7 +73,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├── json5@2.2.3
 │ │ │ └── semver@6.3.1
 │ │ ├── @babel/generator@7.29.17 [deduped]
-│ │ ├─┬ @babel/plugin-transform-runtime@7.29.17
+│ │ ├─┬ @babel/plugin-transform-runtime@7.29.18
 │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ ├── @babel/helper-module-imports@7.29.17 [deduped]
 │ │ │ ├── @babel/helper-plugin-utils@7.29.17
@@ -112,7 +112,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @babel/plugin-bugfix-firefox-class-in-computed-class-key@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-bugfix-safari-class-field-initializer-scope@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.17
@@ -123,8 +123,8 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
 │ │ │ │ └─┬ @babel/helper-skip-transparent-expression-wrappers@7.29.17
-│ │ │ │   ├── @babel/traverse@7.29.17 [deduped]
-│ │ │ │   └── @babel/types@7.29.17 [deduped]
+│ │ │ │   ├── @babel/traverse@7.29.18 [deduped]
+│ │ │ │   └── @babel/types@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-bugfix-v8-spread-parameters-in-optional-chaining@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
@@ -136,7 +136,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @babel/plugin-bugfix-v8-static-class-fields-redefine-readonly@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-proposal-private-property-in-object@7.21.0-placeholder-for-preset-env.2
 │ │ │ │ └── @babel/core@7.29.17 peer [deduped]
 │ │ │ ├─┬ @babel/plugin-syntax-import-assertions@7.29.17
@@ -150,7 +150,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├─┬ @babel/helper-create-regexp-features-plugin@7.29.17
 │ │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-annotate-as-pure@7.29.17
-│ │ │ │ │ │ └── @babel/types@7.29.17 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.18 [deduped]
 │ │ │ │ │ ├─┬ regexpu-core@6.5.5
 │ │ │ │ │ │ ├── regenerate@1.5.0
 │ │ │ │ │ │ ├─┬ regenerate-unicode-properties@10.3.0
@@ -175,10 +175,10 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.17 [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-wrap-function@7.29.17
 │ │ │ │ │ │ ├── @babel/template@7.29.17 [deduped]
-│ │ │ │ │ │ ├── @babel/traverse@7.29.17 [deduped]
-│ │ │ │ │ │ └── @babel/types@7.29.17 [deduped]
-│ │ │ │ │ └── @babel/traverse@7.29.17 [deduped]
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ │ │ ├── @babel/traverse@7.29.18 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.18 [deduped]
+│ │ │ │ │ └── @babel/traverse@7.29.18 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-async-to-generator@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-module-imports@7.29.17 [deduped]
@@ -197,17 +197,17 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ ├── @babel/helper-annotate-as-pure@7.29.17 [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-member-expression-to-functions@7.29.17
 │ │ │ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.17 [deduped]
-│ │ │ │ │ │ ├── @babel/traverse@7.29.17 [deduped]
-│ │ │ │ │ │ └── @babel/types@7.29.17 [deduped]
+│ │ │ │ │ │ ├── @babel/traverse@7.29.18 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.18 [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-optimise-call-expression@7.29.17
-│ │ │ │ │ │ └── @babel/types@7.29.17 [deduped]
+│ │ │ │ │ │ └── @babel/types@7.29.18 [deduped]
 │ │ │ │ │ ├─┬ @babel/helper-replace-supers@7.29.17
 │ │ │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ │ │ ├── @babel/helper-member-expression-to-functions@7.29.17 [deduped]
 │ │ │ │ │ │ ├── @babel/helper-optimise-call-expression@7.29.17 [deduped]
-│ │ │ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ │ │ ├── @babel/helper-skip-transparent-expression-wrappers@7.29.17 [deduped]
-│ │ │ │ │ ├── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ │ ├── @babel/traverse@7.29.18 [deduped]
 │ │ │ │ │ └── semver@6.3.1
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.17
 │ │ │ ├─┬ @babel/plugin-transform-class-static-block@7.29.17
@@ -221,7 +221,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── @babel/helper-globals@7.29.17
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
 │ │ │ │ ├── @babel/helper-replace-supers@7.29.17 [deduped]
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-computed-properties@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
@@ -229,7 +229,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @babel/plugin-transform-destructuring@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-dotall-regex@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.17 [deduped]
@@ -262,7 +262,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-compilation-targets@7.29.17 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-json-strings@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ └── @babel/helper-plugin-utils@7.29.17
@@ -288,7 +288,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── @babel/helper-module-transforms@7.29.17 [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
 │ │ │ │ ├── @babel/helper-validator-identifier@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-modules-umd@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-module-transforms@7.29.17 [deduped]
@@ -314,7 +314,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├─┬ @babel/plugin-transform-parameters@7.29.17
 │ │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ │ └── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-object-super@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
@@ -339,7 +339,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @babel/plugin-transform-regenerator@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/traverse@7.29.17 [deduped]
+│ │ │ │ └── @babel/traverse@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-regexp-modifiers@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-create-regexp-features-plugin@7.29.17 [deduped]
@@ -381,7 +381,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @babel/preset-modules@0.1.6-no-external-plugins
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ ├── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ ├── @babel/types@7.29.17 [deduped]
+│ │ │ │ ├── @babel/types@7.29.18 [deduped]
 │ │ │ │ └── esutils@2.0.3
 │ │ │ ├── babel-plugin-polyfill-corejs2@0.4.17 [deduped]
 │ │ │ ├─┬ babel-plugin-polyfill-corejs3@0.14.2
@@ -406,7 +406,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├─┬ @babel/plugin-syntax-jsx@7.29.17
 │ │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ │ └── @babel/helper-plugin-utils@7.29.17
-│ │ │ │ └── @babel/types@7.29.17 [deduped]
+│ │ │ │ └── @babel/types@7.29.18 [deduped]
 │ │ │ ├─┬ @babel/plugin-transform-react-jsx-development@7.29.17
 │ │ │ │ ├── @babel/core@7.29.17 peer [deduped]
 │ │ │ │ └── @babel/plugin-transform-react-jsx@7.29.17 [deduped]
@@ -430,7 +430,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │     ├── @babel/core@7.29.17 peer [deduped]
 │ │ │     └── @babel/helper-plugin-utils@7.29.17
 │ │ ├── @babel/runtime@7.29.17
-│ │ ├── @babel/traverse@7.29.17 [deduped]
+│ │ ├── @babel/traverse@7.29.18 [deduped]
 │ │ ├─┬ @docusaurus/fs@link:../../../docusaurus-fs
 │ │ │ ├─┬ @docusaurus/logger@link:../../../docusaurus-logger
 │ │ │ │ ├─┬ @docusaurus/types@link:../../../docusaurus-types
@@ -1742,7 +1742,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ ├── @svgr/babel-preset@8.1.0 [deduped]
 │ │ │ │ ├── @svgr/core@8.1.0 peer [deduped]
 │ │ │ │ ├─┬ @svgr/hast-util-to-babel-ast@8.0.0
-│ │ │ │ │ ├── @babel/types@7.29.17 [deduped]
+│ │ │ │ │ ├── @babel/types@7.29.18 [deduped]
 │ │ │ │ │ └── entities@4.5.0
 │ │ │ │ └── svg-parser@2.1.0
 │ │ │ └─┬ @svgr/plugin-svgo@8.1.0
