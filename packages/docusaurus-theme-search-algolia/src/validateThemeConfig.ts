@@ -80,7 +80,11 @@ const Schema = Joi.object<ThemeConfig>({
       .min(1)
       // DocSearch throws when it searches the same index twice
       .unique((a, b) => getIndexName(a) === getIndexName(b))
-      .required(),
+      .required()
+      .messages({
+        'array.unique':
+          '"algolia.indices" can only contain each index name once: DocSearch can\'t search the same index twice.',
+      }),
     searchPagePath: Joi.alternatives()
       .try(Joi.boolean().invalid(true), Joi.string())
       .allow(null)
