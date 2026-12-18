@@ -42,7 +42,6 @@ export function normalizeIndex(
   };
 }
 
-// Normalizes `indices` with configured and merged search parameters
 export function normalizeIndices(
   indices: Index[],
   options: NormalizeOptions,
