@@ -16,9 +16,7 @@ Upgrading is easy. We follow [Semantic Versioning](https://semver.org/), and min
 
 {/* truncate */}
 
-```mdx-code-block
 import BrowserWindow from '@site/src/components/BrowserWindow';
-```
 
 ## Dropping Node.js 18 {/* #dropping-nodejs-18 */}
 
@@ -35,13 +33,11 @@ This upgrade is further motivated by our dependencies:
 
 In [#11327](https://github.com/facebook/docusaurus/pull/11327) and [#11421](https://github.com/facebook/docusaurus/pull/11421), we added support for Algolia DocSearch v4. This new version comes with [AskAI](https://docsearch.algolia.com/docs/v4/askai) support, letting you add an AI-powered search assistant to your Docusaurus site that can answer questions based on what's in your documentation with a conversational experience.
 
-```mdx-code-block
 <BrowserWindow
   url="http://localhost:3000/"
   bodyStyle={{padding: 0, fontSize: 0}}>
   <>![Algolia DocSearch v4 - Ask AI screenshot](./img/askai.png)</>
 </BrowserWindow>
-```
 
 :::tip DocSearch v4 is opt-in
 

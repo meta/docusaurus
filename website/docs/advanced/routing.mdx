@@ -4,12 +4,10 @@ description: "Docusaurus' routing system follows single-page application convent
 
 # Routing
 
-```mdx-code-block
 import Link from '@docusaurus/Link';
 import {useLatestVersion, useActiveDocContext} from '@docusaurus/plugin-content-docs/client';
 import {useLocation} from '@docusaurus/router';
 import BrowserWindow from '@site/src/components/BrowserWindow';
-```
 
 Docusaurus' routing system follows single-page application conventions: one route, one component. In this section, we will begin by talking about routing within the three content plugins (docs, blog, and pages), and then go beyond to talk about the underlying routing system.
 
@@ -74,14 +72,12 @@ The blog creates the following routes:
 
 The docs is the only plugin that creates **nested routes**. At the top, it registers [**version paths**](../guides/docs/versioning.mdx): `/`, `/next`, `/2.0.0-beta.13`... which provide the version context, including the layout and sidebar. This ensures that when switching between individual docs, the sidebar's state is preserved, and that you can switch between versions through the navbar dropdown while staying on the same doc. The component used is `@theme/DocPage`.
 
-```mdx-code-block
 export const URLPath = () => <code>{useLocation().pathname}</code>;
 
 export const FilePath = () => {
   const currentVersion = useActiveDocContext('default').activeVersion.name;
   return <code>{currentVersion === 'current' ? './docs/' : `./versioned_docs/version-${currentVersion}/`}advanced/routing.md</code>;
 }
-```
 
 The individual docs are rendered in the remaining space after the navbar, footer, sidebar, etc. have all been provided by the `DocPage` component. For example, this page, <URLPath />, is generated from the file at <FilePath />. The component used is `@theme/DocItem`.
 
@@ -245,7 +241,6 @@ export function PageRoute() {
 }
 ```
 
-```mdx-code-block
 export function PageRoute() {
   const location = useLocation();
   return (
@@ -260,7 +255,6 @@ export function PageRoute() {
 <PageRoute />
 
 </BrowserWindow>
-```
 
 ## Escaping from SPA redirects {/* #escaping-from-spa-redirects */}
 

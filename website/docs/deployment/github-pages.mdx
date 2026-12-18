@@ -5,10 +5,8 @@ description: Deploy your Docusaurus app for production on GitHub Pages.
 
 # Deploying to GitHub Pages
 
-```mdx-code-block
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-```
 
 Docusaurus provides an easy way to publish to [GitHub Pages](https://pages.github.com/), which comes free with every GitHub repository.
 
@@ -92,37 +90,29 @@ GitHub enterprise installations should work in the same manner as github.com; yo
 
 Finally, to deploy your site to GitHub Pages, run:
 
-```mdx-code-block
 <Tabs>
 <TabItem value="bash" label="Bash">
-```
 
 ```bash
 GIT_USER=<GITHUB_USERNAME> yarn deploy
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="windows" label="Windows">
-```
 
 ```batch
 cmd /C "set "GIT_USER=<GITHUB_USERNAME>" && yarn deploy"
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="powershell" label="PowerShell">
-```
 
 ```powershell
 cmd /C 'set "GIT_USER=<GITHUB_USERNAME>" && yarn deploy'
 ```
 
-```mdx-code-block
 </TabItem>
 </Tabs>
-```
 
 :::warning
 
@@ -148,10 +138,8 @@ Here are two approaches to deploying your docs with GitHub Actions. Based on the
 - Source repo and deployment repo are the **same** repository.
 - The deployment repo is a **remote** repository, different from the source. Instructions for this scenario assume [publishing source](https://help.github.com/en/github/working-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is the `gh-pages` branch.
 
-```mdx-code-block
 <Tabs>
 <TabItem value="same" label="Same">
-```
 
 While you can have both jobs defined in the same workflow file, the original `deploy` workflow will always be listed as skipped in the PR check suite status, which is not indicative of the actual status and provides no value to the review process. We therefore propose to manage them as separate workflows instead.
 
@@ -343,10 +331,8 @@ jobs:
 
 </details>
 
-```mdx-code-block
 </TabItem>
 <TabItem value="remote" label="Remote">
-```
 
 A cross-repo publish is more difficult to set up because you need to push to another repo with permission checks. We will be using SSH to do the authentication.
 
@@ -428,10 +414,8 @@ jobs:
 
 </details>
 
-```mdx-code-block
 </TabItem>
 </Tabs>
-```
 
 <details>
 
