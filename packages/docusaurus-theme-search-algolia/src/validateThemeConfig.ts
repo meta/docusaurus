@@ -126,8 +126,9 @@ const Schema = Joi.object<ThemeConfig>({
                 restrictSearchableAttributes: Joi.array()
                   .items(Joi.string())
                   .optional(),
+                // Agent Studio only accepts these, unlike the DocSearch types
                 distinct: Joi.alternatives()
-                  .try(Joi.boolean(), Joi.number(), Joi.string())
+                  .try(Joi.boolean(), Joi.number().integer())
                   .optional(),
               }).unknown(),
             )

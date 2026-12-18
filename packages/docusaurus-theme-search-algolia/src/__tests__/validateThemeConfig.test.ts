@@ -730,7 +730,7 @@ describe('validateThemeConfig', () => {
         });
       });
 
-      it.each([true, 2, 'url'] as const)(
+      it.each([true, 2] as const)(
         'accepts all search parameters with distinct %j',
         (distinct) => {
           const algolia = {
@@ -764,6 +764,29 @@ describe('validateThemeConfig', () => {
           });
         },
       );
+
+      it.each([
+        [
+          'url',
+          'askAi must be either a string (agentId) or an object with apiKey, appId, and agentId',
+        ],
+        [
+          1.5,
+          '"algolia.askAi.searchParameters.ai-index.distinct" must be an integer',
+        ],
+      ] as const)('rejects distinct %j', (distinct, error) => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: 'my-agent-id',
+            searchParameters: {'ai-index': {distinct}},
+          },
+        };
+
+        expect(() => testValidateThemeConfig(algolia)).toThrowError(error);
+      });
 
       it('rejects invalid facet filters', () => {
         const algolia: AlgoliaInput = {
