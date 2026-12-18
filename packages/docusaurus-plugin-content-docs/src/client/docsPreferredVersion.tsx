@@ -153,7 +153,7 @@ function useContextValue(): ContextValue {
     };
   }, [versionPersistence]);
 
-  return [state, api];
+  return useMemo(() => [state, api], [state, api]);
 }
 
 function DocsPreferredVersionContextProviderUnsafe({
