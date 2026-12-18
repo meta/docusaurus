@@ -12,7 +12,7 @@ import type {DocSearchProps} from './types';
 import type {DocSearchIndex} from '@docsearch/react';
 import type {FacetFilters} from 'algoliasearch/lite';
 
-type Index = DocSearchProps['indices'][number];
+type IndexInput = string | DocSearchIndex;
 
 type NormalizeOptions = {
   contextualFacetFilters: FacetFilters;
@@ -20,7 +20,7 @@ type NormalizeOptions = {
 };
 
 export function normalizeIndex(
-  index: Index,
+  index: IndexInput,
   {contextualFacetFilters, contextualSearch}: NormalizeOptions,
 ): DocSearchIndex {
   const normalizedIndex =
@@ -44,7 +44,7 @@ export function normalizeIndex(
 }
 
 export function normalizeIndices(
-  indices: Index[],
+  indices: IndexInput[],
   options: NormalizeOptions,
 ): DocSearchIndex[] {
   return indices.map((index) => normalizeIndex(index, options));
