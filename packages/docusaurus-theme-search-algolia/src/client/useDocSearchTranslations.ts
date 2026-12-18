@@ -11,18 +11,13 @@ import defaultTranslations, {
 } from '@theme/SearchTranslations';
 import type {DocSearchProps} from './types';
 
-type Translations = NonNullable<DocSearchProps['translations']>;
-
 export function useDocSearchTranslations({
   placeholder,
   translations,
-}: Pick<DocSearchProps, 'placeholder' | 'translations'>): Translations {
+}: Pick<DocSearchProps, 'placeholder' | 'translations'>): SearchTranslations {
   return useMemo(() => {
     const defaults = applyPlaceholder(defaultTranslations, placeholder);
-    return {
-      button: translations?.button ?? defaults.button,
-      modal: translations?.modal ?? defaults.modal,
-    };
+    return mergeTranslations(defaults, translations);
   }, [placeholder, translations]);
 }
 
@@ -44,4 +39,26 @@ function applyPlaceholder(
       },
     },
   };
+}
+
+function mergeTranslations<T extends object>(
+  defaults: T,
+  translations: object | undefined,
+): T {
+  const result = {...defaults} as {[key: string]: unknown};
+  Object.entries(translations ?? {}).forEach(([key, value]) => {
+    if (value === undefined || value === null) {
+      return;
+    }
+    const defaultValue = result[key];
+    result[key] =
+      isPlainObject(defaultValue) && isPlainObject(value)
+        ? mergeTranslations(defaultValue, value)
+        : value;
+  });
+  return result as T;
+}
+
+function isPlainObject(value: unknown): value is object {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
