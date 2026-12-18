@@ -14,6 +14,16 @@ declare module '@docusaurus/theme-search-algolia' {
     DocSearchAITranslations,
   } from '@docsearch/react';
 
+  // Using the "AI" translations type as it covers both search only and AI
+  export type DocSearchTranslations = DocSearchAITranslations & {
+    modal?: {
+      askAiScreen?: {
+        // Used by DocSearch v5 but missing from its published types
+        feedbackCancelButtonText?: string;
+      };
+    };
+  };
+
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
@@ -30,7 +40,7 @@ declare module '@docusaurus/theme-search-algolia' {
     | 'resultBadgeKey'
   > & {
     // The DocSearchProps translations don't include the Ask AI ones
-    translations?: DocSearchAITranslations;
+    translations?: DocSearchTranslations;
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
   };
@@ -85,17 +95,7 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchAITranslations} from '@docsearch/react';
-
-  // Using the "AI" translations type as it covers both search only and AI
-  type RuntimeDocSearchAITranslations = DocSearchAITranslations & {
-    modal?: {
-      askAiScreen?: {
-        // Used by DocSearch v5 but missing from its published types
-        feedbackCancelButtonText?: string;
-      };
-    };
-  };
+  import type {DocSearchTranslations} from '@docusaurus/theme-search-algolia';
 
   type NotRenderedKeys =
     // Not a label, it replaces the default rendering
@@ -105,42 +105,19 @@ declare module '@theme/SearchTranslations' {
     | 'feedbackCloseButtonTitle'
     | 'feedbackDisclaimerText';
 
-  // TODO translate the new DocSearch v5 labels
-  //  See https://github.com/meta/docusaurus/pull/13281
-  type UntranslatedLabels =
-    | 'askAiResultsTitle'
-    | 'facets'
-    | 'feedbackCancelButtonText'
-    | 'feedbackDetailsPlaceholder'
-    | 'feedbackPanelTitle'
-    | 'feedbackSubmitButtonText'
-    | 'feedbackTagIncorrect'
-    | 'feedbackTagNotWhatIAsked'
-    | 'feedbackTagOther'
-    | 'feedbackTagSafetyOrLegal'
-    | 'feedbackTagSlowOrBuggy'
-    | 'feedbackTagStyleOrTone'
-    | 'memoryToolResultText'
-    | 'recentConversationTimestampFallback'
-    | 'relatedSourcesTextPlural'
-    | 'resultBadgeLabelText'
-    | 'savedMemoryToolResultText'
-    | 'suggestedPromptsTitleText'
-    | 'threadDepthExceededMessage';
-
   // DocSearch types make every label optional:
   // require them all to translate them
   type AllLabels<T> = T extends (...args: never[]) => unknown
     ? T
     : T extends object
       ? {
-          [
-            K in Exclude<keyof T, NotRenderedKeys | UntranslatedLabels>
-          ]-?: AllLabels<NonNullable<T[K]>>;
+          [K in Exclude<keyof T, NotRenderedKeys>]-?: AllLabels<
+            NonNullable<T[K]>
+          >;
         }
       : T;
 
-  export type SearchTranslations = AllLabels<RuntimeDocSearchAITranslations>;
+  export type SearchTranslations = AllLabels<DocSearchTranslations>;
 
   const translations: SearchTranslations;
   export default translations;
