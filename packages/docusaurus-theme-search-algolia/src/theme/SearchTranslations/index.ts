@@ -7,24 +7,9 @@
 
 import {translate} from '@docusaurus/Translate';
 
-import type {DocSearchTranslations} from '@docusaurus/theme-search-algolia';
+import type {SearchTranslations} from '@theme/SearchTranslations';
 
-type NotRenderedKeys =
-  // Not a label, it replaces the default rendering
-  | 'aggregatedToolCallNode'
-  // Declared by DocSearch 5.3.0 but never rendered
-  | 'resultsSectionTitle'
-  | 'feedbackCloseButtonTitle'
-  | 'feedbackDisclaimerText';
-
-// DocSearch types make every label optional: require them all to translate them
-type AllLabels<T> = T extends (...args: never[]) => unknown
-  ? T
-  : T extends object
-    ? {[K in Exclude<keyof T, NotRenderedKeys>]-?: AllLabels<T[K]>}
-    : T;
-
-const translations: AllLabels<DocSearchTranslations> = {
+const translations: SearchTranslations = {
   button: {
     buttonText: translate({
       id: 'theme.SearchBar.label',
