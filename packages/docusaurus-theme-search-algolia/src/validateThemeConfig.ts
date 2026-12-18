@@ -44,6 +44,8 @@ const RemovedOptionsSchema = {
 };
 
 // Ask AI uses the first index by default
+// TODO remove with the DocSearch v5 upgrade: its Ask AI has no indexName
+//  See https://github.com/meta/docusaurus/pull/13279
 function getFirstIndex(indices: ThemeConfigAlgolia['indices']): DocSearchIndex {
   const firstIndex = indices[0]!;
   return typeof firstIndex === 'string' ? {name: firstIndex} : firstIndex;
