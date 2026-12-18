@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: How to structure code so that humans can review it. Use whenever you write or modify code (packages, scripts, tests, website), before writing it.
+description: How to structure code so that humans can review it. Use whenever you write, modify or review code (packages, scripts, tests, website), before you start.
 ---
 
 # Code style
