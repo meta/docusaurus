@@ -30,6 +30,16 @@ const SearchParametersSchema = Joi.object({
   facetFilters: FacetFiltersSchema.optional(),
 }).unknown(true);
 
+const AskAiSearchParametersSchema = SearchParametersSchema.keys({
+  filters: Joi.string().optional(),
+  attributesToRetrieve: Joi.array().items(Joi.string()).optional(),
+  restrictSearchableAttributes: Joi.array().items(Joi.string()).optional(),
+  // Agent Studio only accepts these, unlike the DocSearch types
+  distinct: Joi.alternatives()
+    .try(Joi.boolean(), Joi.number().integer())
+    .optional(),
+});
+
 // TODO Docusaurus v5: remove these migration errors
 const RemovedOptionsSchema = {
   indexName: Joi.forbidden().messages({
@@ -115,23 +125,7 @@ const Schema = Joi.object<ThemeConfig>({
           apiKey: Joi.string().optional(),
           appId: Joi.string().optional(),
           searchParameters: Joi.object()
-            .pattern(
-              Joi.string(),
-              Joi.object({
-                facetFilters: FacetFiltersSchema.optional(),
-                filters: Joi.string().optional(),
-                attributesToRetrieve: Joi.array()
-                  .items(Joi.string())
-                  .optional(),
-                restrictSearchableAttributes: Joi.array()
-                  .items(Joi.string())
-                  .optional(),
-                // Agent Studio only accepts these, unlike the DocSearch types
-                distinct: Joi.alternatives()
-                  .try(Joi.boolean(), Joi.number().integer())
-                  .optional(),
-              }).unknown(),
-            )
+            .pattern(Joi.string(), AskAiSearchParametersSchema)
             .optional(),
           suggestedQuestions: Joi.boolean().optional(),
           memory: Joi.object({
@@ -162,10 +156,7 @@ const Schema = Joi.object<ThemeConfig>({
           }
 
           // Fill in missing fields with the top-level Algolia config
-          // NOTE: `indices` should only be used in specific cases for
-          // Agent Studio (dynamic indices), so instead of inheriting the root
-          // `algolia.indices` we ignore them
-          askAiInput.indices = askAiInput.indices ?? undefined;
+          // Not `indices`: the agent defines the indices it searches
           askAiInput.apiKey = askAiInput.apiKey ?? algolia.apiKey;
           askAiInput.appId = askAiInput.appId ?? algolia.appId;
 
