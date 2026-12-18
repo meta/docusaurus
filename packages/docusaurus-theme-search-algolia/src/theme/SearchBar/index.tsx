@@ -156,7 +156,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     undefined,
   );
 
-  const {isAskAiActive, currentPlaceholder, onAskAiToggle, extraAskAiProps} =
+  const {isAskAiActive, onAskAiToggle, extraAskAiProps} =
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
@@ -244,7 +244,6 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
             {...(props.searchPagePath && {
               resultsFooterComponent,
             })}
-            placeholder={currentPlaceholder}
             {...(props as any)}
             translations={translations.modal}
             indices={indices}

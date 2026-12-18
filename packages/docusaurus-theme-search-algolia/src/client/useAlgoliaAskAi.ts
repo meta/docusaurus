@@ -6,7 +6,6 @@
  */
 
 import {useCallback, useMemo, useState} from 'react';
-import translations from '@theme/SearchTranslations';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
 import {mergeFacetFilters} from './utils';
 import type {DocSearchProps} from './types';
@@ -17,7 +16,6 @@ import type {FacetFilters} from 'algoliasearch/lite';
 type UseAskAiResult = {
   canHandleAskAi: boolean;
   isAskAiActive: boolean;
-  currentPlaceholder: string | undefined;
   onAskAiToggle: (active: boolean) => void;
   askAi?: AskAiConfig;
   extraAskAiProps: Partial<DocSearchModalProps> & {
@@ -55,7 +53,7 @@ function applyAskAiContextualSearch(
 }
 
 export function useAlgoliaAskAi(
-  props: Pick<DocSearchProps, 'askAi' | 'placeholder'>,
+  props: Pick<DocSearchProps, 'askAi'>,
 ): UseAskAiResult {
   const [isAskAiActive, setIsAskAiActive] = useState(false);
   const contextualSearchFilters = useAlgoliaContextualFacetFiltersIfEnabled();
@@ -65,10 +63,6 @@ export function useAlgoliaAskAi(
   }, [props.askAi, contextualSearchFilters]);
 
   const canHandleAskAi = Boolean(askAi);
-
-  const currentPlaceholder = isAskAiActive
-    ? translations.modal?.searchBox?.placeholderTextAskAi
-    : translations.modal?.searchBox?.placeholderText || props?.placeholder;
 
   const onAskAiToggle = useCallback((askAiToggle: boolean) => {
     setIsAskAiActive(askAiToggle);
@@ -84,7 +78,6 @@ export function useAlgoliaAskAi(
   return {
     canHandleAskAi,
     isAskAiActive,
-    currentPlaceholder,
     onAskAiToggle,
     askAi,
     extraAskAiProps,
