@@ -208,10 +208,8 @@ Use the `authors` front matter field to declare blog post authors. An author sho
 
 Blog post authors can be declared directly inside the front matter:
 
-```mdx-code-block
 <Tabs groupId="author-front-matter">
 <TabItem value="single" label="Single author">
-```
 
 ```md title="my-blog-post.md"
 ---
@@ -227,10 +225,8 @@ authors:
 ---
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="multiple" label="Multiple authors">
-```
 
 ```md title="my-blog-post.md"
 ---
@@ -253,10 +249,8 @@ authors:
 ---
 ```
 
-```mdx-code-block
 </TabItem>
 </Tabs>
-```
 
 :::tip
 
@@ -300,10 +294,8 @@ Use the `authorsMapPath` plugin option to configure the path. JSON is also suppo
 
 In blog posts front matter, you can reference the authors declared in the global configuration file:
 
-```mdx-code-block
 <Tabs groupId="author-front-matter">
 <TabItem value="single" label="Single author">
-```
 
 ```md title="my-blog-post.md"
 ---
@@ -311,10 +303,8 @@ authors: jmarcey
 ---
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="multiple" label="Multiple authors">
-```
 
 ```md title="my-blog-post.md"
 ---
@@ -322,10 +312,8 @@ authors: [jmarcey, slorber]
 ---
 ```
 
-```mdx-code-block
 </TabItem>
 </Tabs>
-```
 
 :::info
 
@@ -492,10 +480,8 @@ The default reading time is able to accept additional options:
 
 Use the callback for all your customization needs:
 
-```mdx-code-block
 <Tabs>
 <TabItem value="disable-per-post" label="Per-post disabling">
-```
 
 **Disable reading time on one page:**
 
@@ -530,10 +516,8 @@ hide_reading_time: true
 This page will no longer display the reading time stats!
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="passing-options" label="Passing options">
-```
 
 **Pass options to the default reading time function:**
 
@@ -559,10 +543,8 @@ export default {
 };
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="using-custom-algo" label="Using custom algorithms">
-```
 
 **Use a custom implementation of reading time:**
 
@@ -584,10 +566,8 @@ export default {
 };
 ```
 
-```mdx-code-block
 </TabItem>
 </Tabs>
-```
 
 :::
 

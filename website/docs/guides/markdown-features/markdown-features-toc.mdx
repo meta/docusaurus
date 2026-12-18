@@ -48,22 +48,18 @@ A special syntax lets you set an **explicit heading id**.
 <Tabs groupId="heading-id-syntax">
 <TabItem value="mdx" label="MDX">
 
-```mdx-code-block
-<Code language="md">{
-  '### Hello World {/* #my-explicit-id */}\n\n' +
-  '### Hello World \u007B#my-explicit-id}\n'
-}</Code>
-```
+<Code language="md">
+  {'### Hello World {/* #my-explicit-id */}\n\n' +
+    '### Hello World \u007B#my-explicit-id}\n'}
+</Code>
 
 </TabItem>
 <TabItem value="md" label="CommonMark">
 
-```mdx-code-block
 <Code language="md">{
   '### Hello World <!-- #my-explicit-id -->\n\n' +
   '### Hello World \u007B#my-explicit-id}\n'
 }</Code>
-```
 
 </TabItem>
 </Tabs>
@@ -145,13 +141,11 @@ import TOCInline from '@theme/TOCInline';
 <TOCInline toc={toc} />
 ```
 
-```mdx-code-block
 import TOCInline from '@theme/TOCInline';
 
 <BrowserWindow>
-<TOCInline toc={toc} />
+  <TOCInline toc={toc} />
 </BrowserWindow>
-```
 
 The `toc` global is just a list of heading items:
 
@@ -178,15 +172,13 @@ import TOCInline from '@theme/TOCInline';
 />
 ```
 
-```mdx-code-block
 <BrowserWindow>
-<TOCInline
-  toc={toc.filter((node) => node.level === 2 || node.level === 4)}
-  minHeadingLevel={2}
-  maxHeadingLevel={4}
-/>
+  <TOCInline
+    toc={toc.filter((node) => node.level === 2 || node.level === 4)}
+    minHeadingLevel={2}
+    maxHeadingLevel={4}
+  />
 </BrowserWindow>
-```
 
 ## Customizing table of contents generation {/* #customizing-table-of-contents-generation */}
 

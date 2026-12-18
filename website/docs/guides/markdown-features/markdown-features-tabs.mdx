@@ -6,12 +6,10 @@ slug: /markdown-features/tabs
 
 # Tabs
 
-```mdx-code-block
 import BrowserWindow from '@site/src/components/BrowserWindow';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import styles from './markdown-features-tabs-styles.module.css';
-```
 
 Docusaurus provides the `<Tabs>` component that you can use in Markdown thanks to [MDX](./markdown-features-react.mdx):
 
@@ -33,7 +31,7 @@ import TabItem from '@theme/TabItem';
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs>
     <TabItem value="apple" label="Apple">This is an apple 🍎</TabItem>
@@ -41,7 +39,6 @@ import TabItem from '@theme/TabItem';
     <TabItem value="banana" label="Banana">This is a banana 🍌</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 ---
 
@@ -61,7 +58,7 @@ It is also possible to provide `values` and `defaultValue` props to `Tabs`:
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs
     defaultValue="apple"
@@ -75,7 +72,6 @@ It is also possible to provide `values` and `defaultValue` props to `Tabs`:
     <TabItem value="banana">This is a banana 🍌</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 <details>
   <summary><code>Tabs</code> props take precedence over the <code>TabItem</code> props:</summary>
@@ -100,7 +96,7 @@ It is also possible to provide `values` and `defaultValue` props to `Tabs`:
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs
     defaultValue="apple"
@@ -114,7 +110,6 @@ It is also possible to provide `values` and `defaultValue` props to `Tabs`:
     <TabItem value="banana" label="Banana 2" default>This is a banana 🍌</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 </details>
 
@@ -150,7 +145,7 @@ You may want choices of the same kind of tabs to sync with each other. For examp
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs groupId="operating-systems">
     <TabItem value="win" label="Windows">Use Ctrl + C to copy.</TabItem>
@@ -162,7 +157,6 @@ You may want choices of the same kind of tabs to sync with each other. For examp
     <TabItem value="mac" label="macOS">Use Command + V to paste.</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 For all tab groups that have the same `groupId`, the possible values do not need to be the same. If one tab group is chosen a value that does not exist in another tab group with the same `groupId`, the tab group with the missing value won't change its tab. You can see that from the following example. Try to select Linux, and the above tab groups don't change.
 
@@ -180,7 +174,7 @@ For all tab groups that have the same `groupId`, the possible values do not need
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs groupId="operating-systems">
     <TabItem value="win" label="Windows">I am Windows.</TabItem>
@@ -188,7 +182,6 @@ For all tab groups that have the same `groupId`, the possible values do not need
     <TabItem value="linux" label="Linux">I am Linux.</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 ---
 
@@ -208,7 +201,7 @@ Tab choices with different group IDs will not interfere with each other:
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs groupId="operating-systems">
     <TabItem value="win" label="Windows">Windows in windows.</TabItem>
@@ -220,7 +213,6 @@ Tab choices with different group IDs will not interfere with each other:
     <TabItem value="unix" label="Unix">Unix is unix.</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 ## Customizing tabs {/* #customizing-tabs */}
 
@@ -235,7 +227,7 @@ You might want to customize the appearance of a certain set of tabs. You can pas
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs className="unique-tabs">
     <TabItem value="Apple">This is an apple 🍎</TabItem>
@@ -243,7 +235,6 @@ You might want to customize the appearance of a certain set of tabs. You can pas
     <TabItem value="Banana">This is a banana 🍌</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 ### Customizing tab headings {/* #customizing-tab-headings */}
 
@@ -289,21 +280,25 @@ import styles from './styles.module.css';
 }
 ```
 
-```mdx-code-block
 <BrowserWindow>
   <Tabs>
     <TabItem value="apple" label="Apple" attributes={{className: styles.red}}>
       This is an apple 🍎
     </TabItem>
-    <TabItem value="orange" label="Orange" attributes={{className: styles.orange}}>
+    <TabItem
+      value="orange"
+      label="Orange"
+      attributes={{className: styles.orange}}>
       This is an orange 🍊
     </TabItem>
-    <TabItem value="banana" label="Banana" attributes={{className: styles.yellow}}>
+    <TabItem
+      value="banana"
+      label="Banana"
+      attributes={{className: styles.yellow}}>
       This is a banana 🍌
     </TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 :::tip
 
@@ -335,14 +330,13 @@ Use the `queryString` prop to enable this feature and define the search param na
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs queryString='current-os'>
     <TabItem value="android" label="Android">Android</TabItem>
     <TabItem value="ios" label="iOS">iOS</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 As soon as a tab is clicked, a search parameter is added at the end of the url: `?current-os=android` or `?current-os=ios`.
 
@@ -364,14 +358,13 @@ For convenience, when the `queryString` prop is `true`, the `groupId` value will
 </Tabs>
 ```
 
-```mdx-code-block
+{/* prettier-ignore */}
 <BrowserWindow>
   <Tabs queryString groupId="current-os">
     <TabItem value="android" label="Android">Android</TabItem>
     <TabItem value="ios" label="iOS">iOS</TabItem>
   </Tabs>
 </BrowserWindow>
-```
 
 When the page loads, the tab query string choice will be restored in priority over the `groupId` choice (using `localStorage`).
 
