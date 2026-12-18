@@ -240,6 +240,7 @@ minimumReleaseAgeExclude:
   - pnpm
   - '@pnpm/exe.*'
   - typescript
+  - '@typescript/typescript-*'
   - '@rspack/*'
   - cross-spawn@7.1.2
   - mermaid@12.4.0
