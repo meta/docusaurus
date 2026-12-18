@@ -9,10 +9,9 @@ import type {ComponentType, ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 
-// The PWA plugin is disabled in dev (Argos) and hash router builds: no @theme
-// alias. Its types need the WebWorker lib (Workbox), the website lacks it
+// Its types need the WebWorker lib (Workbox), the website lacks it
 const PwaReloadPopup: ComponentType<{onReload: () => void}> =
-  require('@docusaurus/plugin-pwa/lib/theme/PwaReloadPopup').default;
+  require('@theme/PwaReloadPopup').default;
 
 export default function PwaReloadPopupTests(): ReactNode {
   return (
