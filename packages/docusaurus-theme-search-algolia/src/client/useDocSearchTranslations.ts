@@ -8,15 +8,13 @@
 import {useMemo} from 'react';
 import defaultTranslations from '@theme/SearchTranslations';
 import type {DocSearchProps} from './types';
-import type {DocSearchTranslations} from '@docsearch/react';
+
+type Translations = NonNullable<DocSearchProps['translations']>;
 
 export function useDocSearchTranslations({
   placeholder,
   translations,
-}: Pick<
-  DocSearchProps,
-  'placeholder' | 'translations'
->): DocSearchTranslations {
+}: Pick<DocSearchProps, 'placeholder' | 'translations'>): Translations {
   return useMemo(() => {
     const defaults = applyPlaceholder(defaultTranslations, placeholder);
     return {
@@ -28,9 +26,9 @@ export function useDocSearchTranslations({
 
 // DocSearch ignores its placeholder prop when there is a placeholderText
 function applyPlaceholder(
-  translations: DocSearchTranslations,
+  translations: Translations,
   placeholder: string | undefined,
-): DocSearchTranslations {
+): Translations {
   if (!placeholder) {
     return translations;
   }
