@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "Isara",
   "theme.PwaReloadPopup.info": "May available na bagong bersiyón",
   "theme.PwaReloadPopup.refreshButtonText": "I-refresh"

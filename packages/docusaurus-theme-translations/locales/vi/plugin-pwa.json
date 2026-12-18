@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "Đóng",
   "theme.PwaReloadPopup.info": "Có phiên bản mới",
   "theme.PwaReloadPopup.refreshButtonText": "Cập nhật"
