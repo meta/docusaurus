@@ -86,6 +86,14 @@ describe('useDocSearchTranslations', () => {
     expect(translations).toEqual(defaultTranslations);
   });
 
+  it('keeps the default translations of null site translations', () => {
+    const translations = renderUseDocSearchTranslations({
+      // @ts-expect-error: the theme config doesn't validate translations
+      translations: {button: null, modal: {footer: {selectText: null}}},
+    });
+    expect(translations).toEqual(defaultTranslations);
+  });
+
   it('prefers the site placeholder translation over the placeholder', () => {
     const translations = renderUseDocSearchTranslations({
       placeholder: 'Custom placeholder',
