@@ -29,10 +29,8 @@ export function normalizeIndex(
     normalizedIndex.searchParameters?.facetFilters ?? [];
 
   const facetFilters: FacetFilters = contextualSearch
-    ? // Merge contextual search filters with config filters
-      (mergeFacetFilters(contextualFacetFilters, configFacetFilters) ?? [])
-    : // ... or use config facetFilters
-      configFacetFilters;
+    ? (mergeFacetFilters(contextualFacetFilters, configFacetFilters) ?? [])
+    : configFacetFilters;
 
   return {
     name: normalizedIndex.name,
