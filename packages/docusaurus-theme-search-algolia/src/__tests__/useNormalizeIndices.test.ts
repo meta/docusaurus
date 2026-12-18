@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-import {describe, expect, it, vi} from 'vitest';
+import {describe, expect, it} from 'vitest';
 import {normalizeIndex, normalizeIndices} from '../client/useNormalizeIndices';
 import type {DocSearchProps} from '../client/types';
 import type {FacetFilters} from 'algoliasearch/lite';
@@ -15,10 +15,6 @@ const contextualFacetFilters: FacetFilters = [
   'language:en',
   ['docusaurus_tag:default', 'docusaurus_tag:docs-default-current'],
 ];
-
-vi.mock('../client/useAlgoliaContextualFacetFilters', () => ({
-  useAlgoliaContextualFacetFilters: () => contextualFacetFilters,
-}));
 
 describe('normalizeIndex', () => {
   describe('without contextual search', () => {
