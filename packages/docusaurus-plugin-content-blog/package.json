@@ -58,7 +58,7 @@
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@mdx-js/mdx": "catalog:",
