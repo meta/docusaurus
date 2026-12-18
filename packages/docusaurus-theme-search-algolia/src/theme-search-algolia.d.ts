@@ -20,7 +20,14 @@ declare module '@docusaurus/theme-search-algolia' {
   // DocSearch props that Docusaurus exposes directly through props forwarding
   type DocusaurusDocSearchProps = Pick<
     DocSearchProps,
-    'appId' | 'apiKey' | 'placeholder' | 'insights' | 'initialQuery' | 'indices'
+    | 'appId'
+    | 'apiKey'
+    | 'placeholder'
+    | 'insights'
+    | 'initialQuery'
+    | 'indices'
+    | 'facets'
+    | 'resultBadgeKey'
   > & {
     // The DocSearchProps translations don't include the Ask AI ones
     translations?: DocSearchAITranslations;
@@ -51,6 +58,8 @@ declare module '@docusaurus/theme-search-algolia' {
         appId: ThemeConfigAlgolia['appId'];
         apiKey: ThemeConfigAlgolia['apiKey'];
         indices: ThemeConfigAlgolia['indices'];
+        // DeepPartial would make the facet key optional
+        facets?: ThemeConfigAlgolia['facets'];
         // askAi also accepts a shorter string form
         askAi?:
           | string
