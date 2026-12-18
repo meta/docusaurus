@@ -61,12 +61,7 @@ export function buildAskAiSearchParameters(
     }),
   );
 
-  return {
-    ...askAi,
-    // The agent only searches the explicit `indices`, when there are some
-    indices: askAi.indices?.length ? [...indices] : askAi.indices,
-    searchParameters,
-  };
+  return {...askAi, searchParameters};
 }
 
 export function useAlgoliaAskAi(
