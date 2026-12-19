@@ -494,6 +494,14 @@ Lorem Ipsum
     });
   });
 
+  it('parses markdown h1 title preserving trailing hash preceded by non-breaking space', () => {
+    const markdown = '# Learn C\u00a0#\n\nLorem Ipsum';
+    expect(parseMarkdownContentTitle(markdown)).toEqual({
+      content: markdown,
+      contentTitle: 'Learn C\u00a0#',
+    });
+  });
+
   it('parses markdown h1 title at the top followed by h2 title', () => {
     const markdown = dedent`
 
