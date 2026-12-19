@@ -96,14 +96,14 @@ export function getAnnouncementBarInlineScript({
     try {
       ${
         announcementBar?.id
-          ? `if (localStorage.getItem('${AnnouncementBarIdStorageKey}') !== ${JSON.stringify(
+          ? `if (window['${siteStorage.type}'].getItem('${AnnouncementBarIdStorageKey}') !== ${JSON.stringify(
               announcementBar.id,
             )}) {
         return false;
       }`
           : ''
       }
-      return localStorage.getItem('${AnnouncementBarDismissStorageKey}') === 'true';
+      return window['${siteStorage.type}'].getItem('${AnnouncementBarDismissStorageKey}') === 'true';
     } catch (err) {}
     return false;
   }

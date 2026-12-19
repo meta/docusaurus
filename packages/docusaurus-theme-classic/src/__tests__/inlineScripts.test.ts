@@ -51,10 +51,10 @@ describe('inlineScripts', () => {
         announcementBar: {id: 'announcement-2'},
       });
       expect(script).toContain(
-        'localStorage.getItem(\'docusaurus.announcement.id\') !== "announcement-2"',
+        "window['localStorage'].getItem('docusaurus.announcement.id') !== \"announcement-2\"",
       );
       expect(script).toContain(
-        "localStorage.getItem('docusaurus.announcement.dismiss') === 'true'",
+        "window['localStorage'].getItem('docusaurus.announcement.dismiss') === 'true'",
       );
     });
 
@@ -64,10 +64,23 @@ describe('inlineScripts', () => {
         announcementBar: {id: 'announcement-special'},
       });
       expect(script).toContain(
-        'localStorage.getItem(\'docusaurus.announcement.id.custom\') !== "announcement-special"',
+        "window['localStorage'].getItem('docusaurus.announcement.id.custom') !== \"announcement-special\"",
       );
       expect(script).toContain(
-        "localStorage.getItem('docusaurus.announcement.dismiss.custom') === 'true'",
+        "window['localStorage'].getItem('docusaurus.announcement.dismiss.custom') === 'true'",
+      );
+    });
+
+    it('uses configured sessionStorage for both id and dismiss checks', () => {
+      const script = getAnnouncementBarInlineScript({
+        siteStorage: {type: 'sessionStorage', namespace: ''},
+        announcementBar: {id: 'announcement-3'},
+      });
+      expect(script).toContain(
+        "window['sessionStorage'].getItem('docusaurus.announcement.id') !== \"announcement-3\"",
+      );
+      expect(script).toContain(
+        "window['sessionStorage'].getItem('docusaurus.announcement.dismiss') === 'true'",
       );
     });
 
@@ -83,11 +96,13 @@ describe('inlineScripts', () => {
       };
       const setAttribute = vi.fn();
 
-      const runScript = new Function('localStorage', 'document', script);
+      const runScript = new Function('window', 'document', script);
 
       runScript(
         {
-          getItem: (key: string) => store[key] ?? null,
+          localStorage: {
+            getItem: (key: string) => store[key] ?? null,
+          },
         },
         {
           documentElement: {setAttribute},
@@ -112,11 +127,13 @@ describe('inlineScripts', () => {
       };
       const setAttribute = vi.fn();
 
-      const runScript = new Function('localStorage', 'document', script);
+      const runScript = new Function('window', 'document', script);
 
       runScript(
         {
-          getItem: (key: string) => store[key] ?? null,
+          localStorage: {
+            getItem: (key: string) => store[key] ?? null,
+          },
         },
         {
           documentElement: {setAttribute},
@@ -136,11 +153,13 @@ describe('inlineScripts', () => {
       });
 
       const setAttribute = vi.fn();
-      const runScript = new Function('localStorage', 'document', script);
+      const runScript = new Function('window', 'document', script);
 
       runScript(
         {
-          getItem: () => null,
+          localStorage: {
+            getItem: () => null,
+          },
         },
         {
           documentElement: {setAttribute},
