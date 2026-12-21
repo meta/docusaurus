@@ -51,7 +51,7 @@
     "postinstall": "pnpm build:packages",
     "prepare": "husky",
     "format": "oxfmt .",
-    "format:website:build": "format-gitignored-files --config=.oxfmtrc.website.build.json \"website/build/**/*.{html,css,json}\"",
+    "format:website:build": "oxfmt --no-ignore=vcs --config=.oxfmtrc.website.build.json \"website/build/**/*.{html,css,json}\"",
     "format:diff": "oxfmt --list-different .",
     "lint": "pnpm lint:js && pnpm lint:style && pnpm lint:spelling && pnpm lint:syncpack && pnpm lint:catalogs && pnpm lint:deps && pnpm lint:dependency-trees && pnpm lint:knip && pnpm lint:knip:production && pnpm format:diff",
     "lint:js": "eslint --cache --report-unused-disable-directives \"**/*.{js,jsx,ts,tsx,mjs}\"",
