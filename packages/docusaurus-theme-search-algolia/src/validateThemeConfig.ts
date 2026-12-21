@@ -8,6 +8,7 @@
 import {Joi} from '@docusaurus/utils-validation';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 import type {
+  AskAiConfig,
   ThemeConfig,
   ThemeConfigAlgolia,
 } from '@docusaurus/theme-search-algolia';
@@ -46,6 +47,18 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
 
+function findSearchParametersIndexNotInIndices({
+  indices,
+  searchParameters,
+}: Pick<AskAiConfig, 'indices' | 'searchParameters'>): string | undefined {
+  if (!indices?.length) {
+    return undefined;
+  }
+  return Object.keys(searchParameters ?? {}).find(
+    (indexName) => !indices.includes(indexName),
+  );
+}
+
 // Optional Ask AI configuration
 const AskAiSchema = Joi.alternatives()
   .try(
@@ -70,6 +83,18 @@ const AskAiSchema = Joi.alternatives()
         indexName: Joi.string().min(1).required(),
         hitsPerPage: Joi.number().positive().optional().default(3),
       }).optional(),
+    }).custom((askAiInput: AskAiConfig, helpers) => {
+      const indexName = findSearchParametersIndexNotInIndices(askAiInput);
+      if (indexName) {
+        return helpers.message(
+          {
+            custom:
+              '"algolia.askAi.searchParameters" contains the index "{#indexName}", missing from "algolia.askAi.indices": the agent only searches these indices.',
+          },
+          {indexName},
+        );
+      }
+      return askAiInput;
     }),
   )
   .custom(

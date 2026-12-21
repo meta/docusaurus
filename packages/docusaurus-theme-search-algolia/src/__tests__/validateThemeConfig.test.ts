@@ -762,6 +762,49 @@ describe('validateThemeConfig', () => {
         });
       });
 
+      it('rejects a searchParameters index missing from indices', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: 'my-agent-id',
+            indices: ['ai-index'],
+            searchParameters: {'ai-index-typo': {}},
+          },
+        };
+
+        expect(() =>
+          testValidateThemeConfig(algolia),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters" contains the index "ai-index-typo", missing from "algolia.askAi.indices": the agent only searches these indices.]`,
+        );
+      });
+
+      it.each([undefined, []])(
+        'accepts any searchParameters index with indices %j',
+        (indices) => {
+          const algolia: AlgoliaInput = {
+            appId: 'BH4D9OD16A',
+            indices: ['index'],
+            apiKey: 'apiKey',
+            askAi: {
+              agentId: 'my-agent-id',
+              indices,
+              searchParameters: {'ai-index': {}},
+            },
+          };
+
+          expect(testValidateThemeConfig(algolia).algolia.askAi).toEqual({
+            agentId: 'my-agent-id',
+            indices,
+            searchParameters: {'ai-index': {}},
+            apiKey: 'apiKey',
+            appId: 'BH4D9OD16A',
+          });
+        },
+      );
+
       it('rejects invalid facet filters', () => {
         const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
