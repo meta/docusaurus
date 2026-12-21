@@ -24,7 +24,7 @@ catalog:
   '@11ty/gray-matter': ^3.0.0
   '@algolia/autocomplete-core': ^1.19.10
   '@argos-ci/cli': ^6.9.2
-  '@argos-ci/playwright': ^7.5.0
+  '@argos-ci/playwright': ^7.10.5
   '@babel/core': ^7.29.17
   '@babel/generator': ^7.29.17
   '@babel/plugin-transform-runtime': ^7.29.17
@@ -33,7 +33,7 @@ catalog:
   '@babel/preset-typescript': ^7.29.17
   '@babel/runtime': ^7.29.17
   '@babel/traverse': ^7.29.17
-  '@crowdin/crowdin-api-client': ^1.57.0
+  '@crowdin/crowdin-api-client': ^1.60.0
   '@docsearch/react': ^5.3.0
   '@docusaurus/responsive-loader': ^1.7.1
   '@mdx-js/mdx': ^3.1.1
