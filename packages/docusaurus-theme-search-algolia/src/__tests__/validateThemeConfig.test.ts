@@ -751,36 +751,62 @@ describe('validateThemeConfig', () => {
         });
       });
 
-      it('accepts all search parameters', () => {
-        const algolia = {
+      it.each([true, 2] as const)(
+        'accepts all search parameters with distinct %j',
+        (distinct) => {
+          const algolia = {
+            appId: 'BH4D9OD16A',
+            indices: ['index'],
+            apiKey: 'apiKey',
+            askAi: {
+              agentId: 'my-agent-id',
+              searchParameters: {
+                'ai-index': {
+                  facetFilters: ['language:en', 'version:current'],
+                  filters: 'type:docs',
+                  attributesToRetrieve: ['content', 'url'],
+                  restrictSearchableAttributes: ['content'],
+                  distinct,
+                },
+              },
+            },
+          } satisfies AlgoliaInput;
+
+          expect(testValidateThemeConfig(algolia)).toEqual({
+            algolia: {
+              ...DEFAULT_CONFIG,
+              ...algolia,
+              askAi: {
+                ...algolia.askAi,
+                apiKey: algolia.apiKey,
+                appId: algolia.appId,
+              },
+            },
+          });
+        },
+      );
+
+      it.each([
+        [
+          'url',
+          '"algolia.askAi.searchParameters.ai-index.distinct" must be one of [boolean, number]',
+        ],
+        [
+          1.5,
+          '"algolia.askAi.searchParameters.ai-index.distinct" must be an integer',
+        ],
+      ] as const)('rejects distinct %j', (distinct, error) => {
+        const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
           indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
             agentId: 'my-agent-id',
-            searchParameters: {
-              'ai-index': {
-                facetFilters: ['language:en', 'version:current'],
-                filters: 'type:docs',
-                attributesToRetrieve: ['content', 'url'],
-                restrictSearchableAttributes: ['content'],
-                distinct: true,
-              },
-            },
+            searchParameters: {'ai-index': {distinct}},
           },
-        } satisfies AlgoliaInput;
+        };
 
-        expect(testValidateThemeConfig(algolia)).toEqual({
-          algolia: {
-            ...DEFAULT_CONFIG,
-            ...algolia,
-            askAi: {
-              ...algolia.askAi,
-              apiKey: algolia.apiKey,
-              appId: algolia.appId,
-            },
-          },
-        });
+        expect(() => testValidateThemeConfig(algolia)).toThrowError(error);
       });
 
       it('rejects a searchParameters index missing from indices', () => {

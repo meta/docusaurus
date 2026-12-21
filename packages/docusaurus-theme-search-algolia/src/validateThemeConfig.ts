@@ -55,11 +55,17 @@ const RemovedAskAiOptionsSchema = {
   }),
 };
 
-// TODO Docusaurus v5: remove this migration error
-const AskAiSearchParametersSchema = SearchParametersSchema.messages({
-  'object.base':
-    '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
-});
+const AskAiSearchParametersSchema = SearchParametersSchema.keys({
+  // Agent Studio only accepts these, unlike the DocSearch types
+  distinct: Joi.alternatives()
+    .try(Joi.boolean(), Joi.number().integer())
+    .optional(),
+})
+  // TODO Docusaurus v5: remove this migration error
+  .messages({
+    'object.base':
+      '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
+  });
 
 function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
