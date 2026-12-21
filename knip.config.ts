@@ -180,8 +180,6 @@ const config: KnipConfig = ({
         'src/plugins/featureRequests/FeatureRequestsPlugin.js!',
         'src/plugins/featureRequests/FeatureRequestsPage.tsx!',
         'src/sw.js!',
-        // MDX content mapper providerImportSource, see tsconfig.mdx.json
-        'mdx-components.d.ts',
       ],
       ignore: [
         // Intentionally broken files for testing purposes
@@ -203,9 +201,6 @@ const config: KnipConfig = ({
         'raw-loader',
         // Peer dependency of raw-loader
         'webpack',
-        // MDX content mapper remark plugins, see tsconfig.mdx.json
-        'remark-directive',
-        'remark-gfm',
       ],
     },
   },
