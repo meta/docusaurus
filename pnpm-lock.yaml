@@ -590,8 +590,8 @@ catalogs:
       specifier: ^10.0.1
       version: 10.0.1
     '@mdx-js/content-mapper':
-      specifier: ^0.1.0
-      version: 0.1.0
+      specifier: ^0.1.1
+      version: 0.1.1
     '@svgr/core':
       specifier: ^8.1.0
       version: 8.1.0
@@ -2934,7 +2934,7 @@ importers:
         version: link:../packages/docusaurus-tsconfig
       '@mdx-js/content-mapper':
         specifier: catalog:dev
-        version: 0.1.0(supports-color@10.2.2)
+        version: 0.1.1(supports-color@10.2.2)
       '@mdx-js/react':
         specifier: 'catalog:'
         version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
@@ -4567,8 +4567,8 @@ packages:
   '@leichtgewicht/ip-codec@2.0.5':
     resolution: {integrity: sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw==}
 
-  '@mdx-js/content-mapper@0.1.0':
-    resolution: {integrity: sha512-b0n+d5dLyNnJ4gk4b694Dc3Nbb6ePQ9AySwN1WuqkTtPn/ZfHAVSLqMKfqu5TKfNX68NhNyGwnb04n3iZK1UQw==}
+  '@mdx-js/content-mapper@0.1.1':
+    resolution: {integrity: sha512-0DABUaWdn5rHoCFA2m2JZXIAi+5Q1sVUa8gz70sj/ax/qWyfNkWWlcOsIbHH/klUSkmT9kgHT+MwYW6/0MfbyA==}
 
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
@@ -13154,7 +13154,7 @@ snapshots:
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
-  '@mdx-js/content-mapper@0.1.0(supports-color@10.2.2)':
+  '@mdx-js/content-mapper@0.1.1(supports-color@10.2.2)':
     dependencies:
       acorn: 8.18.0
       acorn-jsx: 5.3.2(acorn@8.18.0)

@@ -18,11 +18,6 @@
     ".docusaurus",
     "src/sw.js",
     "_dogfooding/_asset-tests",
-    "versioned_docs",
-    // Content mapper bugs: their syntax errors disable all semantic checks
-    // Import attributes: the acorn parser doesn't use ecmaVersion 2025
-    "_dogfooding/_pages tests/markdown-tests-mdx.mdx",
-    // TS18073: verbatim mapping that does not match the original content
-    "blog/2022/08-01-announcing-docusaurus-2.0/index.mdx"
+    "versioned_docs"
   ]
 }
