@@ -24,7 +24,7 @@ catalog:
   '@11ty/gray-matter': ^3.0.0
   '@algolia/autocomplete-core': ^1.19.10
   '@argos-ci/cli': ^6.9.2
-  '@argos-ci/playwright': ^7.5.0
+  '@argos-ci/playwright': ^7.10.5
   '@babel/core': ^7.29.17
   '@babel/generator': ^7.29.17
   '@babel/plugin-transform-runtime': ^7.29.17
@@ -33,8 +33,8 @@ catalog:
   '@babel/preset-typescript': ^7.29.17
   '@babel/runtime': ^7.29.17
   '@babel/traverse': ^7.29.17
-  '@crowdin/crowdin-api-client': ^1.57.0
-  '@docsearch/react': ^4.7.0
+  '@crowdin/crowdin-api-client': ^1.60.0
+  '@docsearch/react': ^5.3.0
   '@docusaurus/responsive-loader': ^1.7.1
   '@mdx-js/mdx': ^3.1.1
   '@mdx-js/react': ^3.1.1
@@ -53,8 +53,8 @@ catalog:
   '@types/react-dom': ^19.3.0
   '@types/react-router-config': ^5.0.11
   '@types/react-router-dom': ^5.3.3
-  '@typescript-eslint/types': ^8.71.0
-  '@typescript-eslint/utils': ^8.71.0
+  '@typescript-eslint/types': ^8.75.0
+  '@typescript-eslint/utils': ^8.75.0
   '@vercel/analytics': ^2.0.1
   algoliasearch: ^5.57.0
   algoliasearch-helper: ^3.29.3
@@ -158,7 +158,6 @@ catalog:
 # Dependencies only used for development (devDependencies)
 catalogs:
   dev:
-    '@ai-sdk/react': ^4.0.152
     '@crowdin/cli': ^5.0.2
     '@eslint/js': ^10.0.1
     '@svgr/core': ^8.1.0
@@ -187,7 +186,7 @@ catalogs:
     '@types/serve-handler': ^6.1.4
     '@types/unist': ^3.0.3
     '@types/webpack-env': ^1.18.8
-    '@typescript-eslint/rule-tester': ^8.71.0
+    '@typescript-eslint/rule-tester': ^8.75.0
     '@vitejs/plugin-react': ^6.1.1
     '@vitest/eslint-plugin': ^1.6.28
     cross-env: ^10.1.0
@@ -208,7 +207,7 @@ catalogs:
     jest-serializer-ansi-escapes: ^5.0.0
     jest-serializer-react-helmet-async: ^1.0.21
     jsdom: ^31.1.0
-    knip: ^6.36.0
+    knip: ^6.56.0
     lerna-changelog: ^2.2.0
     lint-staged: ^17.7.0
     npm-run-all2: ^9.0.3
@@ -221,7 +220,7 @@ catalogs:
     syncpack: ^15.3.3
     to-vfile: ^8.0.0
     tree-node-cli: ^3.0.0
-    typescript-eslint: ^8.71.0
+    typescript-eslint: ^8.75.0
     unist-builder: ^4.0.0
     vite: ^8.2.6
     vitest: ^5.0.0
@@ -242,6 +241,9 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.*'
   - typescript
   - '@typescript/typescript-*'
+  - '@docsearch/core@5.3.0'
+  - '@docsearch/css@5.3.0'
+  - '@docsearch/react@5.3.0'
   - '@rspack/*'
   - cross-spawn@7.1.2
   - mermaid@13.0.0

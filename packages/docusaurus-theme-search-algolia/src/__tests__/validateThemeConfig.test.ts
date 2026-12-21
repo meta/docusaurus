@@ -38,7 +38,7 @@ function testValidateThemeConfig(algolia: AlgoliaInput) {
 describe('validateThemeConfig', () => {
   it('minimal config', () => {
     const algolia: AlgoliaInput = {
-      indexName: 'index',
+      indices: ['index'],
       apiKey: 'apiKey',
       appId: 'BH4D9OD16A',
     };
@@ -52,7 +52,7 @@ describe('validateThemeConfig', () => {
 
   it('unknown attributes', () => {
     const algolia: AlgoliaInput = {
-      indexName: 'index',
+      indices: ['index'],
       apiKey: 'apiKey',
       // @ts-expect-error: expected type error!
       unknownKey: 'unknownKey',
@@ -86,7 +86,7 @@ describe('validateThemeConfig', () => {
     );
   });
 
-  it('missing indexName config', () => {
+  it('missing indices config', () => {
     // @ts-expect-error: expected type error!
     const algolia: AlgoliaInput = {
       apiKey: 'apiKey',
@@ -95,14 +95,14 @@ describe('validateThemeConfig', () => {
     expect(() =>
       testValidateThemeConfig(algolia),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[ValidationError: "algolia.indexName" is required]`,
+      `[ValidationError: "algolia.indices" is required]`,
     );
   });
 
   it('missing apiKey config', () => {
     // @ts-expect-error: expected type error!
     const algolia: AlgoliaInput = {
-      indexName: 'indexName',
+      indices: ['indexName'],
       appId: 'BH4D9OD16A',
     };
     expect(() =>
@@ -115,7 +115,7 @@ describe('validateThemeConfig', () => {
   it('missing appId config', () => {
     // @ts-expect-error: expected type error!
     const algolia: AlgoliaInput = {
-      indexName: 'indexName',
+      indices: ['indexName'],
       apiKey: 'apiKey',
     };
     expect(() =>
@@ -125,12 +125,132 @@ describe('validateThemeConfig', () => {
     );
   });
 
+  describe('removed options', () => {
+    it('rejects indexName', () => {
+      const algolia = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indexName: 'index',
+      } as unknown as AlgoliaInput;
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.indexName" is not supported anymore. Use "algolia.indices" instead, for example: indices: ['YOUR_INDEX_NAME']]`,
+      );
+    });
+
+    it('rejects top-level searchParameters', () => {
+      const algolia = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: ['index'],
+        searchParameters: {facetFilters: ['language:en']},
+      } as unknown as AlgoliaInput;
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.searchParameters" is not supported anymore. Move it to the "searchParameters" of an index of "algolia.indices".]`,
+      );
+    });
+  });
+
+  describe('indices config', () => {
+    it('accepts string and object indices', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          'primary-index',
+          {
+            name: 'secondary-index',
+            searchParameters: {
+              facetFilters: [
+                'language:en',
+                ['version:current', 'version:next'],
+              ],
+              hitsPerPage: 5,
+            },
+          },
+        ],
+      };
+
+      expect(testValidateThemeConfig(algolia)).toEqual({
+        algolia: {
+          ...DEFAULT_CONFIG,
+          ...algolia,
+        },
+      });
+    });
+
+    it('rejects an empty indices array', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [],
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        '"algolia.indices" must contain at least 1 items',
+      );
+    });
+
+    it('rejects the same index name twice', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          'index',
+          {name: 'index', searchParameters: {facetFilters: ['language:en']}},
+        ],
+      };
+
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.indices" can only contain each index name once: DocSearch can't search the same index twice.]`,
+      );
+    });
+
+    it('rejects an index object without a name', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        apiKey: 'apiKey',
+        indices: [
+          // @ts-expect-error: expected type error: missing name
+          {searchParameters: {facetFilters: ['language:en']}},
+        ],
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        '"algolia.indices[0].name" is required',
+      );
+    });
+  });
+
   it('contextualSearch config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: ['index'],
       apiKey: 'apiKey',
       contextualSearch: true,
+    };
+    expect(testValidateThemeConfig(algolia)).toEqual({
+      algolia: {
+        ...DEFAULT_CONFIG,
+        ...algolia,
+      },
+    });
+  });
+
+  it('translations config with Ask AI translations', () => {
+    const algolia: AlgoliaInput = {
+      appId: 'BH4D9OD16A',
+      indices: ['index'],
+      apiKey: 'apiKey',
+      translations: {
+        button: {buttonText: 'Search'},
+        modal: {searchBox: {placeholderTextAskAi: 'Ask a question'}},
+      },
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
       algolia: {
@@ -143,7 +263,7 @@ describe('validateThemeConfig', () => {
   it('externalUrlRegex config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: ['index'],
       apiKey: 'apiKey',
       externalUrlRegex: 'http://external-domain.com',
     };
@@ -161,7 +281,7 @@ describe('validateThemeConfig', () => {
       (searchPagePath) => {
         const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
           searchPagePath,
         };
@@ -178,7 +298,7 @@ describe('validateThemeConfig', () => {
     it('rejects true', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         // @ts-expect-error: expected type error
         searchPagePath: true,
@@ -194,7 +314,7 @@ describe('validateThemeConfig', () => {
     it('escapes from string', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         replaceSearchResultPathname: {
           from: '/docs/some-\\special-.[regexp]{chars*}',
@@ -216,7 +336,7 @@ describe('validateThemeConfig', () => {
     it('converts from regexp to string', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         replaceSearchResultPathname: {
           // @ts-expect-error: test regexp input
@@ -240,7 +360,7 @@ describe('validateThemeConfig', () => {
     it('rejects an invalid from value', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         replaceSearchResultPathname: {
           // @ts-expect-error: expected type error
@@ -257,7 +377,7 @@ describe('validateThemeConfig', () => {
     it('rejects a missing to value', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         replaceSearchResultPathname: {from: '/docs'},
       };
@@ -271,11 +391,10 @@ describe('validateThemeConfig', () => {
   it('searchParameters.facetFilters search config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: [
+        {name: 'index', searchParameters: {facetFilters: ['version:1.0']}},
+      ],
       apiKey: 'apiKey',
-      searchParameters: {
-        facetFilters: ['version:1.0'],
-      },
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
       algolia: {
@@ -288,9 +407,10 @@ describe('validateThemeConfig', () => {
   it('searchParameters.facetFilters string search config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: [
+        {name: 'index', searchParameters: {facetFilters: 'version:1.0'}},
+      ],
       apiKey: 'apiKey',
-      searchParameters: {facetFilters: 'version:1.0'},
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
       algolia: {
@@ -303,14 +423,13 @@ describe('validateThemeConfig', () => {
   it('askAi.searchParameters.facetFilters string config', () => {
     const algolia: AlgoliaInput = {
       appId: 'BH4D9OD16A',
-      indexName: 'index',
+      indices: ['index'],
       apiKey: 'apiKey',
       askAi: {
-        assistantId: 'agent',
-        indexName: 'index',
+        agentId: '11111111-2222-4333-8444-555555555555',
         apiKey: 'apiKey',
         appId: 'BH4D9OD16A',
-        searchParameters: {facetFilters: 'version:1.0'},
+        searchParameters: {index: {facetFilters: 'version:1.0'}},
       },
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
@@ -325,28 +444,31 @@ describe('validateThemeConfig', () => {
     expect(() =>
       testValidateThemeConfig({
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: [
+          {
+            name: 'index',
+            searchParameters: {facetFilters: 42 as unknown as string},
+          },
+        ],
         apiKey: 'apiKey',
-        searchParameters: {facetFilters: 42 as unknown as string},
       }),
     ).toThrow();
   });
 
   describe('askAi config validation', () => {
-    it('accepts string format (assistantId)', () => {
+    it('accepts string format (agentId)', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
-        askAi: 'my-assistant-id',
+        askAi: '11111111-2222-4333-8444-555555555555',
       };
       expect(testValidateThemeConfig(algolia)).toEqual({
         algolia: {
           ...DEFAULT_CONFIG,
           ...algolia,
           askAi: {
-            assistantId: 'my-assistant-id',
-            indexName: algolia.indexName,
+            agentId: '11111111-2222-4333-8444-555555555555',
             apiKey: algolia.apiKey,
             appId: algolia.appId,
           },
@@ -357,10 +479,10 @@ describe('validateThemeConfig', () => {
     it('accepts minimal object format', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         askAi: {
-          assistantId: 'my-assistant-id',
+          agentId: '11111111-2222-4333-8444-555555555555',
         },
       };
       expect(testValidateThemeConfig(algolia)).toEqual({
@@ -368,8 +490,7 @@ describe('validateThemeConfig', () => {
           ...DEFAULT_CONFIG,
           ...algolia,
           askAi: {
-            assistantId: 'my-assistant-id',
-            indexName: algolia.indexName,
+            agentId: '11111111-2222-4333-8444-555555555555',
             apiKey: algolia.apiKey,
             appId: algolia.appId,
           },
@@ -380,13 +501,12 @@ describe('validateThemeConfig', () => {
     it('accepts full object format', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         askAi: {
-          indexName: 'ai-index',
           apiKey: 'ai-apiKey',
           appId: 'ai-appId',
-          assistantId: 'my-assistant-id',
+          agentId: '11111111-2222-4333-8444-555555555555',
         },
       };
       expect(testValidateThemeConfig(algolia)).toEqual({
@@ -400,7 +520,7 @@ describe('validateThemeConfig', () => {
     it('rejects invalid type', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         // @ts-expect-error: expected type error
         askAi: 123, // Invalid: should be string or object
@@ -408,14 +528,14 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: askAi must be either a string (assistantId) or an object with indexName, apiKey, appId, and assistantId]`,
+        `[ValidationError: "algolia.askAi" must be one of [string, object]]`,
       );
     });
 
     it('rejects empty askAi', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
         // @ts-expect-error: expected type error: missing mandatory fields
         askAi: {},
@@ -423,14 +543,14 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: "algolia.askAi.assistantId" is required]`,
+        `[ValidationError: "algolia.askAi.agentId" is required]`,
       );
     });
 
     it('accepts undefined askAi', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
-        indexName: 'index',
+        indices: ['index'],
         apiKey: 'apiKey',
       };
       expect(testValidateThemeConfig(algolia)).toEqual({
@@ -441,19 +561,96 @@ describe('validateThemeConfig', () => {
       });
     });
 
+    it('rejects tools', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indices: ['index'],
+        apiKey: 'apiKey',
+        // @ts-expect-error: expected type error
+        askAi: {agentId: '11111111-2222-4333-8444-555555555555', tools: {}},
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.askAi.tools" is not allowed]`,
+      );
+    });
+
+    describe('removed options', () => {
+      function testRemovedAskAiOptions(
+        askAi: string | {[key: string]: unknown},
+      ) {
+        return testValidateThemeConfig({
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          // @ts-expect-error: removed options
+          askAi,
+        });
+      }
+
+      it('rejects assistantId', () => {
+        expect(() =>
+          testRemovedAskAiOptions({assistantId: 'my-assistant-id'}),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.assistantId" is not supported anymore. Use "algolia.askAi.agentId" instead, with the ID of an Algolia Agent Studio agent: https://docsearch.algolia.com/docs/agent-studio/migrate-to-agent-studio]`,
+        );
+      });
+
+      it('rejects a former assistant ID as string format', () => {
+        expect(() =>
+          testRemovedAskAiOptions('my-assistant-id'),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi" must be the ID of an Algolia Agent Studio agent, which is a UUID. Ask AI assistant IDs are not supported anymore: https://docsearch.algolia.com/docs/agent-studio/migrate-to-agent-studio]`,
+        );
+      });
+
+      it('rejects a former assistant ID as agentId', () => {
+        expect(() =>
+          testRemovedAskAiOptions({agentId: 'my-assistant-id'}),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.agentId" must be the ID of an Algolia Agent Studio agent, which is a UUID. Ask AI assistant IDs are not supported anymore: https://docsearch.algolia.com/docs/agent-studio/migrate-to-agent-studio]`,
+        );
+      });
+
+      it('rejects indexName', () => {
+        expect(() =>
+          testRemovedAskAiOptions({
+            agentId: '11111111-2222-4333-8444-555555555555',
+            indexName: 'index',
+          }),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.indexName" is not supported anymore. The Algolia Agent Studio agent defines the index it searches.]`,
+        );
+      });
+
+      it('rejects searchParameters not keyed by index name', () => {
+        expect(() =>
+          testRemovedAskAiOptions({
+            agentId: '11111111-2222-4333-8444-555555555555',
+            searchParameters: {facetFilters: ['type:content']},
+          }),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.]`,
+        );
+      });
+    });
+
     describe('Ask AI search parameters', () => {
       it('accepts Ask AI facet filters', () => {
         const algolia = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
-            indexName: 'ai-index',
+            indices: ['ai-index'],
             apiKey: 'ai-apiKey',
             appId: 'ai-appId',
-            assistantId: 'my-assistant-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             searchParameters: {
-              facetFilters: ['version:1.0'],
+              'ai-index': {
+                facetFilters: ['version:1.0'],
+              },
             },
           },
         } satisfies AlgoliaInput;
@@ -466,47 +663,79 @@ describe('validateThemeConfig', () => {
         });
       });
 
-      it('accepts distinct Ask AI / algolia facet filters', () => {
+      it('does not inherit Algolia facet filters', () => {
         const algolia = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
-          apiKey: 'apiKey',
-          searchParameters: {
-            facetFilters: ['version:algolia'],
-          },
-          askAi: {
-            indexName: 'ai-index',
-            apiKey: 'ai-apiKey',
-            appId: 'ai-appId',
-            assistantId: 'my-assistant-id',
-            searchParameters: {
-              facetFilters: ['version:askAi'],
+          indices: [
+            {
+              name: 'index',
+              searchParameters: {
+                facetFilters: ['version:1.0'],
+              },
             },
-          },
-        } satisfies AlgoliaInput;
-
-        expect(testValidateThemeConfig(algolia)).toEqual({
-          algolia: {
-            ...DEFAULT_CONFIG,
-            ...algolia,
-          },
-        });
-      });
-
-      it('falls back to algolia facet filters', () => {
-        const algolia = {
-          appId: 'BH4D9OD16A',
-          indexName: 'index',
+          ],
           apiKey: 'apiKey',
-          searchParameters: {
-            facetFilters: ['version:1.0'],
-          },
           askAi: {
-            indexName: 'ai-index',
+            indices: ['ai-index'],
             apiKey: 'ai-apiKey',
             appId: 'ai-appId',
-            assistantId: 'my-assistant-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             searchParameters: {},
+          },
+        } satisfies AlgoliaInput;
+
+        expect(testValidateThemeConfig(algolia)).toEqual({
+          algolia: {
+            ...DEFAULT_CONFIG,
+            ...algolia,
+          },
+        });
+      });
+
+      it('does not inherit Algolia facet filters with string format', () => {
+        const algolia = {
+          appId: 'BH4D9OD16A',
+          indices: [
+            {
+              name: 'index',
+              searchParameters: {
+                facetFilters: ['version:1.0'],
+              },
+            },
+          ],
+          apiKey: 'apiKey',
+          askAi: '11111111-2222-4333-8444-555555555555',
+        } satisfies AlgoliaInput;
+
+        expect(testValidateThemeConfig(algolia)).toEqual({
+          algolia: {
+            ...DEFAULT_CONFIG,
+            ...algolia,
+            askAi: {
+              apiKey: algolia.apiKey,
+              appId: algolia.appId,
+              agentId: '11111111-2222-4333-8444-555555555555',
+            },
+          },
+        });
+      });
+
+      it('accepts all search parameters', () => {
+        const algolia = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            searchParameters: {
+              'ai-index': {
+                facetFilters: ['language:en', 'version:current'],
+                filters: 'type:docs',
+                attributesToRetrieve: ['content', 'url'],
+                restrictSearchableAttributes: ['content'],
+                distinct: true,
+              },
+            },
           },
         } satisfies AlgoliaInput;
 
@@ -516,40 +745,179 @@ describe('validateThemeConfig', () => {
             ...algolia,
             askAi: {
               ...algolia.askAi,
-              searchParameters: {
-                facetFilters: ['version:1.0'],
-              },
+              apiKey: algolia.apiKey,
+              appId: algolia.appId,
             },
           },
         });
       });
 
-      it('falls back to algolia facet filters with AskAI string format (assistantId)', () => {
-        const algolia = {
+      it('rejects invalid facet filters', () => {
+        const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
-          searchParameters: {
-            facetFilters: ['version:1.0'],
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            searchParameters: {
+              'ai-index': {
+                // @ts-expect-error: expected type error
+                facetFilters: [42],
+              },
+            },
           },
-          askAi: 'my-assistant-id',
-        } satisfies AlgoliaInput;
+        };
+
+        expect(() =>
+          testValidateThemeConfig(algolia),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters.ai-index.facetFilters[0]" must be one of [string, array]]`,
+        );
+      });
+    });
+
+    describe('Ask AI memory', () => {
+      it('defaults enabled to false', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            memory: {userToken: 'user-token'},
+          },
+        };
 
         expect(testValidateThemeConfig(algolia)).toEqual({
           algolia: {
             ...DEFAULT_CONFIG,
             ...algolia,
             askAi: {
-              indexName: algolia.indexName,
+              agentId: '11111111-2222-4333-8444-555555555555',
               apiKey: algolia.apiKey,
               appId: algolia.appId,
-              assistantId: 'my-assistant-id',
-              searchParameters: {
-                facetFilters: ['version:1.0'],
+              memory: {
+                enabled: false,
+                userToken: 'user-token',
               },
             },
           },
         });
+      });
+
+      it('rejects an invalid enabled value', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            memory: {
+              // @ts-expect-error: expected type error
+              enabled: 'yes',
+            },
+          },
+        };
+
+        expect(() => testValidateThemeConfig(algolia)).toThrowError(
+          '"algolia.askAi.memory.enabled" must be a boolean',
+        );
+      });
+    });
+
+    describe('Ask AI prompt suggestions', () => {
+      it('defaults hitsPerPage to 3', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            promptSuggestions: {indexName: 'prompt-suggestions'},
+          },
+        };
+
+        expect(testValidateThemeConfig(algolia)).toEqual({
+          algolia: {
+            ...DEFAULT_CONFIG,
+            ...algolia,
+            askAi: {
+              agentId: '11111111-2222-4333-8444-555555555555',
+              apiKey: algolia.apiKey,
+              appId: algolia.appId,
+              promptSuggestions: {
+                indexName: 'prompt-suggestions',
+                hitsPerPage: 3,
+              },
+            },
+          },
+        });
+      });
+
+      it('preserves an explicit hitsPerPage', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            promptSuggestions: {
+              indexName: 'prompt-suggestions',
+              hitsPerPage: 5,
+            },
+          },
+        };
+
+        expect(testValidateThemeConfig(algolia)).toEqual({
+          algolia: {
+            ...DEFAULT_CONFIG,
+            ...algolia,
+            askAi: {
+              agentId: '11111111-2222-4333-8444-555555555555',
+              apiKey: algolia.apiKey,
+              appId: algolia.appId,
+              promptSuggestions: {
+                indexName: 'prompt-suggestions',
+                hitsPerPage: 5,
+              },
+            },
+          },
+        });
+      });
+
+      it('rejects an empty indexName', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            promptSuggestions: {indexName: ''},
+          },
+        };
+
+        expect(() => testValidateThemeConfig(algolia)).toThrowError(
+          '"algolia.askAi.promptSuggestions.indexName" is not allowed to be empty',
+        );
+      });
+
+      it('rejects a non-positive hitsPerPage', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            promptSuggestions: {
+              indexName: 'prompt-suggestions',
+              hitsPerPage: 0,
+            },
+          },
+        };
+
+        expect(() => testValidateThemeConfig(algolia)).toThrowError(
+          '"algolia.askAi.promptSuggestions.hitsPerPage" must be a positive number',
+        );
       });
     });
 
@@ -557,10 +925,10 @@ describe('validateThemeConfig', () => {
       it('accepts suggestedQuestions as true', () => {
         const algolia = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
-            assistantId: 'my-assistant-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             suggestedQuestions: true,
           },
         } satisfies AlgoliaInput;
@@ -570,10 +938,9 @@ describe('validateThemeConfig', () => {
             ...DEFAULT_CONFIG,
             ...algolia,
             askAi: {
-              indexName: algolia.indexName,
               apiKey: algolia.apiKey,
               appId: algolia.appId,
-              assistantId: 'my-assistant-id',
+              agentId: '11111111-2222-4333-8444-555555555555',
               suggestedQuestions: true,
             },
           },
@@ -583,10 +950,10 @@ describe('validateThemeConfig', () => {
       it('accepts suggestedQuestions as false', () => {
         const algolia = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
-            assistantId: 'my-assistant-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             suggestedQuestions: false,
           },
         } satisfies AlgoliaInput;
@@ -596,10 +963,9 @@ describe('validateThemeConfig', () => {
             ...DEFAULT_CONFIG,
             ...algolia,
             askAi: {
-              indexName: algolia.indexName,
               apiKey: algolia.apiKey,
               appId: algolia.appId,
-              assistantId: 'my-assistant-id',
+              agentId: '11111111-2222-4333-8444-555555555555',
               suggestedQuestions: false,
             },
           },
@@ -609,10 +975,10 @@ describe('validateThemeConfig', () => {
       it('rejects invalid suggestedQuestions type', () => {
         const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
-            assistantId: 'my-assistant-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             // @ts-expect-error: expected type error
             suggestedQuestions: 'invalid-string',
           },
@@ -627,10 +993,10 @@ describe('validateThemeConfig', () => {
       it('rejects suggestedQuestions as number', () => {
         const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
-          indexName: 'index',
+          indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
-            assistantId: 'my-assistant-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             // @ts-expect-error: expected type error
             suggestedQuestions: 123,
           },
