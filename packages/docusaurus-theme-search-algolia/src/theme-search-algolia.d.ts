@@ -6,24 +6,24 @@
  */
 
 declare module '@docusaurus/theme-search-algolia' {
-  import type {DeepPartial, Overwrite, Optional} from 'utility-types';
+  import type {DeepPartial, Overwrite} from 'utility-types';
 
-  import type {
-    DocSearchProps,
-    DocSearchAskAi,
-    DocSearchAITranslations,
-  } from '@docsearch/react';
+  import type {DocSearchAIProps, DocSearchAskAi} from '@docsearch/react';
 
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
   // DocSearch props that Docusaurus exposes directly through props forwarding
   type DocusaurusDocSearchProps = Pick<
-    DocSearchProps,
-    'appId' | 'apiKey' | 'placeholder' | 'insights' | 'initialQuery' | 'indices'
+    DocSearchAIProps,
+    | 'appId'
+    | 'apiKey'
+    | 'placeholder'
+    | 'translations'
+    | 'insights'
+    | 'initialQuery'
+    | 'indices'
   > & {
-    // The DocSearchProps translations don't include the Ask AI ones
-    translations?: DocSearchAITranslations;
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
   };
@@ -52,12 +52,7 @@ declare module '@docusaurus/theme-search-algolia' {
         apiKey: ThemeConfigAlgolia['apiKey'];
         indices: ThemeConfigAlgolia['indices'];
         // askAi also accepts a shorter string form
-        askAi?:
-          | string
-          | Optional<
-              AskAiConfig,
-              'indices' | 'appId' | 'apiKey' | 'searchParameters'
-            >;
+        askAi?: string | AskAiConfig;
       }
     >;
   };
@@ -78,16 +73,6 @@ declare module '@theme/SearchBar' {
 declare module '@theme/SearchTranslations' {
   import type {DocSearchAITranslations} from '@docsearch/react';
 
-  // Using the "AI" translations type as it covers both search only and AI
-  type RuntimeDocSearchAITranslations = DocSearchAITranslations & {
-    modal?: {
-      askAiScreen?: {
-        // Used by DocSearch v5 but missing from its published types
-        feedbackCancelButtonText?: string;
-      };
-    };
-  };
-
   type NotRenderedKeys =
     // Not a label, it replaces the default rendering
     | 'aggregatedToolCallNode'
@@ -101,7 +86,6 @@ declare module '@theme/SearchTranslations' {
   type UntranslatedLabels =
     | 'askAiResultsTitle'
     | 'facets'
-    | 'feedbackCancelButtonText'
     | 'feedbackDetailsPlaceholder'
     | 'feedbackPanelTitle'
     | 'feedbackSubmitButtonText'
@@ -131,7 +115,8 @@ declare module '@theme/SearchTranslations' {
         }
       : T;
 
-  export type SearchTranslations = AllLabels<RuntimeDocSearchAITranslations>;
+  // Using the "AI" translations type as it covers both search only and AI
+  export type SearchTranslations = AllLabels<DocSearchAITranslations>;
 
   const translations: SearchTranslations;
   export default translations;
