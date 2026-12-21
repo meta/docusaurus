@@ -25,6 +25,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import type {
   InternalDocSearchHit,
   DocSearchModal as DocSearchModalType,
+  DocSearchAskAiModal as DocSearchAskAiModalType,
   DocSearchModalProps,
   StoredDocSearchHit,
   DocSearchTransformClient,
@@ -34,18 +35,31 @@ import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
 
-let DocSearchModal: typeof DocSearchModalType | null = null;
+type ModalKind = 'askai' | 'search';
+type ModalComponentType =
+  | typeof DocSearchModalType
+  | typeof DocSearchAskAiModalType;
 
-function importDocSearchModalIfNeeded() {
-  if (DocSearchModal) {
+// SearchBar props can override the askAi config:
+// 2 search bars of a site can need different modals
+const loadedModules: Partial<Record<ModalKind, ModalComponentType>> = {};
+
+function importDocSearchModalIfNeeded(kind: ModalKind) {
+  if (loadedModules[kind]) {
     return Promise.resolve();
   }
+
+  const modalImport =
+    kind === 'askai'
+      ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
+      : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
+
   return Promise.all([
-    import('@docsearch/react/modal'),
+    modalImport,
     import('@docsearch/react/style'),
     import('./styles.css'),
-  ]).then(([{DocSearchModal: Modal}]) => {
-    DocSearchModal = Modal;
+  ]).then(([Modal]) => {
+    loadedModules[kind] = Modal;
   });
 }
 
@@ -153,7 +167,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  const {isAskAiActive, onAskAiToggle, extraAskAiProps} =
+  const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
@@ -164,10 +178,16 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     }
   }, []);
 
+  const modalKind: ModalKind = canHandleAskAi ? 'askai' : 'search';
+
+  const loadModal = useCallback(() => {
+    return importDocSearchModalIfNeeded(modalKind);
+  }, [modalKind]);
+
   const openModal = useCallback(() => {
     prepareSearchContainer();
-    importDocSearchModalIfNeeded().then(() => setIsOpen(true));
-  }, [prepareSearchContainer]);
+    loadModal().then(() => setIsOpen(true));
+  }, [prepareSearchContainer, loadModal]);
 
   const closeModal = useCallback(() => {
     setIsOpen(false);
@@ -185,6 +205,8 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     onAskAiToggle: onAskAiToggle ?? (() => {}),
   });
 
+  const DocSearchModal = loadedModules[modalKind];
+
   return (
     <>
       <Head>
@@ -199,9 +221,9 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
       </Head>
 
       <DocSearchButton
-        onTouchStart={importDocSearchModalIfNeeded}
-        onFocus={importDocSearchModalIfNeeded}
-        onMouseOver={importDocSearchModalIfNeeded}
+        onTouchStart={loadModal}
+        onFocus={loadModal}
+        onMouseOver={loadModal}
         onClick={openModal}
         ref={searchButtonRef}
         translations={translations.button}
