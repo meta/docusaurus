@@ -256,7 +256,7 @@ export default {
         appId: 'YOUR_ALGOLIA_APP_ID',
         suggestedQuestions: true, // Optional: enable suggested questions (default: false)
         // Other options: https://docsearch.algolia.com/docs/packages/react/api-reference#askai
-        // searchParameters: {}, // See Ask AI contextual search below
+        // searchParameters: {}, // Recommended: see Ask AI contextual search below
         // memory: {},
         // promptSuggestions: {},
         // indices: [], // Only for an agent search tool in dynamic mode
@@ -281,7 +281,7 @@ Your Ask AI agent searches its own index, set on its Algolia Search tool in Agen
 
 Agent Studio only accepts search filters keyed by index name, and Docusaurus doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
 
-Add your agent's index to `askAi.searchParameters`:
+Until Docusaurus can apply it on its own ([#13334](https://github.com/meta/docusaurus/issues/13334)), we recommend this workaround: add your agent's index to `askAi.searchParameters`.
 
 ```js title="docusaurus.config.js"
 export default {
