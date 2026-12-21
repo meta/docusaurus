@@ -33,7 +33,7 @@ catalog:
   '@babel/preset-typescript': ^7.29.17
   '@babel/runtime': ^7.29.17
   '@babel/traverse': ^7.29.17
-  '@crowdin/crowdin-api-client': ^1.57.0
+  '@crowdin/crowdin-api-client': ^1.60.0
   '@docsearch/react': ^4.7.0
   '@docusaurus/responsive-loader': ^1.7.1
   '@mdx-js/mdx': ^3.1.1

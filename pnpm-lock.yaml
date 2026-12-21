@@ -220,8 +220,8 @@ catalogs:
       specifier: ^7.29.17
       version: 7.29.17
     '@crowdin/crowdin-api-client':
-      specifier: ^1.57.0
-      version: 1.57.0
+      specifier: ^1.60.0
+      version: 1.60.0
     '@docsearch/react':
       specifier: ^4.7.0
       version: 4.7.0
@@ -2810,7 +2810,7 @@ importers:
     dependencies:
       '@crowdin/crowdin-api-client':
         specifier: 'catalog:'
-        version: 1.57.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 1.60.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@docusaurus/core':
         specifier: workspace:*
         version: link:../packages/docusaurus
@@ -3780,8 +3780,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@crowdin/crowdin-api-client@1.57.0':
-    resolution: {integrity: sha512-Ez+0bVfCKAoz2zVQPO3vPE+Ck1pcnvmyvlXhNlkAXO0p7rtswu6SPYC8pQ8TCsTe8oQ30Z1V4Rq+vc4WmfdDTg==}
+  '@crowdin/crowdin-api-client@1.60.0':
+    resolution: {integrity: sha512-YpNm99XhzjS6vaD6/uwAXYk3OD2cTTbYNOxKS+z7XMydAPpTcst4BadlcVAGEovHxwoqujq6yuEACDm98T0jNQ==}
     engines: {node: '>=12.9.0'}
 
   '@cspell/cspell-bundled-dicts@10.3.3':
@@ -6702,8 +6702,8 @@ packages:
     resolution: {integrity: sha512-UzGt8zg7Ny8djbYMhxl2zuEevVa7r2gJjYY5Lwr1xM7+XU2nd6CkIWFTVcCIbAP63vSz71NaVyyuSk9lHKcy0A==}
     engines: {node: '>=4'}
 
-  axios@1.20.0:
-    resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
+  axios@1.21.0:
+    resolution: {integrity: sha512-YCzXMB53Q9PZBsh7yN7wtapit4WepwcHS2fP8QhGsBxSz5YtgYobV7GGlWlAJi+RxfU77GQTQi2DSLUma42EYA==}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
@@ -12445,9 +12445,9 @@ snapshots:
       '@crowdin/cli-linux-x64-musl': 5.0.2
       '@crowdin/cli-win32-x64': 5.0.2
 
-  '@crowdin/crowdin-api-client@1.57.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@crowdin/crowdin-api-client@1.60.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      axios: 1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      axios: 1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -15170,7 +15170,7 @@ snapshots:
 
   axe-core@4.13.0: {}
 
-  axios@1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  axios@1.21.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@10.2.2))
       form-data: 4.0.6
