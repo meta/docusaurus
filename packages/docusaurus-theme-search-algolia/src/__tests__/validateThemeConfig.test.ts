@@ -514,7 +514,7 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: askAi must be either a string (assistantId) or an object with indexName, apiKey, appId, and assistantId]`,
+        `[ValidationError: "algolia.askAi" must be one of [string, object]]`,
       );
     });
 
@@ -668,6 +668,27 @@ describe('validateThemeConfig', () => {
             },
           },
         });
+      });
+
+      it('rejects invalid facet filters', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            assistantId: 'my-assistant-id',
+            searchParameters: {
+              // @ts-expect-error: expected type error
+              facetFilters: [42],
+            },
+          },
+        };
+
+        expect(() =>
+          testValidateThemeConfig(algolia),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters.facetFilters[0]" must be one of [string, array]]`,
+        );
       });
     });
 
