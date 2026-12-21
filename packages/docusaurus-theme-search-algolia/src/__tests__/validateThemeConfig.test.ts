@@ -582,7 +582,8 @@ describe('validateThemeConfig', () => {
           appId: 'BH4D9OD16A',
           indices: ['index'],
           apiKey: 'apiKey',
-          askAi: askAi as AlgoliaInput['askAi'],
+          // @ts-expect-error: removed options
+          askAi,
         });
       }
 
