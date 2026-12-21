@@ -277,7 +277,7 @@ To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to 
 
 #### Ask AI contextual search {/* #ask-ai-contextual-search */}
 
-Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in [static mode](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/tools/algolia-search#static-mode-default): see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration).
+Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in [static mode](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/tools/algolia-search#static-mode-default) (a fixed list of indices): see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration).
 
 Agent Studio only accepts search filters keyed by index name, and Docusaurus doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
 
@@ -310,7 +310,7 @@ Docusaurus adds the contextual filters of the current page to it. On `/fr/docs/3
 }
 ```
 
-The Markdown index needs the same `language` and `docusaurus_tag` attributes for faceting as your search index. If the name isn't an index of your agent's search tool, Agent Studio rejects every Ask AI request.
+The Markdown index needs the same [faceting attributes](#algolia-no-search-results) as your search index. If the name isn't an index of your agent's search tool, Agent Studio rejects every Ask AI request.
 
 ### Styling your Algolia search {/* #styling-your-algolia-search */}
 
