@@ -60,6 +60,13 @@ const AskAiSearchParametersSchema = SearchParametersSchema.messages({
     '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
 });
 
+// Agent Studio only accepts UUIDs, unlike the former Ask AI assistant IDs
+// TODO Docusaurus v5: remove this migration error
+const AgentIdSchema = Joi.string().uuid().messages({
+  'string.guid':
+    '{{#label}} must be the ID of an Algolia Agent Studio agent, which is a UUID. Ask AI assistant IDs are not supported anymore: https://docsearch.algolia.com/docs/agent-studio/migrate-to-agent-studio',
+});
+
 function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
@@ -68,11 +75,11 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
 const AskAiSchema = Joi.alternatives()
   .try(
     // Simple string format (agentId only)
-    Joi.string(),
+    AgentIdSchema,
     // Full configuration object
     Joi.object({
       ...RemovedAskAiOptionsSchema,
-      agentId: Joi.string().required(),
+      agentId: AgentIdSchema.required(),
       // Optional Ask AI configuration
       indices: Joi.array().items(Joi.string()).optional(),
       apiKey: Joi.string().optional(),
