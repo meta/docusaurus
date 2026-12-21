@@ -112,11 +112,7 @@ const AskAiSchema = Joi.alternatives()
       return askAiInput;
     },
   )
-  .optional()
-  .messages({
-    'alternatives.types':
-      'askAi must be either a string (assistantId) or an object with indexName, apiKey, appId, and assistantId',
-  });
+  .optional();
 
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({
