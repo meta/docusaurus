@@ -241,7 +241,9 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.*'
   - typescript
   - '@typescript/typescript-*'
-  - '@docsearch/*'
+  - '@docsearch/core@5.3.0'
+  - '@docsearch/css@5.3.0'
+  - '@docsearch/react@5.3.0'
   - '@rspack/*'
   - cross-spawn@7.1.2
   - mermaid@12.4.0
