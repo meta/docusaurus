@@ -166,9 +166,6 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const searchContainer = useRef<HTMLDivElement | null>(null);
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [initialQuery, setInitialQuery] = useState<string | undefined>(
-    undefined,
-  );
 
   const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
     useAlgoliaAskAi(props);
@@ -195,23 +192,8 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const closeModal = useCallback(() => {
     setIsOpen(false);
     searchButtonRef.current?.focus();
-    setInitialQuery(undefined);
     onAskAiToggle(false);
   }, [onAskAiToggle]);
-
-  const handleInput = useCallback(
-    (event: KeyboardEvent) => {
-      if (event.key === 'f' && (event.metaKey || event.ctrlKey)) {
-        // ignore browser's ctrl+f
-        return;
-      }
-      // prevents duplicate key insertion in the modal input
-      event.preventDefault();
-      setInitialQuery(event.key);
-      openModal();
-    },
-    [openModal],
-  );
 
   const resultsFooterComponent = useResultsFooterComponent({closeModal});
 
@@ -219,8 +201,6 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     isOpen,
     onOpen: openModal,
     onClose: closeModal,
-    onInput: handleInput,
-    searchButtonRef,
     isAskAiActive: isAskAiActive ?? false,
     onAskAiToggle: onAskAiToggle ?? (() => {}),
   });
@@ -258,7 +238,6 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
           <DocSearchModal
             onClose={closeModal}
             initialScrollY={window.scrollY}
-            initialQuery={initialQuery}
             navigator={navigator}
             transformItems={transformItems}
             hitComponent={Hit}
