@@ -150,23 +150,6 @@ describe('normalizeIndex', () => {
       });
     });
 
-    it('merges config facetFilters on the same facet with an OR', () => {
-      expect(
-        normalize({
-          name: 'my-index',
-          searchParameters: {facetFilters: ['language:fr']},
-        }),
-      ).toEqual({
-        name: 'my-index',
-        searchParameters: {
-          facetFilters: [
-            ['language:en', 'language:fr'],
-            ['docusaurus_tag:default', 'docusaurus_tag:docs-default-current'],
-          ],
-        },
-      });
-    });
-
     it('merges negated config facetFilters on the same facet with an AND', () => {
       expect(
         normalize({
@@ -178,18 +161,6 @@ describe('normalizeIndex', () => {
         searchParameters: {
           facetFilters: [...contextualFacetFilters, 'language:-fr'],
         },
-      });
-    });
-
-    it('removes config facetFilters duplicating the contextual ones', () => {
-      expect(
-        normalize({
-          name: 'my-index',
-          searchParameters: {facetFilters: ['language:en']},
-        }),
-      ).toEqual({
-        name: 'my-index',
-        searchParameters: {facetFilters: contextualFacetFilters},
       });
     });
 

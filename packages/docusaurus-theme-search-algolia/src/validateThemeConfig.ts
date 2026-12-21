@@ -43,6 +43,24 @@ const RemovedOptionsSchema = {
   }),
 };
 
+// TODO Docusaurus v5: remove these migration errors
+const RemovedAskAiOptionsSchema = {
+  assistantId: Joi.forbidden().messages({
+    'any.unknown':
+      '"algolia.askAi.assistantId" is not supported anymore. Use "algolia.askAi.agentId" instead, with the ID of an Algolia Agent Studio agent: https://docsearch.algolia.com/docs/agent-studio/migrate-to-agent-studio',
+  }),
+  indexName: Joi.forbidden().messages({
+    'any.unknown':
+      '"algolia.askAi.indexName" is not supported anymore. The Algolia Agent Studio agent defines the index it searches.',
+  }),
+};
+
+// TODO Docusaurus v5: remove this migration error
+const AskAiSearchParametersSchema = SearchParametersSchema.messages({
+  'object.base':
+    '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
+});
+
 function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
@@ -66,13 +84,14 @@ const AskAiSchema = Joi.alternatives()
     Joi.string(),
     // Full configuration object
     Joi.object({
+      ...RemovedAskAiOptionsSchema,
       agentId: Joi.string().required(),
       // Optional Ask AI configuration
       indices: Joi.array().items(Joi.string()).optional(),
       apiKey: Joi.string().optional(),
       appId: Joi.string().optional(),
       searchParameters: Joi.object()
-        .pattern(Joi.string(), SearchParametersSchema)
+        .pattern(Joi.string(), AskAiSearchParametersSchema)
         .optional(),
       suggestedQuestions: Joi.boolean().optional(),
       memory: Joi.object({
@@ -119,11 +138,7 @@ const AskAiSchema = Joi.alternatives()
       return askAiInput;
     },
   )
-  .optional()
-  .messages({
-    'alternatives.types':
-      'askAi must be either a string (agentId) or an object with apiKey, appId, and agentId',
-  });
+  .optional();
 
 const Schema = Joi.object<ThemeConfig>({
   algolia: Joi.object<ThemeConfigAlgolia>({

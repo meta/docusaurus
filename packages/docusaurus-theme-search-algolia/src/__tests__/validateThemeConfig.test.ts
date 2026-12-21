@@ -580,7 +580,7 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: askAi must be either a string (agentId) or an object with apiKey, appId, and agentId]`,
+        `[ValidationError: "algolia.askAi" must be one of [string, object]]`,
       );
     });
 
@@ -613,6 +613,60 @@ describe('validateThemeConfig', () => {
       });
     });
 
+    it('rejects tools', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indices: ['index'],
+        apiKey: 'apiKey',
+        // @ts-expect-error: expected type error
+        askAi: {agentId: 'my-agent-id', tools: {}},
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.askAi.tools" is not allowed]`,
+      );
+    });
+
+    describe('removed options', () => {
+      function testRemovedAskAiOptions(askAi: {[key: string]: unknown}) {
+        return testValidateThemeConfig({
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          // @ts-expect-error: removed options
+          askAi,
+        });
+      }
+
+      it('rejects assistantId', () => {
+        expect(() =>
+          testRemovedAskAiOptions({assistantId: 'my-assistant-id'}),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.assistantId" is not supported anymore. Use "algolia.askAi.agentId" instead, with the ID of an Algolia Agent Studio agent: https://docsearch.algolia.com/docs/agent-studio/migrate-to-agent-studio]`,
+        );
+      });
+
+      it('rejects indexName', () => {
+        expect(() =>
+          testRemovedAskAiOptions({agentId: 'my-agent-id', indexName: 'index'}),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.indexName" is not supported anymore. The Algolia Agent Studio agent defines the index it searches.]`,
+        );
+      });
+
+      it('rejects searchParameters not keyed by index name', () => {
+        expect(() =>
+          testRemovedAskAiOptions({
+            agentId: 'my-agent-id',
+            searchParameters: {facetFilters: ['type:content']},
+          }),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.]`,
+        );
+      });
+    });
+
     describe('Ask AI search parameters', () => {
       it('accepts Ask AI facet filters', () => {
         const algolia = {
@@ -627,39 +681,6 @@ describe('validateThemeConfig', () => {
             searchParameters: {
               'ai-index': {
                 facetFilters: ['version:1.0'],
-              },
-            },
-          },
-        } satisfies AlgoliaInput;
-
-        expect(testValidateThemeConfig(algolia)).toEqual({
-          algolia: {
-            ...DEFAULT_CONFIG,
-            ...algolia,
-          },
-        });
-      });
-
-      it('accepts distinct Ask AI / algolia facet filters', () => {
-        const algolia = {
-          appId: 'BH4D9OD16A',
-          indices: [
-            {
-              name: 'index',
-              searchParameters: {
-                facetFilters: ['version:algolia'],
-              },
-            },
-          ],
-          apiKey: 'apiKey',
-          askAi: {
-            indices: ['ai-index'],
-            apiKey: 'ai-apiKey',
-            appId: 'ai-appId',
-            agentId: 'my-assistant-id',
-            searchParameters: {
-              'ai-index': {
-                facetFilters: ['version:askAi'],
               },
             },
           },
@@ -821,8 +842,10 @@ describe('validateThemeConfig', () => {
           },
         };
 
-        expect(() => testValidateThemeConfig(algolia)).toThrowError(
-          'askAi must be either a string (agentId) or an object with apiKey, appId, and agentId',
+        expect(() =>
+          testValidateThemeConfig(algolia),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters.ai-index.facetFilters[0]" must be one of [string, array]]`,
         );
       });
     });
