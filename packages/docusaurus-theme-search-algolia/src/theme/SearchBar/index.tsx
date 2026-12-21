@@ -19,6 +19,7 @@ import {
   useSearchLinkCreator,
   useNormalizeIndices,
   useDocSearchTranslations,
+  useAlgoliaThemeConfig,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -280,10 +281,10 @@ function throwIfRemovedProps(props: {[propName: string]: unknown}): void {
 export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
   throwIfRemovedProps(props);
 
-  const {siteConfig} = useDocusaurusContext();
+  const {algolia} = useAlgoliaThemeConfig();
 
   const docSearchProps: DocSearchProps = {
-    ...(siteConfig.themeConfig.algolia as DocSearchProps),
+    ...algolia,
     // Let props override theme config
     // See https://github.com/meta/docusaurus/pull/11581
     ...props,

@@ -27,16 +27,10 @@ vi.mock('../client/useAlgoliaContextualFacetFilters', () => ({
 }));
 
 describe('useNormalizeIndices', () => {
-  function renderUseNormalizeIndices(props: Partial<DocSearchProps>) {
-    return renderHook(() =>
-      useNormalizeIndices({
-        appId: 'APP_ID',
-        apiKey: 'API_KEY',
-        searchPagePath: false,
-        indices: [],
-        ...props,
-      }),
-    ).result.current;
+  function renderUseNormalizeIndices(
+    props: Parameters<typeof useNormalizeIndices>[0],
+  ) {
+    return renderHook(() => useNormalizeIndices(props)).result.current;
   }
 
   it('normalizes the indices with the contextual facetFilters', () => {
@@ -65,6 +59,7 @@ describe('useNormalizeIndices', () => {
   it('normalizes the indices without the contextual facetFilters', () => {
     expect(
       renderUseNormalizeIndices({
+        contextualSearch: false,
         indices: [
           'index-1',
           {name: 'index-2', searchParameters: {facetFilters: ['type:content']}},
