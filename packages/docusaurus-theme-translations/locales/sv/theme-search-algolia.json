@@ -12,7 +12,6 @@
   "theme.SearchModal.askAiScreen.dislikeButtonTitle": "Ogilla",
   "theme.SearchModal.askAiScreen.duringToolCallText": "Söker efter ",
   "theme.SearchModal.askAiScreen.errorTitleText": "Chat error",
-  "theme.SearchModal.askAiScreen.feedbackCancelButtonText": "Cancel",
   "theme.SearchModal.askAiScreen.feedbackDetailsPlaceholder": "Share some details...",
   "theme.SearchModal.askAiScreen.feedbackPanelTitle": "What went wrong? (optional)",
   "theme.SearchModal.askAiScreen.feedbackSubmitButtonText": "Submit",

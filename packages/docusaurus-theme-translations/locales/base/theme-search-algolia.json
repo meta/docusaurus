@@ -24,8 +24,6 @@
   "theme.SearchModal.askAiScreen.duringToolCallText___DESCRIPTION": "The text during tool call",
   "theme.SearchModal.askAiScreen.errorTitleText": "Chat error",
   "theme.SearchModal.askAiScreen.errorTitleText___DESCRIPTION": "The title for an AI chat error",
-  "theme.SearchModal.askAiScreen.feedbackCancelButtonText": "Cancel",
-  "theme.SearchModal.askAiScreen.feedbackCancelButtonText___DESCRIPTION": "The label for cancelling AI response feedback",
   "theme.SearchModal.askAiScreen.feedbackDetailsPlaceholder": "Share some details...",
   "theme.SearchModal.askAiScreen.feedbackDetailsPlaceholder___DESCRIPTION": "The placeholder for AI response feedback details",
   "theme.SearchModal.askAiScreen.feedbackPanelTitle": "What went wrong? (optional)",
