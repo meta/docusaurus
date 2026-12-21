@@ -8,7 +8,6 @@
 import {Joi} from '@docusaurus/utils-validation';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 import type {
-  AskAiConfig,
   ThemeConfig,
   ThemeConfigAlgolia,
 } from '@docusaurus/theme-search-algolia';
@@ -31,16 +30,6 @@ const SearchParametersSchema = Joi.object({
   facetFilters: FacetFiltersSchema.optional(),
 }).unknown(true);
 
-const AskAiSearchParametersSchema = SearchParametersSchema.keys({
-  filters: Joi.string().optional(),
-  attributesToRetrieve: Joi.array().items(Joi.string()).optional(),
-  restrictSearchableAttributes: Joi.array().items(Joi.string()).optional(),
-  // Agent Studio only accepts these, unlike the DocSearch types
-  distinct: Joi.alternatives()
-    .try(Joi.boolean(), Joi.number().integer())
-    .optional(),
-});
-
 // TODO Docusaurus v5: remove these migration errors
 const RemovedOptionsSchema = {
   indexName: Joi.forbidden().messages({
@@ -57,18 +46,6 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
 
-function findSearchParametersIndexNotInIndices({
-  indices,
-  searchParameters,
-}: Pick<AskAiConfig, 'indices' | 'searchParameters'>): string | undefined {
-  if (!indices?.length) {
-    return undefined;
-  }
-  return Object.keys(searchParameters ?? {}).find(
-    (indexName) => !indices.includes(indexName),
-  );
-}
-
 // Optional Ask AI configuration
 const AskAiSchema = Joi.alternatives()
   .try(
@@ -82,7 +59,7 @@ const AskAiSchema = Joi.alternatives()
       apiKey: Joi.string().optional(),
       appId: Joi.string().optional(),
       searchParameters: Joi.object()
-        .pattern(Joi.string(), AskAiSearchParametersSchema)
+        .pattern(Joi.string(), SearchParametersSchema)
         .optional(),
       suggestedQuestions: Joi.boolean().optional(),
       memory: Joi.object({
@@ -93,18 +70,6 @@ const AskAiSchema = Joi.alternatives()
         indexName: Joi.string().min(1).required(),
         hitsPerPage: Joi.number().positive().optional().default(3),
       }).optional(),
-    }).custom((askAiInput: AskAiConfig, helpers) => {
-      const indexName = findSearchParametersIndexNotInIndices(askAiInput);
-      if (indexName) {
-        return helpers.message(
-          {
-            custom:
-              '"algolia.askAi.searchParameters" contains the index "{#indexName}", missing from "algolia.askAi.indices": the agent only searches these indices.',
-          },
-          {indexName},
-        );
-      }
-      return askAiInput;
     }),
   )
   .custom(
