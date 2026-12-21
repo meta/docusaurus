@@ -59,22 +59,6 @@ describe('buildAskAiSearchParameters', () => {
     );
   });
 
-  it('adds the contextual facetFilters to each index', () => {
-    expect(
-      buildAskAiSearchParameters(
-        {agentId: 'agent', indices: ['index-1', 'index-2']},
-        contextualFacetFilters,
-      ),
-    ).toEqual({
-      agentId: 'agent',
-      indices: ['index-1', 'index-2'],
-      searchParameters: {
-        'index-1': {facetFilters: contextualFacetFilters},
-        'index-2': {facetFilters: contextualFacetFilters},
-      },
-    });
-  });
-
   it('adds the contextual facetFilters to the searchParameters indices', () => {
     expect(
       buildAskAiSearchParameters(
@@ -94,16 +78,19 @@ describe('buildAskAiSearchParameters', () => {
       buildAskAiSearchParameters(
         {
           agentId: 'agent',
+          indices: ['index-1', 'index-2'],
           searchParameters: {'index-1': {facetFilters: ['type:content']}},
         },
         contextualFacetFilters,
       ),
     ).toEqual({
       agentId: 'agent',
+      indices: ['index-1', 'index-2'],
       searchParameters: {
         'index-1': {
           facetFilters: [...contextualFacetFilters, 'type:content'],
         },
+        'index-2': {facetFilters: contextualFacetFilters},
       },
     });
   });
