@@ -3,6 +3,8 @@ slug: /migration/v3
 sidebar_label: To Docusaurus v3
 ---
 
+import CodeBlock from '@theme/CodeBlock';
+
 # Upgrading to Docusaurus v3
 
 This documentation will help you upgrade your site from Docusaurus v2 to Docusaurus v3.
@@ -983,7 +985,7 @@ We recommend to progressively use the new Markdown directive label syntax, and t
 This option allows the usage of the Docusaurus v2 [explicit heading id](../guides/markdown-features/markdown-features-toc.mdx#heading-ids) syntax:
 
 ```mdx-code-block
-<Code language="md">{'### Hello World \u007B#my-explicit-id}\n'}</Code>
+<CodeBlock language="md">{'### Hello World \u007B#my-explicit-id}\n'}</CodeBlock>
 ```
 
 This syntax is now invalid MDX, and would require to escape the `{` character: `\{#my-explicit-id}`.
