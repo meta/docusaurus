@@ -143,7 +143,7 @@
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=26.13",
+    "node": ">=26.15.1",
     "pnpm": ">=12.26.0"
   },
   "changelog": {

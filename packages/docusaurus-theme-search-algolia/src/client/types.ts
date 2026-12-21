@@ -13,9 +13,17 @@ import type {
 
 export type DocSearchProps = Omit<
   DocSearchModalProps,
-  'onClose' | 'initialScrollY' | 'indexName' | 'askAi' | 'translations'
+  | 'onClose'
+  | 'initialScrollY'
+  | 'indices'
+  | 'askAi'
+  | 'translations'
+  // TODO remove with the DocSearch v5 upgrade: it removes these props
+  //  See https://github.com/meta/docusaurus/pull/13279
+  | 'indexName'
+  | 'searchParameters'
 > & {
-  indexName: string;
+  indices: ThemeConfigAlgolia['indices'];
   contextualSearch?: boolean;
   externalUrlRegex?: string;
   searchPagePath: boolean | string;

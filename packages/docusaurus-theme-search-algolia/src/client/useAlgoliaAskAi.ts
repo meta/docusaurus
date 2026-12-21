@@ -6,31 +6,16 @@
  */
 
 import {useCallback, useMemo, useState} from 'react';
-import translations from '@theme/SearchTranslations';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
 import {mergeFacetFilters} from './utils';
+import type {DocSearchProps} from './types';
 import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
-import type {
-  DocSearchModalProps,
-  DocSearchTranslations,
-} from '@docsearch/react';
+import type {DocSearchModalProps} from '@docsearch/react';
 import type {FacetFilters} from 'algoliasearch/lite';
-
-// The minimal props the hook needs from DocSearch v4 props
-interface DocSearchV4PropsLite {
-  indexName: string;
-  apiKey: string;
-  appId: string;
-  placeholder?: string;
-  translations?: DocSearchTranslations;
-  searchParameters?: DocSearchModalProps['searchParameters'];
-  askAi?: AskAiConfig;
-}
 
 type UseAskAiResult = {
   canHandleAskAi: boolean;
   isAskAiActive: boolean;
-  currentPlaceholder: string | undefined;
   onAskAiToggle: (active: boolean) => void;
   askAi?: AskAiConfig;
   extraAskAiProps: Partial<DocSearchModalProps> & {
@@ -67,7 +52,9 @@ function applyAskAiContextualSearch(
   };
 }
 
-export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
+export function useAlgoliaAskAi(
+  props: Pick<DocSearchProps, 'askAi'>,
+): UseAskAiResult {
   const [isAskAiActive, setIsAskAiActive] = useState(false);
   const contextualSearchFilters = useAlgoliaContextualFacetFiltersIfEnabled();
 
@@ -76,10 +63,6 @@ export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
   }, [props.askAi, contextualSearchFilters]);
 
   const canHandleAskAi = Boolean(askAi);
-
-  const currentPlaceholder = isAskAiActive
-    ? translations.modal?.searchBox?.placeholderTextAskAi
-    : translations.modal?.searchBox?.placeholderText || props?.placeholder;
 
   const onAskAiToggle = useCallback((askAiToggle: boolean) => {
     setIsAskAiActive(askAiToggle);
@@ -95,7 +78,6 @@ export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
   return {
     canHandleAskAi,
     isAskAiActive,
-    currentPlaceholder,
     onAskAiToggle,
     askAi,
     extraAskAiProps,

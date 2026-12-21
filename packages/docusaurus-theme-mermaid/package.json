@@ -39,13 +39,14 @@
     "@docusaurus/types": "workspace:*",
     "@docusaurus/utils-validation": "workspace:*",
     "mermaid": "catalog:",
-    "tslib": "catalog:"
+    "tslib": "catalog:",
+    "utility-types": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }

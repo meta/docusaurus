@@ -8,7 +8,7 @@
 declare module '@docusaurus/theme-search-algolia' {
   import type {DeepPartial, Overwrite, Optional} from 'utility-types';
 
-  import type {DocSearchProps} from '@docsearch/react';
+  import type {DocSearchProps, DocSearchIndex} from '@docsearch/react';
   import type {FacetFilters} from 'algoliasearch/lite';
 
   // The config after normalization (e.g. AskAI string -> object)
@@ -29,10 +29,8 @@ declare module '@docusaurus/theme-search-algolia' {
     DocSearchProps,
     | 'appId'
     | 'apiKey'
-    | 'indexName'
     | 'placeholder'
     | 'translations'
-    | 'searchParameters'
     | 'insights'
     | 'initialQuery'
   > & {
@@ -41,8 +39,7 @@ declare module '@docusaurus/theme-search-algolia' {
   };
 
   export type ThemeConfigAlgolia = DocusaurusDocSearchProps & {
-    // TODO Docusaurus v4: upgrade to DocSearch v4, migrate indexName to indices
-    indexName: string;
+    indices: Array<DocSearchIndex | string>;
 
     // Docusaurus custom options, not coming from DocSearch
     contextualSearch: boolean;
@@ -65,7 +62,7 @@ declare module '@docusaurus/theme-search-algolia' {
         // Required fields:
         appId: ThemeConfigAlgolia['appId'];
         apiKey: ThemeConfigAlgolia['apiKey'];
-        indexName: ThemeConfigAlgolia['indexName'];
+        indices: ThemeConfigAlgolia['indices'];
         // askAi also accepts a shorter string form
         askAi?:
           | string
@@ -88,8 +85,26 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchTranslations} from '@docsearch/react';
+  import type {ButtonTranslations, ModalTranslations} from '@docsearch/react';
 
-  const translations: DocSearchTranslations;
+  // DocSearch types make every label optional:
+  // require them all to translate them
+  // aggregatedToolCallNode is not a label, it replaces the default rendering
+  type AllLabels<T> = T extends (...args: never[]) => unknown
+    ? T
+    : T extends object
+      ? {
+          [K in Exclude<keyof T, 'aggregatedToolCallNode'>]-?: AllLabels<
+            NonNullable<T[K]>
+          >;
+        }
+      : T;
+
+  export type SearchTranslations = AllLabels<{
+    button: ButtonTranslations;
+    modal: ModalTranslations;
+  }>;
+
+  const translations: SearchTranslations;
   export default translations;
 }
