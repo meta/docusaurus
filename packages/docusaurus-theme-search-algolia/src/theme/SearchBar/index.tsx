@@ -35,27 +35,31 @@ import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
 
-// A site only loads one of the 2 modals: the config decides which one
-let DocSearchModal:
+type ModalKind = 'askai' | 'search';
+type ModalComponentType =
   | typeof DocSearchModalType
-  | typeof DocSearchAskAiModalType
-  | null = null;
+  | typeof DocSearchAskAiModalType;
 
-function importDocSearchModalIfNeeded({withAskAi}: {withAskAi: boolean}) {
-  if (DocSearchModal) {
+// SearchBar props can override the askAi config:
+// 2 search bars of a site can need different modals
+const loadedModules: Partial<Record<ModalKind, ModalComponentType>> = {};
+
+function importDocSearchModalIfNeeded(kind: ModalKind) {
+  if (loadedModules[kind]) {
     return Promise.resolve();
   }
 
-  const modalImport = withAskAi
-    ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
-    : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
+  const modalImport =
+    kind === 'askai'
+      ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
+      : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
 
   return Promise.all([
     modalImport,
     import('@docsearch/react/style'),
     import('./styles.css'),
   ]).then(([Modal]) => {
-    DocSearchModal = Modal;
+    loadedModules[kind] = Modal;
   });
 }
 
@@ -177,9 +181,11 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     }
   }, []);
 
+  const modalKind: ModalKind = canHandleAskAi ? 'askai' : 'search';
+
   const loadModal = useCallback(() => {
-    return importDocSearchModalIfNeeded({withAskAi: canHandleAskAi});
-  }, [canHandleAskAi]);
+    return importDocSearchModalIfNeeded(modalKind);
+  }, [modalKind]);
 
   const openModal = useCallback(() => {
     prepareSearchContainer();
@@ -218,6 +224,8 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     isAskAiActive: isAskAiActive ?? false,
     onAskAiToggle: onAskAiToggle ?? (() => {}),
   });
+
+  const DocSearchModal = loadedModules[modalKind];
 
   return (
     <>
