@@ -26,6 +26,9 @@ type UseAskAiResult = {
   };
 };
 
+// Agent Studio only accepts search parameters keyed by index name:
+// the contextual search filters are added to each index the config names
+// See https://github.com/meta/docusaurus/issues/13334
 export function buildAskAiSearchParameters(
   askAi: AskAiConfig | undefined,
   contextualSearchFilters: FacetFilters | undefined,

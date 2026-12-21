@@ -187,7 +187,7 @@ To solve this problem, the contextual search feature understands that you are br
 
 :::info
 
-When using `contextualSearch: true` (default), the search modal merges the contextual facet filters with the `searchParameters.facetFilters` of each index. Filters on the same facet are combined with an `OR`, filters on different facets with an `AND`, and negated filters (such as `language:-fr`) are always combined with an `AND`. For example, adding `language:fr` on the English site returns results in both English and French. Several separate filters on the same facet (`['language:fr', 'language:de']`) stay combined with an `AND`: group them in a nested array (`[['language:fr', 'language:de']]`) to combine them with an `OR`. The search page doesn't use the `searchParameters` of an index: it only applies the contextual filters.
+When using `contextualSearch: true` (default), the contextual facet filters are merged with the `searchParameters.facetFilters` of each index, using the DocSearch [`mergeFacetFilters`](https://github.com/algolia/docsearch/blob/main/packages/docsearch-react/src/utils/mergeFacetFilters.ts) function.
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
@@ -259,7 +259,7 @@ export default {
         // searchParameters: {}, // Recommended: see Ask AI contextual search below
         // memory: {},
         // promptSuggestions: {},
-        // indices: [], // Only for an agent search tool in dynamic mode
+        // indices: [], // Only for dynamic mode: https://docsearch.algolia.com/docs/agent-studio/dynamic-indices
       },
       // highlight-end
 
@@ -277,7 +277,7 @@ To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to 
 
 #### Ask AI contextual search {/* #ask-ai-contextual-search */}
 
-Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in `static` mode: see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration).
+Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in [static mode](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/tools/algolia-search#static-mode-default): see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration).
 
 Agent Studio only accepts search filters keyed by index name, and Docusaurus doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
 
@@ -310,13 +310,7 @@ Docusaurus adds the contextual filters of the current page to it. On `/fr/docs/3
 }
 ```
 
-The index needs the `language` and `docusaurus_tag` attributes for faceting. If the name isn't an index of your agent's search tool, Agent Studio rejects every Ask AI request.
-
-:::warning
-
-Use either contextual search or the filtering rules of your agent, not both. If the index description or the prompt of your agent tells it to filter on the language or the docs version, the agent adds its own filters to the contextual ones. For example, on a French page with a question in English, it searches for pages that are both `language:fr` and `language:en`, and finds nothing. Remove these rules from your agent, or disable `contextualSearch`.
-
-:::
+The Markdown index needs the same `language` and `docusaurus_tag` attributes for faceting as your search index. If the name isn't an index of your agent's search tool, Agent Studio rejects every Ask AI request.
 
 ### Styling your Algolia search {/* #styling-your-algolia-search */}
 
