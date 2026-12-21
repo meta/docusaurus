@@ -307,11 +307,6 @@ const translations: SearchTranslations = {
         message: 'Submit',
         description: 'The label for submitting AI response feedback',
       }),
-      feedbackCancelButtonText: translate({
-        id: 'theme.SearchModal.askAiScreen.feedbackCancelButtonText',
-        message: 'Cancel',
-        description: 'The label for cancelling AI response feedback',
-      }),
       feedbackTagIncorrect: translate({
         id: 'theme.SearchModal.askAiScreen.feedbackTagIncorrect',
         message: 'Incorrect or incomplete',

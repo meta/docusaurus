@@ -6,41 +6,26 @@
  */
 
 declare module '@docusaurus/theme-search-algolia' {
-  import type {DeepPartial, Overwrite, Optional} from 'utility-types';
+  import type {DeepPartial, Overwrite} from 'utility-types';
 
-  import type {
-    DocSearchProps,
-    DocSearchAskAi,
-    DocSearchAITranslations,
-  } from '@docsearch/react';
-
-  // Using the "AI" translations type as it covers both search only and AI
-  export type DocSearchTranslations = DocSearchAITranslations & {
-    modal?: {
-      askAiScreen?: {
-        // Used by DocSearch v5 but missing from its published types
-        feedbackCancelButtonText?: string;
-      };
-    };
-  };
+  import type {DocSearchAIProps, DocSearchAskAi} from '@docsearch/react';
 
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
   // DocSearch props that Docusaurus exposes directly through props forwarding
   type DocusaurusDocSearchProps = Pick<
-    DocSearchProps,
+    DocSearchAIProps,
     | 'appId'
     | 'apiKey'
     | 'placeholder'
+    | 'translations'
     | 'insights'
     | 'initialQuery'
     | 'indices'
     | 'facets'
     | 'resultBadgeKey'
   > & {
-    // The DocSearchProps translations don't include the Ask AI ones
-    translations?: DocSearchTranslations;
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
   };
@@ -71,12 +56,7 @@ declare module '@docusaurus/theme-search-algolia' {
         // DeepPartial would make the facet key optional
         facets?: ThemeConfigAlgolia['facets'];
         // askAi also accepts a shorter string form
-        askAi?:
-          | string
-          | Optional<
-              AskAiConfig,
-              'indices' | 'appId' | 'apiKey' | 'searchParameters'
-            >;
+        askAi?: string | AskAiConfig;
       }
     >;
   };
@@ -95,7 +75,7 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchTranslations} from '@docusaurus/theme-search-algolia';
+  import type {DocSearchAITranslations} from '@docsearch/react';
 
   type NotRenderedKeys =
     // Not a label, it replaces the default rendering
@@ -117,7 +97,8 @@ declare module '@theme/SearchTranslations' {
         }
       : T;
 
-  export type SearchTranslations = AllLabels<DocSearchTranslations>;
+  // Using the "AI" translations type as it covers both search only and AI
+  export type SearchTranslations = AllLabels<DocSearchAITranslations>;
 
   const translations: SearchTranslations;
   export default translations;

@@ -22,14 +22,14 @@ import {
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {
-  type InternalDocSearchHit,
-  type DocSearchModal as DocSearchModalType,
-  type DocSearchAskAiModal as DocSearchAskAiModalType,
-  type DocSearchModalProps,
-  type StoredDocSearchHit,
-  type DocSearchTransformClient,
-  type DocSearchHit,
+import type {
+  InternalDocSearchHit,
+  DocSearchModal as DocSearchModalType,
+  DocSearchAskAiModal as DocSearchAskAiModalType,
+  DocSearchModalProps,
+  StoredDocSearchHit,
+  DocSearchTransformClient,
+  DocSearchHit,
 } from '@docsearch/react';
 import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
