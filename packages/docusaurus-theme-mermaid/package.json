@@ -39,7 +39,8 @@
     "@docusaurus/types": "workspace:*",
     "@docusaurus/utils-validation": "workspace:*",
     "mermaid": "catalog:",
-    "tslib": "catalog:"
+    "tslib": "catalog:",
+    "utility-types": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",
