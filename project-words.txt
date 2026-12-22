@@ -1,7 +1,6 @@
 # Project Words - Run pnpm lint:spelling:sort after adding words
 abernathyca
 Abramov
-activer
 Adriaan
 Adwaita
 aldridged
@@ -25,7 +24,6 @@ autogenerating
 autohide
 Autolinks
 autolinks
-avec
 backgrounded
 Bartosz
 beforeinstallprompt
@@ -62,7 +60,6 @@ dabit
 Dagre
 dagre
 Daishi
-dans
 Datagit
 datagit
 Datagit's
@@ -83,7 +80,6 @@ dogfooding
 dont
 Dyte
 dyte
-défaut
 easyops
 Endi
 endi
@@ -94,7 +90,6 @@ endiliey
 ERRNAMETOOLONG
 Español
 etlua
-evals
 externalwaiting
 failfast
 Fienny
@@ -193,7 +188,6 @@ Navbars
 Navigations
 navigations
 navlink
-necessária
 newtab
 Nisarag
 nocaret
@@ -240,7 +234,6 @@ producthunt
 Profilo
 profilo
 PRPL
-puis
 Pyltsyn
 QJPUV
 Quaco
@@ -351,7 +344,6 @@ upvotes
 Vannicatte
 vantagecompute
 vbnet
-versão
 Vetter
 vetter
 Vicenti
@@ -360,7 +352,6 @@ Viet
 Vinnik
 vjeux
 voir
-vous
 waivable
 Walke
 webfactory
