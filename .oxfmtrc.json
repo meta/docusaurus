@@ -33,6 +33,7 @@
     "website/versioned_docs/",
     "website/versioned_sidebars/*.json",
     "examples/",
+    "admin/docsearch/evals/report.md",
     "website/static/katex/katex.min.css",
     "website/changelog",
     "website/_dogfooding/_swizzle_theme_tests",

@@ -26,6 +26,15 @@ type Run = AgentAnswer & {
 
 type Evaluation = {question: Question; runs: Run[]};
 
+const Checks = [
+  {name: 'Page found', key: 'foundPage'},
+  {name: 'Page linked', key: 'linkedPage'},
+  {name: 'Right fact', key: 'gaveFact'},
+  {name: 'Right language', key: 'usedLanguage'},
+] as const;
+
+type Check = (typeof Checks)[number];
+
 const evaluations = await Promise.all(questions.map(evaluateQuestion));
 const report = createReport(evaluations);
 
@@ -63,42 +72,41 @@ function linksToPage(text: string, pageUrl: string): boolean {
 }
 
 function createReport(allEvaluations: Evaluation[]): string {
-  const rows = [
-    createRow(
-      '**All**',
-      '',
-      allEvaluations.flatMap(({runs}) => runs),
-    ),
-    ...allEvaluations.map(({question, runs}) =>
-      createRow(question.question, `\`${question.expectedPage}\``, runs),
-    ),
-  ];
+  const allRuns = allEvaluations.flatMap(({runs}) => runs);
+  const searches = average(allRuns.map((run) => run.searches.length));
+  const resultsLength = average(allRuns.map((run) => run.resultsLength));
   return `# Ask AI evaluation
 
-| Question | Expected page | Page found | Page linked | Right fact | Right language | Searches | Results size |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-${rows.join('\n')}
+${Checks.map((check) => createTotal(check, allRuns)).join('\n')}
+- Average per answer: ${searches.toFixed(1)} searches, ${Math.round(resultsLength / 1000)} kB of search results
+
+| ${Checks.map(({name}) => name).join(' | ')} | Question | Expected page |
+| ${Checks.map(() => '---').join(' | ')} | --- | --- |
+${allEvaluations.flatMap(createRows).join('\n')}
 `;
 }
 
-function createRow(question: string, expectedPage: string, runs: Run[]) {
-  const searches = average(runs.map((run) => run.searches.length));
-  const resultsLength = average(runs.map((run) => run.resultsLength));
-  const cells = [
-    question,
-    expectedPage,
-    formatScore(runs.map((run) => run.foundPage)),
-    formatScore(runs.map((run) => run.linkedPage)),
-    formatScore(runs.map((run) => run.gaveFact)),
-    formatScore(runs.map((run) => run.usedLanguage)),
-    searches.toFixed(1),
-    `${Math.round(resultsLength / 1000)} kB`,
-  ];
-  return `| ${cells.join(' | ')} |`;
+function createTotal({name, key}: Check, runs: Run[]): string {
+  return `- ${name}: ${runs.filter((run) => run[key]).length}/${runs.length}`;
 }
 
-function formatScore(results: boolean[]): string {
-  return `${results.filter(Boolean).length}/${results.length}`;
+// One row per run, with the question on the first one only
+function createRows({question, runs}: Evaluation): string[] {
+  return runs
+    .map(formatChecks)
+    .toSorted() // ✅ first: the same results always give the same git diff
+    .map((checks, index) =>
+      index === 0
+        ? `| ${checks} | ${question.question} | \`${question.expectedPage}\` |`
+        : `| ${checks} |  |  |`,
+    );
+}
+
+// Aligned with the table header, to be readable in a terminal
+function formatChecks(run: Run): string {
+  return Checks.map(({name, key}) =>
+    (run[key] ? '✅' : '❌').padEnd(name.length - 1),
+  ).join(' | ');
 }
 
 function average(values: number[]): number {

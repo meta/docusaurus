@@ -20,11 +20,11 @@ It uses our public search key. Each run costs model tokens and counts as Algolia
 
 It sends the questions of [questions.ts](./questions.ts) to the agent, 3 times each, with the same contextual filters as our website (language and docs version) and without the cache of Agent Studio.
 
-No LLM judges the answers, these are simple text checks:
+The report has one row per answer. No LLM judges them, these are simple text checks:
 
 - **Page found**: the expected page is in the search results of the agent
-- **Right language**: the answer is in the language of the question, which can be different from the language of the website
 - **Page linked**: the answer links to the expected page
 - **Right fact**: the answer contains the expected text. It can still be wrong or incomplete: read it in `answers.json` (not committed), with the searches of the agent and their results
+- **Right language**: the answer is in the language of the question, which can be different from the language of the website
 
-The answers vary: with the same setup, the total of a column can change by 4 or 5 from one run to the next. Ignore small differences.
+The answers vary: with the same setup, the total of a check can change by 4 or 5 from one run to the next. Ignore small differences.
