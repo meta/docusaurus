@@ -67,9 +67,10 @@ async function fetchAgentEvents(question: Question): Promise<AgentEvent[]> {
 
   const body = await response.text();
   const events = parseEventStream(body);
-  if (!events.some((event) => event.type === 'finish')) {
+  const error = events.find((event) => event.type === 'error');
+  if (error || !events.some((event) => event.type === 'finish')) {
     throw new Error(
-      `The agent didn't answer "${question.question}" (HTTP ${response.status}): ${body.slice(-500)}`,
+      `The agent didn't answer "${question.question}" (HTTP ${response.status}): ${error?.errorText ?? body.slice(-500)}`,
     );
   }
   return events;

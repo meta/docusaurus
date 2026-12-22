@@ -16,12 +16,14 @@ const LanguageMarkers: Record<Locale, RegExp> = {
   'zh-CN': /\p{Script=Han}/gu,
 };
 
-export function detectLanguage(markdown: string): Locale {
+export function detectLanguage(markdown: string): Locale | undefined {
   const prose = extractProse(markdown);
   const locales = Object.keys(LanguageMarkers) as Locale[];
   const countMarkers = (locale: Locale) =>
     prose.match(LanguageMarkers[locale])?.length ?? 0;
-  return locales.toSorted((a, b) => countMarkers(b) - countMarkers(a))[0]!;
+  return locales
+    .filter((locale) => countMarkers(locale) > 0)
+    .toSorted((a, b) => countMarkers(b) - countMarkers(a))[0];
 }
 
 // \b doesn't support accents
