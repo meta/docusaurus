@@ -23,7 +23,8 @@ It sends the questions of [questions.ts](./questions.ts) to the agent, 3 times e
 No LLM judges the answers, these are simple text checks:
 
 - **Page found**: the expected page is in the search results of the agent
+- **Right language**: the answer is in the language of the question, which can be different from the language of the website
 - **Page linked**: the answer links to the expected page
 - **Right fact**: the answer contains the expected text. It can still be wrong or incomplete: read it in `answers.json` (not committed), with the searches of the agent and their results
 
-The answers vary: with the same setup, we got from 41 to 45 pages found out of 51. Ignore small differences.
+The answers vary: with the same setup, the total of a column can change by 4 or 5 from one run to the next. Ignore small differences.

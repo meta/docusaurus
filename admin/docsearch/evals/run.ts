@@ -8,6 +8,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {askAgent, type AgentAnswer} from './askAgent.ts';
+import {detectLanguage} from './detectLanguage.ts';
 import {questions, type Question} from './questions.ts';
 
 // The answers of the agent vary: a single run is not reliable
@@ -20,6 +21,7 @@ type Run = AgentAnswer & {
   foundPage: boolean;
   linkedPage: boolean;
   gaveFact: boolean;
+  usedLanguage: boolean;
 };
 
 type Evaluation = {question: Question; runs: Run[]};
@@ -42,6 +44,7 @@ async function evaluateQuestion(question: Question): Promise<Evaluation> {
 }
 
 function gradeAnswer(question: Question, answer: AgentAnswer): Run {
+  const expectedLanguage = question.language ?? question.locale;
   const expectedUrl = `https://docusaurus.io${question.expectedPage}`;
   return {
     ...answer,
@@ -50,6 +53,7 @@ function gradeAnswer(question: Question, answer: AgentAnswer): Run {
     ),
     linkedPage: linksToPage(answer.text, expectedUrl),
     gaveFact: answer.text.includes(question.expectedFact),
+    usedLanguage: detectLanguage(answer.text) === expectedLanguage,
   };
 }
 
@@ -71,8 +75,8 @@ function createReport(allEvaluations: Evaluation[]): string {
   ];
   return `# Ask AI evaluation
 
-| Question | Expected page | Page found | Page linked | Right fact | Searches | Results size |
-| --- | --- | --- | --- | --- | --- | --- |
+| Question | Expected page | Page found | Page linked | Right fact | Right language | Searches | Results size |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 ${rows.join('\n')}
 `;
 }
@@ -86,6 +90,7 @@ function createRow(question: string, expectedPage: string, runs: Run[]) {
     formatScore(runs.map((run) => run.foundPage)),
     formatScore(runs.map((run) => run.linkedPage)),
     formatScore(runs.map((run) => run.gaveFact)),
+    formatScore(runs.map((run) => run.usedLanguage)),
     searches.toFixed(1),
     `${Math.round(resultsLength / 1000)} kB`,
   ];

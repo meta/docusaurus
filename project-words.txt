@@ -1,6 +1,7 @@
 # Project Words - Run pnpm lint:spelling:sort after adding words
 abernathyca
 Abramov
+activer
 Adriaan
 Adwaita
 aldridged
@@ -24,6 +25,7 @@ autogenerating
 autohide
 Autolinks
 autolinks
+avec
 backgrounded
 Bartosz
 beforeinstallprompt
@@ -60,6 +62,7 @@ dabit
 Dagre
 dagre
 Daishi
+dans
 Datagit
 datagit
 Datagit's
@@ -80,6 +83,7 @@ dogfooding
 dont
 Dyte
 dyte
+défaut
 easyops
 Endi
 endi
@@ -356,6 +360,7 @@ Viet
 Vinnik
 vjeux
 voir
+vous
 waivable
 Walke
 webfactory

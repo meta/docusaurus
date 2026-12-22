@@ -5,9 +5,14 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+export type Locale = 'en' | 'fr' | 'ko' | 'pt-BR' | 'zh-CN';
+
 export type Question = {
   question: string;
-  locale: 'en' | 'fr' | 'ko' | 'pt-BR' | 'zh-CN';
+  /** Locale of the website the visitor is browsing */
+  locale: Locale;
+  /** Language of the question and its answer, the website locale by default */
+  language?: Locale;
   /** Docs version the visitor is browsing, the latest one by default */
   version?: string;
   /** Pathname of the page that answers the question */
@@ -119,6 +124,24 @@ export const questions: Question[] = [
     question: '마크다운에서 수식을 어떻게 사용하나요?',
     locale: 'ko',
     expectedPage: '/ko/docs/markdown-features/math-equations',
+    expectedFact: 'remark-math',
+  },
+
+  // The question is not in the language of the website. The answer must be in
+  // the language of the question, but use and link the pages of this website.
+  // The first one is also asked in English above.
+  {
+    question: 'Comment activer le mode sombre par défaut ?',
+    locale: 'en',
+    language: 'fr',
+    expectedPage: '/docs/api/themes/configuration',
+    expectedFact: 'defaultMode',
+  },
+  {
+    question: 'How do I add math equations?',
+    locale: 'fr',
+    language: 'en',
+    expectedPage: '/fr/docs/markdown-features/math-equations',
     expectedFact: 'remark-math',
   },
 
