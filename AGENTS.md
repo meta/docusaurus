@@ -146,7 +146,7 @@ Task-specific instructions live in skills, following the [Agent Skills](https://
 
 - Placeholder URLs and domains in tests, fixtures, docs and examples must use `example.com` or its subdomains, never invented domains
 - `test/snapshotPathNormalizer.ts` converts backslashes to `/` in snapshots: a Markdown escape `\` can show up as `/`
-- When using an external library, don't re-test its internal logic: that's the job of the library's own tests. A few basic tests proving that we wire it properly are enough, like one showing that an option we pass has an effect, not one per case the library handles
+- Don't re-test the internal logic of an external library, or of a lower-level function that is already well-tested: that's the job of its own tests. For the code calling it, a few basic tests proving that we wire it properly are enough, like one showing that an option we pass has an effect, not one per case it handles
 - When writing unit tests for a change, check that they fail without it: remove the new implementation code and run them. Tests that still pass don't test it properly
   - When the change adds several independent pieces, remove them one at a time: a test failing without one piece proves nothing about the others
   - Remove the code with an edit, never with `git stash`: all the worktrees, and the sessions working in them, share the stash stack
