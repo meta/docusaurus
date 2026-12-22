@@ -25,6 +25,6 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }

@@ -104,7 +104,8 @@ export default {
       // Public API key: it is safe to commit it
       apiKey: 'YOUR_SEARCH_API_KEY',
 
-      indexName: 'YOUR_INDEX_NAME',
+      // The indices to search: names, or {name, searchParameters} objects
+      indices: ['YOUR_INDEX_NAME'],
 
       // Optional: see doc section below
       contextualSearch: true,
@@ -118,9 +119,6 @@ export default {
         to: '/',
       },
 
-      // Optional: Algolia search parameters
-      searchParameters: {},
-
       // Optional: path for search page that enabled by default (`false` to disable it)
       searchPagePath: 'search',
 
@@ -128,7 +126,7 @@ export default {
       insights: false,
 
       // Optional: whether you want to use the new Ask AI feature (undefined by default)
-      askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+      askAi: 'YOUR_ALGOLIA_AGENT_ID',
 
       //... other Algolia params
     },
@@ -139,9 +137,12 @@ export default {
 
 :::info
 
-The `searchParameters` option used to be named `algoliaOptions` in Docusaurus v1.
+Refer to the [official DocSearch documentation](https://docsearch.algolia.com/docs/packages/react/api-reference#indices) for the possible `searchParameters` of an index.
 
-Refer to its [official DocSearch documentation](https://docsearch.algolia.com/docs/api#searchparameters) for possible values.
+With multiple indices:
+
+- The search modal searches all of them, the search page only the first one.
+- [Contextual search](#contextual-search) filters apply to all of them: an index without the `language` and `docusaurus_tag` attributes returns no results.
 
 :::
 
@@ -186,7 +187,7 @@ To solve this problem, the contextual search feature understands that you are br
 
 :::info
 
-When using `contextualSearch: true` (default), the contextual facet filters will be merged with the ones provided with `algolia.searchParameters.facetFilters` .
+When using `contextualSearch: true` (default), the contextual facet filters are merged with the `searchParameters.facetFilters` of each index, using the DocSearch [`mergeFacetFilters`](https://github.com/algolia/docsearch/blob/main/packages/docsearch-react/src/utils/mergeFacetFilters.ts) function.
 
 For specific needs, you can disable `contextualSearch` and define your own `facetFilters`:
 
@@ -198,9 +199,14 @@ export default {
     // highlight-start
     algolia: {
       contextualSearch: false,
-      searchParameters: {
-        facetFilters: ['language:en', ['filter1', 'filter2'], 'filter3'],
-      },
+      indices: [
+        {
+          name: 'YOUR_INDEX_NAME',
+          searchParameters: {
+            facetFilters: ['language:en', ['filter1', 'filter2'], 'filter3'],
+          },
+        },
+      ],
     },
     // highlight-end
   },
@@ -239,17 +245,21 @@ export default {
     // ...
     algolia: {
       // highlight-start
-      askAi: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
+      askAi: 'YOUR_ALGOLIA_AGENT_ID',
       // highlight-end
 
       // highlight-start
       // OR with custom parameters
       askAi: {
-        assistantId: 'YOUR_ALGOLIA_ASK_AI_ASSISTANT_ID',
-        indexName: 'YOUR_ALGOLIA_INDEX_NAME',
+        agentId: 'YOUR_ALGOLIA_AGENT_ID',
         apiKey: 'YOUR_ALGOLIA_API_KEY',
         appId: 'YOUR_ALGOLIA_APP_ID',
         suggestedQuestions: true, // Optional: enable suggested questions (default: false)
+        // Other options: https://docsearch.algolia.com/docs/packages/react/api-reference#askai
+        // searchParameters: {}, // Recommended: see Ask AI contextual search below
+        // memory: {},
+        // promptSuggestions: {},
+        // indices: [], // Only for dynamic mode: https://docsearch.algolia.com/docs/agent-studio/dynamic-indices
       },
       // highlight-end
 
@@ -261,9 +271,46 @@ export default {
 
 :::info
 
-To use Ask AI, you need to have an Algolia index with the Ask AI assistant enabled. Learn more about [how to setup Ask AI](https://docsearch.algolia.com/docs/v4/askai).
+To use Ask AI, you need an Algolia Agent Studio agent. Learn more about [how to setup Ask AI](https://docsearch.algolia.com/docs/agent-studio/getting-started).
 
 :::
+
+#### Ask AI contextual search {/* #ask-ai-contextual-search */}
+
+Your Ask AI agent searches its own index, set on its Algolia Search tool in Agent Studio. We recommend a Markdown index, in [static mode](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/tools/algolia-search#static-mode-default) (a fixed list of indices): see [Configuring your agent](https://docsearch.algolia.com/docs/agent-studio/docusaurus/agent-configuration).
+
+Agent Studio only accepts search filters keyed by index name, and Docusaurus doesn't know the name of your agent's index. With `askAi: 'YOUR_ALGOLIA_AGENT_ID'`, Ask AI doesn't apply [contextual search](#contextual-search): answers can come from any docs version and language.
+
+Until Docusaurus can apply it on its own ([#13334](https://github.com/meta/docusaurus/issues/13334)), we recommend this workaround: add your agent's index to `askAi.searchParameters`.
+
+```js title="docusaurus.config.js"
+export default {
+  themeConfig: {
+    algolia: {
+      indices: ['YOUR_INDEX_NAME'],
+      askAi: {
+        agentId: 'YOUR_ALGOLIA_AGENT_ID',
+        searchParameters: {
+          // highlight-next-line
+          YOUR_MARKDOWN_INDEX_NAME: {},
+        },
+      },
+    },
+  },
+};
+```
+
+Docusaurus adds the contextual filters of the current page to it. On `/fr/docs/3.9.2/sidebar`, Ask AI sends:
+
+```json
+"searchParameters": {
+  "YOUR_MARKDOWN_INDEX_NAME": {
+    "facetFilters": ["language:fr", ["docusaurus_tag:default", "docusaurus_tag:docs-default-3.9.2"]]
+  }
+}
+```
+
+The Markdown index needs the same [faceting attributes](#algolia-no-search-results) as your search index. If the name isn't an index of your agent's search tool, Agent Studio rejects every Ask AI request.
 
 ### Styling your Algolia search {/* #styling-your-algolia-search */}
 
@@ -283,9 +330,8 @@ Still, you can reuse the [Infima CSS variables](styling-layout.mdx#styling-your-
   --docsearch-searchbox-background: var(--ifm-color-secondary);
   --docsearch-searchbox-focus-background: var(--ifm-color-white);
   /* Hit */
-  --docsearch-hit-color: var(--ifm-font-color-base);
-  --docsearch-hit-active-color: var(--ifm-color-white);
   --docsearch-hit-background: var(--ifm-color-white);
+  --docsearch-hit-focus-background: var(--docsearch-soft-primary-color);
   /* Footer */
   --docsearch-footer-background: var(--ifm-color-white);
 }
@@ -300,16 +346,9 @@ Still, you can reuse the [Infima CSS variables](styling-layout.mdx#styling-your-
   --docsearch-searchbox-background: var(--ifm-background-color);
   --docsearch-searchbox-focus-background: var(--ifm-color-black);
   /* Hit */
-  --docsearch-hit-color: var(--ifm-font-color-base);
-  --docsearch-hit-active-color: var(--ifm-color-white);
   --docsearch-hit-background: var(--ifm-color-emphasis-100);
   /* Footer */
   --docsearch-footer-background: var(--ifm-background-surface-color);
-  --docsearch-key-gradient: linear-gradient(
-    -26.5deg,
-    var(--ifm-color-emphasis-200) 0%,
-    var(--ifm-color-emphasis-100) 100%
-  );
 }
 ```
 
@@ -323,7 +362,7 @@ export default {
     // ...
     algolia: {
       apiKey: 'YOUR_API_KEY',
-      indexName: 'YOUR_INDEX_NAME',
+      indices: ['YOUR_INDEX_NAME'],
       // Options...
     },
   },

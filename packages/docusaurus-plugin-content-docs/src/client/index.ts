@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useMemo} from 'react';
 import {useLocation} from '@docusaurus/router';
 import {
   useAllPluginInstancesData,
@@ -15,7 +16,8 @@ import {
   getActivePlugin,
   getLatestVersion,
   getActiveVersion,
-  getActiveDocContext,
+  getActiveVersionAndDoc,
+  getAlternateDocVersions,
   getDocVersionSuggestions,
 } from './docsClientUtils';
 import type {UseDataOptions} from '@docusaurus/types';
@@ -151,7 +153,13 @@ export function useActivePlugin(
 ): ActivePlugin | undefined {
   const data = useAllDocsData();
   const {pathname} = useLocation();
-  return getActivePlugin(data, pathname, options);
+  const activePlugin = getActivePlugin(data, pathname, options);
+  const pluginId = activePlugin?.pluginId;
+  const pluginData = activePlugin?.pluginData;
+  return useMemo(
+    () => (pluginId && pluginData ? {pluginId, pluginData} : undefined),
+    [pluginId, pluginData],
+  );
 }
 
 export function useActivePluginAndVersion(
@@ -161,14 +169,12 @@ export function useActivePluginAndVersion(
   | undefined {
   const activePlugin = useActivePlugin(options);
   const {pathname} = useLocation();
-  if (!activePlugin) {
-    return undefined;
-  }
-  const activeVersion = getActiveVersion(activePlugin.pluginData, pathname);
-  return {
-    activePlugin,
-    activeVersion,
-  };
+  const activeVersion =
+    activePlugin && getActiveVersion(activePlugin.pluginData, pathname);
+  return useMemo(
+    () => (activePlugin ? {activePlugin, activeVersion} : undefined),
+    [activePlugin, activeVersion],
+  );
 }
 
 /** Versions are returned ordered (most recent first). */
@@ -199,7 +205,18 @@ export function useActiveDocContext(
 ): ActiveDocContext {
   const data = useDocsData(pluginId);
   const {pathname} = useLocation();
-  return getActiveDocContext(data, pathname);
+  const {activeVersion, activeDoc} = useMemo(
+    () => getActiveVersionAndDoc(data, pathname),
+    [data, pathname],
+  );
+  const alternateDocVersions = useMemo(
+    () => getAlternateDocVersions(data, activeDoc),
+    [data, activeDoc],
+  );
+  return useMemo(
+    () => ({activeVersion, activeDoc, alternateDocVersions}),
+    [activeVersion, activeDoc, alternateDocVersions],
+  );
 }
 /**
  * Useful to say "hey, you are not on the latest docs version, please switch"
@@ -209,5 +226,12 @@ export function useDocVersionSuggestions(
 ): DocVersionSuggestions {
   const data = useDocsData(pluginId);
   const {pathname} = useLocation();
-  return getDocVersionSuggestions(data, pathname);
+  const {latestVersionSuggestion, latestDocSuggestion} = useMemo(
+    () => getDocVersionSuggestions(data, pathname),
+    [data, pathname],
+  );
+  return useMemo(
+    () => ({latestVersionSuggestion, latestDocSuggestion}),
+    [latestVersionSuggestion, latestDocSuggestion],
+  );
 }
