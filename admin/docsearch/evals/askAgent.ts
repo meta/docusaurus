@@ -21,18 +21,19 @@ const AgentUrl = `https://${AppId}.algolia.net/agent-studio/1/agents/${AgentId}/
 const MaxAttempts = 3;
 const RetryDelayMs = 3000;
 
+/** A section of a page */
+type SearchResult = {url: string; text: string};
+
 export type AgentAnswer = {
   searches: string[];
-  /** URLs of all the search results, in the order the agent got them */
-  resultUrls: string[];
-  /** Size of the search results sent to the model */
-  resultsLength: number;
+  /** Results of all the searches, in the order the agent got them */
+  results: SearchResult[];
   text: string;
 };
 
 type AgentEvent =
   | {type: 'tool-input-available'; input: {queries?: {query: string}[]}}
-  | {type: 'tool-output-available'; output: {hits?: {url: string}[]}}
+  | {type: 'tool-output-available'; output: {hits?: SearchResult[]}}
   | {type: 'text-delta'; delta: string}
   | {type: 'error'; errorText: string}
   | {type: 'finish'};
@@ -110,8 +111,7 @@ function toAgentAnswer(events: AgentEvent[]): AgentAnswer {
 
   return {
     searches,
-    resultUrls: results.map(({url}) => url),
-    resultsLength: JSON.stringify(results).length,
+    results,
     text,
   };
 }

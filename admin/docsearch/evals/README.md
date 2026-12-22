@@ -22,4 +22,4 @@ It sends the questions of [questions.ts](./questions.ts) to the agent, 3 times e
 
 No LLM judges the answers: [report.md](./report.md) explains the text checks we use instead. The full answers are in `answers.json` (not committed), with the searches of the agent and their results.
 
-The answers vary: with the same setup, the total of a check can change by 4 or 5 from one run to the next. Ignore small differences.
+The answers vary: with the same setup, the total of a check can change by 7 or 8 from one run to the next. Ignore small differences.

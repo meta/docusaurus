@@ -22,7 +22,7 @@ export type Question = {
 };
 
 export const questions: Question[] = [
-  // Contextual search: the same question on 2 docs versions has 2 different
+  // Contextual search: the same question on 3 docs versions has 3 different
   // answers. The v3 migration guide and old changelogs, which mention other
   // Node.js versions, must not rank above the installation page.
   {
@@ -37,6 +37,40 @@ export const questions: Question[] = [
     version: 'current',
     expectedPage: '/docs/next/installation',
     expectedFact: '26.15.1',
+  },
+
+  {
+    question: 'Which Node.js version is required?',
+    locale: 'en',
+    version: '2.x',
+    expectedPage: '/docs/2.x/installation',
+    expectedFact: '16.14',
+  },
+
+  // The answer is in a blog post: it must still be found if we rank the docs
+  // above blog posts and changelogs.
+  {
+    question: 'What is new in Docusaurus 3.9?',
+    locale: 'en',
+    expectedPage: '/blog/releases/3.9',
+    expectedFact: 'DocSearch v4',
+  },
+
+  // Single keyword instead of a question, as in a regular search
+  {
+    question: 'mermaid',
+    locale: 'en',
+    expectedPage: '/docs/markdown-features/diagrams',
+    expectedFact: '@docusaurus/theme-mermaid',
+  },
+
+  // Docusaurus has no such feature, but an example of the swizzling docs shows
+  // how to add it. The agent must find it, and not invent a built-in option.
+  {
+    question: 'How do I let visitors comment on my blog posts?',
+    locale: 'en',
+    expectedPage: '/docs/swizzling',
+    expectedFact: 'BlogPostItem',
   },
 
   // Page outside of the docs, in the community docs plugin instance.

@@ -61,7 +61,7 @@
   "overrides": [
     {
       "filename": "admin/docsearch/evals/**",
-      "words": ["evals", "avec", "dans", "vous"]
+      "words": ["evals", "dans", "vous", "você"]
     }
   ],
   "ignoreRegExpList": ["Email", "Urls", "#[\\w-]*", "\\u\\{[0-9A-F]{4}\\}"]

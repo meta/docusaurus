@@ -9,24 +9,31 @@ import type {Locale} from './questions.ts';
 
 // Very common words, or the characters of the languages with their own script
 const LanguageMarkers: Record<Locale, RegExp> = {
-  en: /\b(?:the|and|to|is|for|with|you|your)\b/gi,
-  fr: /\b(?:le|les|des|une|pour|dans|est|avec|vous)\b/gi,
-  'pt-BR': /\b(?:uma|os|das|para|com|em|seu|por)\b/gi,
+  en: anyWord('the|and|to|is|of|for|with|you|your'),
+  fr: anyWord('le|les|des|du|et|est|une|pour|dans|vous'),
+  'pt-BR': anyWord('o|os|da|e|é|em|uma|para|não|você'),
   ko: /\p{Script=Hangul}/gu,
   'zh-CN': /\p{Script=Han}/gu,
 };
 
 export function detectLanguage(markdown: string): Locale {
-  const prose = removeCodeAndUrls(markdown);
+  const prose = extractProse(markdown);
   const locales = Object.keys(LanguageMarkers) as Locale[];
   const countMarkers = (locale: Locale) =>
     prose.match(LanguageMarkers[locale])?.length ?? 0;
   return locales.toSorted((a, b) => countMarkers(b) - countMarkers(a))[0]!;
 }
 
-function removeCodeAndUrls(markdown: string): string {
+// \b doesn't support accents
+function anyWord(words: string): RegExp {
+  return new RegExp(`(?<!\\p{L})(?:${words})(?!\\p{L})`, 'giu');
+}
+
+// Link texts are often page titles, in the language of the website
+function extractProse(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, '')
     .replace(/`[^`]*`/g, '')
-    .replace(/https?:\/\/[^\s)]+/g, '');
+    .replace(/\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/https?:\/\/\S+/g, '');
 }
