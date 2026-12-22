@@ -4,6 +4,9 @@ Current problems of the Ask AI agent of [docusaurus.io](https://docusaurus.io), 
 
 - Agent: `7ffbe201-3556-4bd1-b252-022b0ea594c4`
 - Index: `Docusaurus Crawler v2 - Markdown Index`
+- Settings: the agent gets 10 results per search and can't add its own filters. The index has `removeWordsIfNoResults: 'allOptional'`
+
+Most bad answers come from the search. We ran the [evals](./README.md) 3 times: 39 of the 207 answers miss the expected fact, and in 30 of them, the fact wasn't in the search results of the agent.
 
 The examples search the index directly, so the results are always the same. They use this function, which prints the number of hits and their URLs:
 
@@ -73,7 +76,7 @@ search '{
 }'
 ```
 
-The agent then answers from the v3 migration guide or a release blog post, sometimes with the wrong version.
+The agent then answers from the v3 migration guide or a release blog post, sometimes with the wrong version. In Portuguese, 2 of 9 answers say 18.0 instead of 20.0.
 
 **Question:** how can we rank the docs above changelogs and blog posts?
 
@@ -127,6 +130,8 @@ With `새 버전 문서 버전 관리` (new version, docs versioning) instead, t
 
 Searching only in the language of the visitor isn't enough either: some pages are not translated. We could ask the agent to search in both languages, in its prompt. We haven't tried it yet.
 
+For the eval "How do I release a new version of my docs?", 7 of 9 answers give the command in English, but only 3 of 9 in Korean.
+
 **Question:** what do you recommend for partially translated sites?
 
 ## 5. The index contains our test pages
@@ -143,3 +148,29 @@ search '{
 **Question:** can the crawler skip `/tests/**`?
 
 A smaller problem of the same kind: the docs home page is indexed twice, as `/docs` and `/docs/`. Both can take a place in the 10 results of the agent, as in the example of problem 2.
+
+## 6. The agent finds the right page, but not the right section
+
+Search results are sections of a page. The agent can get a section that doesn't have the answer, without knowing that another section has it. Its answer is then incomplete.
+
+For "How do I release a new version of my docs?", the answer is the `docs:version` command, in the section [Tagging a new version](https://docusaurus.io/docs/versioning#tagging-a-new-version). This search of the agent returns the right page in 2nd position, but not this section:
+
+```bash
+search '{
+  "query": "docs versioning release a new version",
+  "facetFilters": [
+    "language:en",
+    [
+      "docusaurus_tag:default",
+      "docusaurus_tag:docs-default-3.10.2",
+      "docusaurus_tag:docs-community-current",
+      "docusaurus_tag:docs-docs-tests-current",
+      "docusaurus_tag:docs-infima-current"
+    ]
+  ]
+}'
+```
+
+We tried the 76 searches the agent did for this question, in English and Korean: 41 have the page in the first 10 results, but only 13 have the section.
+
+**Question:** can the agent read the whole page once it has found it, or get the other sections of the page?

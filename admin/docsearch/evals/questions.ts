@@ -38,7 +38,6 @@ export const questions: Question[] = [
     expectedPage: '/docs/next/installation',
     expectedFact: '26.15.1',
   },
-
   {
     question: 'Which Node.js version is required?',
     locale: 'en',
@@ -112,7 +111,7 @@ export const questions: Question[] = [
     question: 'How do I deploy my site to GitHub Pages?',
     locale: 'en',
     expectedPage: '/docs/deployment',
-    expectedFact: 'GIT_USER',
+    expectedFact: 'GitHub Actions',
   },
   // Ambiguous word: "release" also matches our changelogs, release blog posts
   // and release process

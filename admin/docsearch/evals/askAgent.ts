@@ -20,6 +20,7 @@ const AgentUrl = `https://${AppId}.algolia.net/agent-studio/1/agents/${AgentId}/
 
 const MaxAttempts = 3;
 const RetryDelayMs = 3000;
+const TimeoutMs = 60_000;
 
 /** A section of a page */
 type SearchResult = {url: string; text: string};
@@ -46,6 +47,7 @@ export async function askAgent(question: Question): Promise<AgentAnswer> {
 async function fetchAgentEvents(question: Question): Promise<AgentEvent[]> {
   const response = await fetch(AgentUrl, {
     method: 'POST',
+    signal: AbortSignal.timeout(TimeoutMs),
     headers: {
       'Content-Type': 'application/json',
       'X-Algolia-Application-Id': AppId,
