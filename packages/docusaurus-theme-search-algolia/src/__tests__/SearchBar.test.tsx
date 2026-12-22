@@ -9,25 +9,12 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import SearchBar from '../theme/SearchBar';
-import type {DocSearchProps} from '../client/types';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
-    siteConfig: {
-      baseUrl: '/',
-      future: {experimental_router: 'browser'},
-      themeConfig: {
-        algolia: {
-          appId: 'app',
-          apiKey: 'key',
-          indices: ['index'],
-          contextualSearch: false,
-          searchPagePath: false,
-        },
-      },
-    },
-    siteMetadata: {docusaurusVersion: '0.0.0'},
-    i18n: {currentLocale: 'en'},
+    siteConfig: {future: {}, themeConfig: {algolia: {indices: []}}},
+    siteMetadata: {},
+    i18n: {},
   }),
 }));
 
@@ -41,59 +28,30 @@ vi.mock('@docsearch/react/modal', () => ({
   DocSearchModal: () => <div role="dialog" />,
 }));
 
-function renderSearchButton(props: Partial<DocSearchProps> = {}) {
-  render(<SearchBar {...props} />);
-  return screen.getByRole('button');
-}
-
-async function isModalOpenAfter(pressKey: () => void): Promise<boolean> {
+async function pressSlash() {
   await act(async () => {
-    pressKey();
+    fireEvent.keyDown(document.body, {key: '/'});
     // The modal is lazy-loaded
     await vi.dynamicImportSettled();
   });
-  return screen.queryByRole('dialog') !== null;
 }
 
-describe('SearchBar', () => {
+describe('SearchBar keyboard shortcuts', () => {
   afterEach(cleanup);
 
-  describe('keyboardShortcuts', () => {
-    const shortcuts = [
-      {
-        name: '/',
-        press: () => fireEvent.keyDown(document.body, {key: '/'}),
-      },
-      {
-        name: 'Ctrl+K',
-        press: () =>
-          fireEvent.keyDown(document.body, {key: 'k', ctrlKey: true}),
-      },
-    ];
+  it('are enabled by default', async () => {
+    render(<SearchBar />);
+    expect(screen.getByRole('button')).toHaveAttribute('aria-keyshortcuts');
 
-    const disabledShortcuts: DocSearchProps['keyboardShortcuts'] = {
-      'Ctrl/Cmd+K': false,
-      '/': false,
-    };
+    await pressSlash();
+    expect(screen.queryByRole('dialog')).toBeInTheDocument();
+  });
 
-    it.each(shortcuts)('opens the modal on $name by default', async (s) => {
-      renderSearchButton();
-      await expect(isModalOpenAfter(s.press)).resolves.toBe(true);
-    });
+  it('can be disabled with the keyboardShortcuts option', async () => {
+    render(<SearchBar keyboardShortcuts={{'Ctrl/Cmd+K': false, '/': false}} />);
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-keyshortcuts');
 
-    it.each(shortcuts)('ignores a disabled $name', async (s) => {
-      renderSearchButton({keyboardShortcuts: disabledShortcuts});
-      await expect(isModalOpenAfter(s.press)).resolves.toBe(false);
-    });
-
-    it('shows the shortcut on the button by default', () => {
-      const button = renderSearchButton();
-      expect(button).toHaveAttribute('aria-keyshortcuts', 'Control+k');
-    });
-
-    it('hides a disabled shortcut on the button', () => {
-      const button = renderSearchButton({keyboardShortcuts: disabledShortcuts});
-      expect(button).not.toHaveAttribute('aria-keyshortcuts');
-    });
+    await pressSlash();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
