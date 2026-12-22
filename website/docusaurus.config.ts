@@ -650,9 +650,9 @@ export default async function createConfigAsync() {
         indices: ['docusaurus-2'],
         facets: [{key: 'version', label: 'Version'}],
         askAi: {
-          agentId: 'a68b3c4a-0df2-44c8-a370-1de6bfcfa801',
+          agentId: '7ffbe201-3556-4bd1-b252-022b0ea594c4',
           // The agent's index, see /docs/search#ask-ai-contextual-search
-          searchParameters: {'docusaurus-2': {}},
+          searchParameters: {'Docusaurus Crawler v2 - Markdown Index': {}},
           suggestedQuestions: true,
         },
         replaceSearchResultPathname:
