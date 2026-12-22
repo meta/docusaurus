@@ -33,7 +33,7 @@
     "webpack": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@types/react-dom": "catalog:",

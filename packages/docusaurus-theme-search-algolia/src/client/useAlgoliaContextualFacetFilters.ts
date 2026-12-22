@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useMemo} from 'react';
 import {DEFAULT_SEARCH_TAG} from '@docusaurus/theme-common/internal';
 import {useDocsContextualSearchTags} from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -14,7 +15,7 @@ import type {FacetFilters} from 'algoliasearch/lite';
 function useSearchTags() {
   // only docs have custom search tags per version
   const docsTags = useDocsContextualSearchTags();
-  return [DEFAULT_SEARCH_TAG, ...docsTags];
+  return useMemo(() => [DEFAULT_SEARCH_TAG, ...docsTags], [docsTags]);
 }
 
 // Translate search-engine agnostic search tags to Algolia search filters
@@ -22,12 +23,14 @@ export function useAlgoliaContextualFacetFilters(): FacetFilters {
   const locale = useDocusaurusContext().i18n.currentLocale;
   const tags = useSearchTags();
 
-  // Seems safe to convert locale->language, see AlgoliaSearchMetadata comment
-  const languageFilter = `language:${locale}`;
+  return useMemo(() => {
+    // Seems safe to convert locale->language, see AlgoliaSearchMetadata comment
+    const languageFilter = `language:${locale}`;
 
-  const tagsFilter = tags.map((tag) => `docusaurus_tag:${tag}`);
+    const tagsFilter = tags.map((tag) => `docusaurus_tag:${tag}`);
 
-  return [languageFilter, tagsFilter];
+    return [languageFilter, tagsFilter];
+  }, [locale, tags]);
 }
 
 export function useAlgoliaContextualFacetFiltersIfEnabled():
