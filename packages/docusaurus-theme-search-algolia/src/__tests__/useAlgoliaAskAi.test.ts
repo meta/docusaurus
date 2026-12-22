@@ -146,7 +146,6 @@ describe('useAlgoliaAskAi', () => {
     const {result} = renderUseAlgoliaAskAi({});
     expect(result.current.canHandleAskAi).toBe(false);
     expect(result.current.askAi).toBeUndefined();
-    expect(result.current.extraAskAiProps.canHandleAskAi).toBe(false);
   });
 
   it('handles Ask AI without contextual facetFilters', () => {
@@ -178,7 +177,6 @@ describe('useAlgoliaAskAi', () => {
     expect(result.current.askAi).toEqual(expectedAskAi);
     expect(result.current.extraAskAiProps).toEqual({
       askAi: expectedAskAi,
-      canHandleAskAi: true,
       isAskAiActive: false,
       onAskAiToggle: result.current.onAskAiToggle,
     });
