@@ -45,6 +45,10 @@ describe('SearchBar keyboard shortcuts', () => {
 
     await press({key: '/'});
     expect(screen.queryByRole('dialog')).toBeInTheDocument();
+
+    // Ctrl+K toggles the modal
+    await press({key: 'k', ctrlKey: true});
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('can be disabled with the keyboardShortcuts option', async () => {
