@@ -5,20 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
-import type {
-  DocSearchModalProps,
-  DocSearchTranslations,
-} from '@docsearch/react';
+import type {DocSearchAIProps, DocSearchAskAi} from '@docsearch/react';
 
-export type DocSearchProps = Omit<
-  DocSearchModalProps,
-  'onClose' | 'initialScrollY' | 'indexName' | 'askAi' | 'translations'
-> & {
-  indexName: string;
+export type DocSearchProps = Omit<DocSearchAIProps, 'askAi'> & {
   contextualSearch?: boolean;
   externalUrlRegex?: string;
   searchPagePath: boolean | string;
-  askAi?: ThemeConfigAlgolia['askAi'];
-  translations?: DocSearchTranslations;
+  askAi?: DocSearchAskAi;
 };

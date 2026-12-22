@@ -87,8 +87,6 @@ const config: KnipConfig = ({
       ],
       ignore: ['examples/**'],
       ignoreDependencies: [
-        // Only needed to typecheck DocSearch
-        '@ai-sdk/react',
         // Resolved by tests through Vitest aliases
         '@docusaurus/plugin-content-blog',
         '@docusaurus/plugin-content-pages',
@@ -131,16 +129,9 @@ const config: KnipConfig = ({
       ],
     },
     'packages/docusaurus-module-type-aliases': {
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: [/.*/],
-    },
-    'packages/docusaurus-plugin-content-blog': {
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: ['utility-types'],
-    },
-    'packages/docusaurus-plugin-content-docs': {
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: ['@types/react-router-config'],
+      // Used by the re-exported react-router-dom types, needed by Yarn PnP
+      // See https://github.com/facebook/docusaurus/pull/7521
+      ignoreDependencies: ['@types/history'],
     },
     'packages/docusaurus-plugin-debug': themePackageConfig(),
     // Client modules are resolved through getClientModules()
@@ -161,11 +152,6 @@ const config: KnipConfig = ({
     },
     'packages/docusaurus-theme-classic': themePackageConfig({
       entry: ['src/nprogress.ts!', 'src/prism-include-languages.ts!'],
-      ignoreDependencies: [
-        // Knip doesn't detect imports in "declare module" blocks
-        '@docusaurus/mdx-loader',
-        'utility-types',
-      ],
     }),
     'packages/docusaurus-theme-live-codeblock': themePackageConfig(),
     'packages/docusaurus-theme-mermaid': themePackageConfig(),
@@ -173,10 +159,7 @@ const config: KnipConfig = ({
       // All types are public: this package has no exports field
       entry: ['src/*.d.ts!'],
     },
-    'packages/docusaurus-theme-search-algolia': themePackageConfig({
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: ['utility-types'],
-    }),
+    'packages/docusaurus-theme-search-algolia': themePackageConfig(),
     website: {
       entry: [
         'docusaurus.config*.{js,ts}!',
@@ -204,8 +187,6 @@ const config: KnipConfig = ({
         // Plugins and themes referenced by short name in docusaurus.config.ts
         '@docusaurus/plugin-rsdoctor',
         '@docusaurus/theme-mermaid',
-        // Netlify build plugin, see netlify.toml
-        'netlify-plugin-cache',
         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs
         '@docusaurus/utils-common',
         '@types/prismjs',

@@ -14,18 +14,18 @@ import Link from '@docusaurus/Link';
 import {useHistory} from '@docusaurus/router';
 import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import {
-  useAlgoliaContextualFacetFilters,
   useSearchResultUrlProcessor,
   useAlgoliaAskAi,
-  mergeFacetFilters,
   useSearchLinkCreator,
+  useNormalizeIndices,
+  useDocSearchTranslations,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import translations from '@theme/SearchTranslations';
 import type {
   InternalDocSearchHit,
   DocSearchModal as DocSearchModalType,
+  DocSearchAskAiModal as DocSearchAskAiModalType,
   DocSearchModalProps,
   StoredDocSearchHit,
   DocSearchTransformClient,
@@ -34,20 +34,32 @@ import type {
 import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
-import type {FacetFilters} from 'algoliasearch/lite';
 
-let DocSearchModal: typeof DocSearchModalType | null = null;
+type ModalKind = 'askai' | 'search';
+type ModalComponentType =
+  | typeof DocSearchModalType
+  | typeof DocSearchAskAiModalType;
 
-function importDocSearchModalIfNeeded() {
-  if (DocSearchModal) {
+// SearchBar props can override the askAi config:
+// 2 search bars of a site can need different modals
+const loadedModules: Partial<Record<ModalKind, ModalComponentType>> = {};
+
+function importDocSearchModalIfNeeded(kind: ModalKind) {
+  if (loadedModules[kind]) {
     return Promise.resolve();
   }
+
+  const modalImport =
+    kind === 'askai'
+      ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
+      : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
+
   return Promise.all([
-    import('@docsearch/react/modal'),
+    modalImport,
     import('@docsearch/react/style'),
     import('./styles.css'),
-  ]).then(([{DocSearchModal: Modal}]) => {
-    DocSearchModal = Modal;
+  ]).then(([Modal]) => {
+    loadedModules[kind] = Modal;
   });
 }
 
@@ -144,42 +156,18 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
   );
 }
 
-function useSearchParameters({
-  contextualSearch,
-  ...props
-}: DocSearchProps): DocSearchProps['searchParameters'] {
-  const contextualSearchFacetFilters = useAlgoliaContextualFacetFilters();
-
-  const configFacetFilters: FacetFilters =
-    props.searchParameters?.facetFilters ?? [];
-
-  const facetFilters: FacetFilters = contextualSearch
-    ? // Merge contextual search filters with config filters
-      mergeFacetFilters(contextualSearchFacetFilters, configFacetFilters)
-    : // ... or use config facetFilters
-      configFacetFilters;
-
-  // We let users override default searchParameters if they want to
-  return {
-    ...props.searchParameters,
-    facetFilters,
-  };
-}
-
 function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   const navigator = useNavigator({externalUrlRegex});
-  const searchParameters = useSearchParameters(props);
+  const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
+  const translations = useDocSearchTranslations(props);
 
   const searchContainer = useRef<HTMLDivElement | null>(null);
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [initialQuery, setInitialQuery] = useState<string | undefined>(
-    undefined,
-  );
 
-  const {isAskAiActive, currentPlaceholder, onAskAiToggle, extraAskAiProps} =
+  const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
@@ -190,31 +178,22 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     }
   }, []);
 
+  const modalKind: ModalKind = canHandleAskAi ? 'askai' : 'search';
+
+  const loadModal = useCallback(() => {
+    return importDocSearchModalIfNeeded(modalKind);
+  }, [modalKind]);
+
   const openModal = useCallback(() => {
     prepareSearchContainer();
-    importDocSearchModalIfNeeded().then(() => setIsOpen(true));
-  }, [prepareSearchContainer]);
+    loadModal().then(() => setIsOpen(true));
+  }, [prepareSearchContainer, loadModal]);
 
   const closeModal = useCallback(() => {
     setIsOpen(false);
     searchButtonRef.current?.focus();
-    setInitialQuery(undefined);
     onAskAiToggle(false);
   }, [onAskAiToggle]);
-
-  const handleInput = useCallback(
-    (event: KeyboardEvent) => {
-      if (event.key === 'f' && (event.metaKey || event.ctrlKey)) {
-        // ignore browser's ctrl+f
-        return;
-      }
-      // prevents duplicate key insertion in the modal input
-      event.preventDefault();
-      setInitialQuery(event.key);
-      openModal();
-    },
-    [openModal],
-  );
 
   const resultsFooterComponent = useResultsFooterComponent({closeModal});
 
@@ -222,11 +201,11 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     isOpen,
     onOpen: openModal,
     onClose: closeModal,
-    onInput: handleInput,
-    searchButtonRef,
     isAskAiActive: isAskAiActive ?? false,
     onAskAiToggle: onAskAiToggle ?? (() => {}),
   });
+
+  const DocSearchModal = loadedModules[modalKind];
 
   return (
     <>
@@ -242,12 +221,12 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
       </Head>
 
       <DocSearchButton
-        onTouchStart={importDocSearchModalIfNeeded}
-        onFocus={importDocSearchModalIfNeeded}
-        onMouseOver={importDocSearchModalIfNeeded}
+        onTouchStart={loadModal}
+        onFocus={loadModal}
+        onMouseOver={loadModal}
         onClick={openModal}
         ref={searchButtonRef}
-        translations={props.translations?.button ?? translations.button}
+        translations={translations.button}
       />
 
       {isOpen &&
@@ -259,7 +238,6 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
           <DocSearchModal
             onClose={closeModal}
             initialScrollY={window.scrollY}
-            initialQuery={initialQuery}
             navigator={navigator}
             transformItems={transformItems}
             hitComponent={Hit}
@@ -267,10 +245,9 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
             {...(props.searchPagePath && {
               resultsFooterComponent,
             })}
-            placeholder={currentPlaceholder}
             {...(props as any)}
-            translations={props.translations?.modal ?? translations.modal}
-            searchParameters={searchParameters}
+            translations={translations.modal}
+            indices={indices}
             {...extraAskAiProps}
           />,
 
@@ -282,7 +259,25 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
   );
 }
 
+// TODO Docusaurus v5: remove these migration errors
+const RemovedPropsErrors: {[propName: string]: string} = {
+  indexName:
+    'The SearchBar "indexName" prop is not supported anymore. Use the "indices" prop instead, for example: indices={[\'YOUR_INDEX_NAME\']}',
+  searchParameters:
+    'The SearchBar "searchParameters" prop is not supported anymore. Move it to the "searchParameters" of an index of the "indices" prop.',
+};
+
+function throwIfRemovedProps(props: {[propName: string]: unknown}): void {
+  Object.entries(RemovedPropsErrors).forEach(([propName, errorMessage]) => {
+    if (props[propName] !== undefined) {
+      throw new Error(errorMessage);
+    }
+  });
+}
+
 export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
+  throwIfRemovedProps(props);
+
   const {siteConfig} = useDocusaurusContext();
 
   const docSearchProps: DocSearchProps = {

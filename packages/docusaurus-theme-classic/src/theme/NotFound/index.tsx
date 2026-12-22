@@ -15,6 +15,7 @@ export default function Index(): ReactNode {
   const title = translate({
     id: 'theme.NotFound.title',
     message: 'Page Not Found',
+    description: 'The title of the 404 page',
   });
   return (
     <>
