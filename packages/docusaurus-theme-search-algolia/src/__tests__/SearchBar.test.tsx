@@ -28,9 +28,9 @@ vi.mock('@docsearch/react/modal', () => ({
   DocSearchModal: () => <div role="dialog" />,
 }));
 
-async function pressSlash() {
+async function press(key: KeyboardEventInit) {
   await act(async () => {
-    fireEvent.keyDown(document.body, {key: '/'});
+    fireEvent.keyDown(document.body, key);
     // The modal is lazy-loaded
     await vi.dynamicImportSettled();
   });
@@ -43,7 +43,7 @@ describe('SearchBar keyboard shortcuts', () => {
     render(<SearchBar />);
     expect(screen.getByRole('button')).toHaveAttribute('aria-keyshortcuts');
 
-    await pressSlash();
+    await press({key: '/'});
     expect(screen.queryByRole('dialog')).toBeInTheDocument();
   });
 
@@ -51,7 +51,10 @@ describe('SearchBar keyboard shortcuts', () => {
     render(<SearchBar keyboardShortcuts={{'Ctrl/Cmd+K': false, '/': false}} />);
     expect(screen.getByRole('button')).not.toHaveAttribute('aria-keyshortcuts');
 
-    await pressSlash();
+    await press({key: '/'});
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await press({key: 'k', ctrlKey: true});
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
