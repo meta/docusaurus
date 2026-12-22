@@ -15,6 +15,7 @@ Write the description from the GitHub pull request template in `.github/PULL_REQ
 - Remove all the HTML comments of the template.
 - Remove the `## Related issues/PRs` section if there is nothing relevant to link.
 - If the PR fixes an issue, write `Fixes #<ISSUE-NUMBER>` in the `## Related issues/PRs` section: GitHub links the issue and closes it when the PR is merged.
+- In descriptions and commit messages, only put a closing keyword (`close`, `fix`, `resolve` and their `-s`/`-d` forms) right before a reference (`#N`, `owner/repo#N` or a GitHub URL, with or without a colon) when merging should close it. Keywords also close pull requests, in other repositories too. Otherwise, separate them, like `fix in <URL>` or `upstream PR: <URL>`.
 - If a benchmark is useful to review the change (performance, bundle size…), add a `## Benchmark` section right after `## Motivation`.
 - If there are breaking changes, start with a `## Breaking Changes` section explaining:
   - The breaking change.
@@ -56,6 +57,7 @@ Don't credit a suggestion that barely influenced the final change.
 ## Scope and stacked PRs
 
 - Keep each PR strictly minimal: every hunk must be required by the PR. Put unrelated refactors and cleanups in another PR, stacked on top.
+- Put the cleanups that make the later PRs of a stack smaller in a preliminary PR below them, even cleanups of code that was on `main` before the stack, instead of deferring them to the PR that would change that code.
 - For a bug fix, start the stack with a PR that only reproduces the bug, once you have a [real reproduction](../verification/SKILL.md#bug-fixes). For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
