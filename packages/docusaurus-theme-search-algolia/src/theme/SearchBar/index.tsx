@@ -203,6 +203,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
     onClose: closeModal,
     isAskAiActive: isAskAiActive ?? false,
     onAskAiToggle: onAskAiToggle ?? (() => {}),
+    keyboardShortcuts: props.keyboardShortcuts,
   });
 
   const DocSearchModal = loadedModules[modalKind];
@@ -227,6 +228,7 @@ function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
         onClick={openModal}
         ref={searchButtonRef}
         translations={translations.button}
+        keyboardShortcuts={props.keyboardShortcuts}
       />
 
       {isOpen &&
