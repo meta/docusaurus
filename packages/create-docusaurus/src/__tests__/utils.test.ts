@@ -45,7 +45,7 @@ describe('siteNameToPackageName', () => {
 describe('pinWorkspaceDependencies', () => {
   it('replaces workspace:* specifiers with the version', () => {
     const pkg = {
-      name: 'docusaurus-2-classic-template',
+      name: 'docusaurus-classic-template',
       version: '4.0.0',
       dependencies: {
         '@docusaurus/core': 'workspace:*',
@@ -64,7 +64,7 @@ describe('pinWorkspaceDependencies', () => {
     };
 
     expect(pinWorkspaceDependencies(pkg, '4.1.0-canary-123')).toEqual({
-      name: 'docusaurus-2-classic-template',
+      name: 'docusaurus-classic-template',
       version: '4.0.0',
       dependencies: {
         '@docusaurus/core': '4.1.0-canary-123',

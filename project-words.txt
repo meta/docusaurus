@@ -17,6 +17,7 @@ appinstalled
 Applanga
 applescript
 Ashim
+askai
 astring
 atrule
 autogenerating
@@ -176,7 +177,6 @@ Milnes
 Mindmap
 mindmap
 mixedcase
-mkdirs
 mkdn
 mkdocs
 mkdown

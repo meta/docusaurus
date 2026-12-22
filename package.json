@@ -44,7 +44,7 @@
     "argos:upload:infima": "pnpm --filter argos upload-infima",
     "canary": "pnpm canary:bumpVersion && pnpm canary:publish",
     "canary:getCoreVersion": "node -p \"require('./packages/docusaurus/package.json').version.split('-')[0]\"",
-    "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`",
+    "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`-`git rev-parse --short=7 HEAD`",
     "canary:bumpVersion": "pnpm bumpVersion `pnpm --silent canary:version`",
     "canary:publish": "pnpm --recursive publish --tag canary --no-git-checks",
     "changelog": "lerna-changelog",
@@ -83,7 +83,6 @@
     "update-translations": "pnpm --filter @docusaurus/theme-translations run update"
   },
   "devDependencies": {
-    "@ai-sdk/react": "catalog:dev",
     "@crowdin/cli": "catalog:dev",
     "@docusaurus/eslint-plugin": "workspace:*",
     "@docusaurus/fs": "workspace:*",
@@ -100,7 +99,7 @@
     "@types/prompts": "catalog:dev",
     "@types/react": "catalog:",
     "@types/semver": "catalog:dev",
-    "@typescript/native": "npm:typescript@~7.0.2",
+    "@typescript/native": "npm:typescript@~7.1.2",
     "@vitejs/plugin-react": "catalog:dev",
     "@vitest/eslint-plugin": "catalog:dev",
     "cross-env": "catalog:dev",
@@ -143,7 +142,7 @@
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=26.13",
+    "node": ">=26.15.1",
     "pnpm": ">=12.26.0"
   },
   "changelog": {

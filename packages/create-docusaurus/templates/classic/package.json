@@ -1,5 +1,5 @@
 {
-  "name": "docusaurus-2-classic-template",
+  "name": "docusaurus-classic-template",
   "version": "4.0.0",
   "private": true,
   "scripts": {
@@ -30,6 +30,6 @@
     "baseline widely available"
   ],
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }

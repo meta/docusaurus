@@ -52,12 +52,12 @@ Two checks enforce it:
 Some packages must always be upgraded together. They are declared as `groups` in `.github/dependabot.yml`:
 
 - Dependabot upgrades them atomically in a single PR, instead of opening broken intermediate PRs.
-- `pnpm lint:catalogs` fails if their catalog versions differ (only their major versions for the `babel` group, see `admin/scripts/lintCatalogs.js`).
+- `pnpm lint:catalogs` fails if their catalog versions differ (only their major versions for the `babel` and `react-types` groups, see `admin/scripts/lintCatalogs.js`).
 
 Packages belong to a group when, for example:
 
 - One package pins an exact version of the other (`@svgr/core` and `@svgr/plugin-jsx` pin `@svgr/babel-preset`).
-- One package has a peer dependency on the exact same version of the other (`@types/react-dom` and `@types/react`).
+- One package has a peer dependency on a matching version of the other (`@types/react-dom` needs the same `@types/react` minor version).
 - The packages check at runtime that their versions match (`react` and `react-dom`).
 - Mixing versions duplicates a singleton package (`react-router` and `react-router-dom`).
 - The packages are released in lockstep and mixing versions breaks typechecking (`typescript-eslint`).

@@ -1,5 +1,5 @@
 {
-  "name": "docusaurus-2-classic-typescript-template",
+  "name": "docusaurus-classic-typescript-template",
   "version": "4.0.0",
   "private": true,
   "scripts": {
@@ -28,13 +28,13 @@
     "@docusaurus/tsconfig": "workspace:*",
     "@docusaurus/types": "workspace:*",
     "@types/node": "^26.6.1",
-    "@types/react": "^19.3.0",
-    "typescript": "~7.0.2"
+    "@types/react": "^19.3.3",
+    "typescript": "~7.1.2"
   },
   "browserslist": [
     "baseline widely available"
   ],
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }
