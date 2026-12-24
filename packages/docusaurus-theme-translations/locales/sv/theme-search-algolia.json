@@ -24,7 +24,7 @@
   "theme.SearchModal.askAiScreen.likeButtonTitle": "Gilla",
   "theme.SearchModal.askAiScreen.memoryToolResultText": "Used memory to enhance results",
   "theme.SearchModal.askAiScreen.preToolCallText": "Söker...",
-  "theme.SearchModal.askAiScreen.relatedSourcesText": "Relaterade källor",
+  "theme.SearchModal.askAiScreen.relatedSourcesText": "Källa",
   "theme.SearchModal.askAiScreen.relatedSourcesTextPlural": "Sources",
   "theme.SearchModal.askAiScreen.savedMemoryToolResultText": "Saved to memory",
   "theme.SearchModal.askAiScreen.startNewConversationButtonText": "Start a new conversation",

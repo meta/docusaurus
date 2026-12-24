@@ -24,7 +24,7 @@
   "theme.SearchModal.askAiScreen.likeButtonTitle": "Like",
   "theme.SearchModal.askAiScreen.memoryToolResultText": "Used memory to enhance results",
   "theme.SearchModal.askAiScreen.preToolCallText": "Searching...",
-  "theme.SearchModal.askAiScreen.relatedSourcesText": "Related sources",
+  "theme.SearchModal.askAiScreen.relatedSourcesText": "Source",
   "theme.SearchModal.askAiScreen.relatedSourcesTextPlural": "Sources",
   "theme.SearchModal.askAiScreen.savedMemoryToolResultText": "Saved to memory",
   "theme.SearchModal.askAiScreen.startNewConversationButtonText": "Start a new conversation",
