@@ -23,6 +23,8 @@ declare module '@docusaurus/theme-search-algolia' {
     | 'insights'
     | 'initialQuery'
     | 'indices'
+    | 'facets'
+    | 'resultBadgeKey'
   > & {
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
@@ -51,6 +53,7 @@ declare module '@docusaurus/theme-search-algolia' {
         appId: ThemeConfigAlgolia['appId'];
         apiKey: ThemeConfigAlgolia['apiKey'];
         indices: ThemeConfigAlgolia['indices'];
+        facets?: ThemeConfigAlgolia['facets'];
         // askAi also accepts a shorter string form
         askAi?: string | AskAiConfig;
       }
