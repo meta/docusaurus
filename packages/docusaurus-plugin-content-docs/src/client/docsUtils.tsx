@@ -6,7 +6,7 @@
  */
 
 import {type ReactNode, useMemo} from 'react';
-import {matchPath, useLocation} from '@docusaurus/router';
+import {matchRoutes, useLocation} from '@docusaurus/router';
 import renderRoutes from '@docusaurus/renderRoutes';
 import {
   useActivePlugin,
@@ -402,9 +402,7 @@ export function useDocRootMetadata({route}: DocRootProps): null | {
   const location = useLocation();
   const versionMetadata = useDocsVersion();
   const docRoutes = route.routes!;
-  const currentDocRoute = docRoutes.find((docRoute) =>
-    matchPath(location.pathname, docRoute),
-  );
+  const currentDocRoute = matchRoutes(docRoutes, location.pathname)[0]?.route;
   if (!currentDocRoute) {
     return null;
   }
