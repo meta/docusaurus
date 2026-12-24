@@ -33,9 +33,7 @@ You can configure this plugin through the [preset options](../../using-plugins.m
 
 Accepted fields:
 
-```mdx-code-block
 <APITable>
-```
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -87,9 +85,7 @@ Accepted fields:
 | `onInlineTags` | `'ignore' \| 'log' \| 'warn' \| 'throw'` | `warn` | The plugin behavior when blog posts contain inline tags (not appearing in the list of pre-defined tags, usually `tags.yml`). |
 | `onUntruncatedBlogPosts` | `'ignore' \| 'log' \| 'warn' \| 'throw'` | `warn` | The plugin behavior when blog posts do not contain a truncate marker. |
 
-```mdx-code-block
 </APITable>
-```
 
 ### Types {/* #types */}
 
@@ -239,9 +235,7 @@ Markdown documents can use the following Markdown [front matter](../../guides/ma
 
 Accepted fields:
 
-```mdx-code-block
 <APITable>
-```
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -262,9 +256,7 @@ Accepted fields:
 | `slug` | `string` | File path | Allows to customize the blog post URL (`/<routeBasePath>/<slug>`). Supports multiple patterns: `slug: my-blog-post`, `slug: /my/path/to/blog/post`, slug: `/`. |
 | `last_update` | `FrontMatterLastUpdate` | `undefined` | Allows overriding the last update author/date. Date can be any [parsable date string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse). |
 
-```mdx-code-block
 </APITable>
-```
 
 ```ts
 type FrontMatterLastUpdate = {date?: string; author?: string};

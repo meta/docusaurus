@@ -27,9 +27,7 @@ You can configure this plugin through the [preset options](../../using-plugins.m
 
 Accepted fields:
 
-```mdx-code-block
 <APITable>
-```
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -69,9 +67,7 @@ Accepted fields:
 | `tags` | `string \| false \| null \| undefined` | `tags.yml` | Path to a YAML file listing pre-defined tags. Relative to the docs version content directories. |
 | `onInlineTags` | `'ignore' \| 'log' \| 'warn' \| 'throw'` | `warn` | The plugin behavior when docs contain inline tags (not appearing in the list of pre-defined tags, usually `docs/tags.yml`). |
 
-```mdx-code-block
 </APITable>
-```
 
 ### Types {/* #types */}
 
@@ -270,9 +266,7 @@ Markdown documents can use the following Markdown [front matter](../../guides/ma
 
 Accepted fields:
 
-```mdx-code-block
 <APITable>
-```
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -302,9 +296,7 @@ Accepted fields:
 | `unlisted` | `boolean` | `false` | Unlisted documents will be available in both development and production. They will be "hidden" in production, not indexed, excluded from sitemaps, and can only be accessed by users having a direct link. |
 | `last_update` | `FrontMatterLastUpdate` | `undefined` | Allows overriding the last update author/date. Date can be any [parsable date string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse). |
 
-```mdx-code-block
 </APITable>
-```
 
 ```ts
 type FrontMatterLastUpdate = {date?: string; author?: string};
