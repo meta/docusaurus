@@ -810,7 +810,7 @@ describe('validateThemeConfig', () => {
           indices: ['index'],
           apiKey: 'apiKey',
           askAi: {
-            agentId: 'my-agent-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             indices: ['ai-index'],
             searchParameters: {'ai-index-typo': {}},
           },
@@ -831,14 +831,14 @@ describe('validateThemeConfig', () => {
             indices: ['index'],
             apiKey: 'apiKey',
             askAi: {
-              agentId: 'my-agent-id',
+              agentId: '11111111-2222-4333-8444-555555555555',
               indices,
               searchParameters: {'ai-index': {}},
             },
           };
 
           expect(testValidateThemeConfig(algolia).algolia.askAi).toEqual({
-            agentId: 'my-agent-id',
+            agentId: '11111111-2222-4333-8444-555555555555',
             indices,
             searchParameters: {'ai-index': {}},
             apiKey: 'apiKey',
