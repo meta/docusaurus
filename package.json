@@ -80,6 +80,7 @@
     "clear": "(pnpm --filter website clear || echo 'Failure while running docusaurus clear') && pnpm rimraf test-website && pnpm rimraf test-website-in-workspace && pnpm --recursive exec rimraf lib",
     "test:baseUrl": "pnpm build:website:baseUrl && pnpm serve:website:baseUrl",
     "lock:update": "pnpm install --lockfile-only",
+    "eval:ask-ai": "node admin/docsearch/evals/run.ts",
     "update-translations": "pnpm --filter @docusaurus/theme-translations run update"
   },
   "devDependencies": {

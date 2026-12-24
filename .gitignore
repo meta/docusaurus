@@ -45,6 +45,8 @@ website/rspack-tracing.pftrace
 website/bundler-cpu-profile.json
 website/profile.json.gz
 
+admin/docsearch/evals/answers.json
+
 
 # Personal AI agent files, except the shared project settings
 .claude/*
