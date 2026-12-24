@@ -20,7 +20,6 @@ type UseAskAiResult = {
   askAi?: AskAiConfig;
   extraAskAiProps: Partial<DocSearchModalProps> & {
     askAi?: AskAiConfig;
-    canHandleAskAi?: boolean;
     isAskAiActive?: boolean;
     onAskAiToggle?: (active: boolean) => void;
   };
@@ -83,7 +82,6 @@ export function useAlgoliaAskAi(
 
   const extraAskAiProps: UseAskAiResult['extraAskAiProps'] = {
     askAi,
-    canHandleAskAi,
     isAskAiActive,
     onAskAiToggle,
   };

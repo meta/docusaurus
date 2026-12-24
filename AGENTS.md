@@ -146,6 +146,12 @@ Task-specific instructions live in skills, following the [Agent Skills](https://
 
 - Placeholder URLs and domains in tests, fixtures, docs and examples must use `example.com` or its subdomains, never invented domains
 - `test/snapshotPathNormalizer.ts` converts backslashes to `/` in snapshots: a Markdown escape `\` can show up as `/`
+- Test the behavior of the code, not its implementation details: tests shouldn't break when a refactor keeps the behavior
+- Don't re-test the internal logic of an external library, or of a lower-level function that is already well-tested: that's the job of its own tests. For the code calling it, a few basic tests proving that we wire it properly are enough, like one showing that an option we pass has an effect, not one per case it handles
+- When writing unit tests for a change, check that they fail without it: remove the new implementation code and run them. Tests that still pass don't test it properly
+  - When the change adds several independent pieces, remove them one at a time: a test failing without one piece proves nothing about the others
+  - Remove the code with an edit, never with `git stash`: all the worktrees, and the sessions working in them, share the stash stack
+- Don't be dogmatic about test coverage: 100% code coverage is not a goal, and is not worth a complex test setup with tons of mocks. When a test isn't worth the complexity it adds, only test what is easy to test, and tell the maintainer which other tests could be written and at what cost. Suggest a refactor when it would simplify the test setup
 
 ### Errors
 
