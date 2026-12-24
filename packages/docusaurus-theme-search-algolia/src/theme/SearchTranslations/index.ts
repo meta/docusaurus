@@ -249,8 +249,8 @@ const translations: SearchTranslations = {
       }),
       relatedSourcesText: translate({
         id: 'theme.SearchModal.askAiScreen.relatedSourcesText',
-        message: 'Related sources',
-        description: 'The text for related sources',
+        message: 'Source',
+        description: 'The text for a single related source',
       }),
       relatedSourcesTextPlural: translate({
         id: 'theme.SearchModal.askAiScreen.relatedSourcesTextPlural',
