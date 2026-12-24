@@ -185,6 +185,7 @@ const config: KnipConfig = ({
       ],
       ignoreDependencies: [
         // Plugins and themes referenced by short name in docusaurus.config.ts
+        '@docusaurus/plugin-pwa',
         '@docusaurus/plugin-rsdoctor',
         '@docusaurus/theme-mermaid',
         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs
