@@ -5,6 +5,7 @@ slug: /markdown-features/toc
 ---
 
 import BrowserWindow from '@site/src/components/BrowserWindow';
+import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -49,20 +50,20 @@ A special syntax lets you set an **explicit heading id**.
 <TabItem value="mdx" label="MDX">
 
 ```mdx-code-block
-<Code language="md">{
+<CodeBlock language="md">{
   '### Hello World {/* #my-explicit-id */}\n\n' +
   '### Hello World \u007B#my-explicit-id}\n'
-}</Code>
+}</CodeBlock>
 ```
 
 </TabItem>
 <TabItem value="md" label="CommonMark">
 
 ```mdx-code-block
-<Code language="md">{
+<CodeBlock language="md">{
   '### Hello World <!-- #my-explicit-id -->\n\n' +
   '### Hello World \u007B#my-explicit-id}\n'
-}</Code>
+}</CodeBlock>
 ```
 
 </TabItem>
