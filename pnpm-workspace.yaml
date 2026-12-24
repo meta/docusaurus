@@ -88,7 +88,7 @@ catalog:
   mdast-util-directive: 3.2.0
   mdast-util-mdx: ^3.0.0
   mdast-util-to-string: ^4.0.0
-  mermaid: ^12.4.0
+  mermaid: ^13.0.0
   mini-css-extract-plugin: ^2.10.2
   minimizer-webpack-plugin: ^5.13.0
   netlify-plugin-cache: ^1.0.3
@@ -246,7 +246,8 @@ minimumReleaseAgeExclude:
   - '@docsearch/react@5.3.0'
   - '@rspack/*'
   - cross-spawn@7.1.2
-  - mermaid@12.4.0
+  - mermaid@13.0.0
+  - '@mermaid-js/*@13.0.0'
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago

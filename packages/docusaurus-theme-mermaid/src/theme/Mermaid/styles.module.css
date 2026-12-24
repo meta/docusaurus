@@ -12,3 +12,8 @@
 .container > svg {
   max-width: 100%;
 }
+
+[data-theme='dark'] .lightOnly,
+[data-theme='light'] .darkOnly {
+  display: none;
+}

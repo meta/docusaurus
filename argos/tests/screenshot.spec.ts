@@ -50,7 +50,6 @@ function isBlacklisted(pathname: string) {
     // React key errors:
     '/tests/docs/tests/toc-partials',
     // Console errors
-    '/tests/pages/diagrams',
     '/tests/pages/markdown-tests-md',
     '/tests/pages/suspense-tests',
     // Flaky because of hydration error

@@ -11,6 +11,8 @@ import BrowserWindow from '@site/src/components/BrowserWindow';
 
 Diagrams can be rendered using [Mermaid](https://mermaid-js.github.io/mermaid/) in a code block.
 
+Docusaurus renders the diagrams at build time: they are part of the static HTML of your pages, and display before JavaScript loads.
+
 ## Installation {/* #installation */}
 
 ```bash npm2yarn
@@ -74,7 +76,7 @@ See the [Mermaid theme documentation](https://mermaid-js.github.io/mermaid/#/the
 
 ## Mermaid Config {/* #configuration */}
 
-Options in `mermaid.options` will be passed directly to `mermaid.initialize`:
+Options in `mermaid.options` are passed directly to Mermaid as its config:
 
 ```js title="docusaurus.config.js"
 export default {
@@ -108,88 +110,4 @@ import Mermaid from '@theme/Mermaid';
 
 ## Layouts {/* #layouts */}
 
-Mermaid supports different [layout engines](https://mermaid.js.org/intro/syntax-reference.html#layout-and-look):
-
-- The `elk` layout engine is bundled and used by default for supported diagram types.
-- The `dagre` layout engine is also bundled and can be selected explicitly.
-
-### Site-wide layout {/* #site-wide-layout */}
-
-To use Dagre across your site, set `themeConfig.mermaid.options.layout`:
-
-```js title="docusaurus.config.js"
-export default {
-  themeConfig: {
-    mermaid: {
-      options: {
-        layout: 'dagre',
-      },
-    },
-  },
-};
-```
-
-### Per-diagram layout {/* #per-diagram-layout */}
-
-To use Dagre for a single diagram, set `layout: dagre` in its Mermaid front matter. This overrides the site-wide layout. Use `layout: elk` to select ELK explicitly.
-
-````md
-```mermaid
----
-config:
-  layout: dagre
----
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
-````
-
-The same diagram rendered with each layout:
-
-<div className="row">
-<div className="col col--6">
-
-**ELK (default)**
-
-<BrowserWindow>
-
-```mermaid
----
-config:
-  layout: elk
----
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
-
-</BrowserWindow>
-
-</div>
-<div className="col col--6">
-
-**Dagre**
-
-<BrowserWindow>
-
-```mermaid
----
-config:
-  layout: dagre
----
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
-
-</BrowserWindow>
-
-</div>
-</div>
+Mermaid lays out diagrams with its built-in layered engine. The [ELK layout](https://mermaid.js.org/intro/syntax-reference.html#layout-and-look) needs the `@mermaid-js/layout-elk` plugin, which `@docusaurus/theme-mermaid` doesn't register: diagrams using `layout: elk` fall back to the built-in engine.
