@@ -165,6 +165,7 @@ describe('readDefaultCodeTranslationMessages', () => {
         name: 'plugin-pwa',
       }),
     ).resolves.toEqual({
+      'theme.PwaInstallButton.label': 'Install app',
       'theme.PwaReloadPopup.closeButtonAriaLabel': '关闭',
       'theme.PwaReloadPopup.info': '有可用的新版本',
       'theme.PwaReloadPopup.refreshButtonText': '刷新',
