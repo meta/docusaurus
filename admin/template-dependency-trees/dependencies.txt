@@ -1165,13 +1165,12 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ postcss-modules-local-by-default@4.2.0
 │ │ │ │ ├── icss-utils@5.1.0 [deduped]
 │ │ │ │ ├── postcss@8.5.34 peer [deduped]
-│ │ │ │ ├─┬ postcss-selector-parser@7.1.6
-│ │ │ │ │ ├── cssesc@3.0.0
+│ │ │ │ ├─┬ postcss-selector-parser@7.2.1
 │ │ │ │ │ └── util-deprecate@1.0.2
 │ │ │ │ └── postcss-value-parser@4.2.0
 │ │ │ ├─┬ postcss-modules-scope@3.2.1
 │ │ │ │ ├── postcss@8.5.34 peer [deduped]
-│ │ │ │ └── postcss-selector-parser@7.1.6 [deduped]
+│ │ │ │ └── postcss-selector-parser@7.2.1 [deduped]
 │ │ │ ├─┬ postcss-modules-values@4.0.0
 │ │ │ │ ├── icss-utils@5.1.0 [deduped]
 │ │ │ │ └── postcss@8.5.34 peer [deduped]
@@ -1936,4 +1935,4 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1932 packages
+1931 packages
