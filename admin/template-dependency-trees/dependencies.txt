@@ -1597,7 +1597,8 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ └─┬ xml-js@1.6.11
 │ │ │   └── sax@1.6.1
 │ │ ├── lodash@4.18.1
-│ │ ├── parse5@7.3.0 [deduped]
+│ │ ├─┬ parse5@8.1.1
+│ │ │ └── entities@9.0.0
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ schema-dts@2.1.0
@@ -1941,4 +1942,4 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1937 packages
+1938 packages
