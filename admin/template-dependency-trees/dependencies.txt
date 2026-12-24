@@ -1491,7 +1491,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ ├── @babel/runtime@7.29.17
 │ │ ├── react-loadable@npm:@docusaurus/react-loadable@6.0.0 peer [deduped]
 │ │ └── webpack@5.111.0 peer [deduped]
-│ ├─┬ react-router@5.3.4
+│ ├─┬ react-router-dom@5.3.4
 │ │ ├── @babel/runtime@7.29.17
 │ │ ├─┬ history@4.10.1
 │ │ │ ├── @babel/runtime@7.29.17
@@ -1500,27 +1500,22 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├── tiny-invariant@1.3.3
 │ │ │ ├── tiny-warning@1.0.3
 │ │ │ └── value-equal@1.0.1
-│ │ ├─┬ hoist-non-react-statics@3.3.2
-│ │ │ └── react-is@16.13.1
-│ │ ├── loose-envify@1.4.0 [deduped]
-│ │ ├─┬ path-to-regexp@1.9.0
-│ │ │ └── isarray@0.0.1
-│ │ ├── prop-types@15.8.1 [deduped]
-│ │ ├── react@19.3.1 peer
-│ │ ├── react-is@16.13.1
-│ │ ├── tiny-invariant@1.3.3
-│ │ └── tiny-warning@1.0.3
-│ ├─┬ react-router-config@5.1.1
-│ │ ├── @babel/runtime@7.29.17
-│ │ ├── react@19.3.1 peer
-│ │ └── react-router@5.3.4 peer [deduped]
-│ ├─┬ react-router-dom@5.3.4
-│ │ ├── @babel/runtime@7.29.17
-│ │ ├── history@4.10.1 [deduped]
 │ │ ├── loose-envify@1.4.0 [deduped]
 │ │ ├── prop-types@15.8.1 [deduped]
 │ │ ├── react@19.3.1 peer
-│ │ ├── react-router@5.3.4 [deduped]
+│ │ ├─┬ react-router@5.3.4
+│ │ │ ├── @babel/runtime@7.29.17
+│ │ │ ├── history@4.10.1 [deduped]
+│ │ │ ├─┬ hoist-non-react-statics@3.3.2
+│ │ │ │ └── react-is@16.13.1
+│ │ │ ├── loose-envify@1.4.0 [deduped]
+│ │ │ ├─┬ path-to-regexp@1.9.0
+│ │ │ │ └── isarray@0.0.1
+│ │ │ ├── prop-types@15.8.1 [deduped]
+│ │ │ ├── react@19.3.1 peer
+│ │ │ ├── react-is@16.13.1
+│ │ │ ├── tiny-invariant@1.3.3
+│ │ │ └── tiny-warning@1.0.3
 │ │ ├── tiny-invariant@1.3.3
 │ │ └── tiny-warning@1.0.3
 │ ├── semver@7.8.6
@@ -1940,4 +1935,4 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1936 packages
+1931 packages
