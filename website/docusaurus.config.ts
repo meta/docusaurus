@@ -648,7 +648,6 @@ export default async function createConfigAsync() {
         appId: 'X1Z85QJPUV',
         apiKey: 'bf7211c161e8205da2f933a02534105a',
         indices: ['docusaurus-2'],
-        facets: [{key: 'version', label: 'Version'}],
         askAi: {
           agentId: '7ffbe201-3556-4bd1-b252-022b0ea594c4',
           // The agent's index, see /docs/search#ask-ai-contextual-search

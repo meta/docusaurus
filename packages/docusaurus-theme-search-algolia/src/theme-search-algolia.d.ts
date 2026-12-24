@@ -53,7 +53,6 @@ declare module '@docusaurus/theme-search-algolia' {
         appId: ThemeConfigAlgolia['appId'];
         apiKey: ThemeConfigAlgolia['apiKey'];
         indices: ThemeConfigAlgolia['indices'];
-        // DeepPartial would make the facet key optional
         facets?: ThemeConfigAlgolia['facets'];
         // askAi also accepts a shorter string form
         askAi?: string | AskAiConfig;
