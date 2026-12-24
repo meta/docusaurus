@@ -46,7 +46,10 @@ jobs:
 
       # See https://socket.dev/blog/introducing-socket-firewall
       - name: Install Socket Firewall Free
-        run: npm install -g sfw@2.0.6 # zizmor: ignore[adhoc-packages] exact version, this job has no secrets
+        uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with:
+          mode: firewall-free
+          shims: false
 
       # Ensure our monorepo gets scanned by SFW
       - name: Install monorepo dependencies with SFW
@@ -82,7 +85,10 @@ jobs:
 
       # See https://socket.dev/blog/introducing-socket-firewall
       - name: Install Socket Firewall Free
-        run: npm install -g sfw@2.0.6 # zizmor: ignore[adhoc-packages] exact version, this job has no secrets
+        uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with:
+          mode: firewall-free
+          shims: false
 
       # Generate the init template from a given npm dist tag
       - name: Generate published template
