@@ -84,7 +84,7 @@ export type OnBrokenMarkdownImagesFunction = (params: {
   /**
    * The Markdown Image AST node.
    */
-  node: Image;
+  node: Image | Definition;
 }) => void | string;
 
 export type OnUnusedMarkdownDirectivesFunction = (params: {
