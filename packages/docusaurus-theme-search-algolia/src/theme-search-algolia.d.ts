@@ -84,37 +84,15 @@ declare module '@theme/SearchTranslations' {
     | 'feedbackCloseButtonTitle'
     | 'feedbackDisclaimerText';
 
-  // TODO translate the new DocSearch v5 labels
-  //  See https://github.com/meta/docusaurus/pull/13281
-  type UntranslatedLabels =
-    | 'askAiResultsTitle'
-    | 'facets'
-    | 'feedbackDetailsPlaceholder'
-    | 'feedbackPanelTitle'
-    | 'feedbackSubmitButtonText'
-    | 'feedbackTagIncorrect'
-    | 'feedbackTagNotWhatIAsked'
-    | 'feedbackTagOther'
-    | 'feedbackTagSafetyOrLegal'
-    | 'feedbackTagSlowOrBuggy'
-    | 'feedbackTagStyleOrTone'
-    | 'memoryToolResultText'
-    | 'recentConversationTimestampFallback'
-    | 'relatedSourcesTextPlural'
-    | 'resultBadgeLabelText'
-    | 'savedMemoryToolResultText'
-    | 'suggestedPromptsTitleText'
-    | 'threadDepthExceededMessage';
-
   // DocSearch types make every label optional:
   // require them all to translate them
   type AllLabels<T> = T extends (...args: never[]) => unknown
     ? T
     : T extends object
       ? {
-          [
-            K in Exclude<keyof T, NotRenderedKeys | UntranslatedLabels>
-          ]-?: AllLabels<NonNullable<T[K]>>;
+          [K in Exclude<keyof T, NotRenderedKeys>]-?: AllLabels<
+            NonNullable<T[K]>
+          >;
         }
       : T;
 
