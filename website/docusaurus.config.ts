@@ -674,6 +674,7 @@ export default async function createConfigAsync() {
           agentId: '7ffbe201-3556-4bd1-b252-022b0ea594c4',
           // The agent's index, see /docs/search#ask-ai-contextual-search
           searchParameters: {'Docusaurus Crawler v2 - Markdown Index': {}},
+          suggestedQuestions: true,
         },
         replaceSearchResultPathname:
           isDev || isDeployPreview
