@@ -1,0 +1,64 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+// @vitest-environment jsdom
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
+import '@testing-library/jest-dom/vitest';
+import SearchBar from '../theme/SearchBar';
+
+vi.mock('@docusaurus/useDocusaurusContext', () => ({
+  default: () => ({
+    siteConfig: {future: {}, themeConfig: {algolia: {indices: []}}},
+    siteMetadata: {},
+    i18n: {},
+  }),
+}));
+
+vi.mock('@docusaurus/plugin-content-docs/client', () => ({
+  useDocsContextualSearchTags: () => [],
+}));
+
+vi.mock('@docusaurus/Head', () => ({default: () => null}));
+
+vi.mock('@docsearch/react/modal', () => ({
+  DocSearchModal: () => <div role="dialog" />,
+}));
+
+async function press(key: KeyboardEventInit) {
+  await act(async () => {
+    fireEvent.keyDown(document.body, key);
+    // The modal is lazy-loaded
+    await vi.dynamicImportSettled();
+  });
+}
+
+describe('SearchBar keyboard shortcuts', () => {
+  afterEach(cleanup);
+
+  it('are enabled by default', async () => {
+    render(<SearchBar />);
+    expect(screen.getByRole('button')).toHaveAttribute('aria-keyshortcuts');
+
+    await press({key: '/'});
+    expect(screen.queryByRole('dialog')).toBeInTheDocument();
+
+    // Ctrl+K toggles the modal
+    await press({key: 'k', ctrlKey: true});
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('can be disabled with the keyboardShortcuts option', async () => {
+    render(<SearchBar keyboardShortcuts={{'Ctrl/Cmd+K': false, '/': false}} />);
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-keyshortcuts');
+
+    await press({key: '/'});
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await press({key: 'k', ctrlKey: true});
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
