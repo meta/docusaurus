@@ -25,14 +25,14 @@ catalog:
   '@algolia/autocomplete-core': ^1.19.10
   '@argos-ci/cli': ^6.9.2
   '@argos-ci/playwright': ^7.10.5
-  '@babel/core': ^7.29.17
-  '@babel/generator': ^7.29.17
-  '@babel/plugin-transform-runtime': ^7.29.17
-  '@babel/preset-env': ^7.29.17
+  '@babel/core': ^7.29.20
+  '@babel/generator': ^7.29.20
+  '@babel/plugin-transform-runtime': ^7.29.20
+  '@babel/preset-env': ^7.29.20
   '@babel/preset-react': ^7.29.17
   '@babel/preset-typescript': ^7.29.17
-  '@babel/runtime': ^7.29.17
-  '@babel/traverse': ^7.29.17
+  '@babel/runtime': ^7.29.20
+  '@babel/traverse': ^7.29.20
   '@crowdin/crowdin-api-client': ^1.60.0
   '@docsearch/react': ^5.3.0
   '@docusaurus/responsive-loader': ^1.7.1
@@ -168,7 +168,7 @@ catalogs:
     '@testing-library/react': ^16.3.3
     '@total-typescript/shoehorn': ^0.1.2
     '@types/babel__core': ^7.20.5
-    '@types/babel__generator': ^7.27.0
+    '@types/babel__generator': ^7.27.1
     '@types/babel__traverse': ^7.28.0
     '@types/color': ^3.0.7
     '@types/cross-spawn': ^6.0.6
