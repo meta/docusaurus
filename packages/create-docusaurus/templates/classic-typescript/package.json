@@ -28,7 +28,7 @@
     "@docusaurus/tsconfig": "workspace:*",
     "@docusaurus/types": "workspace:*",
     "@types/node": "^26.6.1",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "typescript": "~7.1.2"
   },
   "browserslist": [
