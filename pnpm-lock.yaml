@@ -508,8 +508,8 @@ catalogs:
       specifier: ^3.0.0
       version: 3.0.0
     rtlcss:
-      specifier: ^4.3.0
-      version: 4.3.0
+      specifier: ^4.4.0
+      version: 4.4.0
     schema-dts:
       specifier: ^2.1.0
       version: 2.1.0
@@ -2373,7 +2373,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       rtlcss:
         specifier: 'catalog:'
-        version: 4.3.0
+        version: 4.4.0
       tslib:
         specifier: 'catalog:'
         version: 2.8.1
@@ -10193,8 +10193,8 @@ packages:
     resolution: {integrity: sha512-g2wW/ermwzGTLlzGdJBDRc4YKz2/yPBjf57w9g5CvhtpZ91Xq95OaWku0oNHYi+XsuV6v8QrCo2oJJR/pCUR8g==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  rtlcss@4.3.0:
-    resolution: {integrity: sha512-FI+pHEn7Wc4NqKXMXFM+VAYKEj/mRIcW4h24YVwVtyjI+EqGrLc2Hx/Ny0lrZ21cBWU2goLy36eqMcNj3AQJig==}
+  rtlcss@4.4.0:
+    resolution: {integrity: sha512-e0maE9cqS/iSg9WCKj7R66KmpRLUo2AK/1pbHs5y2Omlk/YBPQ31RhxpATQVoPgORr1Ke36zALoJwBF7uxZdzg==}
     engines: {node: '>=12.0.0'}
     hasBin: true
 
@@ -19577,7 +19577,7 @@ snapshots:
 
   rslog@2.3.0: {}
 
-  rtlcss@4.3.0:
+  rtlcss@4.4.0:
     dependencies:
       escalade: 3.2.0
       picocolors: 1.1.1

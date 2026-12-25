@@ -1779,7 +1779,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ ├── prismjs@1.30.0
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
-│ │ ├─┬ rtlcss@4.3.0
+│ │ ├─┬ rtlcss@4.4.0
 │ │ │ ├── escalade@3.2.0
 │ │ │ ├── picocolors@1.1.1
 │ │ │ ├── postcss@8.5.34 [deduped]
