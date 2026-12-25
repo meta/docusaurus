@@ -114,7 +114,10 @@ const plugin: Plugin<Partial<AdmonitionOptions>[], Root> = function plugin(
         // Rich titles stay in the tree as a JSX fragment, so that other
         // Remark/Rehype plugins can process them (links, images, emojis...)
         // The admonitionTitle Rehype plugin moves them to the title prop
-        if (directiveLabel?.children.length && !textOnlyTitle) {
+        const hasRichLabelContent = directiveLabel?.children.some(
+          (child) => child.type !== 'comment',
+        );
+        if (hasRichLabelContent && !textOnlyTitle) {
           const complexTitleNode: MdxJsxTextElement = {
             type: 'mdxJsxTextElement',
             name: null,
