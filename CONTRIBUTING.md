@@ -90,15 +90,14 @@ Alternatively, when opening an issue, you can also click the "self service" chec
 
 ### Online one-click setup for contributing
 
-You can use Gitpod (a free, online, VS Code-like IDE) for contributing. With a single click, it will launch a workspace (for Docusaurus 2) and automatically:
+You can use GitHub Codespaces for contributing. With a single click, it will launch a cloud development environment and automatically:
 
 - clone the docusaurus repo.
 - install the dependencies.
-- run `pnpm start`
 
 So that you can start contributing straight away.
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/meta/docusaurus)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/meta/docusaurus)
 
 You can also try using the new [github.dev](https://github.dev/meta/docusaurus) feature. While you are browsing any file, changing the domain name from `github.com` to `github.dev` will turn your browser into an online editor. You can start making changes and send pull requests right away.
 
