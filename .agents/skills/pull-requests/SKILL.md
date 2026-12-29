@@ -61,7 +61,6 @@ Don't credit a suggestion that barely influenced the final change.
 - For a bug fix, start the stack with a PR that only reproduces the bug, once you have a [real reproduction](../verification/SKILL.md#bug-fixes). For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
-- After the bottom PR is merged, GitHub retargets the upper PR to `main`, and may also rebase and force-push it: `git fetch` it before working on it.
 
 ## Preliminary PRs
 
@@ -116,4 +115,3 @@ Bots post comments on every PR: Lighthouse scores, Netlify deploy preview, Socke
 - If CI checks are still running, wait for all of them to finish before merging (see [CI checks](#ci-checks)).
 - If any CI check fails, report the failure and do not merge. The only exception is the known canary supply chain failure above.
 - If the PR adds a package to `packages/`, it must exist on npm with Trusted Publishing configured before or right when the PR merges, or the next canary publishes no package at all. Ask the maintainer to follow [Add a new package](../../../admin/publish.md#add-a-new-package).
-- A PR that is part of a GitHub stack can only be merged with the [asynchronous merge API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously), and every open PR below it in the stack merges with it. The rules above apply to each of them: confirm with the maintainer before merging more PRs than asked.
