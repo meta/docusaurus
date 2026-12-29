@@ -41,6 +41,8 @@
     "yarn.lock",
     "project-words.txt",
     "__snapshots__",
+    "admin/docsearch/evals/questions.ts",
+    "admin/docsearch/evals/report.md",
     "admin/scripts",
     "admin/template-dependency-trees",
     "website/src/data/users.tsx",
@@ -55,6 +57,12 @@
     "*.gitignore",
     "versioned_docs",
     "*.min.*"
+  ],
+  "overrides": [
+    {
+      "filename": "admin/docsearch/evals/**",
+      "words": ["evals", "dans", "vous", "você"]
+    }
   ],
   "ignoreRegExpList": ["Email", "Urls", "#[\\w-]*", "\\u\\{[0-9A-F]{4}\\}"]
 }
