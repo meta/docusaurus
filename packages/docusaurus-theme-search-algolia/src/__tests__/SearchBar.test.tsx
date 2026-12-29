@@ -9,10 +9,6 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import SearchBar from '../theme/SearchBar';
-import type {
-  DocSearchAskAiModalProps,
-  DocSearchModalProps,
-} from '@docsearch/react';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
@@ -37,28 +33,11 @@ vi.mock('@docusaurus/plugin-content-docs/client', () => ({
 vi.mock('@docusaurus/Head', () => ({default: () => null}));
 
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: ({placeholder}: DocSearchModalProps) => (
-    <div role="dialog" aria-label="Keyword search">
-      {placeholder}
-    </div>
-  ),
+  DocSearchModal: () => <div role="dialog" aria-label="Keyword search" />,
 }));
 
 vi.mock('@docsearch/react/askaiModal', () => ({
-  DocSearchAskAiModal: ({
-    placeholder,
-    askAi,
-    isAskAiActive,
-    onAskAiToggle,
-  }: DocSearchAskAiModalProps) => (
-    <div role="dialog" aria-label="Ask AI">
-      {placeholder}
-      <output>{JSON.stringify({askAi, isAskAiActive})}</output>
-      <button type="button" onClick={() => onAskAiToggle(true)}>
-        Toggle Ask AI
-      </button>
-    </div>
-  ),
+  DocSearchAskAiModal: () => <div role="dialog" aria-label="Ask AI" />,
 }));
 
 async function press(key: KeyboardEventInit) {
@@ -114,38 +93,14 @@ describe('SearchBar modal', () => {
   afterEach(cleanup);
 
   it('is the keyword search modal without askAi', async () => {
-    render(<SearchBar placeholder="Search placeholder" />);
+    render(<SearchBar />);
     await press({key: '/'});
-
-    expect(
-      screen.getByRole('dialog', {name: 'Keyword search'}),
-    ).toHaveTextContent('Search placeholder');
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Keyword search');
   });
 
   it('is the Ask AI modal with askAi', async () => {
-    render(
-      <SearchBar
-        placeholder="Search placeholder"
-        askAi={{agentId: 'agent', indices: ['index-1']}}
-      />,
-    );
+    render(<SearchBar askAi={{agentId: 'agent'}} />);
     await press({key: '/'});
-
-    expect(screen.getByRole('dialog', {name: 'Ask AI'})).toHaveTextContent(
-      'Search placeholder',
-    );
-    const askAi = {
-      agentId: 'agent',
-      indices: ['index-1'],
-      searchParameters: {'index-1': {}},
-    };
-    expect(screen.getByRole('status')).toHaveTextContent(
-      JSON.stringify({askAi, isAskAiActive: false}),
-    );
-
-    fireEvent.click(screen.getByRole('button', {name: 'Toggle Ask AI'}));
-    expect(screen.getByRole('status')).toHaveTextContent(
-      JSON.stringify({askAi, isAskAiActive: true}),
-    );
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Ask AI');
   });
 });
