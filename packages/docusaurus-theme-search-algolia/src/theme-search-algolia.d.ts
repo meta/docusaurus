@@ -54,6 +54,10 @@ declare module '@docusaurus/theme-search-algolia' {
         facets?: ThemeConfigAlgolia['facets'];
         // askAi also accepts a shorter string form
         askAi?: string | AskAiConfig;
+        replaceSearchResultPathname?: {
+          from: string | RegExp;
+          to: string;
+        };
       }
     >;
   };
