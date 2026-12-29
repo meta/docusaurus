@@ -14,7 +14,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "build": "tsc --build && copy-untyped-files && format-gitignored-files \"lib/theme/**/*.js\"",
+    "build": "tsc --build && copy-untyped-files && oxfmt --no-ignore=vcs \"lib/theme/**/*.js\"",
     "watch": "run-p -c copy:watch build:watch",
     "build:watch": "tsc --build --watch",
     "copy:watch": "copy-untyped-files --watch"
@@ -57,6 +57,6 @@
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }

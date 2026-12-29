@@ -122,7 +122,7 @@ describe('users data', () => {
 
 describe('preview images have good dimensions', () => {
   const imageDir = path.join(__dirname, '../showcase');
-  // eslint-disable-next-line no-restricted-properties
+  // eslint-disable-next-line no-restricted-syntax
   const files = fs
     .readdirSync(imageDir)
     .filter((file) => ['.png', 'jpg', '.jpeg'].includes(path.extname(file)));

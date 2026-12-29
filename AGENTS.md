@@ -11,10 +11,7 @@ Overview:
 - Extensive plugin architecture
 - Uses itself to build its own sites & dogfood
 
-Monorepo based on:
-
-- Lerna
-- pnpm workspaces
+Monorepo based on pnpm workspaces.
 
 ### Monorepo
 
@@ -33,8 +30,8 @@ Packages depend on each other.
 
 Use:
 
-- `pnpm lerna list --toposort` to know in which order to build them
 - `pnpm --filter <package-name> build` to build one in particular
+- `pnpm --filter "<package-name>..." build` to build one after the packages it depends on
 - `pnpm build:packages` to build them all in the correct order
 
 ### Website structure
@@ -128,9 +125,9 @@ To fix CSpell unknown words, don't run `pnpm lint:spelling:fix`: it checks the w
 
 Task-specific instructions live in skills, following the [Agent Skills](https://agentskills.io) format. Read the matching `SKILL.md` before starting one of these tasks:
 
-- [`code-style`](.agents/skills/code-style/SKILL.md) - Write or modify code that humans can easily review
-- [`dependencies`](.agents/skills/dependencies/SKILL.md) - Add, remove or upgrade npm dependencies, keep dependency groups in sync
-- [`pull-requests`](.agents/skills/pull-requests/SKILL.md) - Create, update, check the CI of, or merge a PR (maintainers only)
+- [`code-style`](.agents/skills/code-style/SKILL.md) - Write, modify or review code, keeping it easy for humans to review
+- [`dependencies`](.agents/skills/dependencies/SKILL.md) - Add, remove, replace or upgrade npm dependencies, keep dependency groups in sync
+- [`pull-requests`](.agents/skills/pull-requests/SKILL.md) - Create, update, check the CI of, or merge a PR, extract a preliminary PR from a larger one (maintainers only)
 - [`verification`](.agents/skills/verification/SKILL.md) - Prove how code behaves before reporting it, including on another platform (like Windows from macOS), reproduce a bug before fixing it, and post visual diffs in PRs
 
 ## Conventions
@@ -149,6 +146,12 @@ Task-specific instructions live in skills, following the [Agent Skills](https://
 
 - Placeholder URLs and domains in tests, fixtures, docs and examples must use `example.com` or its subdomains, never invented domains
 - `test/snapshotPathNormalizer.ts` converts backslashes to `/` in snapshots: a Markdown escape `\` can show up as `/`
+- Test the behavior of the code, not its implementation details: tests shouldn't break when a refactor keeps the behavior
+- Don't re-test the internal logic of an external library, or of a lower-level function that is already well-tested: that's the job of its own tests. For the code calling it, a few basic tests proving that we wire it properly are enough, like one showing that an option we pass has an effect, not one per case it handles
+- When writing unit tests for a change, check that they fail without it: remove the new implementation code and run them. Tests that still pass don't test it properly
+  - When the change adds several independent pieces, remove them one at a time: a test failing without one piece proves nothing about the others
+  - Remove the code with an edit, never with `git stash`: all the worktrees, and the sessions working in them, share the stash stack
+- Don't be dogmatic about test coverage: 100% code coverage is not a goal, and is not worth a complex test setup with tons of mocks. When a test isn't worth the complexity it adds, only test what is easy to test, and tell the maintainer which other tests could be written and at what cost. Suggest a refactor when it would simplify the test setup
 
 ### Errors
 
@@ -187,6 +190,8 @@ Never use auto-merge (`gh pr merge --auto`), and never merge a PR before its CI 
 Their commits and PRs already disclose the usage of AI with the agent's co-author trailer and PR footer: don't add `(AI-assisted)` to them. Disclose it in the comments you post on their behalf (reviews, replies, issue comments…).
 
 When they correct you with a new agent rule while you work on a task, add it in a separate session and PR, never in the task's PR. Write it in general terms: the task only illustrates the wrong behavior. Several agent rules can share one PR.
+
+Only add an agent rule for what agents can't figure out when they need it (from an error message, a tool's docs…). Keep rules as high-level as possible, and avoid relying on the implementation details of third-party tools (like GitHub): they change over time.
 
 ### For all others (non-maintainers)
 

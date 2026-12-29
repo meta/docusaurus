@@ -647,19 +647,39 @@ export default async function createConfigAsync() {
       algolia: {
         appId: 'X1Z85QJPUV',
         apiKey: 'bf7211c161e8205da2f933a02534105a',
-        indexName: 'docusaurus-2',
-
+        indices: [
+          {
+            name: 'docusaurus-2',
+            searchParameters: {
+              // Default DocSearch attributes + version, for resultBadgeKey
+              // See https://github.com/meta/docusaurus/pull/13280
+              attributesToRetrieve: [
+                'hierarchy.lvl0',
+                'hierarchy.lvl1',
+                'hierarchy.lvl2',
+                'hierarchy.lvl3',
+                'hierarchy.lvl4',
+                'hierarchy.lvl5',
+                'hierarchy.lvl6',
+                'content',
+                'type',
+                'url',
+                'version',
+              ],
+            },
+          },
+        ],
+        resultBadgeKey: 'version',
         askAi: {
-          // cSpell:ignore IMYF
-          assistantId: 'RgIMYFUmTfrN',
-          indexName: 'docusaurus-markdown',
+          agentId: '7ffbe201-3556-4bd1-b252-022b0ea594c4',
+          // The agent's index, see /docs/search#ask-ai-contextual-search
+          searchParameters: {'Docusaurus Crawler v2 - Markdown Index': {}},
           suggestedQuestions: true,
         },
-
         replaceSearchResultPathname:
           isDev || isDeployPreview
             ? {
-                from: /^\/docs\/next/g.source,
+                from: /^\/docs\/next/,
                 to: '/docs',
               }
             : undefined,

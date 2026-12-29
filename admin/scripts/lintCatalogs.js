@@ -26,7 +26,8 @@ const RuntimeDependencyTypes = [
 const AllDependencyTypes = [...RuntimeDependencyTypes, 'devDependencies'];
 
 // Babel only publishes the packages that changed: their versions differ
-const SameMajorVersionDependencyGroups = ['babel'];
+// DefinitelyTyped publishes each @types package on its own: their patches differ
+const SameMajorVersionDependencyGroups = ['babel', 'react-types'];
 
 async function main() {
   const monorepo = await loadMonorepo();

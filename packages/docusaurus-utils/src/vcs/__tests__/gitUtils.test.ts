@@ -9,7 +9,7 @@ import {describe, expect, it} from 'vitest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {execa, type Options, type Result} from 'execa';
+import {x, type Output} from 'tinyexec';
 
 import {
   getFileCommitDate,
@@ -22,6 +22,7 @@ import {
   getGitRepositoryFilesInfo,
 } from '../gitUtils';
 import {createVcsGitEagerConfig} from '../vcsGitEager';
+import type {SpawnOptions} from 'node:child_process';
 
 class Git {
   private dir: string;
@@ -39,12 +40,11 @@ class Git {
     cwd: string;
     args: string[];
     cmd: string;
-    options?: Options;
-  }): Promise<Result> {
-    return execa(cmd, args, {
-      cwd,
-      shell: true,
-      ...options,
+    options?: SpawnOptions;
+  }): Promise<Output> {
+    return x([cmd, ...args].join(' '), [], {
+      nodeOptions: {cwd, shell: true, ...options},
+      throwOnError: true,
     });
   }
 
@@ -75,8 +75,8 @@ class Git {
   async runOptimisticGitCommand(
     cmd: string,
     args: string[],
-    options?: Options,
-  ): Promise<Result> {
+    options?: SpawnOptions,
+  ): Promise<Output> {
     return Git.runOptimisticGitCommand({cwd: this.dir, cmd, args, options});
   }
 
@@ -534,7 +534,7 @@ describe('submodules APIs', () => {
         The command executed throws an error: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
 
         fatal: not a git repository (or any of the parent directories): .git]
-        Cause: [ExecaError: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
+        Cause: [Error: Command failed with exit code 128: git rev-parse --show-superproject-working-tree
 
         fatal: not a git repository (or any of the parent directories): .git]
       `);

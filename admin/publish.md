@@ -48,7 +48,7 @@ pnpm build:website
 
 8. Create a PR ([example](https://github.com/meta/docusaurus/pull/11825)). Make sure all CI checks pass. If useful, create it earlier to get a deploy preview to review.
 
-9. Upgrade the `package.json` versions: `pnpm lerna version 3.11.0 --exact --no-push --yes` (mostly useful for canary releases versions).
+9. Upgrade the `package.json` versions: `pnpm bumpVersion 3.11.0` (mostly useful for canary releases versions).
 
 10. Go to the [Publish workflow](https://github.com/meta/docusaurus/actions/workflows/publish.yml) and click the "Run workflow" button. Fill in the form with:
 

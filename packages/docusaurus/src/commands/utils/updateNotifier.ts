@@ -7,7 +7,7 @@
 
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {execa} from 'execa';
+import {x} from 'tinyexec';
 import semver from 'semver';
 import {logger} from '@docusaurus/logger';
 import {pathExists, readJSON} from '@docusaurus/fs';
@@ -120,9 +120,9 @@ async function getYarnVersion(): Promise<number | undefined> {
     return undefined;
   }
 
-  const yarnVersionResult = await execa`yarn --version`;
+  const yarnVersionOutput = await getYarnVersionOutput();
   const majorVersion = parseInt(
-    yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
+    yarnVersionOutput?.trim().split('.')[0] ?? '',
     10,
   );
   if (!Number.isNaN(majorVersion)) {
@@ -130,4 +130,14 @@ async function getYarnVersion(): Promise<number | undefined> {
   }
 
   return undefined;
+}
+
+async function getYarnVersionOutput(): Promise<string | undefined> {
+  try {
+    const yarnVersionResult = await x('yarn', ['--version']);
+    return yarnVersionResult.stdout;
+  } catch {
+    // Yarn can be missing, even with a yarn.lock file
+    return undefined;
+  }
 }
