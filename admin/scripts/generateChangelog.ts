@@ -201,12 +201,19 @@ function renderCategory(title: string, changes: Change[]): string {
   if (changes.length === 0) {
     return '';
   }
+  const hasPackages = changes.some(({packages}) => packages.length > 0);
+  const items = hasPackages
+    ? renderChangesByPackages(changes)
+    : changes.map((change) => `- ${renderPullRequest(change)}`);
+  return `#### ${title}\n\n${items.join('\n')}`;
+}
+
+function renderChangesByPackages(changes: Change[]): string[] {
   const changesByPackages = Map.groupBy(changes, renderPackages);
-  const items = [...changesByPackages].flatMap(([packages, packageChanges]) => [
+  return [...changesByPackages].flatMap(([packages, packageChanges]) => [
     `- ${packages}`,
     ...packageChanges.map((change) => `  - ${renderPullRequest(change)}`),
   ]);
-  return `#### ${title}\n\n${items.join('\n')}`;
 }
 
 function renderPackages({packages}: Change): string {

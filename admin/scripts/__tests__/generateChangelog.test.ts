@@ -116,18 +116,17 @@ describe('generateChangelog', () => {
 
     expect(renderChangelog({commits, pullRequests, date}))
       .toMatchInlineSnapshot(`
-      "## Unreleased (2026-12-29)
+        "## Unreleased (2026-12-29)
 
-      #### :rocket: New Feature
+        #### :rocket: New Feature
 
-      - Other
         - [#1](https://github.com/meta/docusaurus/pull/1) Feature 1 ([@someone](https://github.com/someone))
         - [#2](https://github.com/meta/docusaurus/pull/2) Feature 2
 
-      #### Committers: 1
+        #### Committers: 1
 
-      - [@someone](https://github.com/someone)"
-    `);
+        - [@someone](https://github.com/someone)"
+      `);
   });
 
   it('groups PRs by package, ignoring the files outside packages', () => {
