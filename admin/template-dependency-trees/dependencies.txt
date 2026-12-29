@@ -1269,7 +1269,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ rehype-raw@7.0.0
 │ │ │ ├── @types/hast@3.0.5 [deduped]
-│ │ │ ├─┬ hast-util-raw@9.1.0
+│ │ │ ├─┬ hast-util-raw@9.2.2
 │ │ │ │ ├── @types/hast@3.0.5 [deduped]
 │ │ │ │ ├── @types/unist@3.0.3
 │ │ │ │ ├── @ungap/structured-clone@1.4.0
@@ -1300,8 +1300,8 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ │ │ └── zwitch@2.0.4
 │ │ │ │ ├── html-void-elements@3.0.0
 │ │ │ │ ├── mdast-util-to-hast@13.2.1 [deduped]
-│ │ │ │ ├─┬ parse5@7.3.0
-│ │ │ │ │ └── entities@6.0.1
+│ │ │ │ ├─┬ parse5@8.1.1
+│ │ │ │ │ └── entities@9.0.0
 │ │ │ │ ├── unist-util-position@5.0.0 [deduped]
 │ │ │ │ ├── unist-util-visit@5.1.0 [deduped]
 │ │ │ │ ├── vfile@6.0.3 [deduped]
@@ -1591,8 +1591,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ └─┬ xml-js@1.6.11
 │ │ │   └── sax@1.6.1
 │ │ ├── lodash@4.18.1
-│ │ ├─┬ parse5@8.1.1
-│ │ │ └── entities@9.0.0
+│ │ ├── parse5@8.1.1 [deduped]
 │ │ ├── react@19.3.1
 │ │ ├── react-dom@19.3.1 [deduped]
 │ │ ├─┬ schema-dts@2.1.0
@@ -1936,4 +1935,4 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1932 packages
+1931 packages
