@@ -360,15 +360,16 @@
 
 #### :memo: Documentation
 
-- [#13010](https://github.com/meta/docusaurus/pull/13010) docs: document CSS cascade layers and how to revert them ([@slorber](https://github.com/slorber))
-- [#12949](https://github.com/meta/docusaurus/pull/12949) docs: move community plugins and themes to GitHub Discussions ([@slorber](https://github.com/slorber))
-- [#12744](https://github.com/meta/docusaurus/pull/12744) docs: replace the deprecated `apple-mobile-web-app-capable` meta tag with `mobile-web-app-capable` (AI-assisted) ([@anishagrawal25](https://github.com/anishagrawal25))
-- [#12506](https://github.com/meta/docusaurus/pull/12506) docs: remove nonexistent `postStart` plugin lifecycle from plugin-methods docs (AI-assisted) ([@slorber](https://github.com/slorber))
-- [#12439](https://github.com/meta/docusaurus/pull/12439) docs: add more canary release instructions ([@slorber](https://github.com/slorber))
-- [#12176](https://github.com/meta/docusaurus/pull/12176) docs: improve useIsBrowser section, clarify hydration vs DOM availabi… ([@lampovayatyan999](https://github.com/lampovayatyan999))
-- [#12139](https://github.com/meta/docusaurus/pull/12139) docs(website): split Deployment page into a category with hosting provider subpages + cleanup providers ([@slorber](https://github.com/slorber))
-- [#11986](https://github.com/meta/docusaurus/pull/11986) docs: document loading ambient types for optional plugins ([@markselby9](https://github.com/markselby9))
-- [#11970](https://github.com/meta/docusaurus/pull/11970) docs: add Tables section to Markdown features ([@bansidhark](https://github.com/bansidhark))
+- Other
+  - [#13010](https://github.com/meta/docusaurus/pull/13010) docs: document CSS cascade layers and how to revert them ([@slorber](https://github.com/slorber))
+  - [#12949](https://github.com/meta/docusaurus/pull/12949) docs: move community plugins and themes to GitHub Discussions ([@slorber](https://github.com/slorber))
+  - [#12744](https://github.com/meta/docusaurus/pull/12744) docs: replace the deprecated `apple-mobile-web-app-capable` meta tag with `mobile-web-app-capable` (AI-assisted) ([@anishagrawal25](https://github.com/anishagrawal25))
+  - [#12506](https://github.com/meta/docusaurus/pull/12506) docs: remove nonexistent `postStart` plugin lifecycle from plugin-methods docs (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12439](https://github.com/meta/docusaurus/pull/12439) docs: add more canary release instructions ([@slorber](https://github.com/slorber))
+  - [#12176](https://github.com/meta/docusaurus/pull/12176) docs: improve useIsBrowser section, clarify hydration vs DOM availabi… ([@lampovayatyan999](https://github.com/lampovayatyan999))
+  - [#12139](https://github.com/meta/docusaurus/pull/12139) docs(website): split Deployment page into a category with hosting provider subpages + cleanup providers ([@slorber](https://github.com/slorber))
+  - [#11986](https://github.com/meta/docusaurus/pull/11986) docs: document loading ambient types for optional plugins ([@markselby9](https://github.com/markselby9))
+  - [#11970](https://github.com/meta/docusaurus/pull/11970) docs: add Tables section to Markdown features ([@bansidhark](https://github.com/bansidhark))
 
 #### :robot: Dependencies
 
