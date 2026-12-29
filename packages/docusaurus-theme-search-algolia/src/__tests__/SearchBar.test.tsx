@@ -6,6 +6,7 @@
  */
 // @vitest-environment jsdom
 import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
+import type {ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import SearchBar from '@theme/SearchBar';
@@ -94,10 +95,14 @@ describe('SearchBar props', () => {
     );
     expect(screen.getByRole('button')).toHaveTextContent('Prop text');
   });
+});
 
-  it('are declared by all the themes declaring the module', () => {
-    // A declaration without props adds an overload that WrapperProps can pick
-    // @ts-expect-error: the props param is required
-    expectTypeOf(SearchBar).toBeCallableWith();
+describe('@theme/SearchBar type', () => {
+  // The classic and Algolia themes both declare the @theme/SearchBar module.
+  // If one declares it without props, swizzle wrappers can lose their props
+  // See https://github.com/meta/docusaurus/pull/13383
+  it('has props in the declarations of both themes', () => {
+    type SearchBarWithoutProps = () => ReactNode;
+    expectTypeOf(SearchBar).not.toExtend<SearchBarWithoutProps>();
   });
 });
