@@ -22,6 +22,9 @@
   "ignorePaths": [
     ".claude",
     ".codex",
+    // pnpm briefly writes it during parallel CI lint steps: CSpell can fail to read it
+    // See https://github.com/meta/docusaurus/pull/13230
+    "_tmp_*",
     "**/dist/**",
     "**/lib/**",
     "**/build/**",
@@ -38,7 +41,10 @@
     "yarn.lock",
     "project-words.txt",
     "__snapshots__",
+    "admin/docsearch/evals/questions.ts",
+    "admin/docsearch/evals/report.md",
     "admin/scripts",
+    "admin/template-dependency-trees",
     "website/src/data/users.tsx",
     "website/src/data/tweets.tsx",
     "website/community/2-resources.mdx",
@@ -50,8 +56,13 @@
     "*.xslt",
     "*.gitignore",
     "versioned_docs",
-    "*.min.*",
-    "jest/vendor"
+    "*.min.*"
+  ],
+  "overrides": [
+    {
+      "filename": "admin/docsearch/evals/**",
+      "words": ["evals", "dans", "vous", "você"]
+    }
   ],
   "ignoreRegExpList": ["Email", "Urls", "#[\\w-]*", "\\u\\{[0-9A-F]{4}\\}"]
 }

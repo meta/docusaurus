@@ -6,18 +6,17 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "copy-untyped-files": "copyUntypedFiles.js",
-    "format-gitignored-files": "formatGitignoredFiles.js"
+    "copy-untyped-files": "copyUntypedFiles.js"
   },
   "dependencies": {
     "@docusaurus/fs": "workspace:*",
     "@docusaurus/logger": "workspace:*",
     "commander": "catalog:",
-    "execa": "catalog:",
     "image-size": "catalog:",
     "js-yaml": "catalog:",
     "lodash": "catalog:",
     "oxfmt": "catalog:",
-    "sharp": "catalog:"
+    "sharp": "catalog:",
+    "tinyexec": "catalog:"
   }
 }

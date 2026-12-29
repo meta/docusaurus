@@ -52,7 +52,7 @@ describe('packages', () => {
       .forEach((packageJsonFile) => {
         expect(packageJsonFile.content.repository).toEqual({
           type: 'git',
-          url: 'https://github.com/facebook/docusaurus.git',
+          url: 'https://github.com/meta/docusaurus.git',
           directory: packageJsonFile.file.replace(/\/package\.json$/, ''),
         });
       });
@@ -62,7 +62,7 @@ describe('packages', () => {
   If a package starts with @, if won't be published to public npm registry
   without an additional publishConfig.access: "public" config
   This will make you publish an incomplete list of Docusaurus packages
-  when trying to release with lerna-publish
+  when trying to release with pnpm publish
    */
   it('have publishConfig.access: "public" when name starts with @', async () => {
     const packageJsonFiles = await getPackagesJsonFiles();

@@ -14,6 +14,7 @@ import {
   findAsyncSequential,
   createAssetRequest,
   parseURLOrPath,
+  canParseURLOrPath,
   parseLocalURLPath,
 } from '@docusaurus/utils';
 import {imageSizeFromFile} from 'image-size/fromFile';
@@ -56,7 +57,13 @@ function asFunction(
         : '';
     return ({sourceFilePath, url: imageUrl, node}) => {
       const relativePath = toMessageRelativeFilePath(sourceFilePath);
-      if (imageUrl) {
+      if (!canParseURLOrPath(imageUrl)) {
+        logger.report(
+          onBrokenMarkdownImages,
+        )`Markdown image with invalid URL code=${imageUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
+          node,
+        )}.${extraHelp}`;
+      } else if (imageUrl) {
         logger.report(
           onBrokenMarkdownImages,
         )`Markdown image with URL code=${imageUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
@@ -86,7 +93,7 @@ async function toImageRequireNode(
   imagePath: string,
   context: Context,
 ) {
-  // MdxJsxTextElement => see https://github.com/facebook/docusaurus/pull/8288#discussion_r1125871405
+  // MdxJsxTextElement => see https://github.com/meta/docusaurus/pull/8288#discussion_r1125871405
   const jsxNode = node as unknown as MdxJsxTextElement;
   const attributes: MdxJsxTextElement['attributes'] = [];
 
@@ -195,7 +202,7 @@ async function getLocalImageAbsolutePath(
 async function processImageNode(target: Target, context: Context) {
   const [node] = target;
 
-  if (!node.url) {
+  if (!node.url || !canParseURLOrPath(node.url)) {
     node.url =
       context.onBrokenMarkdownImages({
         url: node.url,
@@ -217,7 +224,7 @@ async function processImageNode(target: Target, context: Context) {
 
   // We decode it first because Node Url.pathname is always encoded
   // while the image file-system path are not.
-  // See https://github.com/facebook/docusaurus/discussions/10720
+  // See https://github.com/meta/docusaurus/discussions/10720
   const decodedPathname = decodeURIComponent(localUrlPath.pathname);
 
   // We try to convert image urls without protocol to images with require calls

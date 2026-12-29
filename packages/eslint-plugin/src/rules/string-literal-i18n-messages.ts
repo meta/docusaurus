@@ -59,7 +59,7 @@ export default createRule<Options, MessageIds>({
           return;
         }
         const messageProperty = param.properties.find(
-          (property): property is TSESTree.Property =>
+          (property): property is TSESTree.ObjectExpressionProperty =>
             property.type === 'Property' &&
             (property.key as TSESTree.Identifier).name === 'message',
         );

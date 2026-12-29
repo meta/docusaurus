@@ -25,6 +25,7 @@ import details from './remark/details';
 import head from './remark/head';
 import mermaid from './remark/mermaid';
 import transformAdmonitions from './remark/admonitions';
+import admonitionTitle from './rehype/admonitionTitle';
 import unusedDirectives from './remark/unusedDirectives';
 import codeCompatPlugin from './remark/mdx1Compat/codeCompatPlugin';
 import {getFormat} from './format';
@@ -186,6 +187,8 @@ function createProcessorUncached({
   const rehypePlugins: MDXPlugin[] = [
     ...(options.beforeDefaultRehypePlugins ?? []),
     ...(options.rehypePlugins ?? []),
+    // Runs after user plugins, so that they can process admonition titles
+    ...(options.admonitions ? [admonitionTitle] : []),
   ];
 
   // Maybe we'll want to introduce default recma plugins later?
@@ -194,7 +197,7 @@ function createProcessorUncached({
 
   if (format === 'md') {
     // This is what permits to embed HTML elements with format 'md'
-    // See https://github.com/facebook/docusaurus/pull/8960
+    // See https://github.com/meta/docusaurus/pull/8960
     // See https://github.com/mdx-js/mdx/pull/2295#issuecomment-1540085960
     const rehypeRawPlugin: MDXPlugin = [
       rehypeRaw,
@@ -275,13 +278,9 @@ function createProcessorsCacheEntry({
 }: {
   options: Options;
 }): SimpleProcessors {
-  const compilers = ProcessorsCache.get(options);
-  if (compilers) {
-    return compilers;
-  }
-  const processors = createProcessors({options});
-  ProcessorsCache.set(options, processors);
-  return processors;
+  return ProcessorsCache.getOrInsertComputed(options, () =>
+    createProcessors({options}),
+  );
 }
 
 export function getProcessor({

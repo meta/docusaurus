@@ -9,18 +9,19 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-theme-classic"
   },
   "license": "MIT",
   "scripts": {
-    "build": "tsc --build && copy-untyped-files && format-gitignored-files \"lib/theme/**/*.js\"",
+    "build": "tsc --build && copy-untyped-files && oxfmt --no-ignore=vcs \"lib/theme/**/*.js\"",
     "watch": "run-p -c copy:watch build:watch",
     "build:watch": "tsc --build --watch",
     "copy:watch": "copy-untyped-files --watch"
   },
   "dependencies": {
     "@docusaurus/core": "workspace:*",
+    "@docusaurus/infima": "workspace:*",
     "@docusaurus/mdx-loader": "workspace:*",
     "@docusaurus/module-type-aliases": "workspace:*",
     "@docusaurus/plugin-content-blog": "workspace:*",
@@ -35,13 +36,11 @@
     "@mdx-js/react": "catalog:",
     "clsx": "catalog:",
     "copy-text-to-clipboard": "catalog:",
-    "infima": "catalog:",
     "lodash": "catalog:",
     "nprogress": "catalog:",
     "postcss": "catalog:",
     "prism-react-renderer": "catalog:",
     "prismjs": "catalog:",
-    "react-router-dom": "catalog:",
     "rtlcss": "catalog:",
     "tslib": "catalog:",
     "utility-types": "catalog:"
@@ -50,13 +49,14 @@
     "@types/nprogress": "catalog:dev",
     "@types/prismjs": "catalog:dev",
     "@types/react-router-dom": "catalog:",
-    "@types/rtlcss": "catalog:dev"
+    "@types/rtlcss": "catalog:dev",
+    "react-router-dom": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.21"
+    "node": ">=26.15.1"
   }
 }

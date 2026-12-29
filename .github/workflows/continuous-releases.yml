@@ -22,33 +22,22 @@ cache-mode: none
 jobs:
   release:
     name: Continuous Releases
-    if: github.repository == 'facebook/docusaurus'
+    if: github.repository == 'meta/docusaurus'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Install pnpm
-        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Only install pnpm: Node.js and dependencies are installed by later steps
-          install: false
-          node-version-file: false
+          persist-credentials: false
 
-      - name: Set up Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - name: Set up pnpm, Node.js and dependencies
+        uses: $/.github/actions/setup
         with:
-          node-version: lts/*
-          check-latest: true
           #  ⚠️ Do not use any cache on purpose
           # It increases the chance of a compromised release being publish
           # See https://github.com/actions/setup-node/issues/1445#issuecomment-4040130833
-          # cache: pnpm
-          package-manager-cache: false
-
-      - name: Installation
-        run: pnpm install --frozen-lockfile || pnpm install --frozen-lockfile || pnpm install --frozen-lockfile
+          cache: false
 
       - name: Build packages
         run: pnpm build:packages
@@ -60,4 +49,4 @@ jobs:
 
       - name: Release
         # --pnpm: use pnpm pack, which replaces the catalog: protocol with versions
-        run: pnpm pkg-pr-new publish './packages/*' --template './template/*' --compact --comment=off --pnpm
+        run: pnpm pkg-pr-new publish './packages/*' --template './template/*' --compact --comment=off --pnpm # zizmor: ignore[use-trusted-publishing] pkg.pr.new authenticates the workflow run

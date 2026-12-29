@@ -13,8 +13,8 @@ import path from 'node:path';
 
 // TODO try to remove these third-party dependencies if possible
 import {logger} from '@docusaurus/logger';
-import prompts, {type Choice} from 'prompts';
-import {fs, pathExists} from '@docusaurus/fs';
+import {type Choice} from 'prompts';
+import {fs, pathExists, readJSON} from '@docusaurus/fs';
 import {
   LockfileNames,
   PackageManagers,
@@ -33,9 +33,10 @@ import {
 import {
   siteNameToPackageName,
   updatePkg,
+  pinWorkspaceDependencies,
   printPackageManagerHelp,
 } from './utils.js';
-import {askPreferredLanguage} from './prompts.js';
+import {askPreferredLanguage, prompt} from './prompts.js';
 
 type LanguagesOptions = {
   javascript?: boolean;
@@ -62,9 +63,10 @@ async function findPackageManagerFromLockFile(
   rootDir: string,
 ): Promise<PackageManager | undefined> {
   for (const packageManager of PackageManagers) {
-    const lockFilePath = path.join(rootDir, LockfileNames[packageManager]);
-    if (await pathExists(lockFilePath)) {
-      return packageManager;
+    for (const lockFileName of LockfileNames[packageManager]) {
+      if (await pathExists(path.join(rootDir, lockFileName))) {
+        return packageManager;
+      }
     }
   }
   return undefined;
@@ -89,7 +91,7 @@ async function askForPackageManagerChoice(): Promise<PackageManager> {
   const choices = packageManagers.map((p) => ({title: p, value: p}));
   return (
     (
-      (await prompts(
+      (await prompt(
         {
           type: 'select',
           name: 'packageManager',
@@ -100,6 +102,7 @@ async function askForPackageManagerChoice(): Promise<PackageManager> {
           onCancel() {
             logger.info`Falling back to name=${DefaultPackageManager}`;
           },
+          answerHint: 'the --package-manager option',
         },
       )) as {packageManager?: PackageManager}
     ).packageManager ?? DefaultPackageManager
@@ -133,6 +136,9 @@ async function getPackageManager(
 const recommendedTemplate = 'classic';
 const typeScriptTemplateSuffix = '-typescript';
 const templatesDir = fileURLToPath(new URL('../templates', import.meta.url));
+const createDocusaurusPackageJsonPath = fileURLToPath(
+  new URL('../package.json', import.meta.url),
+);
 
 async function readTemplates(): Promise<Template[]> {
   const dirContents = await fs.readdir(templatesDir);
@@ -190,6 +196,21 @@ async function copyTemplate(
     // to prevent errors during local testing
     filter: async (filePath) => !(await fs.lstat(filePath)).isSymbolicLink(),
   });
+
+  // Templates depend on the monorepo packages with workspace:*
+  // See https://github.com/meta/docusaurus/pull/13267
+  const docusaurusVersion = await readCreateDocusaurusVersion();
+  await updatePkg(path.join(dest, 'package.json'), (pkg) =>
+    pinWorkspaceDependencies(pkg, docusaurusVersion),
+  );
+}
+
+// All the monorepo packages are released together with the same version
+async function readCreateDocusaurusVersion(): Promise<string> {
+  const packageJson = (await readJSON(createDocusaurusPackageJsonPath)) as {
+    version: string;
+  };
+  return packageJson.version;
 }
 
 function createTemplateChoices(templates: Template[]): Choice[] {
@@ -221,7 +242,7 @@ async function askTemplateChoice({
   return cliOptions.gitStrategy
     ? 'Git repository'
     : (
-        (await prompts(
+        (await prompt(
           {
             type: 'select',
             name: 'template',
@@ -233,6 +254,7 @@ async function askTemplateChoice({
               logger.error('A choice is required.');
               process.exit(1);
             },
+            answerHint: 'the [template] argument',
           },
         )) as {template: Template | 'Git repository' | 'Local template'}
       ).template;
@@ -266,7 +288,7 @@ async function getSiteName(
     }
     return reqName;
   }
-  const {siteName} = (await prompts(
+  const {siteName} = (await prompt(
     {
       type: 'text',
       name: 'siteName',
@@ -279,6 +301,7 @@ async function getSiteName(
         logger.error('A website name is required.');
         process.exit(1);
       },
+      answerHint: 'the [siteName] argument',
     },
   )) as {siteName: string};
   return siteName;
@@ -364,7 +387,7 @@ async function askGitRepositorySource({
 }: {
   cliOptions: CLIOptions;
 }): Promise<Source> {
-  const {gitRepoUrl} = (await prompts(
+  const {gitRepoUrl} = (await prompt(
     {
       type: 'text',
       name: 'gitRepoUrl',
@@ -382,11 +405,12 @@ async function askGitRepositorySource({
         logger.error('A git repo URL is required.');
         process.exit(1);
       },
+      answerHint: 'the [template] argument',
     },
   )) as {gitRepoUrl: string};
   let strategy = cliOptions.gitStrategy;
   if (!strategy) {
-    ({strategy} = (await prompts(
+    ({strategy} = (await prompt(
       {
         type: 'select',
         name: 'strategy',
@@ -408,6 +432,7 @@ async function askGitRepositorySource({
         onCancel() {
           logger.info`Falling back to name=${'deep'}`;
         },
+        answerHint: 'the --git-strategy option',
       },
     )) as {strategy?: GitCloneStrategy});
   }
@@ -419,7 +444,7 @@ async function askGitRepositorySource({
 }
 
 async function askLocalSource(): Promise<Source> {
-  const {templateDir} = (await prompts(
+  const {templateDir} = (await prompt(
     {
       type: 'text',
       name: 'templateDir',
@@ -443,6 +468,7 @@ async function askLocalSource(): Promise<Source> {
         logger.error('A file path is required.');
         process.exit(1);
       },
+      answerHint: 'the [template] argument',
     },
   )) as {templateDir: string};
   return {
@@ -522,11 +548,12 @@ export default async function init(
 
   // Update package.json info.
   try {
-    await updatePkg(path.join(dest, 'package.json'), {
+    await updatePkg(path.join(dest, 'package.json'), (pkg) => ({
+      ...pkg,
       name: siteNameToPackageName(siteName),
       version: '0.0.0',
       private: true,
-    });
+    }));
   } catch (err) {
     throw new Error('Failed to update package.json.', {cause: err});
   }

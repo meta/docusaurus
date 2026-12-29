@@ -8,13 +8,13 @@
 // @ts-check
 
 import fs from 'node:fs/promises';
-import {execa} from 'execa';
+import {x} from 'tinyexec';
 import {readJSON} from '@docusaurus/fs';
 
 /**
  * Generate one example per init template
  * We use those generated examples as CodeSandbox projects
- * See https://github.com/facebook/docusaurus/issues/1699
+ * See https://github.com/meta/docusaurus/issues/1699
  * @param {string} template
  */
 async function generateTemplateExample(template) {
@@ -30,7 +30,7 @@ async function generateTemplateExample(template) {
       : template;
     const templateFlag = isTypeScript ? '--typescript' : '--javascript';
 
-    await execa(
+    await x(
       'yarn',
       // We use the published init script on purpose, because the local init is
       // too new and could generate upcoming/unavailable config options.
@@ -45,7 +45,7 @@ async function generateTemplateExample(template) {
         '--',
         templateFlag,
       ],
-      {stdio: 'inherit'},
+      {nodeOptions: {stdio: 'inherit'}, throwOnError: true},
     );
 
     const templatePackageJson =
@@ -81,9 +81,9 @@ async function generateTemplateExample(template) {
       hardReloadOnChange: true,
       view: 'browser',
       template: 'docusaurus',
-      node: '24',
+      node: '26',
       container: {
-        node: '24',
+        node: '26',
       },
     };
     await fs.writeFile(
@@ -127,18 +127,22 @@ async function updateStarters() {
     // See https://stackoverflow.com/questions/33172857/how-do-i-force-a-subtree-push-to-overwrite-remote-changes
     try {
       console.log(`forcePushGitSubtree: splitting subtree ${subfolder}`);
-      const {stdout: splitCommit} = await execa(
+      const splitResult = await x(
         'git',
         ['subtree', 'split', '--prefix', subfolder],
-        {stderr: 'inherit'},
+        {
+          nodeOptions: {stdio: ['pipe', 'pipe', 'inherit']},
+          throwOnError: true,
+        },
       );
+      const splitCommit = splitResult.stdout.trim();
       console.log(
         `forcePushGitSubtree: pushing ${splitCommit} to ${remote} ${remoteBranch}`,
       );
-      await execa(
+      await x(
         'git',
         ['push', remote, `${splitCommit}:${remoteBranch}`, '--force'],
-        {stdio: 'inherit'},
+        {nodeOptions: {stdio: 'inherit'}, throwOnError: true},
       );
       console.log('forcePushGitSubtree success!');
     } catch (err) {
@@ -153,7 +157,7 @@ async function updateStarters() {
 
   console.log('');
 
-  console.log('Updating https://github.com/facebook/docusaurus/tree/starter');
+  console.log('Updating https://github.com/meta/docusaurus/tree/starter');
   await forcePushGitSubtree({
     subfolder: 'examples/classic',
     remote: 'origin',
@@ -174,19 +178,16 @@ async function updateStarters() {
   console.log('');
 }
 
-const {stdout: branch} = await execa('git', [
-  'rev-parse',
-  '--abbrev-ref',
-  'HEAD',
-]);
-if (branch === 'main') {
+const branchResult = await x('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
+  throwOnError: true,
+});
+if (branchResult.stdout.trim() === 'main') {
   throw new Error(
     "Please don't generate Docusaurus examples from the main branch!\nWe are going to commit during this process!",
   );
 }
-const gitDiffResult = await execa('git', ['diff', '--exit-code'], {
-  stdio: 'inherit',
-  reject: false,
+const gitDiffResult = await x('git', ['diff', '--exit-code'], {
+  nodeOptions: {stdio: 'inherit'},
 });
 if (gitDiffResult.exitCode !== 0) {
   throw new Error(
@@ -219,9 +220,13 @@ for (const template of templates) {
   await generateTemplateExample(template);
 }
 console.log('Committing changes');
-await execa('git', ['add', 'examples'], {stdio: 'inherit'});
-await execa('git', ['commit', '-am', 'update examples', '--allow-empty'], {
-  stdio: 'inherit',
+await x('git', ['add', 'examples'], {
+  nodeOptions: {stdio: 'inherit'},
+  throwOnError: true,
+});
+await x('git', ['commit', '-am', 'update examples', '--allow-empty'], {
+  nodeOptions: {stdio: 'inherit'},
+  throwOnError: true,
 });
 
 // Update starters
