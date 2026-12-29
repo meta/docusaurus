@@ -100,13 +100,16 @@ describe('validateThemeConfig', () => {
     );
   });
 
-  it('accepts an unknown keyboard shortcut', () => {
+  it('accepts unknown options in nested DocSearch objects', () => {
     const algolia: AlgoliaInput = {
-      indices: ['index'],
       apiKey: 'apiKey',
       appId: 'BH4D9OD16A',
       // @ts-expect-error: expected type error!
-      keyboardShortcuts: {'/': false, Esc: true},
+      indices: [{name: 'index', unknownKey: 'value'}],
+      // @ts-expect-error: expected type error!
+      facets: [{key: 'version', unknownKey: 'value'}],
+      // @ts-expect-error: expected type error!
+      keyboardShortcuts: {'/': false, unknownKey: true},
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
       algolia: {
@@ -424,6 +427,21 @@ describe('validateThemeConfig', () => {
       );
     });
 
+    it('rejects unknown properties', () => {
+      const algolia: AlgoliaInput = {
+        indices: ['index'],
+        apiKey: 'apiKey',
+        appId: 'BH4D9OD16A',
+        // @ts-expect-error: expected type error!
+        replaceSearchResultPathname: {from: '/docs/', to: '/', unknown: true},
+      };
+      expect(() =>
+        testValidateThemeConfig(algolia),
+      ).toThrowErrorMatchingInlineSnapshot(
+        `[ValidationError: "algolia.replaceSearchResultPathname.unknown" is not allowed]`,
+      );
+    });
+
     it('rejects a missing to value', () => {
       const algolia: AlgoliaInput = {
         appId: 'BH4D9OD16A',
@@ -536,25 +554,6 @@ describe('validateThemeConfig', () => {
         '"algolia.facets[0].key" is required',
       );
     });
-
-    it('rejects unknown facet properties', () => {
-      const algolia: AlgoliaInput = {
-        appId: 'BH4D9OD16A',
-        indices: ['index'],
-        apiKey: 'apiKey',
-        facets: [
-          {
-            key: 'language',
-            // @ts-expect-error: expected type error
-            unknown: true,
-          },
-        ],
-      };
-
-      expect(() => testValidateThemeConfig(algolia)).toThrow(
-        '"algolia.facets[0].unknown" is not allowed',
-      );
-    });
   });
 
   describe('askAi config validation', () => {
@@ -654,6 +653,54 @@ describe('validateThemeConfig', () => {
         appId: 'BH4D9OD16A',
         indices: ['index'],
         apiKey: 'apiKey',
+      };
+      expect(testValidateThemeConfig(algolia)).toEqual({
+        algolia: {
+          ...DEFAULT_CONFIG,
+          ...algolia,
+        },
+      });
+    });
+
+    it('accepts unknown options', () => {
+      const algolia: AlgoliaInput = {
+        indices: ['index'],
+        apiKey: 'apiKey',
+        appId: 'BH4D9OD16A',
+        askAi: {
+          agentId: '11111111-2222-4333-8444-555555555555',
+          apiKey: 'apiKey',
+          appId: 'BH4D9OD16A',
+          // @ts-expect-error: expected type error!
+          unknownKey: 'value',
+        },
+      };
+      expect(testValidateThemeConfig(algolia)).toEqual({
+        algolia: {
+          ...DEFAULT_CONFIG,
+          ...algolia,
+        },
+      });
+    });
+
+    it('accepts unknown options in nested objects', () => {
+      const algolia: AlgoliaInput = {
+        indices: ['index'],
+        apiKey: 'apiKey',
+        appId: 'BH4D9OD16A',
+        askAi: {
+          agentId: '11111111-2222-4333-8444-555555555555',
+          apiKey: 'apiKey',
+          appId: 'BH4D9OD16A',
+          // @ts-expect-error: expected type error!
+          memory: {enabled: true, unknownKey: 'value'},
+          promptSuggestions: {
+            indexName: 'suggestions',
+            hitsPerPage: 3,
+            // @ts-expect-error: expected type error!
+            unknownKey: 'value',
+          },
+        },
       };
       expect(testValidateThemeConfig(algolia)).toEqual({
         algolia: {

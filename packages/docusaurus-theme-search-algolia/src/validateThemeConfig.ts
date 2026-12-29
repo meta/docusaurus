@@ -27,7 +27,12 @@ function exhaustiveObject<Options>(
   // Joi accepts a string schema for any optional property without Required
   schema: Joi.StrictSchemaMap<Required<NonNullable<Options>>>,
 ) {
-  return Joi.object<Required<NonNullable<Options>>, true>(schema);
+  return (
+    Joi.object<Required<NonNullable<Options>>, true>(schema)
+      // Sites can upgrade DocSearch and use its new options before we support them
+      // See https://github.com/meta/docusaurus/pull/13389
+      .unknown()
+  );
 }
 
 const FacetFiltersSchema = Joi.alternatives().try(
@@ -63,6 +68,11 @@ const RemovedAskAiOptionsSchema = {
     'any.unknown':
       '"algolia.askAi.indexName" is not supported anymore. The Algolia Agent Studio agent defines the index it searches.',
   }),
+};
+
+const UnsupportedAskAiOptionsSchema = {
+  // Requires functions, lost when the theme config is serialized
+  tools: Joi.forbidden(),
 };
 
 const AskAiSearchParametersSchema = SearchParametersSchema.keys({
@@ -108,6 +118,7 @@ const AskAiSchema = Joi.alternatives()
     // Full configuration object
     exhaustiveObject<AskAiConfig>({
       ...RemovedAskAiOptionsSchema,
+      ...UnsupportedAskAiOptionsSchema,
       agentId: AgentIdSchema.required(),
       // Optional Ask AI configuration
       indices: Joi.array().items(Joi.string()).optional(),
@@ -217,7 +228,7 @@ const Schema = Joi.object<ThemeConfig>({
         exhaustiveObject<NonNullable<ThemeConfigAlgolia['facets']>[number]>({
           key: Joi.string().required(),
           label: Joi.string().optional(),
-        }).unknown(false),
+        }),
       )
       .optional(),
     resultBadgeKey: Joi.string().optional(),
@@ -234,16 +245,11 @@ const Schema = Joi.object<ThemeConfig>({
     >({
       'Ctrl/Cmd+K': Joi.boolean().optional(),
       '/': Joi.boolean().optional(),
-    })
-      .unknown()
-      .optional(),
+    }).optional(),
     askAi: AskAiSchema,
   })
     .label('themeConfig.algolia')
-    .required()
-    // Sites can upgrade DocSearch and use its new options before we support them
-    // See https://github.com/meta/docusaurus/pull/13389
-    .unknown(),
+    .required(),
 });
 
 export function validateThemeConfig({
