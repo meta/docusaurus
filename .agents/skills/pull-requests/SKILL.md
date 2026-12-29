@@ -62,7 +62,6 @@ Don't credit a suggestion that barely influenced the final change.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
 - After the bottom PR is merged, GitHub retargets the upper PR to `main`, and may also rebase and force-push it: `git fetch` it before working on it.
-- When GitHub only retargeted it, the upper PR conflicts if the lower PR had commits it lacks. Don't rebase it: merge `origin/main`, keep `main`'s side of the conflict hunks that are the lower PR's code, then check that `git diff origin/main` only shows the upper PR's own change.
 
 ## Preliminary PRs
 
@@ -117,13 +116,4 @@ Bots post comments on every PR: Lighthouse scores, Netlify deploy preview, Socke
 - If CI checks are still running, wait for all of them to finish before merging (see [CI checks](#ci-checks)).
 - If any CI check fails, report the failure and do not merge. The only exception is the known canary supply chain failure above.
 - If the PR adds a package to `packages/`, it must exist on npm with Trusted Publishing configured before or right when the PR merges, or the next canary publishes no package at all. Ask the maintainer to follow [Add a new package](../../../admin/publish.md#add-a-new-package).
-- `gh pr merge` refuses a PR that is part of a GitHub stack, even when all its lower PRs are merged: use the [asynchronous merge API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously). It is not auto-merge, and the rules above apply before calling it.
-- That API also merges every open PR below it in the stack. List them first: the rules above apply to each of them, and the maintainer must have asked to merge them too.
-
-```bash
-gh api repos/meta/docusaurus/pulls/<PR-NUMBER> --jq .stack.number
-gh api repos/meta/docusaurus/stacks/<STACK-NUMBER> --jq '.pull_requests[] | {number, state}'
-gh api -X PUT repos/meta/docusaurus/pulls/<PR-NUMBER>/merge-async -f sha=<FULL-HEAD-SHA> -f merge_method=squash -f merge_action=direct_merge
-# Answers `pending` with a `uuid`: read the result until its status is `merged`
-gh api repos/meta/docusaurus/pulls/<PR-NUMBER>/merge-async/<UUID>
-```
+- A PR that is part of a GitHub stack can only be merged with the [asynchronous merge API](https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously), and every open PR below it in the stack merges with it. The rules above apply to each of them: confirm with the maintainer before merging more PRs than asked.
