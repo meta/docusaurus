@@ -8,7 +8,7 @@ import * as fs from 'node:fs';
 import {test} from '@playwright/test';
 import {argosScreenshot} from '@argos-ci/playwright';
 import * as cheerio from 'cheerio';
-import type {Page} from '@playwright/test';
+import type {ConsoleMessage, Page} from '@playwright/test';
 
 const siteUrl = 'http://localhost:3000';
 const sitemapPath = '../website/build/sitemap.xml';
@@ -151,6 +151,9 @@ function throwOnConsole(page: Page) {
     if (!typesToCheck.includes(message.type())) {
       return;
     }
+    if (isThirdPartyMessage(message)) {
+      return;
+    }
     if (ignoreMessages.some((msg) => message.text().includes(msg))) {
       return;
     }
@@ -159,6 +162,12 @@ Type=${message.type()}
 Text=${message.text()}
 Location=${message.location().url}`);
   });
+}
+
+// Third-party iframes and resources fail for reasons the site doesn't control
+function isThirdPartyMessage(message: ConsoleMessage): boolean {
+  const {url} = message.location();
+  return URL.canParse(url) && new URL(url).origin !== siteUrl;
 }
 
 function createPathnameTest(pathname: string) {
