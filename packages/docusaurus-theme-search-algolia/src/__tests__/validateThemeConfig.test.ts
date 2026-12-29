@@ -721,7 +721,7 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: "algolia.askAi.tools" is not allowed]`,
+        `[ValidationError: "algolia.askAi.tools" is not supported in the theme config, which can't contain functions. Swizzle the "SearchBar" component and pass the tools to its "askAi" prop instead: https://docusaurus.io/docs/search#editing-the-algolia-search-component]`,
       );
     });
 

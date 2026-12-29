@@ -71,8 +71,10 @@ const RemovedAskAiOptionsSchema = {
 };
 
 const UnsupportedAskAiOptionsSchema = {
-  // Requires functions, lost when the theme config is serialized
-  tools: Joi.forbidden(),
+  tools: Joi.forbidden().messages({
+    'any.unknown':
+      '"algolia.askAi.tools" is not supported in the theme config, which can\'t contain functions. Swizzle the "SearchBar" component and pass the tools to its "askAi" prop instead: https://docusaurus.io/docs/search#editing-the-algolia-search-component',
+  }),
 };
 
 const AskAiSearchParametersSchema = SearchParametersSchema.keys({
