@@ -41,7 +41,6 @@ export default function ComponentCreator(
   const chunkNames = routesChunkNames[`${path}-${hash}`]!;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const loader: {[key: string]: () => Promise<any>} = {};
-  const modules: string[] = [];
   const optsWebpack: string[] = [];
 
   // A map from prop names to chunk names.
@@ -55,15 +54,13 @@ export default function ComponentCreator(
     const chunkRegistry = registry[chunkName];
     if (chunkRegistry) {
       loader[keyPath] = chunkRegistry[0];
-      modules.push(chunkRegistry[1]);
-      optsWebpack.push(chunkRegistry[2]);
+      optsWebpack.push(chunkRegistry[1]);
     }
   });
 
   return Loadable.Map({
     loading: Loading,
     loader,
-    modules,
     webpack: () => optsWebpack,
     render(
       loaded: {[keyPath: string]: {[exportedName: string]: unknown}},

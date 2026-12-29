@@ -8,8 +8,10 @@
 import {Joi} from '@docusaurus/utils-validation';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 import type {
+  AskAiConfig,
   ThemeConfig,
   ThemeConfigAlgolia,
+  UserThemeConfig,
 } from '@docusaurus/theme-search-algolia';
 
 export const DEFAULT_CONFIG = {
@@ -18,6 +20,20 @@ export const DEFAULT_CONFIG = {
   contextualSearch: true,
   searchPagePath: 'search',
 } satisfies Partial<ThemeConfigAlgolia>;
+
+// Type checking fails when an option has no schema, or one of the wrong type:
+// DocSearch upgrades can't add or change an option without us noticing
+function exhaustiveObject<Options>(
+  // Joi accepts a string schema for any optional property without Required
+  schema: Joi.StrictSchemaMap<Required<NonNullable<Options>>>,
+) {
+  return (
+    Joi.object<Required<NonNullable<Options>>, true>(schema)
+      // Sites can upgrade DocSearch to use its new options before we add them
+      // See https://github.com/meta/docusaurus/pull/13389
+      .unknown()
+  );
+}
 
 const FacetFiltersSchema = Joi.alternatives().try(
   Joi.string(),
@@ -54,11 +70,24 @@ const RemovedAskAiOptionsSchema = {
   }),
 };
 
-// TODO Docusaurus v5: remove this migration error
-const AskAiSearchParametersSchema = SearchParametersSchema.messages({
-  'object.base':
-    '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
-});
+const UnsupportedAskAiOptionsSchema = {
+  tools: Joi.forbidden().messages({
+    'any.unknown':
+      '"algolia.askAi.tools" is not supported in the theme config, which can\'t contain functions. Swizzle the "SearchBar" component and pass the tools to its "askAi" prop instead: https://docusaurus.io/docs/search#editing-the-algolia-search-component',
+  }),
+};
+
+const AskAiSearchParametersSchema = SearchParametersSchema.keys({
+  // Agent Studio only accepts these, unlike the DocSearch types
+  distinct: Joi.alternatives()
+    .try(Joi.boolean(), Joi.number().integer())
+    .optional(),
+})
+  // TODO Docusaurus v5: remove this migration error
+  .messages({
+    'object.base':
+      '"algolia.askAi.searchParameters" must be keyed by index name: move its search parameters under the name of the index the agent searches.',
+  });
 
 // Agent Studio only accepts UUIDs, unlike the former Ask AI assistant IDs
 // TODO Docusaurus v5: remove this migration error
@@ -71,14 +100,27 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
 
+function findSearchParametersIndicesNotInIndices({
+  indices,
+  searchParameters,
+}: Pick<AskAiConfig, 'indices' | 'searchParameters'>): string[] {
+  if (!indices?.length) {
+    return [];
+  }
+  return Object.keys(searchParameters ?? {}).filter(
+    (indexName) => !indices.includes(indexName),
+  );
+}
+
 // Optional Ask AI configuration
 const AskAiSchema = Joi.alternatives()
   .try(
     // Simple string format (agentId only)
     AgentIdSchema,
     // Full configuration object
-    Joi.object({
+    exhaustiveObject<AskAiConfig>({
       ...RemovedAskAiOptionsSchema,
+      ...UnsupportedAskAiOptionsSchema,
       agentId: AgentIdSchema.required(),
       // Optional Ask AI configuration
       indices: Joi.array().items(Joi.string()).optional(),
@@ -88,14 +130,26 @@ const AskAiSchema = Joi.alternatives()
         .pattern(Joi.string(), AskAiSearchParametersSchema)
         .optional(),
       suggestedQuestions: Joi.boolean().optional(),
-      memory: Joi.object({
+      memory: exhaustiveObject<AskAiConfig['memory']>({
         enabled: Joi.bool().optional().default(false),
         userToken: Joi.string().optional(),
       }).optional(),
-      promptSuggestions: Joi.object({
+      promptSuggestions: exhaustiveObject<AskAiConfig['promptSuggestions']>({
         indexName: Joi.string().min(1).required(),
         hitsPerPage: Joi.number().positive().optional().default(3),
       }).optional(),
+    }).custom((askAiInput: AskAiConfig, helpers) => {
+      const indexNames = findSearchParametersIndicesNotInIndices(askAiInput);
+      if (indexNames.length) {
+        return helpers.message(
+          {
+            custom:
+              '"algolia.askAi.searchParameters" contains the indices {#indexNames}, missing from "algolia.askAi.indices": the agent only searches these indices.',
+          },
+          {indexNames},
+        );
+      }
+      return askAiInput;
     }),
   )
   .custom(
@@ -123,7 +177,7 @@ const AskAiSchema = Joi.alternatives()
   .optional();
 
 const Schema = Joi.object<ThemeConfig>({
-  algolia: Joi.object<ThemeConfigAlgolia>({
+  algolia: exhaustiveObject<UserThemeConfig['algolia']>({
     // Docusaurus attributes
     contextualSearch: Joi.boolean().default(DEFAULT_CONFIG.contextualSearch),
     externalUrlRegex: Joi.string().optional(),
@@ -138,7 +192,9 @@ const Schema = Joi.object<ThemeConfig>({
       .items(
         Joi.alternatives().try(
           Joi.string(),
-          Joi.object({
+          exhaustiveObject<
+            Exclude<ThemeConfigAlgolia['indices'][number], string>
+          >({
             name: Joi.string().required(),
             searchParameters: SearchParametersSchema,
           }),
@@ -171,18 +227,31 @@ const Schema = Joi.object<ThemeConfig>({
     }).optional(),
     facets: Joi.array()
       .items(
-        Joi.object({
+        exhaustiveObject<NonNullable<ThemeConfigAlgolia['facets']>[number]>({
           key: Joi.string().required(),
           label: Joi.string().optional(),
-        }).unknown(false),
+        }),
       )
       .optional(),
     resultBadgeKey: Joi.string().optional(),
+    placeholder: Joi.string().allow('').optional(),
+    initialQuery: Joi.string().allow('').optional(),
+    translations: Joi.object().optional(),
+    insights: Joi.alternatives().try(Joi.boolean(), Joi.object()).optional(),
+    maxResultsPerGroup: Joi.number().integer().positive().optional(),
+    disableUserPersonalization: Joi.boolean().optional(),
+    recentSearchesLimit: Joi.number().integer().min(0).optional(),
+    recentSearchesWithFavoritesLimit: Joi.number().integer().min(0).optional(),
+    keyboardShortcuts: exhaustiveObject<
+      ThemeConfigAlgolia['keyboardShortcuts']
+    >({
+      'Ctrl/Cmd+K': Joi.boolean().optional(),
+      '/': Joi.boolean().optional(),
+    }).optional(),
     askAi: AskAiSchema,
   })
     .label('themeConfig.algolia')
-    .required()
-    .unknown(),
+    .required(),
 });
 
 export function validateThemeConfig({

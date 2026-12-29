@@ -1,0 +1,54 @@
+commit: fix(bundler): do not import `@swc/html`, fix StackBlitz playground (#12055)
+
+packages/docusaurus-faster/src/index.ts
+commit: chore(deps): bump webpack-dev-server from 5.2.3 to 5.2.4 (#12040)
+
+yarn.lock
+commit: chore(deps): bump ws from 7.5.10 to 8.20.1 (#12041)
+
+yarn.lock
+commit: chore(deps): bump github-slugger, remove useless `@types/github-slugger` (#11987)
+
+packages/docusaurus-utils/package.json
+yarn.lock
+commit: chore(ci): add missing workflow permissions (#12051)
+
+.github/workflows/argos.yml
+.github/workflows/continuous-releases.yml
+commit: refactor(create-docusaurus): simplify/refactor/split create-docusaurus internal logic (#12050)
+
+.oxfmtrc.json
+packages/create-docusaurus/src/commands.ts
+packages/create-docusaurus/src/constants.ts
+packages/create-docusaurus/src/index.ts
+packages/create-docusaurus/src/prompts.ts
+packages/create-docusaurus/src/types.ts
+packages/create-docusaurus/src/utils.ts
+commit: Use cross-spawn types instead of raw types from Node (#12029)
+
+packages/create-docusaurus/package.json
+packages/create-docusaurus/src/utils.ts
+yarn.lock
+commit: chore: Migrate CodeQL config to GitHub settings (#12027)
+
+.github/workflows/codeql-analysis.yml
+commit: docs(cli): document missing `--javascript` option for `docusaurus swizzle` (#12038)
+
+website/docs/cli.mdx
+commit: fix(utils): Make execa usage consistent in git utils (#12028)
+
+packages/docusaurus-utils/src/vcs/gitUtils.ts
+commit: docs: clarify where to add custom CSS files (#12032)
+
+website/docs/styling-layout.mdx
+commit: feat(core): upgrade Jiti to v2 (#12045)
+
+.syncpackrc.ts
+packages/docusaurus-plugin-content-docs/src/sidebars/index.ts
+packages/docusaurus-remark-plugin-npm2yarn/src/index.ts
+packages/docusaurus-utils/package.json
+packages/docusaurus-utils/src/__tests__/__fixtures__/moduleUtils/user/user.cjs
+packages/docusaurus-utils/src/__tests__/moduleUtils.test.ts
+packages/docusaurus-utils/src/moduleUtils.ts
+packages/docusaurus/src/server/config.ts
+yarn.lock

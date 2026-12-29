@@ -8,7 +8,7 @@
 import {useCallback, useMemo, useState} from 'react';
 import {mergeFacetFilters} from '@docsearch/react/utils';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
-import type {DocSearchProps} from './types';
+import type {SearchBarProps} from './types';
 import type {FacetFilters} from 'algoliasearch/lite';
 import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
 import type {DocSearchModalProps} from '@docsearch/react';
@@ -65,7 +65,7 @@ export function buildAskAiSearchParameters(
 }
 
 export function useAlgoliaAskAi(
-  props: Pick<DocSearchProps, 'askAi'>,
+  props: Pick<SearchBarProps, 'askAi'>,
 ): UseAskAiResult {
   const [isAskAiActive, setIsAskAiActive] = useState(false);
   const contextualSearchFilters = useAlgoliaContextualFacetFiltersIfEnabled();

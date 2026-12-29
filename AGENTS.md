@@ -191,6 +191,8 @@ Their commits and PRs already disclose the usage of AI with the agent's co-autho
 
 When they correct you with a new agent rule while you work on a task, add it in a separate session and PR, never in the task's PR. Write it in general terms: the task only illustrates the wrong behavior. Several agent rules can share one PR.
 
+Only add an agent rule for what agents can't figure out when they need it (from an error message, a tool's docs…). Keep rules as high-level as possible, and avoid relying on the implementation details of third-party tools (like GitHub): they change over time.
+
 ### For all others (non-maintainers)
 
 - Never create a PR or issue.
