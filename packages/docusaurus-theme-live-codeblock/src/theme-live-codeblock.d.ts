@@ -19,8 +19,8 @@ declare module '@docusaurus/theme-live-codeblock' {
     liveCodeBlock: ThemeConfigLiveCodeBlock;
   };
 
-  // Adds the theme config fields to the @docusaurus/types interfaces
-  // Their names intentionally shadow the ThemeConfig types of this module
+  // Nested on purpose: at the top level, it would replace @docusaurus/types
+  // See https://github.com/meta/docusaurus/pull/12723
   /* eslint-disable @typescript-eslint/no-shadow */
   module '@docusaurus/types' {
     interface ThemeConfig {

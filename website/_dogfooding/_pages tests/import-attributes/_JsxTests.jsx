@@ -79,7 +79,7 @@ export default function JsxTests() {
         name="MDX"
         language="mdx"
         value={mdxText}
-        expected='<MdxFixture name="world" />'
+        expected="<mark>Hello world</mark>"
       />
       <TextImportTest
         name="YAML"

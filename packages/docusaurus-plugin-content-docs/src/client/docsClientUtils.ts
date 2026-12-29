@@ -93,6 +93,18 @@ export function getActiveDocContext(
   data: GlobalPluginData,
   pathname: string,
 ): ActiveDocContext {
+  const {activeVersion, activeDoc} = getActiveVersionAndDoc(data, pathname);
+  return {
+    activeVersion,
+    activeDoc,
+    alternateDocVersions: getAlternateDocVersions(data, activeDoc),
+  };
+}
+
+export function getActiveVersionAndDoc(
+  data: GlobalPluginData,
+  pathname: string,
+): Pick<ActiveDocContext, 'activeVersion' | 'activeDoc'> {
   const activeVersion = getActiveVersion(data, pathname);
   const activeDoc = activeVersion?.docs.find(
     (doc) =>
@@ -102,30 +114,25 @@ export function getActiveDocContext(
         strict: false,
       }),
   );
+  return {activeVersion, activeDoc};
+}
 
-  function getAlternateVersionDocs(
-    docId: string,
-  ): ActiveDocContext['alternateDocVersions'] {
-    const result: ActiveDocContext['alternateDocVersions'] = {};
-    data.versions.forEach((version) => {
-      version.docs.forEach((doc) => {
-        if (doc.id === docId) {
-          result[version.name] = doc;
-        }
-      });
-    });
+export function getAlternateDocVersions(
+  data: GlobalPluginData,
+  activeDoc: GlobalDoc | undefined,
+): ActiveDocContext['alternateDocVersions'] {
+  const result: ActiveDocContext['alternateDocVersions'] = {};
+  if (!activeDoc) {
     return result;
   }
-
-  const alternateVersionDocs = activeDoc
-    ? getAlternateVersionDocs(activeDoc.id)
-    : {};
-
-  return {
-    activeVersion,
-    activeDoc,
-    alternateDocVersions: alternateVersionDocs,
-  };
+  data.versions.forEach((version) => {
+    version.docs.forEach((doc) => {
+      if (doc.id === activeDoc.id) {
+        result[version.name] = doc;
+      }
+    });
+  });
+  return result;
 }
 
 export function getDocVersionSuggestions(

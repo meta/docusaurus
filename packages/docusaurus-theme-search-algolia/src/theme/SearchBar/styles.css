@@ -6,6 +6,7 @@
  */
 
 :root {
+  --docsearch-font-family: var(--ifm-font-family-base);
   --docsearch-primary-color: var(--ifm-color-primary);
   --docsearch-text-color: var(--ifm-font-color-base);
 }
@@ -16,10 +17,19 @@
     var(--ifm-transition-timing-default);
 }
 
+/* DocSearch's `all: unset` removes the browser focus ring */
+.DocSearch-Button:focus-visible {
+  outline: revert;
+}
+
 .DocSearch-Container {
   z-index: calc(var(--ifm-z-index-fixed) + 1);
 }
 
 .DocSearch-Button-Key {
   padding: 0;
+}
+
+.DocSearch-Hit-AskAIButton {
+  height: var(--docsearch-hit-height);
 }

@@ -6,7 +6,7 @@
  */
 
 import {Joi} from '@docusaurus/utils-validation';
-import type {ThemeConfig} from '@docusaurus/theme-mermaid';
+import type {ThemeConfig, UserThemeConfig} from '@docusaurus/theme-mermaid';
 import type {ThemeConfigValidationContext} from '@docusaurus/types';
 
 export const DEFAULT_THEME_CONFIG: ThemeConfig = {
@@ -32,6 +32,6 @@ export const Schema = Joi.object<ThemeConfig>({
 export function validateThemeConfig({
   validate,
   themeConfig,
-}: ThemeConfigValidationContext<ThemeConfig>): ThemeConfig {
+}: ThemeConfigValidationContext<UserThemeConfig, ThemeConfig>): ThemeConfig {
   return validate(Schema, themeConfig);
 }

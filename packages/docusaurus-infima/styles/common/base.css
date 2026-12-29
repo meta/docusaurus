@@ -1,0 +1,55 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  color-scheme: var(--ifm-color-scheme);
+  font: var(--ifm-font-size-base) / var(--ifm-line-height-base)
+    var(--ifm-font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizelegibility;
+  text-size-adjust: 100%;
+}
+
+/* Defaults for non-CJK languages, overridden below */
+:where([lang]) {
+  /* No gap, as it only helps Chinese and Japanese and slows down layout in Safari and Firefox */
+  text-autospace: no-autospace;
+  /* Back to the default in non-CJK languages, as WebKit's strict breaks also split Latin words like C++ */
+  line-break: auto;
+}
+
+/* Small gap between Chinese or Japanese characters and Latin letters or digits */
+:where([lang]:lang(zh), [lang]:lang(ja)) {
+  text-autospace: normal;
+}
+
+/* Strict line breaks in Chinese, Japanese and Korean: no line starts with ゃ or ー */
+:where([lang]:lang(zh), [lang]:lang(ja), [lang]:lang(ko)) {
+  line-break: strict;
+}
+
+/* No gap in code, where it would break column alignment and split identifiers */
+:where(pre, code, kbd, samp) {
+  text-autospace: no-autospace;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+iframe {
+  border: 0;
+  color-scheme: auto;
+}

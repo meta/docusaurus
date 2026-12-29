@@ -4,11 +4,12 @@ This package declares a wrong React version on purpose (16.14.0)
 
 The goal is to test that the MD/MDX content of this package can still be imported/rendered by our website.
 
-See related issue https://github.com/facebook/docusaurus/issues/9027
+See related issue https://github.com/meta/docusaurus/issues/9027
 
 ---
 
 import {version as ReactVersion} from 'react';
+// @ts-expect-error: react-dom@16 has no types
 import {version as ReactDOMVersion} from 'react-dom';
 
 export function TestComponent() {
@@ -18,7 +19,7 @@ export function TestComponent() {
       `'test-bad-package/README.mdx' is rendered with bad React version: ${ReactVersion}`,
     );
   }
-  if (!ReactVersion.startsWith(`${expectedVersion}`)) {
+  if (!ReactDOMVersion.startsWith(`${expectedVersion}`)) {
     throw new Error(
       `'test-bad-package/README.mdx' is rendered with bad React-DOM version: ${ReactDOMVersion}`,
     );

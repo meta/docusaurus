@@ -3,5 +3,11 @@
 # this will be faster
 export pnpm_config_verify_deps_before_run=false
 
+# Keep the init template dependency trees in sync with the lockfile
+if git diff --cached --name-only | grep -qx pnpm-lock.yaml; then
+  node admin/scripts/updateTemplateDependencyTrees.ts
+  git add admin/template-dependency-trees
+fi
+
 # Favor direct bins if possible to bypass pnpm
 lint-staged

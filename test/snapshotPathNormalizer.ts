@@ -15,7 +15,8 @@ import fs from 'node:fs';
 import {stripVTControlCharacters} from 'node:util';
 import _ from 'lodash';
 import {version} from '../packages/docusaurus/package.json';
-import {posixPath} from '../packages/docusaurus-utils/src';
+// Not the package index: its p-queue breaks jsdom tests, see https://github.com/sindresorhus/p-queue/issues/257
+import {posixPath} from '../packages/docusaurus-utils/src/pathUtils';
 
 /*
 This weird thing is to normalize paths on our Windows GitHub Actions runners
@@ -48,14 +49,16 @@ function readPathsForNormalization() {
   // Can we get rid of this legacy sync FS function?
   function getRealPathSync(pathname: string): string {
     try {
-      // eslint-disable-next-line no-restricted-properties
+      // eslint-disable-next-line no-restricted-syntax
       return fs.realpathSync(pathname);
     } catch {
       return pathname;
     }
   }
 
+  // eslint-disable-next-line no-restricted-syntax
   const tempDirReal = getRealPathSync(tempDir);
+  // eslint-disable-next-line no-restricted-syntax
   const homeDirReal = getRealPathSync(homeDir);
 
   return {

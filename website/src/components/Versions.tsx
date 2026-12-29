@@ -86,7 +86,7 @@ export function CanaryVersion(): ReactNode {
   ) : (
     <span>
       <Translate description="An example canary version tag when the actual version can't be fetched.">
-        Example: 0.0.0-4922
+        Example: 4.0.0-canary-7214-abc1234
       </Translate>
     </span>
   );
@@ -99,7 +99,7 @@ export function StableVersion(): ReactNode {
 
 function GitBranchLink({branch}: {branch: string}): ReactNode {
   return (
-    <Link to={`https://github.com/facebook/docusaurus/tree/${branch}`}>
+    <Link to={`https://github.com/meta/docusaurus/tree/${branch}`}>
       <code>{branch}</code>
     </Link>
   );
@@ -139,7 +139,8 @@ export function InsertIfCanaryVersionKnown({
 }
 
 export function PackageJSONDiff(): ReactNode {
-  const canaryVersion = useContext(Context)?.name ?? '0.0.0-4922';
+  const canaryVersion =
+    useContext(Context)?.name ?? '4.0.0-canary-7214-abc1234';
   const stableVersion = useStableVersion();
   return (
     <CodeBlock language="diff">

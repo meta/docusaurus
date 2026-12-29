@@ -31,6 +31,8 @@ const value =
 
 However, this penalizes all other users with increased site load time because the 29-character line now becomes 168 characters—a 6-fold increase! (In practice, it will be better because the names used will be shorter.) As a tradeoff, the JS loader only transpiles the syntax to the degree that's supported by all browser versions defined in the browser list.
 
+For CSS, [Lightning CSS](https://lightningcss.dev/transpilation.html) adds the vendor prefixes and lowers the modern syntax (like nesting) that your browser list needs, when it minifies your production build. `docusaurus start` and `docusaurus build --no-minify` serve your CSS as written. Lightning CSS only transpiles standard CSS: draft syntax such as `@custom-media` is left as is.
+
 The browser list by default is provided through the `package.json` file as a root `browserslist` field.
 
 :::warning
@@ -55,7 +57,7 @@ Websites initialized with the default classic template has the following in `pac
 
 Explained in natural language, the browsers supported are the versions of the core browsers (Chrome, Edge, Firefox and Safari, on desktop and mobile) that support all the [Baseline Widely available](https://web.dev/baseline) web platform features, i.e. features that have been available in all core browsers for at least 30 months.
 
-The same browser list is used in development and production, so that your site behaves the same with `docusaurus start` and `docusaurus build`.
+The same browser list is used in development and production, so that your JS code behaves the same with `docusaurus start` and `docusaurus build`.
 
 :::tip
 

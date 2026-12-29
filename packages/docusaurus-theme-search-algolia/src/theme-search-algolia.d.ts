@@ -5,49 +5,33 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// TODO Docusaurus v4: remove after we drop support for DocSearch v3
-declare module '@docsearch/react/button';
-declare module '@docsearch/react/useDocSearchKeyboardEvents';
-declare module '@docsearch/react/version';
-
 declare module '@docusaurus/theme-search-algolia' {
-  import type {DeepPartial, Overwrite, Optional} from 'utility-types';
+  import type {DeepPartial, Overwrite} from 'utility-types';
 
-  import type {DocSearchProps} from '@docsearch/react';
-  import type {FacetFilters} from 'algoliasearch/lite';
+  import type {DocSearchAIProps, DocSearchAskAi} from '@docsearch/react';
 
-  // The config after normalization (e.g. AskAI string -> object)
-  // This matches DocSearch v4.3+ AskAi configuration
-  export type AskAiConfig = {
-    indexName: string;
-    apiKey: string;
-    appId: string;
-    assistantId: string;
-    searchParameters?: {
-      facetFilters?: FacetFilters;
-    };
-    suggestedQuestions?: boolean;
-  };
+  // `tools` won't currently work as they require functions
+  export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
-  // DocSearch props that Docusaurus exposes directly through props forwarding
-  type DocusaurusDocSearchProps = Pick<
-    DocSearchProps,
-    | 'appId'
-    | 'apiKey'
-    | 'indexName'
-    | 'placeholder'
-    | 'translations'
-    | 'searchParameters'
-    | 'insights'
-    | 'initialQuery'
+  export type ThemeConfigAlgolia = Omit<
+    DocSearchAIProps,
+    // Declared below
+    | 'askAi'
+    // Lost when the theme config is serialized: only work as SearchBar props
+    | 'footerAction'
+    | 'getMissingResultsUrl'
+    | 'hitComponent'
+    | 'interceptAskAiEvent'
+    | 'navigator'
+    | 'portalContainer'
+    | 'resultsFooterComponent'
+    | 'transformItems'
+    | 'transformSearchClient'
+    // Replaces the color mode of the whole site while the modal is open
+    | 'theme'
   > & {
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
-  };
-
-  export type ThemeConfigAlgolia = DocusaurusDocSearchProps & {
-    // TODO Docusaurus v4: upgrade to DocSearch v4, migrate indexName to indices
-    indexName: string;
 
     // Docusaurus custom options, not coming from DocSearch
     contextualSearch: boolean;
@@ -65,9 +49,14 @@ declare module '@docusaurus/theme-search-algolia' {
       // Required fields:
       appId: ThemeConfigAlgolia['appId'];
       apiKey: ThemeConfigAlgolia['apiKey'];
-      indexName: ThemeConfigAlgolia['indexName'];
+      indices: ThemeConfigAlgolia['indices'];
+      facets?: ThemeConfigAlgolia['facets'];
       // askAi also accepts a shorter string form
-      askAi?: string | Optional<AskAiConfig, 'indexName' | 'appId' | 'apiKey'>;
+      askAi?: string | AskAiConfig;
+      replaceSearchResultPathname?: {
+        from: string | RegExp;
+        to: string;
+      };
     }
   >;
 
@@ -79,8 +68,8 @@ declare module '@docusaurus/theme-search-algolia' {
     algolia?: UserThemeConfigAlgolia;
   };
 
-  // Adds the theme config fields to the @docusaurus/types interfaces
-  // Their names intentionally shadow the ThemeConfig types of this module
+  // Nested on purpose: at the top level, it would replace @docusaurus/types
+  // See https://github.com/meta/docusaurus/pull/12723
   /* eslint-disable @typescript-eslint/no-shadow */
   module '@docusaurus/types' {
     interface ThemeConfig {
@@ -103,22 +92,39 @@ declare module '@theme/SearchPage' {
 
 declare module '@theme/SearchBar' {
   import type {ReactNode} from 'react';
+  import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
 
-  export default function SearchBar(): ReactNode;
+  export interface Props extends SearchBarProps {}
+
+  export default function SearchBar(props: Props): ReactNode;
 }
 
 declare module '@theme/SearchTranslations' {
-  import type {DocSearchTranslations} from '@docsearch/react';
+  import type {DocSearchAITranslations} from '@docsearch/react';
 
-  const translations: DocSearchTranslations & {
-    placeholder: string;
-    // TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
-    modal?: {
-      searchBox?: {
-        placeholderText?: string;
-        placeholderTextAskAi?: string;
-      };
-    };
-  };
+  type NotRenderedKeys =
+    // Not a label, it replaces the default rendering
+    | 'aggregatedToolCallNode'
+    // Declared by DocSearch 5.3.0 but never rendered
+    | 'resultsSectionTitle'
+    | 'feedbackCloseButtonTitle'
+    | 'feedbackDisclaimerText';
+
+  // DocSearch types make every label optional:
+  // require them all to translate them
+  type AllLabels<T> = T extends (...args: never[]) => unknown
+    ? T
+    : T extends object
+      ? {
+          [K in Exclude<keyof T, NotRenderedKeys>]-?: AllLabels<
+            NonNullable<T[K]>
+          >;
+        }
+      : T;
+
+  // Using the "AI" translations type as it covers both search only and AI
+  export type SearchTranslations = AllLabels<DocSearchAITranslations>;
+
+  const translations: SearchTranslations;
   export default translations;
 }

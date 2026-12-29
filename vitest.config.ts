@@ -13,6 +13,9 @@ import {transformWithOxc} from 'vite';
 
 // Force UTC so snapshots involving dates are stable across local & CI runs.
 process.env.TZ = 'UTC';
+// Force English Git error messages in snapshots, without changing the locale
+// like LC_ALL would: LANGUAGE only selects the gettext translations.
+process.env.LANGUAGE = 'en';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 
@@ -34,7 +37,6 @@ const ignorePatterns = [
   '**/packages/docusaurus-plugin-content-pages/lib/**',
   '**/packages/docusaurus-theme-classic/lib/**',
   '**/packages/docusaurus-theme-common/lib/**',
-  '**/packages/docusaurus-migrate/lib/**',
   '**/test/**',
   '**/argos/**',
 ];
@@ -50,6 +52,12 @@ const resolveAliases: AliasOptions = [
 
   // Stub `@generated/*` modules for tests
   {find: /^@generated\/.*/, replacement: `${rootDir}test/emptyModule.ts`},
+
+  // Resolve `@theme/*` components provided by theme-search-algolia
+  {
+    find: /^@theme\/(SearchBar|SearchTranslations)$/,
+    replacement: `${rootDir}packages/docusaurus-theme-search-algolia/src/theme/$1`,
+  },
 
   // Resolve `@theme/*` aliases to theme-classic components
   // This won't always be true, but good enough for now
@@ -132,7 +140,7 @@ export default defineConfig({
       },
     },
     // Default 5s timeout often fails on Windows runners.
-    // See https://github.com/facebook/docusaurus/pull/8259
+    // See https://github.com/meta/docusaurus/pull/8259
     testTimeout: 25000,
     include: [
       // Vitest default

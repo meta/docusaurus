@@ -51,5 +51,4 @@ export type Options = {
   cssCascadeLayers?: false | CssCascadeLayersPluginOptions;
 };
 
-// Theme config fields of all the themes of this preset, including Algolia's
 export type ThemeConfig = UserThemeConfig;

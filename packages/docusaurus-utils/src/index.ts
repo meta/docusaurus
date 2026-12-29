@@ -41,6 +41,7 @@ export {
   parseURLPath,
   parseLocalURLPath,
   parseURLOrPath,
+  canParseURLOrPath,
   toURLPath,
   serializeURLPath,
   hasSSHProtocol,
@@ -90,7 +91,8 @@ export {
   escapePath,
   addTrailingPathSeparator,
 } from './pathUtils';
-export {md5Hash, simpleHash, docuHash} from './hashUtils';
+// No md5Hash export: FIPS mode forbids MD5, see https://github.com/meta/docusaurus/pull/13007
+export {hashString, simpleHash, docuHash} from './hashUtils';
 export {
   getAssetRuleUtils,
   findAssetRule,

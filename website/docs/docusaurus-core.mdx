@@ -336,7 +336,7 @@ You can even omit the children prop and specify a translation string in your `co
 
 :::info
 
-The `<Translate>` component supports interpolation. You can also implement [string pluralization](https://github.com/facebook/docusaurus/pull/i18n/i18n-tutorial.mdx#pluralization) through some custom code and the [`translate` imperative API](#translate-imperative).
+The `<Translate>` component supports interpolation. You can also implement [string pluralization](https://github.com/meta/docusaurus/pull/i18n/i18n-tutorial.mdx#pluralization) through some custom code and the [`translate` imperative API](#translate-imperative).
 
 :::
 
@@ -411,7 +411,7 @@ The `siteConfig` object only contains **serializable values** (values that are p
 
 React hook to access the [`themeConfig`](api/docusaurus.config.js.mdx#themeConfig) object of the site, after themes and plugins have [validated and normalized it](api/plugin-methods/static-methods.mdx#validateThemeConfig).
 
-Its TypeScript type includes the fields declared by the themes and plugins you installed.
+Its TypeScript type includes the fields of the themes and plugins whose types are loaded. For optional ones, you may have to [load their types](typescript-support.mdx#ambient-types-for-optional-plugins).
 
 Usage example:
 

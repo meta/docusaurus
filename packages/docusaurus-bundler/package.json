@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-bundler"
   },
   "license": "MIT",
@@ -33,11 +33,9 @@
     "minimizer-webpack-plugin": "catalog:",
     "postcss": "catalog:",
     "postcss-loader": "catalog:",
-    "postcss-preset-env": "catalog:",
     "semver": "catalog:",
     "tslib": "catalog:",
-    "webpack": "catalog:",
-    "webpackbar": "catalog:"
+    "webpack": "catalog:"
   },
   "devDependencies": {
     "@swc/core": "catalog:"
@@ -51,6 +49,6 @@
     }
   },
   "engines": {
-    "node": ">=24.21"
+    "node": ">=26.15.1"
   }
 }

@@ -5,7 +5,7 @@
   "main": "lib/index.js",
   "types": "src/plugin-pwa.d.ts",
   "scripts": {
-    "build": "tsc --build && copy-untyped-files && format-gitignored-files \"lib/theme/**/*.js\"",
+    "build": "tsc --build && copy-untyped-files && oxfmt --no-ignore=vcs \"lib/theme/**/*.js\"",
     "watch": "run-p -c copy:watch build:watch",
     "build:watch": "tsc --build --watch",
     "copy:watch": "copy-untyped-files --watch"
@@ -15,20 +15,21 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-plugin-pwa"
   },
   "license": "MIT",
   "dependencies": {
     "@docusaurus/bundler": "workspace:*",
     "@docusaurus/core": "workspace:*",
+    "@docusaurus/fs": "workspace:*",
+    "@docusaurus/glob": "workspace:*",
     "@docusaurus/logger": "workspace:*",
     "@docusaurus/theme-common": "workspace:*",
     "@docusaurus/theme-translations": "workspace:*",
     "@docusaurus/types": "workspace:*",
     "@docusaurus/utils": "workspace:*",
     "@docusaurus/utils-validation": "workspace:*",
-    "clsx": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:",
     "workbox-build": "catalog:",
@@ -44,6 +45,6 @@
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.21"
+    "node": ">=26.15.1"
   }
 }

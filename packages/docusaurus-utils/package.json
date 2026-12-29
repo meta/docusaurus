@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-utils"
   },
   "license": "MIT",
@@ -22,18 +22,18 @@
     "@docusaurus/fs": "workspace:*",
     "@docusaurus/logger": "workspace:*",
     "@docusaurus/types": "workspace:*",
-    "execa": "catalog:",
     "github-slugger": "catalog:",
     "jiti": "catalog:",
     "js-yaml": "catalog:",
     "lodash": "catalog:",
     "p-queue": "catalog:",
     "resolve-pathname": "catalog:",
+    "tinyexec": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
   },
   "engines": {
-    "node": ">=24.21"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@types/react-dom": "catalog:",

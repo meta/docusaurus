@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/facebook/docusaurus.git",
+    "url": "https://github.com/meta/docusaurus.git",
     "directory": "packages/docusaurus-mdx-loader"
   },
   "license": "MIT",
@@ -27,6 +27,7 @@
     "astring": "catalog:",
     "escape-html": "catalog:",
     "estree-util-value-to-estree": "catalog:",
+    "hast-util-to-estree": "catalog:",
     "image-size": "catalog:",
     "mdast-util-mdx": "catalog:",
     "mdast-util-to-string": "catalog:",
@@ -46,7 +47,9 @@
     "@docusaurus/types": "workspace:*",
     "@types/escape-html": "catalog:dev",
     "@types/estree": "catalog:dev",
+    "@types/hast": "catalog:dev",
     "@types/mdast": "catalog:",
+    "@types/react-dom": "catalog:",
     "@types/unist": "catalog:dev",
     "lodash": "catalog:",
     "mdast-util-directive": "catalog:",
@@ -62,6 +65,6 @@
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=24.21"
+    "node": ">=26.15.1"
   }
 }
