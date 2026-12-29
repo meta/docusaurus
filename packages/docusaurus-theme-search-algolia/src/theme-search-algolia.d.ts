@@ -67,8 +67,11 @@ declare module '@theme/SearchPage' {
 
 declare module '@theme/SearchBar' {
   import type {ReactNode} from 'react';
+  import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
 
-  export default function SearchBar(): ReactNode;
+  export interface Props extends SearchBarProps {}
+
+  export default function SearchBar(props: Props): ReactNode;
 }
 
 declare module '@theme/SearchTranslations' {
