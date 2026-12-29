@@ -67,7 +67,7 @@ function importDocSearchModalIfNeeded(kind: ModalKind) {
 
 function useNavigator({
   externalUrlRegex,
-}: Pick<SearchBarProps, 'externalUrlRegex'>) {
+}: Pick<ThemeConfigAlgolia, 'externalUrlRegex'>) {
   const history = useHistory();
   const [navigator] = useState<DocSearchModalProps['navigator']>(() => {
     return {
@@ -120,7 +120,7 @@ function useResultsFooterComponent({
   closeModal,
 }: {
   closeModal: () => void;
-}): SearchBarProps['resultsFooterComponent'] {
+}): DocSearchModalProps['resultsFooterComponent'] {
   return useMemo(
     () =>
       // eslint-disable-next-line react/display-name
@@ -158,6 +158,7 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
   );
 }
 
+// Receives the theme config overridden by the SearchBar props
 function DocSearch({
   externalUrlRegex,
   ...props
