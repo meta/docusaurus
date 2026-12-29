@@ -189,7 +189,6 @@ export type RouteChunkNames = {
  *     component: () => import('./Pages.js'),
  *     content.foo: () => import('./doc1.md'),
  *   },
- *   optsModules: ['./Pages.js', './doc1.md'],
  *   optsWebpack: [
  *     require.resolveWeak('./Pages.js'),
  *     require.resolveWeak('./doc1.md'),
@@ -203,7 +202,6 @@ export type Registry = {
   readonly [chunkName: string]: [
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     Loader: () => Promise<any>,
-    ModuleName: string,
     ResolvedModuleName: string,
   ];
 };
