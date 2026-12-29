@@ -15,10 +15,7 @@ import {
   type PullRequest,
 } from '../generateChangelog';
 
-const FixturesDir = path.join(
-  import.meta.dirname,
-  '__fixtures__/generateChangelog',
-);
+const FixturesDir = path.join(import.meta.dirname, '__fixtures__');
 
 const date = new Date('2026-12-29T12:00:00Z');
 
@@ -191,7 +188,7 @@ describe('generateChangelog', () => {
       - pr: ignore
       - pr: showcase
 
-      To support a new label, add it to CategoryTitles in admin/scripts/generateChangelog.ts]
+      To support a new label, add it to CategoryTitles in admin/scripts/changelog/generateChangelog.ts]
     `);
   });
 

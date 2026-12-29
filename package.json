@@ -47,7 +47,7 @@
     "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`-`git rev-parse --short=7 HEAD`",
     "canary:bumpVersion": "pnpm bumpVersion `pnpm --silent canary:version`",
     "canary:publish": "pnpm --recursive publish --tag canary --no-git-checks",
-    "changelog": "node admin/scripts/generateChangelog.ts",
+    "changelog": "node admin/scripts/changelog/generateChangelog.ts",
     "postinstall": "pnpm build:packages",
     "prepare": "husky",
     "format": "oxfmt .",

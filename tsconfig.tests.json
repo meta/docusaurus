@@ -29,7 +29,7 @@
     "packages/*/src/**/*.d.ts",
     "packages/*/src/**/*.d.mts",
     "__tests__/**/*",
-    "admin/scripts/__tests__/**/*",
+    "admin/scripts/**/__tests__/**/*",
     "packages/*/**/__tests__/**/*",
     "packages/*/**/*.test.ts",
     "packages/*/**/*.test.tsx"
