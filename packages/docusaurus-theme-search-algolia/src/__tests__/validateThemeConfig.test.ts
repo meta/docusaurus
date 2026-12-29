@@ -100,6 +100,21 @@ describe('validateThemeConfig', () => {
     );
   });
 
+  it('rejects an unknown keyboard shortcut', () => {
+    const algolia: AlgoliaInput = {
+      indices: ['index'],
+      apiKey: 'apiKey',
+      appId: 'BH4D9OD16A',
+      // @ts-expect-error: expected type error!
+      keyboardShortcuts: {'/': false, Esc: true},
+    };
+    expect(() =>
+      testValidateThemeConfig(algolia),
+    ).toThrowErrorMatchingInlineSnapshot(
+      `[ValidationError: "algolia.keyboardShortcuts.Esc" is not allowed]`,
+    );
+  });
+
   it('undefined config', () => {
     const algolia = undefined;
     expect(() =>
