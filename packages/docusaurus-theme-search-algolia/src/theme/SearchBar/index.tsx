@@ -19,9 +19,11 @@ import {
   useSearchLinkCreator,
   useNormalizeIndices,
   useDocSearchTranslations,
+  useAlgoliaThemeConfig,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import type {Props} from '@theme/SearchBar';
 import type {
   InternalDocSearchHit,
   DocSearchModal as DocSearchModalType,
@@ -31,7 +33,8 @@ import type {
   DocSearchTransformClient,
   DocSearchHit,
 } from '@docsearch/react';
-import type {DocSearchProps} from '@docusaurus/theme-search-algolia/client';
+import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
+import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
 
@@ -65,7 +68,7 @@ function importDocSearchModalIfNeeded(kind: ModalKind) {
 
 function useNavigator({
   externalUrlRegex,
-}: Pick<DocSearchProps, 'externalUrlRegex'>) {
+}: Pick<ThemeConfigAlgolia, 'externalUrlRegex'>) {
   const history = useHistory();
   const [navigator] = useState<DocSearchModalProps['navigator']>(() => {
     return {
@@ -96,7 +99,7 @@ function useTransformSearchClient(): DocSearchModalProps['transformSearchClient'
   );
 }
 
-function useTransformItems(props: Pick<DocSearchProps, 'transformItems'>) {
+function useTransformItems(props: Pick<SearchBarProps, 'transformItems'>) {
   const processSearchResultUrl = useSearchResultUrlProcessor();
   const [transformItems] = useState<DocSearchModalProps['transformItems']>(
     () => {
@@ -118,7 +121,7 @@ function useResultsFooterComponent({
   closeModal,
 }: {
   closeModal: () => void;
-}): DocSearchProps['resultsFooterComponent'] {
+}): DocSearchModalProps['resultsFooterComponent'] {
   return useMemo(
     () =>
       // eslint-disable-next-line react/display-name
@@ -156,7 +159,11 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
   );
 }
 
-function DocSearch({externalUrlRegex, ...props}: DocSearchProps) {
+// Receives the theme config overridden by the SearchBar props
+function DocSearch({
+  externalUrlRegex,
+  ...props
+}: ThemeConfigAlgolia & SearchBarProps) {
   const navigator = useNavigator({externalUrlRegex});
   const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
@@ -277,17 +284,17 @@ function throwIfRemovedProps(props: {[propName: string]: unknown}): void {
   });
 }
 
-export default function SearchBar(props: Partial<DocSearchProps>): ReactNode {
+export default function SearchBar(props: Props): ReactNode {
   throwIfRemovedProps(props);
 
-  const {siteConfig} = useDocusaurusContext();
+  const {algolia} = useAlgoliaThemeConfig();
 
-  const docSearchProps: DocSearchProps = {
-    ...(siteConfig.themeConfig.algolia as DocSearchProps),
-    // Let props override theme config
-    // See https://github.com/meta/docusaurus/pull/11581
-    ...props,
-  };
-
-  return <DocSearch {...docSearchProps} />;
+  return (
+    <DocSearch
+      {...algolia}
+      // Let props override theme config
+      // See https://github.com/meta/docusaurus/pull/11581
+      {...props}
+    />
+  );
 }

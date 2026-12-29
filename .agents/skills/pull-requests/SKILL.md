@@ -61,7 +61,6 @@ Don't credit a suggestion that barely influenced the final change.
 - For a bug fix, start the stack with a PR that only reproduces the bug, once you have a [real reproduction](../verification/SKILL.md#bug-fixes). For a bug visible on the site, add a dogfood page (see [Dogfooding](../../../AGENTS.md#dogfooding)): its deploy preview and Argos show the bug, and the fix PR shows the fix as a visual diff. Otherwise, add tests capturing the current behavior.
 - To stack a PR, create it with the lower PR branch as its base, then run `gh stack link <bottom-PR> <top-PR>` ([`gh-stack`](https://github.com/github/gh-stack) extension) from the checkout. Otherwise, GitHub doesn't show the stack, and the CI doesn't run on the upper PR.
 - Linking doesn't trigger `argos.yml`: if the upper PR has the `Argos` label, remove and re-add it.
-- After the bottom PR is merged, GitHub rebases the upper PR onto `main` and force-pushes it: `git fetch` before rebasing it locally.
 
 ## Preliminary PRs
 
@@ -82,8 +81,9 @@ When a Dependabot PR needs more than the version bump to pass CI, don't push to 
 
 ## Labels
 
-- Give each PR exactly one `pr: <type>` label, picked from the existing labels (`gh label list --search "pr:"`). It categorizes the PR in the changelog. Use `pr: ignore` for changes too insignificant to appear in a user-facing changelog.
-- Before calling a change breaking (`pr: breaking change` label, `## Breaking Changes` section), check what it breaks against the public API rules of [`AGENTS.md`](../../../AGENTS.md#linting--formatting): changes that only affect unsafe theme components or the behavior of `/internal` entry points are not breaking.
+- Give each PR a `pr: <type>` label, picked from the existing labels (`gh label list --search "pr:"`). It categorizes the PR in the changelog. If a PR needs several labels because it mixes distinct changes, suggest splitting it. Combine labels only when the change can't be split, like a dependency upgrade that is also a breaking change.
+- Use `pr: ignore` for any PR that doesn't deserve a mention in the changelog, whatever its type. Use your judgment: insignificant entries are noise, and users stop reading a changelog that is too long.
+- Before calling a change breaking (`pr: breaking change` label, `## Breaking Changes` section), check that something that works in the latest stable release stops working or behaves differently. Also check what it breaks against the public API rules of [`AGENTS.md`](../../../AGENTS.md#linting--formatting): changes that only affect unsafe theme components or the behavior of `/internal` entry points are not breaking.
 - If the PR can affect visual rendering (HTML markup, CSS, theme components…), also add the `Argos` label. It runs the visual regression tests (see `.github/workflows/argos.yml`).
 
 ## CI checks

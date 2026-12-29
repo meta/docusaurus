@@ -15,4 +15,4 @@ export {useAlgoliaAskAi} from './useAlgoliaAskAi';
 export {useSearchQueryString, useSearchLinkCreator} from './searchPage';
 export {useNormalizeIndices} from './useNormalizeIndices';
 export {useDocSearchTranslations} from './useDocSearchTranslations';
-export type {DocSearchProps} from './types';
+export type {SearchBarProps} from './types';

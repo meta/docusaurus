@@ -8,7 +8,7 @@
 import {useMemo} from 'react';
 import {mergeFacetFilters} from '@docsearch/react/utils';
 import {useAlgoliaContextualFacetFilters} from './useAlgoliaContextualFacetFilters';
-import type {DocSearchProps} from './types';
+import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 import type {DocSearchIndex} from '@docsearch/react';
 import type {FacetFilters} from 'algoliasearch/lite';
 
@@ -51,7 +51,7 @@ export function normalizeIndices(
 export function useNormalizeIndices({
   indices,
   contextualSearch,
-}: Pick<DocSearchProps, 'indices' | 'contextualSearch'>): DocSearchIndex[] {
+}: Pick<ThemeConfigAlgolia, 'indices' | 'contextualSearch'>): DocSearchIndex[] {
   const contextualFacetFilters = useAlgoliaContextualFacetFilters();
 
   return useMemo(

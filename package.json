@@ -47,11 +47,11 @@
     "canary:version": "echo `pnpm --silent canary:getCoreVersion`-canary-`git rev-list --count HEAD`-`git rev-parse --short=7 HEAD`",
     "canary:bumpVersion": "pnpm bumpVersion `pnpm --silent canary:version`",
     "canary:publish": "pnpm --recursive publish --tag canary --no-git-checks",
-    "changelog": "lerna-changelog",
+    "changelog": "node admin/scripts/changelog/generateChangelog.ts",
     "postinstall": "pnpm build:packages",
     "prepare": "husky",
     "format": "oxfmt .",
-    "format:website:build": "format-gitignored-files --config=.oxfmtrc.website.build.json \"website/build/**/*.{html,css,json}\"",
+    "format:website:build": "oxfmt --no-ignore=vcs --config=.oxfmtrc.website.build.json \"website/build/**/*.{html,css,json}\"",
     "format:diff": "oxfmt --list-different .",
     "lint": "pnpm lint:js && pnpm lint:style && pnpm lint:spelling && pnpm lint:syncpack && pnpm lint:catalogs && pnpm lint:deps && pnpm lint:dependency-trees && pnpm lint:knip && pnpm lint:knip:production && pnpm format:diff",
     "lint:js": "eslint --cache --report-unused-disable-directives \"**/*.{js,jsx,ts,tsx,mjs}\"",
@@ -122,7 +122,6 @@
     "jiti": "catalog:",
     "jsdom": "catalog:dev",
     "knip": "catalog:dev",
-    "lerna-changelog": "catalog:dev",
     "lint-staged": "catalog:dev",
     "lodash": "catalog:",
     "npm-run-all2": "catalog:dev",
@@ -145,20 +144,5 @@
   "engines": {
     "node": ">=26.15.1",
     "pnpm": ">=12.26.0"
-  },
-  "changelog": {
-    "repo": "meta/docusaurus",
-    "labels": {
-      "pr: breaking change": ":boom: Breaking Change",
-      "pr: new feature": ":rocket: New Feature",
-      "pr: bug fix": ":bug: Bug Fix",
-      "pr: performance": ":zap: Performance",
-      "pr: polish": ":nail_care: Polish",
-      "pr: documentation": ":memo: Documentation",
-      "pr: dependencies": ":robot: Dependencies",
-      "pr: maintenance": ":wrench: Maintenance",
-      "pr: translations": ":globe_with_meridians: Translations"
-    },
-    "cacheDir": ".changelog"
   }
 }

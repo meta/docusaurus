@@ -6,8 +6,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "copy-untyped-files": "copyUntypedFiles.js",
-    "format-gitignored-files": "formatGitignoredFiles.js"
+    "copy-untyped-files": "copyUntypedFiles.js"
   },
   "dependencies": {
     "@docusaurus/fs": "workspace:*",

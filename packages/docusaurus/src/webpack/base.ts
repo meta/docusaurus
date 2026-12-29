@@ -93,6 +93,7 @@ export async function createBaseConfig({
   const name = isServer ? 'server' : 'client';
   const mode = isProd ? 'production' : 'development';
 
+  const reactAliases = getReactAliases(siteDir);
   const themeAliases = await loadThemeAliases({siteDir, plugins});
 
   const createJsLoader = await createJsLoaderFactory({siteDir, siteConfig});
@@ -114,6 +115,8 @@ export async function createBaseConfig({
       // Because Webpack does not evict the cache on alias/swizzle changes,
       // See https://github.com/webpack/webpack/issues/13627
       themeAliases,
+      // With pnpm, these paths change on any peer upgrade, even @types/react
+      reactAliases,
       // Loader and minimizer options are not part of the cache key
       // Changing the target browsers or Node.js version must evict the cache
       // The same Browserslist queries can match other browsers over time and
@@ -215,7 +218,7 @@ export async function createBaseConfig({
         process.cwd(),
       ],
       alias: {
-        ...getReactAliases(siteDir),
+        ...reactAliases,
         '@site': siteDir,
         '@generated': generatedFilesDir,
         ...(await loadDocusaurusAliases()),
