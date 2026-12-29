@@ -5,10 +5,11 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {afterEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import SearchBar from '../theme/SearchBar';
+import SearchBar from '@theme/SearchBar';
+import type {WrapperProps} from '@docusaurus/types';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
@@ -82,5 +83,21 @@ describe('SearchBar props', () => {
   it('override the theme config', () => {
     render(<SearchBar translations={{button: {buttonText: 'Prop text'}}} />);
     expect(screen.getByRole('button')).toHaveTextContent('Prop text');
+  });
+
+  it('are accepted by a swizzle wrapper', () => {
+    function SearchBarWrapper(props: WrapperProps<typeof SearchBar>) {
+      return <SearchBar {...props} />;
+    }
+    render(
+      <SearchBarWrapper translations={{button: {buttonText: 'Prop text'}}} />,
+    );
+    expect(screen.getByRole('button')).toHaveTextContent('Prop text');
+  });
+
+  it('are declared by all the themes declaring the module', () => {
+    // A declaration without props adds an overload that WrapperProps can pick
+    // @ts-expect-error: the props param is required
+    expectTypeOf(SearchBar).toBeCallableWith();
   });
 });

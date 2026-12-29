@@ -23,6 +23,7 @@ import {
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import type {Props} from '@theme/SearchBar';
 import type {
   InternalDocSearchHit,
   DocSearchModal as DocSearchModalType,
@@ -283,7 +284,7 @@ function throwIfRemovedProps(props: {[propName: string]: unknown}): void {
   });
 }
 
-export default function SearchBar(props: SearchBarProps): ReactNode {
+export default function SearchBar(props: Props): ReactNode {
   throwIfRemovedProps(props);
 
   const {algolia} = useAlgoliaThemeConfig();
