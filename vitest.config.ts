@@ -55,7 +55,7 @@ const resolveAliases: AliasOptions = [
 
   // Resolve `@theme/*` components provided by theme-search-algolia
   {
-    find: /^@theme\/(SearchTranslations)$/,
+    find: /^@theme\/(SearchBar|SearchTranslations)$/,
     replacement: `${rootDir}packages/docusaurus-theme-search-algolia/src/theme/$1`,
   },
 
