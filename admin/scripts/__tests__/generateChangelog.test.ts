@@ -29,13 +29,17 @@ async function readFixture(fileName: string) {
 function createPullRequest({
   number,
   author = null,
-}: Pick<PullRequest, 'number'> & Partial<PullRequest>): PullRequest {
+  labels = ['pr: new feature'],
+}: Pick<PullRequest, 'number'> & {
+  author?: PullRequest['author'];
+  labels?: string[];
+}): PullRequest {
   return {
     number,
     title: `Feature ${number}`,
     url: `https://github.com/meta/docusaurus/pull/${number}`,
     author,
-    labels: {nodes: [{name: 'pr: new feature'}]},
+    labels: {nodes: labels.map((name) => ({name}))},
   };
 }
 
@@ -152,6 +156,21 @@ describe('generateChangelog', () => {
         - [#1](https://github.com/meta/docusaurus/pull/1) Feature 1
       - Other
         - [#2](https://github.com/meta/docusaurus/pull/2) Feature 2"
+    `);
+  });
+
+  it('throws for unknown "pr: " labels', () => {
+    const pullRequests = [
+      createPullRequest({number: 1, labels: ['CLA Signed', 'pr: ignore']}),
+      createPullRequest({number: 2, labels: ['pr: bug fix', 'pr: unknown']}),
+      createPullRequest({number: 3, labels: ['pr: internal']}),
+    ];
+
+    expect(() => renderChangelog({commits: [], pullRequests, date}))
+      .toThrowErrorMatchingInlineSnapshot(`
+      [Error: Unknown PR labels, add them to CategoryTitles:
+      - "pr: unknown" on https://github.com/meta/docusaurus/pull/2
+      - "pr: internal" on https://github.com/meta/docusaurus/pull/3]
     `);
   });
 
