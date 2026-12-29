@@ -76,15 +76,25 @@ function aliasRouteModules(
   routeModules: RouteModules,
   aliasContext: ModuleAliasContext,
 ): RouteModules {
-  return _.mapValues(routeModules, (value) => {
-    if (isModule(value)) {
-      return aliasModule(value, aliasContext);
-    }
-    if (Array.isArray(value)) {
-      return value.map((item) => aliasRouteModules(item, aliasContext));
-    }
-    return aliasRouteModules(value, aliasContext);
-  });
+  return _.mapValues(routeModules, (value) =>
+    aliasRouteModulesValue(value, aliasContext),
+  );
+}
+
+function aliasRouteModulesValue(
+  value: RouteModules[string],
+  aliasContext: ModuleAliasContext,
+): RouteModules[string] {
+  if (isModule(value)) {
+    return aliasModule(value, aliasContext);
+  }
+  if (Array.isArray(value)) {
+    // The types forbid it, but the codegen also supports arrays of modules
+    return value.map(
+      (item) => aliasRouteModulesValue(item, aliasContext) as RouteModules,
+    );
+  }
+  return aliasRouteModules(value, aliasContext);
 }
 
 function aliasModule(module: Module, aliasContext: ModuleAliasContext): Module {

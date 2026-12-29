@@ -425,6 +425,24 @@ describe('aliasRouteModulePaths', () => {
     `);
   });
 
+  it('aliases arrays of module paths', () => {
+    const routeConfig: RouteConfig = {
+      path: '/page',
+      component: '@theme/Page',
+      modules: {
+        // @ts-expect-error: not allowed by the types, but works in JS plugins
+        items: [dataPath('a.json'), dataPath('b.json')],
+      },
+    };
+
+    expect(aliasRouteModulePaths(routeConfig, aliasContext).modules).toEqual({
+      items: [
+        '@generated/my-plugin/default/a.json',
+        '@generated/my-plugin/default/b.json',
+      ],
+    });
+  });
+
   it('keeps routes that are already aliased unchanged', () => {
     const routeConfig: RouteConfig = {
       path: '/page',
