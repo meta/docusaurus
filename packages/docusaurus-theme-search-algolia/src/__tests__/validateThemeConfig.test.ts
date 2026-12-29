@@ -804,7 +804,7 @@ describe('validateThemeConfig', () => {
         });
       });
 
-      it('rejects a searchParameters index missing from indices', () => {
+      it('rejects all the searchParameters indices missing from indices', () => {
         const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
           indices: ['index'],
@@ -812,14 +812,18 @@ describe('validateThemeConfig', () => {
           askAi: {
             agentId: '11111111-2222-4333-8444-555555555555',
             indices: ['ai-index'],
-            searchParameters: {'ai-index-typo': {}},
+            searchParameters: {
+              'ai-index-typo': {},
+              'ai-index': {},
+              'other-index': {},
+            },
           },
         };
 
         expect(() =>
           testValidateThemeConfig(algolia),
         ).toThrowErrorMatchingInlineSnapshot(
-          `[ValidationError: "algolia.askAi.searchParameters" contains the index "ai-index-typo", missing from "algolia.askAi.indices": the agent only searches these indices.]`,
+          `[ValidationError: "algolia.askAi.searchParameters" contains the indices [ai-index-typo, other-index], missing from "algolia.askAi.indices": the agent only searches these indices.]`,
         );
       });
 
