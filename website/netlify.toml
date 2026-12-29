@@ -13,7 +13,6 @@ publish = "website/build"
 NODE_VERSION = "26"
 NODE_OPTIONS = "--max_old_space_size=8192"
 
-
 # Note, we run build:packages and git backfill in parallel to speed up builds
 # We run "git backfill" here to ensure the full Git history is available fast
 # See https://github.com/meta/docusaurus/pull/11553

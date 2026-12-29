@@ -9,10 +9,9 @@ import {describe, expect, it} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import defaultTranslations from '@theme/SearchTranslations';
 import {useDocSearchTranslations} from '../client/useDocSearchTranslations';
-import type {DocSearchProps} from '../client/types';
 
 function renderUseDocSearchTranslations(
-  props: Pick<DocSearchProps, 'placeholder' | 'translations'>,
+  props: Parameters<typeof useDocSearchTranslations>[0],
 ) {
   return renderHook(() => useDocSearchTranslations(props)).result.current;
 }
