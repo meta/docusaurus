@@ -804,6 +804,53 @@ describe('validateThemeConfig', () => {
         });
       });
 
+      it('rejects all the searchParameters indices missing from indices', () => {
+        const algolia: AlgoliaInput = {
+          appId: 'BH4D9OD16A',
+          indices: ['index'],
+          apiKey: 'apiKey',
+          askAi: {
+            agentId: '11111111-2222-4333-8444-555555555555',
+            indices: ['ai-index'],
+            searchParameters: {
+              'ai-index-typo': {},
+              'ai-index': {},
+              'other-index': {},
+            },
+          },
+        };
+
+        expect(() =>
+          testValidateThemeConfig(algolia),
+        ).toThrowErrorMatchingInlineSnapshot(
+          `[ValidationError: "algolia.askAi.searchParameters" contains the indices [ai-index-typo, other-index], missing from "algolia.askAi.indices": the agent only searches these indices.]`,
+        );
+      });
+
+      it.each([undefined, []])(
+        'accepts any searchParameters index with indices %j',
+        (indices) => {
+          const algolia: AlgoliaInput = {
+            appId: 'BH4D9OD16A',
+            indices: ['index'],
+            apiKey: 'apiKey',
+            askAi: {
+              agentId: '11111111-2222-4333-8444-555555555555',
+              indices,
+              searchParameters: {'ai-index': {}},
+            },
+          };
+
+          expect(testValidateThemeConfig(algolia).algolia.askAi).toEqual({
+            agentId: '11111111-2222-4333-8444-555555555555',
+            indices,
+            searchParameters: {'ai-index': {}},
+            apiKey: 'apiKey',
+            appId: 'BH4D9OD16A',
+          });
+        },
+      );
+
       it('rejects invalid facet filters', () => {
         const algolia: AlgoliaInput = {
           appId: 'BH4D9OD16A',
