@@ -13,18 +13,22 @@ declare module '@docusaurus/theme-search-algolia' {
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
-  export type ThemeConfigAlgolia = Pick<
+  export type ThemeConfigAlgolia = Omit<
     DocSearchAIProps,
-    // DocSearch props that Docusaurus exposes directly through props forwarding
-    | 'appId'
-    | 'apiKey'
-    | 'placeholder'
-    | 'translations'
-    | 'insights'
-    | 'initialQuery'
-    | 'indices'
-    | 'facets'
-    | 'resultBadgeKey'
+    // Declared below
+    | 'askAi'
+    // Lost when the theme config is serialized: only work as SearchBar props
+    | 'footerAction'
+    | 'getMissingResultsUrl'
+    | 'hitComponent'
+    | 'interceptAskAiEvent'
+    | 'navigator'
+    | 'portalContainer'
+    | 'resultsFooterComponent'
+    | 'transformItems'
+    | 'transformSearchClient'
+    // Replaces the color mode of the whole site while the modal is open
+    | 'theme'
   > & {
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
