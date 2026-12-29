@@ -61,6 +61,8 @@ export default function ComponentCreator(
   return Loadable.Map({
     loading: Loading,
     loader,
+    // The client manifest indexes the assets by chunk name, not by module path
+    modules: Object.values(flatChunkNames),
     webpack: () => optsWebpack,
     render(
       loaded: {[keyPath: string]: {[exportedName: string]: unknown}},
