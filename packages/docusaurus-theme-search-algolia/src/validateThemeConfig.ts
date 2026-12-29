@@ -29,7 +29,7 @@ function exhaustiveObject<Options>(
 ) {
   return (
     Joi.object<Required<NonNullable<Options>>, true>(schema)
-      // Sites can upgrade DocSearch and use its new options before we support them
+      // Sites can upgrade DocSearch to use its new options before we add them
       // See https://github.com/meta/docusaurus/pull/13389
       .unknown()
   );
