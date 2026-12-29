@@ -29,7 +29,7 @@ However, we need a release branch to cut the new docs version, publish a release
 
 2. Make sure all the recent PRs have a `pr: ` GitHub label. This [link](https://github.com/meta/docusaurus/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc+-label%3A%22pr%3A+breaking+change%22%2C%22pr%3A+new+feature%22%2C%22pr%3A+bug+fix%22%2C%22pr%3A+performance%22%2C%22pr%3A+polish%22%2C%22pr%3A+documentation%22%2C%22pr%3A+maintenance%22%2C%22pr%3A+internal%22%2C%22pr%3A+dependencies%22%2C%22pr%3A+showcase%22%2C%22pr%3A+ignore%22%2C%22pr%3A+translations%22+) helps you find untagged PRs.
 
-3. Run `pnpm changelog --from v3.10.0` to generate a changelog from the tagged PRs since a given release/tag. It needs the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`.
+3. Run `pnpm changelog --from v3.10.0` to generate a changelog from the tagged PRs since a given release/tag. It needs the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`. If some PRs have no `pr: ` label, it fails and explains how to label them.
 
 4. Copy that at the top of the `CHANGELOG.md` file with title `## 3.11.0 (date)`.
 

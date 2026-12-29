@@ -47,8 +47,8 @@ describe('generateChangelog', () => {
   // Real Git log and GitHub response, where PR 12038 is hidden by GitHub
   it('renders the changelog of real commits', async () => {
     const commits = parseGitLog(await readFixture('git-log.txt'));
-    const pullRequests = parsePullRequests(
-      JSON.parse(await readFixture('pull-requests.json')),
+    const pullRequests = await parsePullRequests(
+      new Response(await readFixture('pull-requests.json')),
     );
 
     expect(renderChangelog({commits, pullRequests, date}))
@@ -159,38 +159,96 @@ describe('generateChangelog', () => {
     `);
   });
 
-  it('throws for unknown "pr: " labels', () => {
+  it('throws for PRs without a known "pr: " label', () => {
     const pullRequests = [
       createPullRequest({number: 1, labels: ['CLA Signed', 'pr: ignore']}),
       createPullRequest({number: 2, labels: ['pr: bug fix', 'pr: unknown']}),
-      createPullRequest({number: 3, labels: ['pr: internal']}),
+      createPullRequest({number: 3, labels: ['CLA Signed']}),
     ];
 
     expect(() => renderChangelog({commits: [], pullRequests, date}))
       .toThrowErrorMatchingInlineSnapshot(`
-      [Error: Unknown PR labels, add them to CategoryTitles:
-      - "pr: unknown" on https://github.com/meta/docusaurus/pull/2
-      - "pr: internal" on https://github.com/meta/docusaurus/pull/3]
+      [Error: These merged PRs have no "pr: " label, or one that the changelog doesn't know:
+
+      - https://github.com/meta/docusaurus/pull/2 Feature 2 (pr: bug fix, pr: unknown)
+      - https://github.com/meta/docusaurus/pull/3 Feature 3 (no label)
+
+      To fix it:
+      1. Read each PR, and suggest a label for it to the maintainer, following the "Labels" section of .agents/skills/pull-requests/SKILL.md
+      2. Once the maintainer agrees, run: gh pr edit <url> --add-label "<label>" (and --remove-label "<label>" for an unknown one)
+      3. Generate the changelog again
+
+      Known labels:
+      - pr: breaking change
+      - pr: new feature
+      - pr: bug fix
+      - pr: performance
+      - pr: polish
+      - pr: documentation
+      - pr: dependencies
+      - pr: maintenance
+      - pr: translations
+      - pr: ignore
+      - pr: showcase
+
+      To support a new label, add it to CategoryTitles in admin/scripts/generateChangelog.ts]
     `);
   });
 
-  it('throws GitHub API errors other than missing PRs', () => {
-    expect(() =>
-      parsePullRequests({message: 'Bad credentials'}),
-    ).toThrowErrorMatchingInlineSnapshot(
-      `[Error: GitHub API error: {"message":"Bad credentials"}]`,
-    );
+  it('throws GitHub HTTP errors', async () => {
+    const response = new Response('<html>Unicorn!</html>', {
+      status: 502,
+    });
 
-    expect(() =>
-      parsePullRequests({
-        data: {repository: {pr1: null, pr2: null}},
-        errors: [
-          {type: 'NOT_FOUND', message: 'Could not resolve to a PullRequest'},
-          {type: 'RATE_LIMITED', message: 'API rate limit exceeded'},
-        ],
-      }),
-    ).toThrowErrorMatchingInlineSnapshot(
-      `[Error: GitHub API error: {"errors":[{"type":"NOT_FOUND","message":"Could not resolve to a PullRequest"},{"type":"RATE_LIMITED","message":"API rate limit exceeded"}]}]`,
-    );
+    await expect(parsePullRequests(response)).rejects
+      .toThrowErrorMatchingInlineSnapshot(`
+      [Error: GitHub API responded with HTTP 502:
+      <html>Unicorn!</html>]
+    `);
+  });
+
+  it('throws GitHub API errors other than missing PRs', async () => {
+    const response = Response.json({
+      data: {repository: {pr1: null, pr2: null}},
+      errors: [
+        {type: 'NOT_FOUND', message: 'Could not resolve to a PullRequest'},
+        {type: 'RATE_LIMITED', message: 'API rate limit exceeded'},
+      ],
+    });
+
+    await expect(parsePullRequests(response)).rejects
+      .toThrowErrorMatchingInlineSnapshot(`
+      [Error: GitHub API responded with errors:
+      [
+        {
+          "type": "NOT_FOUND",
+          "message": "Could not resolve to a PullRequest"
+        },
+        {
+          "type": "RATE_LIMITED",
+          "message": "API rate limit exceeded"
+        }
+      ]]
+    `);
+  });
+
+  it('throws when GitHub does not find the repository', async () => {
+    const response = Response.json({
+      data: {repository: null},
+      errors: [
+        {type: 'NOT_FOUND', message: 'Could not resolve to a Repository'},
+      ],
+    });
+
+    await expect(parsePullRequests(response)).rejects
+      .toThrowErrorMatchingInlineSnapshot(`
+      [Error: GitHub API responded with errors:
+      [
+        {
+          "type": "NOT_FOUND",
+          "message": "Could not resolve to a Repository"
+        }
+      ]]
+    `);
   });
 });
