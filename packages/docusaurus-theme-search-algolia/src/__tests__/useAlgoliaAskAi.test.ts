@@ -182,6 +182,14 @@ describe('useAlgoliaAskAi', () => {
     });
   });
 
+  it('keeps the tools of the askAi prop', () => {
+    const tools = {myTool: {render: () => 'My tool result'}};
+    const {result} = renderUseAlgoliaAskAi({
+      askAi: {agentId: 'agent', indices: ['index-1'], tools},
+    });
+    expect(result.current.extraAskAiProps.askAi).toMatchObject({tools});
+  });
+
   it('toggles Ask AI', () => {
     const {result} = renderUseAlgoliaAskAi({
       askAi: {agentId: 'agent'},
