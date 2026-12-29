@@ -1,0 +1,779 @@
+## Unreleased (2026-12-29)
+
+#### :boom: Breaking Change
+
+- `docusaurus-utils`
+  - [#13379](https://github.com/meta/docusaurus/pull/13379) break(utils): require the `vcs` param of `readLastUpdateData()` ([@slorber](https://github.com/slorber))
+  - [#13015](https://github.com/meta/docusaurus/pull/13015) break(utils): remove the md5Hash export ([@slorber](https://github.com/slorber))
+  - [#12182](https://github.com/meta/docusaurus/pull/12182) chore(deps): upgrade to `@11ty/gray-matter` v2 ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-search-algolia`
+  - [#13279](https://github.com/meta/docusaurus/pull/13279) break(search): upgrade to DocSearch v5 and Agent Studio Ask AI ([@slorber](https://github.com/slorber))
+  - [#13349](https://github.com/meta/docusaurus/pull/13349) break(theme-search-algolia): remove the unused `currentPlaceholder` of `useAlgoliaAskAi()` ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-fs`, `docusaurus-glob`, `docusaurus-infima`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`
+  - [#13330](https://github.com/meta/docusaurus/pull/13330) chore!: require Node.js 26.15.1 (CVE-2026-143945) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-theme-search-algolia`
+  - [#13278](https://github.com/meta/docusaurus/pull/13278) break(search): replace the Algolia `indexName` config with `indices` ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`
+  - [#13318](https://github.com/meta/docusaurus/pull/13318) break(search): rename 3 search modal translation ids to the DocSearch key names ([@slorber](https://github.com/slorber))
+  - [#11917](https://github.com/meta/docusaurus/pull/11917) break(search): upgrade Algolia DocSearch packages, require DocSearch 4.6+, drop v3 support ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`
+  - [#13206](https://github.com/meta/docusaurus/pull/13206) break(bundler): remove postcss-preset-env, rely on the Lightning CSS minimizer ([@slorber](https://github.com/slorber))
+- `docusaurus`
+  - [#13199](https://github.com/meta/docusaurus/pull/13199) break(core): make `webpack-dev-server` an optional peer dependency, only needed with Webpack ([@slorber](https://github.com/slorber))
+  - [#13048](https://github.com/meta/docusaurus/pull/13048) feat(core): check the Bun version at startup ([@slorber](https://github.com/slorber))
+  - [#12722](https://github.com/meta/docusaurus/pull/12722) break(core): clean up and group the ssgTemplate data variables (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12682](https://github.com/meta/docusaurus/pull/12682) break(core): infer `write-heading-ids` default syntax from the Markdown format, validate `--syntax` with Commander choices (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12714](https://github.com/meta/docusaurus/pull/12714) break(core): remove CircleCI env var fallbacks from the deploy command (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12717](https://github.com/meta/docusaurus/pull/12717) break(core): remove the unprefixed HTTPS, SSL_CRT_FILE and SSL_KEY_FILE env vars (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12707](https://github.com/meta/docusaurus/pull/12707) break(core): remove the @docusaurus/core/lib/babel/preset re-export (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12541](https://github.com/meta/docusaurus/pull/12541) break(core): remove the build --bundle-analyzer CLI option (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12502](https://github.com/meta/docusaurus/pull/12502) refactor(core): remove html-webpack-plugin dependency (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-infima`
+  - [#13148](https://github.com/meta/docusaurus/pull/13148) break(infima): drop system-ui from the base font stack ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-css-cascade-layers`, `docusaurus-theme-classic`
+  - [#13085](https://github.com/meta/docusaurus/pull/13085) refactor(theme-classic): use the @docusaurus/infima package instead of the npm infima package ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-svgr`
+  - [#13005](https://github.com/meta/docusaurus/pull/13005) break(svgr): remove XML namespaces of inline SVGs by default ([@slorber](https://github.com/slorber))
+  - [#12690](https://github.com/meta/docusaurus/pull/12690) break(svgr): prefix inline SVG ids to avoid clashes between SVGs (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-fs`, `docusaurus-glob`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`
+  - [#12821](https://github.com/meta/docusaurus/pull/12821) chore!: require Node.js 26.13 LTS (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-classic`
+  - [#12775](https://github.com/meta/docusaurus/pull/12775) break(theme-classic): enable `respectPrefersColorScheme` by default (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12680](https://github.com/meta/docusaurus/pull/12680) break(theme-classic): move `CodeBlock/Content/{Element,String}` to `CodeBlock/{Element,String}` (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-theme-common`
+  - [#12771](https://github.com/meta/docusaurus/pull/12771) break(theme-common): remove the `groupBy()` export, use the native `Object.groupBy()` instead (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-common`
+  - [#12764](https://github.com/meta/docusaurus/pull/12764) break(theme-common): remove unused `/internal` hooks (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12085](https://github.com/meta/docusaurus/pull/12085) break(theme-common): Remove deprecated `useColorMode` APIs (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-rsdoctor`
+  - [#12734](https://github.com/meta/docusaurus/pull/12734) break(rsdoctor): upgrade to Rsdoctor v2 for Rspack sites, keep Rsdoctor v1 for Webpack sites (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-classic`, `docusaurus-theme-common`
+  - [#12731](https://github.com/meta/docusaurus/pull/12731) break(theme-common): remove `processAdmonitionProps` (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12677](https://github.com/meta/docusaurus/pull/12677) break(theme): remove undocumented Tabs `block` prop (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12086](https://github.com/meta/docusaurus/pull/12086) break(theme): `@docusaurus/theme-common` doesn't export `<UnlistedMetadata>` anymore (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`
+  - [#12459](https://github.com/meta/docusaurus/pull/12459) break(mdx-loader): pass rich admonition titles through the `title` prop (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-docs`
+  - [#12724](https://github.com/meta/docusaurus/pull/12724) break(docs): compute the docs navigation from the translated content (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-docs`, `docusaurus-theme-classic`, `docusaurus`
+  - [#12725](https://github.com/meta/docusaurus/pull/12725) break(core, docs, theme-classic): provide the docs version metadata through route context instead of DocVersionRoot props (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-pwa`, `docusaurus-types`, `docusaurus`
+  - [#12721](https://github.com/meta/docusaurus/pull/12721) break(core, bundler, babel): make `webpack.jsLoader` receive `{isServer}`, remove `getJSLoader` `babelOptions` param (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`
+  - [#12720](https://github.com/meta/docusaurus/pull/12720) break(blog): remove the deprecated id front matter (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12684](https://github.com/meta/docusaurus/pull/12684) break(blog): remove legacy author front matter (author, author_url...) (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12555](https://github.com/meta/docusaurus/pull/12555) chore(blog): upgrade feed to v6 (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12060](https://github.com/meta/docusaurus/pull/12060) chore(deps): bump feed from 4.2.2 to 5.2.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-plugin-content-blog`, `docusaurus-theme-classic`, `docusaurus-theme-common`
+  - [#12681](https://github.com/meta/docusaurus/pull/12681) break(theme): remove legacy main-wrapper/blog-wrapper/docs-wrapper/mdx-wrapper/tabs-container class names (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-theme-classic`
+  - [#12713](https://github.com/meta/docusaurus/pull/12713) break(mdx-loader, theme-classic): remove the secondary/success/important admonition aliases (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-google-gtag`
+  - [#12708](https://github.com/meta/docusaurus/pull/12708) break(gtag): remove the no-op anonymizeIP option (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-translations`
+  - [#12675](https://github.com/meta/docusaurus/pull/12675) refactor(theme-common): move docs/blog translations to plugin client exports (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-theme-live-codeblock`
+  - [#12679](https://github.com/meta/docusaurus/pull/12679) break(mdx-loader, theme-live-codeblock): remove the `live` code block prop special case (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-types`, `docusaurus`
+  - [#12695](https://github.com/meta/docusaurus/pull/12695) break(core): rename siteConfig.ssrTemplate to ssgTemplate (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12674](https://github.com/meta/docusaurus/pull/12674) break(core): make onBrokenAnchors throw by default (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12619](https://github.com/meta/docusaurus/pull/12619) break(core): namespace site storage by default, remove future.v4.siteStorageNamespacing flag (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12624](https://github.com/meta/docusaurus/pull/12624) break(core): remove `future.faster.rspackPersistentCache` flag, always use Rspack persistent cache (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12618](https://github.com/meta/docusaurus/pull/12618) break(core): disable `markdown.mdx1Compat` options by default, remove `future.v4.mdx1CompatDisabledByDefault` flag (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12613](https://github.com/meta/docusaurus/pull/12613) break(core): remove `future.faster.gitEagerVcs` flag, make eager Git VCS the default (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12501](https://github.com/meta/docusaurus/pull/12501) break(core): always run SSG in worker threads, fix Node 25+ localStorage warning (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12084](https://github.com/meta/docusaurus/pull/12084) break(core): Remove legacy `postBuild({head})` API and v4 future flag ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-theme-classic`, `docusaurus-theme-translations`, `docusaurus-utils`
+  - [#12683](https://github.com/meta/docusaurus/pull/12683) break(mdx-loader, theme-classic): remove the caution admonition, use warning instead (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-utils-validation`, `docusaurus-utils`
+  - [#12687](https://github.com/meta/docusaurus/pull/12687) break(utils, docs, blog): remove legacy front matter tag object form (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12462](https://github.com/meta/docusaurus/pull/12462) chore(deps): upgrade gray-matter to 3 and js-yaml to 5 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-sitemap`
+  - [#12673](https://github.com/meta/docusaurus/pull/12673) break(sitemap): remove `changefreq` and `priority` options (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12620](https://github.com/meta/docusaurus/pull/12620) break(sitemap): change `lastmod` default from `null` to `'date'` (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-svgr`, `docusaurus-utils`, `docusaurus`, `lqip-loader`
+  - [#12651](https://github.com/meta/docusaurus/pull/12651) break(core): migrate from file-loader/url-loader to bundler asset modules (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-bundler`
+  - [#12567](https://github.com/meta/docusaurus/pull/12567) break(bundler): make `@swc/core` an optional peer dependency, only needed with Webpack (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-types`, `docusaurus`
+  - [#12632](https://github.com/meta/docusaurus/pull/12632) break(core): remove future.v4 config (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-preset-classic`, `docusaurus-types`, `docusaurus`
+  - [#12631](https://github.com/meta/docusaurus/pull/12631) break(preset-classic): use CSS cascade layers by default, remove `future.v4.useCssCascadeLayers`, add `cssCascadeLayers` preset option (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-pwa`
+  - [#12629](https://github.com/meta/docusaurus/pull/12629) refactor(pwa): compile the service worker with the bundler JS loader (SWC on Rspack), remove Babel dependencies (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-types`, `docusaurus`
+  - [#12626](https://github.com/meta/docusaurus/pull/12626) break(core): remove `future.faster` / `rspackBundler`, opt in for deprecated Webpack/Babel with `siteConfig.webpack` (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12625](https://github.com/meta/docusaurus/pull/12625) break(core): use Rspack by default, import Rspack statically, use Rspack types (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-bundler`, `docusaurus-faster`, `docusaurus`
+  - [#12614](https://github.com/meta/docusaurus/pull/12614) break(bundler): remove the @docusaurus/faster package, move its code and dependencies to @docusaurus/bundler (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-types`, `docusaurus`
+  - [#12621](https://github.com/meta/docusaurus/pull/12621) break(core): remove deprecated `siteConfig.onBrokenMarkdownLinks` config option (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-plugin-pwa`, `docusaurus`
+  - [#12611](https://github.com/meta/docusaurus/pull/12611) chore(bundler): remove Terser JS and HTML minifiers, remove `html-minifier-terser` (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-faster`, `docusaurus-plugin-pwa`, `docusaurus-types`, `docusaurus`
+  - [#12610](https://github.com/meta/docusaurus/pull/12610) break(core): remove `future.faster.swcJsMinimizer` flag, always minify JS with SWC (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-faster`, `docusaurus-types`, `docusaurus`
+  - [#12609](https://github.com/meta/docusaurus/pull/12609) break(core): remove `future.faster.swcHtmlMinimizer` flag, always minify HTML with SWC (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12606](https://github.com/meta/docusaurus/pull/12606) break(core): remove future.faster.swcJsLoader flag, Rspack always uses built-in SWC loader (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-sitemap`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`
+  - [#12615](https://github.com/meta/docusaurus/pull/12615) break(core): promote `future.experimental_vcs` to stable `vcs` site config, rename presets to `default` / `default-v3` (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-types`, `docusaurus`
+  - [#12604](https://github.com/meta/docusaurus/pull/12604) break(bundler): always minify CSS with Lightning CSS, remove cssnano and `future.faster.lightningCssMinimizer` (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-types`, `docusaurus`
+  - [#12605](https://github.com/meta/docusaurus/pull/12605) break(core, mdx-loader): always enable the MDX cross-compiler cache, remove the future.faster.mdxCrossCompilerCache flag (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-plugin-pwa`, `docusaurus`
+  - [#12592](https://github.com/meta/docusaurus/pull/12592) chore(core): remove unused core-js dependency (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-bundler`, `docusaurus-faster`
+  - [#12531](https://github.com/meta/docusaurus/pull/12531) break(core): use Browserslist "baseline widely available" by default (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-glob`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-pwa`, `docusaurus-plugin-sitemap`, `docusaurus-theme-classic`, `docusaurus-theme-translations`, `docusaurus-utils`, `docusaurus`
+  - [#12483](https://github.com/meta/docusaurus/pull/12483) refactor!: create new `@docusaurus/glob` package (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`
+  - [#12487](https://github.com/meta/docusaurus/pull/12487) break(typescript)!: explicitly declare Node.js types in TypeScript init template (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-plugin-content-docs`, `docusaurus-types`, `docusaurus`
+  - [#12466](https://github.com/meta/docusaurus/pull/12466) break(cli): upgrade Commander to v15 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`
+  - [#12463](https://github.com/meta/docusaurus/pull/12463) chore!: require Node.js 26.9 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-mermaid`
+  - [#12454](https://github.com/meta/docusaurus/pull/12454) break(theme-mermaid): upgrade to Mermaid 12 ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`
+  - [#12435](https://github.com/meta/docusaurus/pull/12435) break: upgrade/require React 19.3 ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-theme-classic`, `docusaurus`
+  - [#12424](https://github.com/meta/docusaurus/pull/12424) chore(bundler): upgrade css-loader v7, preserve retrocompatible class names ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-faster`, `docusaurus`
+  - [#12410](https://github.com/meta/docusaurus/pull/12410) feat: use Rspack dev server + upgrade webpack-dev-server to v6 ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-client-redirects`, `docusaurus-theme-search-algolia`, `docusaurus`
+  - [#12404](https://github.com/meta/docusaurus/pull/12404) break: migrate from Eta v2 to v4 ([@slorber](https://github.com/slorber))
+- `docusaurus-faster`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus`
+  - [#12187](https://github.com/meta/docusaurus/pull/12187) feat(faster): upgrade @rspack/core to v2 ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-ideal-image`, `lqip-loader`
+  - [#12188](https://github.com/meta/docusaurus/pull/12188) chore(deps): upgrade `sharp`, fix Argos/Playwright ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-theme-translations`, `docusaurus-utils`, `docusaurus`
+  - [#11042](https://github.com/meta/docusaurus/pull/11042) chore: switch to tinyglobby ([@benmccann](https://github.com/benmccann))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-theme-search-algolia`, `docusaurus-utils`
+  - [#12150](https://github.com/meta/docusaurus/pull/12150) refactor: replace escape-string-regexp with native RegExp.escape ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-common`, `docusaurus-theme-search-algolia`
+  - [#12108](https://github.com/meta/docusaurus/pull/12108) break(theme-common: move `useSearchQueryString()` + `useSearchLinkCreator()` to theme-search-algolia ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-mermaid`, `docusaurus-utils`, `docusaurus`
+  - [#12104](https://github.com/meta/docusaurus/pull/12104) refactor: various v4 code cleanups and soft breaking changes ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-google-analytics`, `docusaurus-preset-classic`
+  - [#12081](https://github.com/meta/docusaurus/pull/12081) break(google-analytics): remove deprecated Google Analytics plugin ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-docs`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-utils`, `docusaurus`
+  - [#12045](https://github.com/meta/docusaurus/pull/12045) feat(core): upgrade Jiti to v2 ([@slorber](https://github.com/slorber))
+- `eslint-plugin`
+  - [#12025](https://github.com/meta/docusaurus/pull/12025) break(eslint-plugin): Add ESLint flag configs, require ESLint `>= 8.57` ([@slorber](https://github.com/slorber))
+- `docusaurus-types`, `docusaurus-utils-validation`
+  - [#11988](https://github.com/meta/docusaurus/pull/11988) chore(deps): bump joi from 17.13.3 to 18.1.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-svgr`, `docusaurus-theme-classic`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`
+  - [#11924](https://github.com/meta/docusaurus/pull/11924) break: upgrade webpack/bundler related dependencies ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-analytics`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-types`, `docusaurus`
+  - [#11916](https://github.com/meta/docusaurus/pull/11916) break: upgrade to React 19.2+ ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-tsconfig`
+  - [#11915](https://github.com/meta/docusaurus/pull/11915) break: require TypeScript >= 6.0 ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-analytics`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`
+  - [#11914](https://github.com/meta/docusaurus/pull/11914) break: update all packages to Node 24.14 update node engine in packages ([@slorber](https://github.com/slorber))
+
+#### :rocket: New Feature
+
+- `docusaurus-theme-search-algolia`
+  - [#13389](https://github.com/meta/docusaurus/pull/13389) feat(theme-search-algolia): type and validate all the DocSearch options of the theme config ([@slorber](https://github.com/slorber))
+  - [#13280](https://github.com/meta/docusaurus/pull/13280) feat(search): add the Algolia `facets` and `resultBadgeKey` options ([@slorber](https://github.com/slorber))
+- `docusaurus`
+  - [#12946](https://github.com/meta/docusaurus/pull/12946) feat(core): `docusaurus serve` serves the nearest 404.html, like localized 404 pages ([@slorber](https://github.com/slorber))
+  - [#12903](https://github.com/meta/docusaurus/pull/12903) feat(core): `docusaurus serve` sends HTTP caching headers (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12496](https://github.com/meta/docusaurus/pull/12496) feat(core): implement `<BrowserOnly>` with React `browser()` API (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12082](https://github.com/meta/docusaurus/pull/12082) feat(dev-server): add dev-server CLI options for HTTPS support ([@slorber](https://github.com/slorber))
+- Other
+  - [#13044](https://github.com/meta/docusaurus/pull/13044) feat: support the Bun runtime, starting with Bun 1.4.3 ([@slorber](https://github.com/slorber))
+- `docusaurus-types`, `docusaurus`
+  - [#12712](https://github.com/meta/docusaurus/pull/12712) feat(core): deprecate getSwizzleComponentList(), document getSwizzleConfig() (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-ideal-image`, `docusaurus-plugin-svgr`, `docusaurus`
+  - [#12655](https://github.com/meta/docusaurus/pull/12655) feat(core): support referencing assets with the standard new URL(path, import.meta.url) syntax (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-faster`, `docusaurus-mdx-loader`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-svgr`, `docusaurus-utils`, `docusaurus`
+  - [#12491](https://github.com/meta/docusaurus/pull/12491) feat(core): support importing files as raw text with import attributes (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`
+  - [#12488](https://github.com/meta/docusaurus/pull/12488) feat(mdx-loader): parse MDX with ES2025 syntax (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-plugin-rsdoctor`, `eslint-plugin`
+  - [#12264](https://github.com/meta/docusaurus/pull/12264) feat(create-docusaurus): upgrade init templates + monorepo to TS 7 ([@slorber](https://github.com/slorber))
+- `docusaurus-faster`
+  - [#12390](https://github.com/meta/docusaurus/pull/12390) feat: upgrade to Rspack v2.2 ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-types`, `docusaurus`
+  - [#12204](https://github.com/meta/docusaurus/pull/12204) feat(core): Add `siteConfig.markdown.hooks.onUnusedMarkdownDirectives` ([@JLHwung](https://github.com/JLHwung))
+- `docusaurus-faster`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus`
+  - [#12187](https://github.com/meta/docusaurus/pull/12187) feat(faster): upgrade @rspack/core to v2 ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-ideal-image`, `lqip-loader`
+  - [#12188](https://github.com/meta/docusaurus/pull/12188) chore(deps): upgrade `sharp`, fix Argos/Playwright ([@slorber](https://github.com/slorber))
+- `eslint-plugin`
+  - [#12025](https://github.com/meta/docusaurus/pull/12025) break(eslint-plugin): Add ESLint flag configs, require ESLint `>= 8.57` ([@slorber](https://github.com/slorber))
+
+#### :bug: Bug Fix
+
+- `docusaurus-theme-search-algolia`
+  - [#13390](https://github.com/meta/docusaurus/pull/13390) fix(theme-search-algolia): accept a RegExp in the `replaceSearchResultPathname` type ([@slorber](https://github.com/slorber))
+  - [#13377](https://github.com/meta/docusaurus/pull/13377) fix(theme-search-algolia): show a focus ring on the search button ([@slorber](https://github.com/slorber))
+  - [#13358](https://github.com/meta/docusaurus/pull/13358) fix(theme-search-algolia): allow disabling the search keyboard shortcuts with `keyboardShortcuts` ([@slorber](https://github.com/slorber))
+  - [#13356](https://github.com/meta/docusaurus/pull/13356) fix(theme-search-algolia): drop the custom Ask AI validation error message ([@slorber](https://github.com/slorber))
+  - [#13347](https://github.com/meta/docusaurus/pull/13347) fix(theme-search-algolia): merge the site DocSearch translations over the translated defaults ([@slorber](https://github.com/slorber))
+  - [#13337](https://github.com/meta/docusaurus/pull/13337) fix(theme-search-algolia): apply the `placeholder` config to the search modal ([@slorber](https://github.com/slorber))
+  - [#13316](https://github.com/meta/docusaurus/pull/13316) fix(theme-search-algolia): accept a string `facetFilters` in the config validation ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-classic`, `docusaurus-theme-search-algolia`
+  - [#13383](https://github.com/meta/docusaurus/pull/13383) fix(theme-search-algolia): declare the props of the `@theme/SearchBar` component ([@slorber](https://github.com/slorber))
+- `docusaurus`
+  - [#13380](https://github.com/meta/docusaurus/pull/13380) fix(core): evict the bundler persistent cache when the React aliases change ([@slorber](https://github.com/slorber))
+  - [#13263](https://github.com/meta/docusaurus/pull/13263) fix(core): don't crash the CLI when the update notifier can't find Yarn ([@slorber](https://github.com/slorber))
+  - [#13035](https://github.com/meta/docusaurus/pull/13035) fix(core): evict the client and server persistent caches together, to avoid a build hang ([@slorber](https://github.com/slorber))
+  - [#13024](https://github.com/meta/docusaurus/pull/13024) fix(core): don't check the Node.js version on the Bun runtime ([@slorber](https://github.com/slorber))
+  - [#12920](https://github.com/meta/docusaurus/pull/12920) fix(core): `docusaurus serve` serves the client redirect files of .html paths ([@slorber](https://github.com/slorber))
+  - [#12916](https://github.com/meta/docusaurus/pull/12916) fix(core): `docusaurus serve` keeps the baseUrl with encoded clean URL paths ([@slorber](https://github.com/slorber))
+  - [#12810](https://github.com/meta/docusaurus/pull/12810) fix(core): preload the normalized pathname before hydrating (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12913](https://github.com/meta/docusaurus/pull/12913) fix(core): `docusaurus serve` answers 400 to null bytes ([@slorber](https://github.com/slorber))
+  - [#12912](https://github.com/meta/docusaurus/pull/12912) fix(core): `docusaurus serve` answers 400 to `..` segments that reach the fake root name ([@slorber](https://github.com/slorber))
+  - [#12911](https://github.com/meta/docusaurus/pull/12911) fix(core): `docusaurus serve` serves a baseUrl with non-ASCII characters ([@slorber](https://github.com/slorber))
+  - [#12904](https://github.com/meta/docusaurus/pull/12904) fix(core): `docusaurus serve` serves existing `.html` files as-is (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12901](https://github.com/meta/docusaurus/pull/12901) fix(core): `docusaurus serve` keeps the baseUrl with encoded slashes (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12900](https://github.com/meta/docusaurus/pull/12900) fix(core): `docusaurus serve` does all the redirects, keeping the query string (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12899](https://github.com/meta/docusaurus/pull/12899) fix(core): `docusaurus serve` adds a trailing slash to pages with a dot in their name (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12896](https://github.com/meta/docusaurus/pull/12896) fix(core): `docusaurus serve` serves folders with a dot in their name (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12895](https://github.com/meta/docusaurus/pull/12895) fix(core): `docusaurus serve` no longer crashes on file names with Latin-1 characters (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12891](https://github.com/meta/docusaurus/pull/12891) fix(core): `docusaurus serve` keeps the baseUrl when merging slashes (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12877](https://github.com/meta/docusaurus/pull/12877) fix(core): `docusaurus serve` no longer adds a trailing slash to some assets under a baseUrl (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12883](https://github.com/meta/docusaurus/pull/12883) fix(core): prevent `docusaurus serve` open redirects from `..` segments (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12879](https://github.com/meta/docusaurus/pull/12879) fix(core): `docusaurus serve` clean URL redirects keep the baseUrl (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12716](https://github.com/meta/docusaurus/pull/12716) fix(core): `docusaurus start` prints and opens an https URL when HTTPS is enabled (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12547](https://github.com/meta/docusaurus/pull/12547) fix(core): fix inverted swizzle "unsafe component" note on name suggestion (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12511](https://github.com/meta/docusaurus/pull/12511) fix(core): do not crash broken link checks on malformed percent encoding ([@Hashim1999164](https://github.com/Hashim1999164))
+  - [#12326](https://github.com/meta/docusaurus/pull/12326) fix: memory leak in Link due to IntersectionObserver ([@SimonSiefke](https://github.com/SimonSiefke))
+  - [#12238](https://github.com/meta/docusaurus/pull/12238) fix(core): accept boolean attributes in headTags config validation ([@DhineshPonnarasan](https://github.com/DhineshPonnarasan))
+  - [#12260](https://github.com/meta/docusaurus/pull/12260) fix(core): fix BaseUrlIssueBanner little security issue ([@slorber](https://github.com/slorber))
+  - [#12012](https://github.com/meta/docusaurus/pull/12012) fix(core): bump detect-port to v2.1, fix pnpm `trustPolicy` downgrade issue ([@clemens](https://github.com/clemens))
+  - [#12127](https://github.com/meta/docusaurus/pull/12127) fix(cli): `docusaurus serve` should pass `--host` to `server.listen()` ([@srpatcha](https://github.com/srpatcha))
+  - [#12065](https://github.com/meta/docusaurus/pull/12065) fix(dev-server): for HTTPS, support non-RSA TLS certs ([@bmaurer](https://github.com/bmaurer))
+  - [#12054](https://github.com/meta/docusaurus/pull/12054) fix(core): use locale url in site config ([@rohan-patnaik](https://github.com/rohan-patnaik))
+  - [#11979](https://github.com/meta/docusaurus/pull/11979) fix(i18n): regression bug: `i18n/<path>` should always use locale key/id, not `htmlLang` ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-mermaid`
+  - [#13350](https://github.com/meta/docusaurus/pull/13350) fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0 ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-utils`
+  - [#13251](https://github.com/meta/docusaurus/pull/13251) fix(mdx-loader): report invalid Markdown link and image URLs instead of crashing ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`
+  - [#13242](https://github.com/meta/docusaurus/pull/13242) fix(blog): make the media and iframe urls of feed items absolute ([@slorber](https://github.com/slorber))
+  - [#13238](https://github.com/meta/docusaurus/pull/13238) fix(blog): keep invalid urls of feed items instead of failing the build ([@slorber](https://github.com/slorber))
+  - [#13236](https://github.com/meta/docusaurus/pull/13236) fix(blog): make feed item urls absolute whatever the post container tag is ([@slorber](https://github.com/slorber))
+  - [#13144](https://github.com/meta/docusaurus/pull/13144) fix(blog): use the Infima base font stack in the feed stylesheets, without system-ui ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-css-cascade-layers`
+  - [#13123](https://github.com/meta/docusaurus/pull/13123) fix(css-cascade-layers): let the next plugins process the nodes they insert in the layer ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`
+  - [#13120](https://github.com/meta/docusaurus/pull/13120) fix(bundler): give postcss-preset-env the default Browserslist queries ([@slorber](https://github.com/slorber))
+  - [#12369](https://github.com/meta/docusaurus/pull/12369) fix(minifier): Keep attribute quotes in the SWC HTML minifier ([@Hashim1999164](https://github.com/Hashim1999164))
+- `docusaurus-module-type-aliases`, `docusaurus-theme-common`, `docusaurus-types`
+  - [#13119](https://github.com/meta/docusaurus/pull/13119) fix(types): use a semver range for the @types/react dependency ([@slorber](https://github.com/slorber))
+- `create-docusaurus`
+  - [#13011](https://github.com/meta/docusaurus/pull/13011) fix(create-docusaurus): fail instead of exiting with code 0 when stdin is closed during a prompt ([@slorber](https://github.com/slorber))
+  - [#13030](https://github.com/meta/docusaurus/pull/13030) fix(create-docusaurus): detect the bun.lock text lockfile of Bun 1.2+ ([@slorber](https://github.com/slorber))
+  - [#12552](https://github.com/meta/docusaurus/pull/12552) fix(create-docusaurus): print install errors, fix pnpm 12 "always" dependency, remove supports-color (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12138](https://github.com/meta/docusaurus/pull/12138) fix(create-docusaurus): init template README should use npm commands by default ([@slorber](https://github.com/slorber))
+- `docusaurus-glob`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`
+  - [#13045](https://github.com/meta/docusaurus/pull/13045) fix(glob): only expand the glob patterns of existing directories, like globby ([@slorber](https://github.com/slorber))
+- `docusaurus-glob`, `docusaurus-plugin-content-pages`
+  - [#13031](https://github.com/meta/docusaurus/pull/13031) fix(glob): sort glob results, files of different folders came in a random order ([@slorber](https://github.com/slorber))
+- `docusaurus-glob`, `docusaurus-plugin-pwa`, `docusaurus-utils`
+  - [#13012](https://github.com/meta/docusaurus/pull/13012) fix(pwa): hash precached files with SHA-256 when MD5 is not available, to support FIPS mode ([@slorber](https://github.com/slorber))
+- `docusaurus-utils`
+  - [#13026](https://github.com/meta/docusaurus/pull/13026) fix(utils): reload the modules imported by the config on the Bun runtime ([@slorber](https://github.com/slorber))
+  - [#12319](https://github.com/meta/docusaurus/pull/12319) fix(utils): do not read a query from a "?" inside the URL hash ([@dsavy4](https://github.com/dsavy4))
+  - [#12308](https://github.com/meta/docusaurus/pull/12308) fix(utils): correct auto-generated description when H1 heading text contains # (e.g. C#) ([@DhineshPonnarasan](https://github.com/DhineshPonnarasan))
+  - [#12335](https://github.com/meta/docusaurus/pull/12335) fix(utils): allow MDX to detect title when a component is exported before h1 ([@jibin7jose](https://github.com/jibin7jose))
+  - [#12329](https://github.com/meta/docusaurus/pull/12329) fix(utils): resolve site-relative paths in the eager Git VCS ([@alexandrosang21](https://github.com/alexandrosang21))
+  - [#12069](https://github.com/meta/docusaurus/pull/12069) fix(utils): preserve author names containing commas in git log parsing ([@Dharya-dev](https://github.com/Dharya-dev))
+  - [#12215](https://github.com/meta/docusaurus/pull/12215) fix(utils): stop createExcerpt leaking a multi-line JSX element into the description ([@gunjanjaswal](https://github.com/gunjanjaswal))
+  - [#12181](https://github.com/meta/docusaurus/pull/12181) chore(deps): migrate to `@11ty/gray-matter` ([@slorber](https://github.com/slorber))
+  - [#12028](https://github.com/meta/docusaurus/pull/12028) fix(utils): Make execa usage consistent in git utils ([@zpao](https://github.com/zpao))
+- `docusaurus-plugin-pwa`
+  - [#13019](https://github.com/meta/docusaurus/pull/13019) fix(pwa): precache the files of injectManifestConfig.globPatterns ([@slorber](https://github.com/slorber))
+- `docusaurus-utils`, `docusaurus`
+  - [#13007](https://github.com/meta/docusaurus/pull/13007) fix(core, utils): hash with SHA-256 when MD5 is not available, to support FIPS mode ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus`
+  - [#12774](https://github.com/meta/docusaurus/pull/12774) fix(core): evict the bundler persistent cache when the target browsers, the server Node.js target or plugin versions change (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12727](https://github.com/meta/docusaurus/pull/12727) fix(core): evict the bundler persistent cache when the Browserslist queries change (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`
+  - [#12733](https://github.com/meta/docusaurus/pull/12733) fix(mdx-loader): keep the cross-compiler cache working when loader options are deep-cloned (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12508](https://github.com/meta/docusaurus/pull/12508) fix(mdx-loader): don't HTML-escape Markdown image alt and title twice (AI-assisted) ([@w0244079](https://github.com/w0244079))
+  - [#11944](https://github.com/meta/docusaurus/pull/11944) fix(mdx-loader): avoid transforming dotted directory links into asset… ([@thanasis2028](https://github.com/thanasis2028))
+- `docusaurus-theme-classic`
+  - [#12728](https://github.com/meta/docusaurus/pull/12728) fix(theme-classic): keep Prism global available for additional languages (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#11966](https://github.com/meta/docusaurus/pull/11966) fix(theme-classic): remove redundant sidebar label titles ([@cyphercodes](https://github.com/cyphercodes))
+  - [#11990](https://github.com/meta/docusaurus/pull/11990) fix(theme-classic): restore color emoji presentation for DocCard category fallback ([@markselby9](https://github.com/markselby9))
+- `docusaurus-module-type-aliases`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-pwa`, `docusaurus-theme-search-algolia`
+  - [#12535](https://github.com/meta/docusaurus/pull/12535) chore(monorepo): use pnpm isolated nodeLinker, fix stale linkWorkspacePackages comment (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-utils`
+  - [#11821](https://github.com/meta/docusaurus/pull/11821) fix(metadata): preserve MDX special symbols in inline code syntax ([@SethFalco](https://github.com/SethFalco))
+- `docusaurus-faster`
+  - [#12380](https://github.com/meta/docusaurus/pull/12380) fix: upgrade rspack, fix i18n leak, reduce CI max memory ([@slorber](https://github.com/slorber))
+  - [#12055](https://github.com/meta/docusaurus/pull/12055) fix(bundler): do not import `@swc/html`, fix StackBlitz playground ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-common`
+  - [#12277](https://github.com/meta/docusaurus/pull/12277) fix(theme-common): make Details component react to external open attribute changes ([@UditDewan](https://github.com/UditDewan))
+  - [#12100](https://github.com/meta/docusaurus/pull/12100) fix(utils): fix `extractLeadingEmoji()` edge cases ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-utils-common`
+  - [#12262](https://github.com/meta/docusaurus/pull/12262) fix(blog, docs): apply trailingSlash to blog structured data URLs ([@ATKasem](https://github.com/ATKasem))
+- `docusaurus-utils-common`
+  - [#12219](https://github.com/meta/docusaurus/pull/12219) fix(utils-common): keep dollar signs when applying trailing slash ([@spokodev](https://github.com/spokodev))
+- `docusaurus-plugin-sitemap`
+  - [#12212](https://github.com/meta/docusaurus/pull/12212) fix(sitemap): don't drop lastmod for an epoch (0) timestamp ([@durvesh1992](https://github.com/durvesh1992))
+- `docusaurus-theme-translations`
+  - [#12180](https://github.com/meta/docusaurus/pull/12180) fix(i18n): complete Spanish translations for theme-common and theme-l… ([@octacava](https://github.com/octacava))
+- `docusaurus-faster`, `docusaurus-plugin-google-gtag`
+  - [#12080](https://github.com/meta/docusaurus/pull/12080) fix(gtag.js, faster): Fix StackBlitz, vendor `@types/gtag.js`, upgrade `@swc/html` ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-client-redirects`
+  - [#12004](https://github.com/meta/docusaurus/pull/12004) fix(client-redirects): preserve external redirect targets trailing slash ([@danyalahmed1995](https://github.com/danyalahmed1995))
+
+#### :zap: Performance
+
+- `docusaurus-bundler`, `docusaurus`
+  - [#12630](https://github.com/meta/docusaurus/pull/12630) perf(core): lazy-load Webpack-only packages so Rspack sites don't pay their load cost (AI-assisted) ([@slorber](https://github.com/slorber))
+
+#### :nail_care: Polish
+
+- `docusaurus-plugin-content-docs`
+  - [#13321](https://github.com/meta/docusaurus/pull/13321) refactor(docs): keep useActiveDocContext(), useDocVersionSuggestions() and the preferred version context stable ([@slorber](https://github.com/slorber))
+  - [#13314](https://github.com/meta/docusaurus/pull/13314) refactor(docs): memoize useActivePlugin() and useActivePluginAndVersion() ([@slorber](https://github.com/slorber))
+- `docusaurus`
+  - [#13255](https://github.com/meta/docusaurus/pull/13255) refactor(core): remove cli-table3, make `swizzle --list` fit the terminal ([@slorber](https://github.com/slorber))
+  - [#12907](https://github.com/meta/docusaurus/pull/12907) feat(core): `docusaurus serve` uses 301 for its canonical URL redirects (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12498](https://github.com/meta/docusaurus/pull/12498) refactor(core): reimplement useIsBrowser() with useSyncExternalStore (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-infima`
+  - [#13167](https://github.com/meta/docusaurus/pull/13167) feat(infima): add text-autospace and strict line breaks for CJK text ([@slorber](https://github.com/slorber))
+  - [#13159](https://github.com/meta/docusaurus/pull/13159) refactor(infima): refactor the font stacks before dropping system-ui ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-classic`
+  - [#13087](https://github.com/meta/docusaurus/pull/13087) fix(theme-classic): don't render an empty class attribute on MDX links ([@slorber](https://github.com/slorber))
+- `docusaurus-types`, `docusaurus`
+  - [#12712](https://github.com/meta/docusaurus/pull/12712) feat(core): deprecate getSwizzleComponentList(), document getSwizzleConfig() (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-sitemap`, `docusaurus-theme-common`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`
+  - [#12558](https://github.com/meta/docusaurus/pull/12558) refactor: replace fs-extra with node:fs/promises and @docusaurus/fs in published packages (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-fs`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-utils`, `docusaurus`
+  - [#12561](https://github.com/meta/docusaurus/pull/12561) feat(fs): add queueFileOperation() to bound concurrently open files (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-debug`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-tsconfig`, `docusaurus`
+  - [#12554](https://github.com/meta/docusaurus/pull/12554) refactor: remove unnecessary React imports, add jsxImportSource to tsconfigs (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`
+  - [#12461](https://github.com/meta/docusaurus/pull/12461) refactor(mdx-loader): make loader setup synchronous (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-client-redirects`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`
+  - [#12263](https://github.com/meta/docusaurus/pull/12263) refactor: use `URL.parse()` instead of try/catch ([@slorber](https://github.com/slorber))
+- `docusaurus-utils-validation`
+  - [#12240](https://github.com/meta/docusaurus/pull/12240) refactor(ts): Align FrontMatterLastUpdate TypeScript type with its Joi schema ([@slorber](https://github.com/slorber))
+
+#### :memo: Documentation
+
+- [#13010](https://github.com/meta/docusaurus/pull/13010) docs: document CSS cascade layers and how to revert them ([@slorber](https://github.com/slorber))
+- [#12949](https://github.com/meta/docusaurus/pull/12949) docs: move community plugins and themes to GitHub Discussions ([@slorber](https://github.com/slorber))
+- [#12744](https://github.com/meta/docusaurus/pull/12744) docs: replace the deprecated `apple-mobile-web-app-capable` meta tag with `mobile-web-app-capable` (AI-assisted) ([@anishagrawal25](https://github.com/anishagrawal25))
+- [#12506](https://github.com/meta/docusaurus/pull/12506) docs: remove nonexistent `postStart` plugin lifecycle from plugin-methods docs (AI-assisted) ([@slorber](https://github.com/slorber))
+- [#12439](https://github.com/meta/docusaurus/pull/12439) docs: add more canary release instructions ([@slorber](https://github.com/slorber))
+- [#12176](https://github.com/meta/docusaurus/pull/12176) docs: improve useIsBrowser section, clarify hydration vs DOM availabi… ([@lampovayatyan999](https://github.com/lampovayatyan999))
+- [#12139](https://github.com/meta/docusaurus/pull/12139) docs(website): split Deployment page into a category with hosting provider subpages + cleanup providers ([@slorber](https://github.com/slorber))
+- [#11986](https://github.com/meta/docusaurus/pull/11986) docs: document loading ambient types for optional plugins ([@markselby9](https://github.com/markselby9))
+- [#11970](https://github.com/meta/docusaurus/pull/11970) docs: add Tables section to Markdown features ([@bansidhark](https://github.com/bansidhark))
+
+#### :robot: Dependencies
+
+- Other
+  - [#13384](https://github.com/meta/docusaurus/pull/13384) chore(deps): upgrade oxfmt to 0.83.0 ([@slorber](https://github.com/slorber))
+  - [#13376](https://github.com/meta/docusaurus/pull/13376) chore(deps): update hast-util-raw and hast-util-from-html to use parse5 v8 ([@slorber](https://github.com/slorber))
+  - [#13374](https://github.com/meta/docusaurus/pull/13374) chore(deps): bump the babel group with 6 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13363](https://github.com/meta/docusaurus/pull/13363) chore(deps): bump parse5 from 7.3.0 to 8.1.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13375](https://github.com/meta/docusaurus/pull/13375) chore(deps): bump rtlcss from 4.3.0 to 4.4.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13369](https://github.com/meta/docusaurus/pull/13369) chore(deps): bump the typescript-eslint group with 4 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13373](https://github.com/meta/docusaurus/pull/13373) chore(deps): bump marocchino/sticky-pull-request-comment from 4.0.0 to 4.0.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13372](https://github.com/meta/docusaurus/pull/13372) chore(deps): bump treosh/lighthouse-ci-action from 13.8.0 to 13.9.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13371](https://github.com/meta/docusaurus/pull/13371) chore(deps): bump the codeql-action group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13366](https://github.com/meta/docusaurus/pull/13366) chore(deps): bump postcss-selector-parser from 7.1.6 to 7.2.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13365](https://github.com/meta/docusaurus/pull/13365) chore(deps): bump es-toolkit from 1.52.0 to 1.54.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13367](https://github.com/meta/docusaurus/pull/13367) chore(deps): bump http-cache-semantics from 4.2.0 to 4.3.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13342](https://github.com/meta/docusaurus/pull/13342) chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13338](https://github.com/meta/docusaurus/pull/13338) chore(deps): bump the typescript-eslint group with 4 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13341](https://github.com/meta/docusaurus/pull/13341) chore(deps): bump treosh/lighthouse-ci-action from 12.6.2 to 13.8.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13339](https://github.com/meta/docusaurus/pull/13339) chore(deps): bump the codeql-action group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13340](https://github.com/meta/docusaurus/pull/13340) chore(deps): bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13344](https://github.com/meta/docusaurus/pull/13344) chore(deps): bump @crowdin/crowdin-api-client from 1.57.0 to 1.60.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13346](https://github.com/meta/docusaurus/pull/13346) chore(deps): bump @argos-ci/playwright from 7.10.2 to 7.10.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13304](https://github.com/meta/docusaurus/pull/13304) chore(deps): bump vite from 8.2.4 to 8.4.2 ([@slorber](https://github.com/slorber))
+  - [#13292](https://github.com/meta/docusaurus/pull/13292) chore(deps): bump @swc/html from 1.16.2 to 1.16.30 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13293](https://github.com/meta/docusaurus/pull/13293) chore(deps): bump react-live from 5.0.0 to 5.0.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13294](https://github.com/meta/docusaurus/pull/13294) chore(deps): bump @testing-library/dom from 10.4.1 to 10.4.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13291](https://github.com/meta/docusaurus/pull/13291) chore(deps): bump eslint-config-prettier from 10.1.8 to 10.1.9 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13290](https://github.com/meta/docusaurus/pull/13290) chore(deps): bump lint-staged from 17.5.0 to 17.7.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13284](https://github.com/meta/docusaurus/pull/13284) chore(deps): bump the babel group with 8 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13287](https://github.com/meta/docusaurus/pull/13287) chore(deps): bump semver from 7.8.5 to 7.8.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13288](https://github.com/meta/docusaurus/pull/13288) chore(deps): bump pkg-pr-new from 0.0.93 to 0.0.95 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13286](https://github.com/meta/docusaurus/pull/13286) chore(deps): bump @vitest/eslint-plugin from 1.6.27 to 1.6.28 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13285](https://github.com/meta/docusaurus/pull/13285) chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in /.github/actions/setup ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13248](https://github.com/meta/docusaurus/pull/13248) chore(deps): bump @types/estree from 1.0.9 to 1.0.11 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13247](https://github.com/meta/docusaurus/pull/13247) chore(deps): bump the babel group with 5 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13249](https://github.com/meta/docusaurus/pull/13249) chore(deps): bump eslint-plugin-regexp from 3.3.0 to 3.3.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13245](https://github.com/meta/docusaurus/pull/13245) chore(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13244](https://github.com/meta/docusaurus/pull/13244) chore(deps): bump the codeql-action group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13209](https://github.com/meta/docusaurus/pull/13209) chore(deps): bump fast-uri to 3.1.9 ([@slorber](https://github.com/slorber))
+  - [#13211](https://github.com/meta/docusaurus/pull/13211) chore(deps): bump serialize-javascript to 7.1.4 ([@slorber](https://github.com/slorber))
+  - [#13212](https://github.com/meta/docusaurus/pull/13212) chore(deps): bump compression to 1.8.2 ([@slorber](https://github.com/slorber))
+  - [#13218](https://github.com/meta/docusaurus/pull/13218) chore(deps): bump body-parser to 2.4.0 and qs to 6.17.1 ([@slorber](https://github.com/slorber))
+  - [#13216](https://github.com/meta/docusaurus/pull/13216) chore(deps): bump follow-redirects to 1.16.3 ([@slorber](https://github.com/slorber))
+  - [#13220](https://github.com/meta/docusaurus/pull/13220) chore(deps): remove the axios override, bump axios to 1.20.0 ([@slorber](https://github.com/slorber))
+  - [#13213](https://github.com/meta/docusaurus/pull/13213) chore(deps): bump ip-address to 10.7.6 ([@slorber](https://github.com/slorber))
+  - [#13214](https://github.com/meta/docusaurus/pull/13214) chore(deps): bump source-map-js to 1.2.4 ([@slorber](https://github.com/slorber))
+  - [#13226](https://github.com/meta/docusaurus/pull/13226) chore(deps): bump tar to 7.5.24 ([@slorber](https://github.com/slorber))
+  - [#13229](https://github.com/meta/docusaurus/pull/13229) chore(deps): require mermaid 12.4.0+ ([@slorber](https://github.com/slorber))
+  - [#13228](https://github.com/meta/docusaurus/pull/13228) chore(deps): require joi 18.3.2+ ([@slorber](https://github.com/slorber))
+  - [#13227](https://github.com/meta/docusaurus/pull/13227) chore: upgrade pnpm to 12.26.0 ([@slorber](https://github.com/slorber))
+  - [#13219](https://github.com/meta/docusaurus/pull/13219) chore(deps): bump mermaid to 12.4.0 ([@slorber](https://github.com/slorber))
+  - [#13210](https://github.com/meta/docusaurus/pull/13210) chore(deps): bump launch-editor to 2.14.2 ([@slorber](https://github.com/slorber))
+  - [#13217](https://github.com/meta/docusaurus/pull/13217) chore(deps): bump joi to 18.3.2 ([@slorber](https://github.com/slorber))
+  - [#13207](https://github.com/meta/docusaurus/pull/13207) chore(deps): bump express from 5.2.1 to 5.3.0 ([@slorber](https://github.com/slorber))
+  - [#13201](https://github.com/meta/docusaurus/pull/13201) chore(deps): drop the stale @opentelemetry/api optional peer of vitest from the lockfile ([@slorber](https://github.com/slorber))
+  - [#13200](https://github.com/meta/docusaurus/pull/13200) chore(deps): bump brace-expansion to 1.1.22 and 2.1.8 ([@slorber](https://github.com/slorber))
+  - [#13193](https://github.com/meta/docusaurus/pull/13193) chore(deps): bump npm-run-all2 to 9.1.0 and eslint-plugin-react-you-might-not-need-an-effect to 1.3.3 ([@slorber](https://github.com/slorber))
+  - [#13195](https://github.com/meta/docusaurus/pull/13195) chore(deps): bump nx from 23.2.1 to 24.0.7 ([@slorber](https://github.com/slorber))
+  - [#13188](https://github.com/meta/docusaurus/pull/13188) chore(deps): bump lerna from 10.0.1 to 10.1.3 ([@slorber](https://github.com/slorber))
+  - [#13187](https://github.com/meta/docusaurus/pull/13187) chore(deps): drop stale optional peers of minimizer-webpack-plugin from the lockfile ([@slorber](https://github.com/slorber))
+  - [#13194](https://github.com/meta/docusaurus/pull/13194) chore(deps): bump vitest to 5.1.2 and jsdom to 30.1.3 ([@slorber](https://github.com/slorber))
+  - [#13191](https://github.com/meta/docusaurus/pull/13191) chore(deps): bump wsl-utils from 1.0.0 to 1.0.1 ([@slorber](https://github.com/slorber))
+  - [#13189](https://github.com/meta/docusaurus/pull/13189) chore(deps): bump @argos-ci/cli to 6.15.0 and @argos-ci/playwright to 7.10.2 ([@slorber](https://github.com/slorber))
+  - [#13192](https://github.com/meta/docusaurus/pull/13192) chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 ([@slorber](https://github.com/slorber))
+  - [#13183](https://github.com/meta/docusaurus/pull/13183) chore(deps): bump terser from 5.51.2 to 5.51.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13185](https://github.com/meta/docusaurus/pull/13185) chore(deps): bump engine.io to 6.6.13 and socket.io-adapter to 2.5.9 ([@slorber](https://github.com/slorber))
+  - [#13177](https://github.com/meta/docusaurus/pull/13177) chore(deps): bump http-proxy-middleware from 4.2.0 to 4.2.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13170](https://github.com/meta/docusaurus/pull/13170) chore(deps): bump actions/dependency-review-action from 5.0.0 to 5.0.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13169](https://github.com/meta/docusaurus/pull/13169) chore(deps): bump the codeql-action group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13136](https://github.com/meta/docusaurus/pull/13136) chore: upgrade pnpm to 12.23.0 ([@slorber](https://github.com/slorber))
+  - [#13117](https://github.com/meta/docusaurus/pull/13117) chore(deps): bump vite from 8.2.2 to 8.2.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13091](https://github.com/meta/docusaurus/pull/13091) chore(deps): bump pnpm/setup from 3.1.2 to 3.2.0 in /.github/actions/setup ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13049](https://github.com/meta/docusaurus/pull/13049) chore(deps): bump the codeql-action group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13093](https://github.com/meta/docusaurus/pull/13093) chore(deps): bump @ai-sdk/react from 3.0.280 to 4.0.152 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13094](https://github.com/meta/docusaurus/pull/13094) chore(deps): bump oxfmt from 0.76.0 to 0.78.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13003](https://github.com/meta/docusaurus/pull/13003) chore(deps): upgrade p-queue to v10 ([@slorber](https://github.com/slorber))
+  - [#13002](https://github.com/meta/docusaurus/pull/13002) chore(deps): bump pkg-pr-new from 0.0.92 to 0.0.93 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12999](https://github.com/meta/docusaurus/pull/12999) chore(deps): bump oxfmt from 0.75.0 to 0.76.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12997](https://github.com/meta/docusaurus/pull/12997) chore(deps): bump zizmorcore/zizmor-action from 0.8.0 to 0.8.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12998](https://github.com/meta/docusaurus/pull/12998) chore(deps): bump mdast-util-directive from 3.1.1 to 3.2.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12873](https://github.com/meta/docusaurus/pull/12873) chore(deps): bump actions/checkout from 7.0.0 to 7.0.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12850](https://github.com/meta/docusaurus/pull/12850) chore(deps): bump picomatch and @types/picomatch ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12851](https://github.com/meta/docusaurus/pull/12851) chore(deps): bump schema-dts from 1.1.5 to 2.1.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12852](https://github.com/meta/docusaurus/pull/12852) chore(deps): bump pkg-pr-new from 0.0.91 to 0.0.92 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12848](https://github.com/meta/docusaurus/pull/12848) chore(deps): bump oxfmt from 0.74.0 to 0.75.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12825](https://github.com/meta/docusaurus/pull/12825) chore(deps): bump pkg-pr-new from 0.0.75 to 0.0.91 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12809](https://github.com/meta/docusaurus/pull/12809) chore(deps): upgrade mdast-util-directive to 3.1.1 and mdast-util-to-markdown to 2.2.0 (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12800](https://github.com/meta/docusaurus/pull/12800) chore(deps): bump pnpm/setup from 3.1.1 to 3.1.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12798](https://github.com/meta/docusaurus/pull/12798) chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12797](https://github.com/meta/docusaurus/pull/12797) chore(deps): bump the codeql-action group with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12794](https://github.com/meta/docusaurus/pull/12794) chore(deps): upgrade to Rspack 2.3 and @rspack/dev-server 2.2.2 (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12699](https://github.com/meta/docusaurus/pull/12699) chore(deps): bump sharp from 0.35.4 to 0.35.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12669](https://github.com/meta/docusaurus/pull/12669) chore(deps): bump actions/setup-node from 7.0.0 to 7.1.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12670](https://github.com/meta/docusaurus/pull/12670) chore(deps): bump actions/upload-artifact from 7.0.1 to 7.0.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12667](https://github.com/meta/docusaurus/pull/12667) chore(deps): bump the codeql-action group across 1 directory with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12638](https://github.com/meta/docusaurus/pull/12638) chore(deps): bump @typescript-eslint/utils from 8.70.0 to 8.71.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12639](https://github.com/meta/docusaurus/pull/12639) chore(deps): bump @rspack/core from 2.2.3 to 2.2.8 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12637](https://github.com/meta/docusaurus/pull/12637) chore(deps): bump @argos-ci/cli from 6.9.2 to 6.9.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12526](https://github.com/meta/docusaurus/pull/12526) chore(deps): bump the codeql-action group with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12510](https://github.com/meta/docusaurus/pull/12510) chore(deps): bump github/codeql-action/analyze from 4.38.0 to 4.38.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12509](https://github.com/meta/docusaurus/pull/12509) chore(deps): bump github/codeql-action/init from 4.38.0 to 4.38.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12469](https://github.com/meta/docusaurus/pull/12469) chore(deps): bump github/codeql-action/analyze from 4.37.9 to 4.38.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12470](https://github.com/meta/docusaurus/pull/12470) chore(deps): bump github/codeql-action/init from 4.37.9 to 4.38.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12434](https://github.com/meta/docusaurus/pull/12434) chore(deps): bump sharp from 0.35.3 to 0.35.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12433](https://github.com/meta/docusaurus/pull/12433) chore(deps): bump js-yaml from 4.3.1 to 4.3.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12428](https://github.com/meta/docusaurus/pull/12428) chore(deps): bump joi from 18.2.3 to 18.2.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12427](https://github.com/meta/docusaurus/pull/12427) chore(deps): bump @swc/html from 1.15.40 to 1.15.47 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12418](https://github.com/meta/docusaurus/pull/12418) chore(deps-dev): bump @testing-library/react from 16.3.2 to 16.3.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12416](https://github.com/meta/docusaurus/pull/12416) chore(deps): bump github/codeql-action/init from 4.37.8 to 4.37.9 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12414](https://github.com/meta/docusaurus/pull/12414) chore(deps): bump github/codeql-action/analyze from 4.37.8 to 4.37.9 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12392](https://github.com/meta/docusaurus/pull/12392) chore(deps): bump github/codeql-action/init from 4.37.7 to 4.37.8 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12400](https://github.com/meta/docusaurus/pull/12400) chore(deps): bump browserslist from 4.28.2 to 4.28.8 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12393](https://github.com/meta/docusaurus/pull/12393) chore(deps-dev): bump typescript-eslint from 8.63.0 to 8.68.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12395](https://github.com/meta/docusaurus/pull/12395) chore(deps): bump npm-to-yarn from 3.0.1 to 3.2.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12394](https://github.com/meta/docusaurus/pull/12394) chore(deps): bump github/codeql-action/analyze from 4.37.7 to 4.37.8 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12373](https://github.com/meta/docusaurus/pull/12373) chore(deps): bump github/codeql-action/analyze from 4.37.6 to 4.37.7 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12375](https://github.com/meta/docusaurus/pull/12375) chore(deps): bump github/codeql-action/init from 4.37.6 to 4.37.7 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12374](https://github.com/meta/docusaurus/pull/12374) chore(deps-dev): bump @types/lodash from 4.17.24 to 4.17.25 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12377](https://github.com/meta/docusaurus/pull/12377) chore(deps): bump browserslist from 4.28.2 to 4.28.8 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12342](https://github.com/meta/docusaurus/pull/12342) chore(deps): bump postcss from 8.5.25 to 8.5.26 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12344](https://github.com/meta/docusaurus/pull/12344) chore(deps): bump js-yaml from 4.2.0 to 4.3.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12347](https://github.com/meta/docusaurus/pull/12347) chore(deps): bump pnpm/action-setup from 6.0.9 to 6.0.10 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12346](https://github.com/meta/docusaurus/pull/12346) chore(deps): bump github/codeql-action/analyze from 4.37.1 to 4.37.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12349](https://github.com/meta/docusaurus/pull/12349) chore(deps): bump github/codeql-action/init from 4.37.1 to 4.37.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12350](https://github.com/meta/docusaurus/pull/12350) chore(deps): bump postcss from 8.5.18 to 8.5.25 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12334](https://github.com/meta/docusaurus/pull/12334) chore(deps): bump postcss from 8.5.15 to 8.5.18 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12312](https://github.com/meta/docusaurus/pull/12312) chore(deps): bump webpack-dev-server from 5.2.4 to 5.2.6 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12294](https://github.com/meta/docusaurus/pull/12294) chore(deps): bump github/codeql-action/analyze from 4.37.0 to 4.37.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12295](https://github.com/meta/docusaurus/pull/12295) chore(deps-dev): bump rimraf from 3.0.2 to 6.1.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12296](https://github.com/meta/docusaurus/pull/12296) chore(deps): bump @swc/core from 1.15.40 to 1.15.43 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12297](https://github.com/meta/docusaurus/pull/12297) chore(deps-dev): bump typescript-eslint from 8.60.0 to 8.63.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12298](https://github.com/meta/docusaurus/pull/12298) chore(deps): bump joi from 18.2.1 to 18.2.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12292](https://github.com/meta/docusaurus/pull/12292) chore(deps): bump github/codeql-action/init from 4.37.0 to 4.37.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12293](https://github.com/meta/docusaurus/pull/12293) chore(deps): bump actions/setup-node from 6.4.0 to 7.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12272](https://github.com/meta/docusaurus/pull/12272) chore(deps-dev): bump @vitejs/plugin-react from 5.2.0 to 6.0.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12274](https://github.com/meta/docusaurus/pull/12274) chore(deps): bump postcss-sort-media-queries from 6.6.1 to 6.6.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12271](https://github.com/meta/docusaurus/pull/12271) chore(deps): bump semver from 7.8.1 to 7.8.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12256](https://github.com/meta/docusaurus/pull/12256) chore(deps): bump sharp from 0.35.1 to 0.35.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12257](https://github.com/meta/docusaurus/pull/12257) chore(deps-dev): bump @ai-sdk/react from 3.0.177 to 3.0.219 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12255](https://github.com/meta/docusaurus/pull/12255) chore(deps): bump react-lite-youtube-embed from 2.6.0 to 3.6.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12253](https://github.com/meta/docusaurus/pull/12253) chore(deps-dev): bump pkg-pr-new from 0.0.68 to 0.0.75 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12251](https://github.com/meta/docusaurus/pull/12251) chore(deps): bump react-medium-image-zoom from 5.4.5 to 5.4.8 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12248](https://github.com/meta/docusaurus/pull/12248) chore(deps-dev): bump @vitest/eslint-plugin from 1.6.18 to 1.6.20 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12242](https://github.com/meta/docusaurus/pull/12242) chore(deps): bump github/codeql-action/init from 4.36.3 to 4.37.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12244](https://github.com/meta/docusaurus/pull/12244) chore(deps): bump github/codeql-action/analyze from 4.36.3 to 4.37.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12243](https://github.com/meta/docusaurus/pull/12243) chore(deps): bump marocchino/sticky-pull-request-comment from 3.0.4 to 3.0.5 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12226](https://github.com/meta/docusaurus/pull/12226) chore(deps): bump stefanzweifel/git-auto-commit-action from 7.1.0 to 7.2.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12224](https://github.com/meta/docusaurus/pull/12224) chore(deps): bump github/codeql-action/init from 4.36.2 to 4.36.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12225](https://github.com/meta/docusaurus/pull/12225) chore(deps): bump github/codeql-action/analyze from 4.36.2 to 4.36.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12207](https://github.com/meta/docusaurus/pull/12207) chore(deps): bump github/codeql-action/analyze from 4.31.0 to 4.36.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12206](https://github.com/meta/docusaurus/pull/12206) chore(deps): bump github/codeql-action/init from 4.31.0 to 4.36.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12194](https://github.com/meta/docusaurus/pull/12194) chore(deps): bump preactjs/compressed-size-action from 2.9.1 to 2.10.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12192](https://github.com/meta/docusaurus/pull/12192) chore(deps): bump pnpm/action-setup from 6.0.8 to 6.0.9 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12193](https://github.com/meta/docusaurus/pull/12193) chore(deps): bump actions/checkout from 6.0.3 to 7.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12177](https://github.com/meta/docusaurus/pull/12177) chore(deps): bump js-yaml from 4.1.1 to 4.2.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12115](https://github.com/meta/docusaurus/pull/12115) chore(deps-dev): bump @ai-sdk/react from 2.0.194 to 3.0.177 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12113](https://github.com/meta/docusaurus/pull/12113) chore(deps): bump actions/checkout from 6.0.2 to 6.0.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12059](https://github.com/meta/docusaurus/pull/12059) chore(deps-dev): bump strip-ansi from 6.0.1 to 7.2.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12076](https://github.com/meta/docusaurus/pull/12076) chore(deps): bump tmp from 0.2.5 to 0.2.7 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12011](https://github.com/meta/docusaurus/pull/12011) chore(deps): bump mermaid from 11.14.0 to 11.15.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12040](https://github.com/meta/docusaurus/pull/12040) chore(deps): bump webpack-dev-server from 5.2.3 to 5.2.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12041](https://github.com/meta/docusaurus/pull/12041) chore(deps): bump ws from 7.5.10 to 8.20.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12030](https://github.com/meta/docusaurus/pull/12030) chore(deps): bump peaceiris/actions-gh-pages from 4.0.0 to 4.1.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12007](https://github.com/meta/docusaurus/pull/12007) chore(deps): bump @babel/plugin-transform-modules-systemjs from 7.29.0 to 7.29.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11999](https://github.com/meta/docusaurus/pull/11999) chore(deps): bump fast-uri from 3.0.3 to 3.1.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11998](https://github.com/meta/docusaurus/pull/11998) chore(deps): bump actions/dependency-review-action from 4.9.0 to 5.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11942](https://github.com/meta/docusaurus/pull/11942) chore(deps): bump follow-redirects from 1.15.11 to 1.16.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11968](https://github.com/meta/docusaurus/pull/11968) chore(deps): bump postcss from 8.5.9 to 8.5.10 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11949](https://github.com/meta/docusaurus/pull/11949) chore(deps): bump marocchino/sticky-pull-request-comment from 3.0.3 to 3.0.4 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11963](https://github.com/meta/docusaurus/pull/11963) chore(deps): bump actions/setup-node from 6.3.0 to 6.4.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11943](https://github.com/meta/docusaurus/pull/11943) chore(deps): bump dompurify from 3.3.2 to 3.4.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11930](https://github.com/meta/docusaurus/pull/11930) chore(deps): bump marocchino/sticky-pull-request-comment from 3.0.2 to 3.0.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11931](https://github.com/meta/docusaurus/pull/11931) chore(deps): bump actions/github-script from 8.0.0 to 9.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11929](https://github.com/meta/docusaurus/pull/11929) chore(deps): bump actions/upload-artifact from 7.0.0 to 7.0.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11927](https://github.com/meta/docusaurus/pull/11927) chore(deps): bump axios from 1.13.4 to 1.15.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `create-docusaurus`
+  - [#13370](https://github.com/meta/docusaurus/pull/13370) chore(deps): bump @types/react from 19.3.3 to 19.3.4 in the react-types group ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#13299](https://github.com/meta/docusaurus/pull/13299) chore: upgrade TypeScript to 7.1 ([@slorber](https://github.com/slorber))
+  - [#13289](https://github.com/meta/docusaurus/pull/13289) chore(deps): bump @types/react from 19.3.0 to 19.3.3, fix the react-types group lint ([@slorber](https://github.com/slorber))
+  - [#13246](https://github.com/meta/docusaurus/pull/13246) chore(deps): bump the react group with 2 updates ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `eslint-plugin`
+  - [#13250](https://github.com/meta/docusaurus/pull/13250) chore(deps): bump the typescript-eslint group to 8.74.0 ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-ideal-image`
+  - [#13179](https://github.com/meta/docusaurus/pull/13179) chore(ideal-image): remove unused jimp optional peer dependency ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-sitemap`
+  - [#13116](https://github.com/meta/docusaurus/pull/13116) chore(deps): upgrade sitemap to v10, remove the empty sitemap guards ([@slorber](https://github.com/slorber))
+- `docusaurus`
+  - [#12908](https://github.com/meta/docusaurus/pull/12908) chore(core): upgrade serve-handler to 6.1.8, remove the dotted folders workaround ([@slorber](https://github.com/slorber))
+  - [#12419](https://github.com/meta/docusaurus/pull/12419) chore(deps): bump html-tags from 3.3.1 to 5.1.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11881](https://github.com/meta/docusaurus/pull/11881) chore(deps): bump open from 8.4.2 to 11.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-glob`, `docusaurus-plugin-content-docs`
+  - [#12854](https://github.com/meta/docusaurus/pull/12854) refactor(glob): replace micromatch with picomatch (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`
+  - [#12808](https://github.com/meta/docusaurus/pull/12808) chore(deps): upgrade oxfmt to 0.74 (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12060](https://github.com/meta/docusaurus/pull/12060) chore(deps): bump feed from 4.2.2 to 5.2.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#12156](https://github.com/meta/docusaurus/pull/12156) chore(deps): bump srcset from 4.0.0 to 5.0.3 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-plugin-vercel-analytics`
+  - [#12417](https://github.com/meta/docusaurus/pull/12417) chore(deps): bump @vercel/analytics from 1.6.1 to 2.0.1 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-utils`
+  - [#12270](https://github.com/meta/docusaurus/pull/12270) chore(deps-dev): bump dedent from 0.7.0 to 1.7.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+  - [#11987](https://github.com/meta/docusaurus/pull/11987) chore(deps): bump github-slugger, remove useless `@types/github-slugger` ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-theme-mermaid`
+  - [#12247](https://github.com/meta/docusaurus/pull/12247) chore(deps): bump @mermaid-js/layout-elk from 0.1.9 to 0.2.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-mdx-loader`
+  - [#12246](https://github.com/meta/docusaurus/pull/12246) chore(deps): bump stringify-object from 3.3.0 to 6.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-plugin-content-blog`, `docusaurus`
+  - [#12159](https://github.com/meta/docusaurus/pull/12159) chore(deps-dev): bump tree-node-cli from 1.6.0 to 3.0.0 ([@dependabot[bot]](https://github.com/apps/dependabot))
+- `docusaurus-types`, `docusaurus-utils-validation`
+  - [#11988](https://github.com/meta/docusaurus/pull/11988) chore(deps): bump joi from 17.13.3 to 18.1.2 ([@dependabot[bot]](https://github.com/apps/dependabot))
+
+#### :wrench: Maintenance
+
+- `docusaurus-utils`, `docusaurus`
+  - [#13259](https://github.com/meta/docusaurus/pull/13259) refactor: replace execa with tinyexec ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`
+  - [#13253](https://github.com/meta/docusaurus/pull/13253) refactor(babel): remove babel-plugin-dynamic-import-node ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`
+  - [#13198](https://github.com/meta/docusaurus/pull/13198) refactor(blog): replace cheerio with parse5 to rewrite feed item HTML ([@slorber](https://github.com/slorber))
+  - [#12770](https://github.com/meta/docusaurus/pull/12770) refactor(blog): remove test-only `validateAuthorsMap()` duplicate (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#11922](https://github.com/meta/docusaurus/pull/11922) chore: upgrade cheerio ([@slorber](https://github.com/slorber))
+- `docusaurus`
+  - [#13204](https://github.com/meta/docusaurus/pull/13204) refactor(core): replace update-notifier and boxen with a built-in update check ([@slorber](https://github.com/slorber))
+  - [#12871](https://github.com/meta/docusaurus/pull/12871) refactor(core): extract the serve redirect rules into a pure function (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12865](https://github.com/meta/docusaurus/pull/12865) refactor(core): extract the serve request handler into its own module (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12863](https://github.com/meta/docusaurus/pull/12863) refactor(core): move each CLI command into its own folder (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12711](https://github.com/meta/docusaurus/pull/12711) refactor(core): remove dead evalSourceMapMiddleware dev server code (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12641](https://github.com/meta/docusaurus/pull/12641) fix(core): use 10-char content hashes in JS/CSS filenames to avoid RealContentHash false positives (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12481](https://github.com/meta/docusaurus/pull/12481) chore(core): upgrade update-notifier to v7 and boxen to v8 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`
+  - [#13182](https://github.com/meta/docusaurus/pull/13182) refactor(bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar ([@slorber](https://github.com/slorber))
+  - [#12635](https://github.com/meta/docusaurus/pull/12635) chore(bundler): replace deprecated webpack minimizer plugins with minimizer-webpack-plugin (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12500](https://github.com/meta/docusaurus/pull/12500) refactor(bundler): replace null-loader with a local loader (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-pwa`
+  - [#13139](https://github.com/meta/docusaurus/pull/13139) refactor(pwa): style the reload popup with its CSS module instead of Infima classes ([@slorber](https://github.com/slorber))
+  - [#13043](https://github.com/meta/docusaurus/pull/13043) fix(pwa): only use our own precache manifest injection when MD5 is not available ([@slorber](https://github.com/slorber))
+  - [#11995](https://github.com/meta/docusaurus/pull/11995) chore(pwa-plugin): upgrade workbox, force fix security warning about `serialize-javascript` ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-common`
+  - [#13134](https://github.com/meta/docusaurus/pull/13134) refactor(theme-common): useTOCHighlight finds the navbar with ThemeClassNames instead of .navbar ([@slorber](https://github.com/slorber))
+  - [#12706](https://github.com/meta/docusaurus/pull/12706) refactor(theme-common): remove announcement bar id typo retro-compatibility (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-infima`, `docusaurus-theme-classic`
+  - [#13088](https://github.com/meta/docusaurus/pull/13088) refactor(theme-classic): let rtlcss flip Infima like the other CSS ([@slorber](https://github.com/slorber))
+- `docusaurus-infima`
+  - [#13086](https://github.com/meta/docusaurus/pull/13086) refactor(infima): convert the Infima sources to plain CSS, build them without dependencies ([@slorber](https://github.com/slorber))
+  - [#13082](https://github.com/meta/docusaurus/pull/13082) chore(infima): add the @docusaurus/infima package, compiled from the Infima sources ([@slorber](https://github.com/slorber))
+- Other
+  - [#12860](https://github.com/meta/docusaurus/pull/12860) chore(ci): publish canary releases daily instead of on every main commit (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-fs`, `docusaurus-glob`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-tsconfig`, `docusaurus-types`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`, `stylelint-copyright`
+  - [#12818](https://github.com/meta/docusaurus/pull/12818) chore: update facebook/docusaurus references to meta/docusaurus (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-docs`, `docusaurus-utils`, `docusaurus`
+  - [#12832](https://github.com/meta/docusaurus/pull/12832) refactor: replace lodash helpers that have a native equivalent (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus`
+  - [#12831](https://github.com/meta/docusaurus/pull/12831) refactor: use Node.js 26 built-ins for locale calendars and the MDX processors cache (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus`
+  - [#12781](https://github.com/meta/docusaurus/pull/12781) refactor(bundler): target the current Node.js version for server builds, remove the hardcoded `26.0.0` clamp (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12778](https://github.com/meta/docusaurus/pull/12778) refactor(bundler): separate the client queries from the client and server targets, remove the SWC `clientBrowserslistQueries` param (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12438](https://github.com/meta/docusaurus/pull/12438) fix(ci): fix our canary releases workflow ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-debug`, `docusaurus-theme-common`
+  - [#12751](https://github.com/meta/docusaurus/pull/12751) refactor: remove the remaining dead code leftovers (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-svgr`, `docusaurus-theme-classic`
+  - [#12761](https://github.com/meta/docusaurus/pull/12761) chore(knip): add `lint:knip:production` check to report code only used by tests (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-ideal-image`
+  - [#12762](https://github.com/meta/docusaurus/pull/12762) refactor(ideal-image): remove unused code from the internalized react-ideal-image fork (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-module-type-aliases`, `docusaurus-types`, `docusaurus`
+  - [#12715](https://github.com/meta/docusaurus/pull/12715) chore: deprecate @docusaurus/useIsomorphicLayoutEffect, fix stale comments (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-docs`, `docusaurus-plugin-pwa`, `docusaurus-plugin-sitemap`, `docusaurus-preset-classic`, `docusaurus-theme-classic`, `docusaurus-utils-validation`
+  - [#12703](https://github.com/meta/docusaurus/pull/12703) break: remove old v2 and v3 migration errors for renamed and removed options (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-fs`, `docusaurus-glob`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-types`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`, `stylelint-copyright`
+  - [#12696](https://github.com/meta/docusaurus/pull/12696) chore(deps): move all dependencies to pnpm catalogs (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-utils`
+  - [#12678](https://github.com/meta/docusaurus/pull/12678) refactor(utils): remove GitNotFoundError and FileNotTrackedError (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-docs`
+  - [#12676](https://github.com/meta/docusaurus/pull/12676) break(docs): remove legacy versioned sidebar names/doc ids error helpers (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-search-algolia`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `stylelint-copyright`
+  - [#12634](https://github.com/meta/docusaurus/pull/12634) test: typecheck test files with a new `pnpm typecheck:tests` script, fix existing test type errors (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`, `docusaurus-plugin-ideal-image`
+  - [#12653](https://github.com/meta/docusaurus/pull/12653) chore(ci): publish packages with pnpm instead of lerna publish (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-debug`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-utils`
+  - [#12571](https://github.com/meta/docusaurus/pull/12571) chore(deps): upgrade oxfmt to v0.70 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus`
+  - [#12593](https://github.com/meta/docusaurus/pull/12593) chore(monorepo): make admin/scripts the @docusaurus/monorepo-scripts workspace package, call copy-untyped-files without relative path (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-live-codeblock`
+  - [#12570](https://github.com/meta/docusaurus/pull/12570) chore(theme-live-codeblock): upgrade react-live to v5 (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12539](https://github.com/meta/docusaurus/pull/12539) refactor(theme-live-codeblock): remove dead Buble code (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-common`, `docusaurus-utils`, `docusaurus`
+  - [#12538](https://github.com/meta/docusaurus/pull/12538) refactor: resolve TODOs unblocked by Node 24 and React 19 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus`
+  - [#12537](https://github.com/meta/docusaurus/pull/12537) refactor: use React 19 <Context> as provider syntax (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-mdx-loader`
+  - [#12504](https://github.com/meta/docusaurus/pull/12504) refactor(mdx-loader): replace stringify-object with estree-util-value-to-estree + astring (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12503](https://github.com/meta/docusaurus/pull/12503) refactor(mdx-loader): wrap stringify-object in a local serializeJS() abstraction (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12484](https://github.com/meta/docusaurus/pull/12484) refactor(mdx-loader): allow passing remark-mdx options (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12460](https://github.com/meta/docusaurus/pull/12460) fix(mdx-loader): require patched image-size 2.0.4 (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-svgr`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`, `lqip-loader`
+  - [#12497](https://github.com/meta/docusaurus/pull/12497) chore(monorepo): add Knip to find dead code and dependency issues (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-classic`, `docusaurus-theme-common`
+  - [#12486](https://github.com/meta/docusaurus/pull/12486) refactor(theme): add eslint-plugin-react-you-might-not-need-an-effect and remove unnecessary effects (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-cssnano-preset`, `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-remark-plugin-npm2yarn`
+  - [#12458](https://github.com/meta/docusaurus/pull/12458) chore(mdx-loader): upgrade Markdown dependencies (AI-assisted) ([@slorber](https://github.com/slorber))
+- `docusaurus-bundler`, `docusaurus-faster`, `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-svgr`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`, `lqip-loader`
+  - [#12457](https://github.com/meta/docusaurus/pull/12457) chore(bundler): upgrade Webpack and use built-in copying (AI-assisted) ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-tsconfig`, `docusaurus-types`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`, `stylelint-copyright`
+  - [#12442](https://github.com/meta/docusaurus/pull/12442) chore: move monorepo package versions to v4.0.0 ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-types`, `docusaurus-utils-common`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`, `stylelint-copyright`
+  - [#12447](https://github.com/meta/docusaurus/pull/12447) chore: update lockfile and many deps, retrocompatible ([@slorber](https://github.com/slorber))
+- `docusaurus-logger`, `docusaurus`
+  - [#12405](https://github.com/meta/docusaurus/pull/12405) chore: migrate from chalk to `node.utils.styleText()` ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-utils`, `docusaurus`
+  - [#12402](https://github.com/meta/docusaurus/pull/12402) chore: upgrade to execa v10 ([@slorber](https://github.com/slorber))
+- `docusaurus-faster`, `docusaurus-plugin-rsdoctor`
+  - [#12254](https://github.com/meta/docusaurus/pull/12254) chore: update pnpm 11.10 + rspack 2.1 ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-theme-translations`, `docusaurus-utils`, `docusaurus`
+  - [#11042](https://github.com/meta/docusaurus/pull/11042) chore: switch to tinyglobby ([@benmccann](https://github.com/benmccann))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-debug`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-vercel-analytics`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `lqip-loader`
+  - [#12109](https://github.com/meta/docusaurus/pull/12109) refactor(monorepo): migrate to pnpm 11 ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-blog`, `docusaurus-plugin-debug`, `docusaurus-plugin-pwa`, `docusaurus-theme-classic`, `docusaurus-theme-search-algolia`, `docusaurus-utils`, `stylelint-copyright`
+  - [#11992](https://github.com/meta/docusaurus/pull/11992) chore: upgrade stylelint ([@slorber](https://github.com/slorber))
+- `docusaurus-plugin-content-docs`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-utils`, `docusaurus`
+  - [#12045](https://github.com/meta/docusaurus/pull/12045) feat(core): upgrade Jiti to v2 ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-faster`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-types`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `eslint-plugin`, `lqip-loader`, `stylelint-copyright`
+  - [#12024](https://github.com/meta/docusaurus/pull/12024) chore(monorepo): upgrade monorepo to ESLint 9 ([@slorber](https://github.com/slorber))
+- `docusaurus-babel`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-css-cascade-layers`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils-validation`, `docusaurus-utils`, `docusaurus`, `stylelint-copyright`
+  - [#12010](https://github.com/meta/docusaurus/pull/12010) chore: migration from Jest to Vitest ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-mdx-loader`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-debug`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-theme-classic`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`
+  - [#11824](https://github.com/meta/docusaurus/pull/11824) chore: migrate from Prettier to oxfmt for code formatting ([@yangshun](https://github.com/yangshun))
+- `create-docusaurus`, `docusaurus-bundler`, `docusaurus-cssnano-preset`, `docusaurus-faster`, `docusaurus-logger`, `docusaurus-mdx-loader`, `docusaurus-module-type-aliases`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-debug`, `docusaurus-plugin-google-analytics`, `docusaurus-plugin-google-gtag`, `docusaurus-plugin-google-tag-manager`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-rsdoctor`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-plugin-vercel-analytics`, `docusaurus-preset-classic`, `docusaurus-remark-plugin-npm2yarn`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-mermaid`, `docusaurus-theme-search-algolia`, `docusaurus-types`, `docusaurus-utils`, `docusaurus`, `lqip-loader`
+  - [#11975](https://github.com/meta/docusaurus/pull/11975) chore: update various dependencies ([@slorber](https://github.com/slorber))
+- `create-docusaurus`, `docusaurus-babel`, `docusaurus-mdx-loader`, `docusaurus-plugin-client-redirects`, `docusaurus-plugin-content-blog`, `docusaurus-plugin-content-docs`, `docusaurus-plugin-content-pages`, `docusaurus-plugin-debug`, `docusaurus-plugin-ideal-image`, `docusaurus-plugin-pwa`, `docusaurus-plugin-sitemap`, `docusaurus-plugin-svgr`, `docusaurus-theme-classic`, `docusaurus-theme-common`, `docusaurus-theme-live-codeblock`, `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`, `docusaurus-utils`, `docusaurus`
+  - [#11926](https://github.com/meta/docusaurus/pull/11926) chore: add `syncpack` to monorepo, align dependency semver ranges, add to CI/lints ([@slorber](https://github.com/slorber))
+
+#### :globe_with_meridians: Translations
+
+- `docusaurus-theme-search-algolia`, `docusaurus-theme-translations`
+  - [#13281](https://github.com/meta/docusaurus/pull/13281) feat(search): translate the DocSearch v5 labels ([@slorber](https://github.com/slorber))
+  - [#13317](https://github.com/meta/docusaurus/pull/13317) feat(theme-search-algolia): translate all the labels of DocSearch 4.7, enforce it with TS ([@slorber](https://github.com/slorber))
+- `docusaurus-theme-translations`
+  - [#12933](https://github.com/meta/docusaurus/pull/12933) fix(theme-translation): add missing Indonesian (id) theme translations ([@insanrizky](https://github.com/insanrizky))
+  - [#12767](https://github.com/meta/docusaurus/pull/12767) fix(theme-translations): fix stale Icelandic category description id, and test that localized messages only use existing ids (AI-assisted) ([@slorber](https://github.com/slorber))
+  - [#12523](https://github.com/meta/docusaurus/pull/12523) feat(theme-translations): add Macedonian (mk) default theme translations ([@I90rche](https://github.com/I90rche))
+  - [#12370](https://github.com/meta/docusaurus/pull/12370) feat(theme-translations): add Azerbaijani (az) default theme translations ([@OrkhanAbbasli](https://github.com/OrkhanAbbasli))
+  - [#12275](https://github.com/meta/docusaurus/pull/12275) fix(theme-translation): add missing Polish (pl) theme translations ([@mariuszkrzaczkowski](https://github.com/mariuszkrzaczkowski))
+  - [#11935](https://github.com/meta/docusaurus/pull/11935) fix(i18n): updated Swedish translations ([@AntonPalmqvist](https://github.com/AntonPalmqvist))
+
+#### Committers: 63
+
+- Aaron Thomas ([@ATKasem](https://github.com/ATKasem))
+- Alexander Angelov ([@alexandrosang21](https://github.com/alexandrosang21))
+- Anisha Agrawal ([@anishagrawal25](https://github.com/anishagrawal25))
+- Anton Palmqvist ([@AntonPalmqvist](https://github.com/AntonPalmqvist))
+- Aryan Patil ([@aryanpatil-07](https://github.com/aryanpatil-07))
+- Ashutosh ([@AshutoshRaj97](https://github.com/AshutoshRaj97))
+- Atharv Mohite ([@atharv96k](https://github.com/atharv96k))
+- Bansidhar kadiya ([@bansidhark](https://github.com/bansidhark))
+- Ben Maurer ([@bmaurer](https://github.com/bmaurer))
+- Ben McCann ([@benmccann](https://github.com/benmccann))
+- Brook Zhang ([@zhang-brook](https://github.com/zhang-brook))
+- Clemens Kofler ([@clemens](https://github.com/clemens))
+- Danyal Ahmed ([@danyalahmed1995](https://github.com/danyalahmed1995))
+- David Garcia ([@dgarcia360](https://github.com/dgarcia360))
+- Dharya Gangwar ([@Dharya-dev](https://github.com/Dharya-dev))
+- Dhinesh Ponnarasan ([@DhineshPonnarasan](https://github.com/DhineshPonnarasan))
+- Dmitry Savy ([@dsavy4](https://github.com/dsavy4))
+- Durvesh Pilankar ([@durvesh1992](https://github.com/durvesh1992))
+- Earl Jan Do ([@Erzan12](https://github.com/Erzan12))
+- Emerson Braun ([@EmersonBraun](https://github.com/EmersonBraun))
+- Emre ([@Emredinho61](https://github.com/Emredinho61))
+- Francisco ([@franmc01](https://github.com/franmc01))
+- Gunjan Jaswal ([@gunjanjaswal](https://github.com/gunjanjaswal))
+- Hashim Khan ([@Hashim1999164](https://github.com/Hashim1999164))
+- Honey Tyagi ([@HoneyTyagii](https://github.com/HoneyTyagii))
+- Huáng Jùnliàng ([@JLHwung](https://github.com/JLHwung))
+- Ifeanyi Chima ([@MasterIfeanyi](https://github.com/MasterIfeanyi))
+- Igor Talevski ([@I90rche](https://github.com/I90rche))
+- Insan Rizky ([@insanrizky](https://github.com/insanrizky))
+- Jan Olencki ([@JanOlencki](https://github.com/JanOlencki))
+- Jarren ([@jarrensj](https://github.com/jarrensj))
+- John Wooten ([@JFWooten4](https://github.com/JFWooten4))
+- Kevin Winardi ([@KevinWinardi](https://github.com/KevinWinardi))
+- Mariusz Krzaczkowski ([@mariuszkrzaczkowski](https://github.com/mariuszkrzaczkowski))
+- Mark Feng ([@markselby9](https://github.com/markselby9))
+- Max Clayton Clowes ([@mcclowes](https://github.com/mcclowes))
+- Michael Caines ([@w0244079](https://github.com/w0244079))
+- Millions Mind ([@webmilmind1](https://github.com/webmilmind1))
+- Octavio ([@octacava](https://github.com/octacava))
+- Orkhan Abbasli ([@OrkhanAbbasli](https://github.com/OrkhanAbbasli))
+- Paul O’Shannessy ([@zpao](https://github.com/zpao))
+- Rafael Macario ([@rmaacario](https://github.com/rmaacario))
+- Rayan Salhab ([@cyphercodes](https://github.com/cyphercodes))
+- Rohan Patnaik ([@rohan-patnaik](https://github.com/rohan-patnaik))
+- Sanjaiyan Parthipan ([@sanjaiyan-dev](https://github.com/sanjaiyan-dev))
+- Seth Falco ([@SethFalco](https://github.com/SethFalco))
+- Simon Siefke ([@SimonSiefke](https://github.com/SimonSiefke))
+- Spoko Dev ([@spokodev](https://github.com/spokodev))
+- Srikanth Patchava ([@srpatcha](https://github.com/srpatcha))
+- Sébastien Lorber ([@slorber](https://github.com/slorber))
+- Thanasis Katsios ([@thanasis2028](https://github.com/thanasis2028))
+- Timothy Jordan ([@timothyjordan](https://github.com/timothyjordan))
+- Tony ([@Legend-Master](https://github.com/Legend-Master))
+- Valdemaras Repšys ([@vrepsys](https://github.com/vrepsys))
+- Xavier Jodoin ([@xjodoin](https://github.com/xjodoin))
+- Yangshun Tay ([@yangshun](https://github.com/yangshun))
+- [@LiuHuaize](https://github.com/LiuHuaize)
+- [@toasty-kj](https://github.com/toasty-kj)
+- [@vidigoat](https://github.com/vidigoat)
+- jibin jose ([@jibin7jose](https://github.com/jibin7jose))
+- lampovayatyan999 ([@lampovayatyan999](https://github.com/lampovayatyan999))
+- port ([@portdeveloper](https://github.com/portdeveloper))
+- udit ([@UditDewan](https://github.com/UditDewan))
