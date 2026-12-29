@@ -5,14 +5,24 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {afterEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
+import type {ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
-import SearchBar from '../theme/SearchBar';
+import SearchBar from '@theme/SearchBar';
+import type {WrapperProps} from '@docusaurus/types';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
-    siteConfig: {future: {}, themeConfig: {algolia: {indices: []}}},
+    siteConfig: {
+      future: {},
+      themeConfig: {
+        algolia: {
+          indices: [],
+          translations: {button: {buttonText: 'Theme config text'}},
+        },
+      },
+    },
     siteMetadata: {},
     i18n: {},
   }),
@@ -60,5 +70,39 @@ describe('SearchBar keyboard shortcuts', () => {
 
     await press({key: 'k', ctrlKey: true});
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('SearchBar props', () => {
+  afterEach(cleanup);
+
+  it('default to the theme config', () => {
+    render(<SearchBar />);
+    expect(screen.getByRole('button')).toHaveTextContent('Theme config text');
+  });
+
+  it('override the theme config', () => {
+    render(<SearchBar translations={{button: {buttonText: 'Prop text'}}} />);
+    expect(screen.getByRole('button')).toHaveTextContent('Prop text');
+  });
+
+  it('are accepted by a swizzle wrapper', () => {
+    function SearchBarWrapper(props: WrapperProps<typeof SearchBar>) {
+      return <SearchBar {...props} />;
+    }
+    render(
+      <SearchBarWrapper translations={{button: {buttonText: 'Prop text'}}} />,
+    );
+    expect(screen.getByRole('button')).toHaveTextContent('Prop text');
+  });
+});
+
+describe('@theme/SearchBar type', () => {
+  // The classic and Algolia themes both declare the @theme/SearchBar module.
+  // If one declares it without props, swizzle wrappers can lose their props
+  // See https://github.com/meta/docusaurus/pull/13383
+  it('has props in the declarations of both themes', () => {
+    type SearchBarWithoutProps = () => ReactNode;
+    expectTypeOf(SearchBar).not.toExtend<SearchBarWithoutProps>();
   });
 });

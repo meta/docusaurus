@@ -6,10 +6,15 @@
  */
 
 import type {DocSearchAIProps, DocSearchAskAi} from '@docsearch/react';
+import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
-export type DocSearchProps = Omit<DocSearchAIProps, 'askAi'> & {
-  contextualSearch?: boolean;
-  externalUrlRegex?: string;
-  searchPagePath: boolean | string;
-  askAi?: DocSearchAskAi;
-};
+// SearchBar props override the theme config,
+// and accept the other DocSearch props
+export type SearchBarProps = Partial<
+  // Only read from the theme config
+  Omit<ThemeConfigAlgolia, 'replaceSearchResultPathname'> &
+    Omit<DocSearchAIProps, keyof ThemeConfigAlgolia> & {
+      // Unlike the theme config, a prop can hold the `tools` functions
+      askAi?: DocSearchAskAi;
+    }
+>;

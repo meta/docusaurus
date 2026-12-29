@@ -95,7 +95,7 @@ catalog:
   npm-to-yarn: ^3.2.0
   nprogress: ^0.2.0
   open: ^11.0.2
-  oxfmt: ^0.78.0
+  oxfmt: ^0.83.0
   p-map: ^7.0.8
   p-queue: ^10.0.0
   parse-numeric-range: ^1.3.0
@@ -206,7 +206,6 @@ catalogs:
     jest-serializer-react-helmet-async: ^1.0.21
     jsdom: ^31.1.0
     knip: ^6.56.0
-    lerna-changelog: ^2.2.0
     lint-staged: ^17.7.0
     npm-run-all2: ^9.0.3
     pkg-pr-new: ^0.0.95
@@ -239,12 +238,7 @@ minimumReleaseAgeExclude:
   - '@pnpm/exe.*'
   - typescript
   - '@typescript/typescript-*'
-  - '@docsearch/core@5.3.0'
-  - '@docsearch/css@5.3.0'
-  - '@docsearch/react@5.3.0'
   - '@rspack/*'
-  - cross-spawn@7.1.2
-  - mermaid@12.4.0
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago
