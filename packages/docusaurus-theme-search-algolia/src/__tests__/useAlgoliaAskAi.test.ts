@@ -12,7 +12,7 @@ import {
   useAlgoliaAskAi,
 } from '../client/useAlgoliaAskAi';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from '../client/useAlgoliaContextualFacetFilters';
-import type {DocSearchProps} from '../client/types';
+import type {SearchBarProps} from '../client/types';
 import type {FacetFilters} from 'algoliasearch/lite';
 import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
 
@@ -130,7 +130,7 @@ describe('useAlgoliaAskAi', () => {
     vi.mocked(useAlgoliaContextualFacetFiltersIfEnabled).mockReset();
   });
 
-  function renderUseAlgoliaAskAi(props: Partial<DocSearchProps>) {
+  function renderUseAlgoliaAskAi(props: SearchBarProps) {
     return renderHook(() =>
       useAlgoliaAskAi({
         appId: 'APP_ID',

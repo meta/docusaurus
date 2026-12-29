@@ -10,8 +10,10 @@ import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 // SearchBar props override the theme config,
 // and accept the other DocSearch props
-export type DocSearchProps = ThemeConfigAlgolia &
-  Omit<DocSearchAIProps, keyof ThemeConfigAlgolia> & {
-    // Unlike the theme config, a prop can hold the `tools` functions
-    askAi?: DocSearchAskAi;
-  };
+export type SearchBarProps = Partial<
+  ThemeConfigAlgolia &
+    Omit<DocSearchAIProps, keyof ThemeConfigAlgolia> & {
+      // Unlike the theme config, a prop can hold the `tools` functions
+      askAi?: DocSearchAskAi;
+    }
+>;

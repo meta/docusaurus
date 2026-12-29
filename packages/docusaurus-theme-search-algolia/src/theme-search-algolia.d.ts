@@ -13,9 +13,9 @@ declare module '@docusaurus/theme-search-algolia' {
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
-  // DocSearch props that Docusaurus exposes directly through props forwarding
-  type DocusaurusDocSearchProps = Pick<
+  export type ThemeConfigAlgolia = Pick<
     DocSearchAIProps,
+    // DocSearch props that Docusaurus exposes directly through props forwarding
     | 'appId'
     | 'apiKey'
     | 'placeholder'
@@ -28,9 +28,7 @@ declare module '@docusaurus/theme-search-algolia' {
   > & {
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
-  };
 
-  export type ThemeConfigAlgolia = DocusaurusDocSearchProps & {
     // Docusaurus custom options, not coming from DocSearch
     contextualSearch: boolean;
     externalUrlRegex?: string;

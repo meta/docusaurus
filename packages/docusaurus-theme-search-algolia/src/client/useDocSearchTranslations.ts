@@ -9,12 +9,12 @@ import {useMemo} from 'react';
 import defaultTranslations, {
   type SearchTranslations,
 } from '@theme/SearchTranslations';
-import type {DocSearchProps} from './types';
+import type {SearchBarProps} from './types';
 
 export function useDocSearchTranslations({
   placeholder,
   translations,
-}: Pick<DocSearchProps, 'placeholder' | 'translations'>): SearchTranslations {
+}: Pick<SearchBarProps, 'placeholder' | 'translations'>): SearchTranslations {
   return useMemo(() => {
     const defaults = applyPlaceholder(defaultTranslations, placeholder);
     return mergeTranslations(defaults, translations);

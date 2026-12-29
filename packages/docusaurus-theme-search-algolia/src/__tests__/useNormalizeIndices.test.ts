@@ -12,10 +12,10 @@ import {
   normalizeIndices,
   useNormalizeIndices,
 } from '../client/useNormalizeIndices';
-import type {DocSearchProps} from '../client/types';
+import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 import type {FacetFilters} from 'algoliasearch/lite';
 
-type Index = DocSearchProps['indices'][number];
+type Index = ThemeConfigAlgolia['indices'][number];
 
 const contextualFacetFilters: FacetFilters = [
   'language:en',
