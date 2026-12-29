@@ -175,11 +175,6 @@ describe('useAlgoliaAskAi', () => {
     };
     expect(result.current.canHandleAskAi).toBe(true);
     expect(result.current.askAi).toEqual(expectedAskAi);
-    expect(result.current.extraAskAiProps).toEqual({
-      askAi: expectedAskAi,
-      isAskAiActive: false,
-      onAskAiToggle: result.current.onAskAiToggle,
-    });
   });
 
   it('keeps the tools of the askAi prop', () => {
@@ -187,7 +182,7 @@ describe('useAlgoliaAskAi', () => {
     const {result} = renderUseAlgoliaAskAi({
       askAi: {agentId: 'agent', indices: ['index-1'], tools},
     });
-    expect(result.current.extraAskAiProps.askAi).toMatchObject({tools});
+    expect(result.current.askAi).toMatchObject({tools});
   });
 
   it('toggles Ask AI', () => {
@@ -198,7 +193,6 @@ describe('useAlgoliaAskAi', () => {
 
     act(() => result.current.onAskAiToggle(true));
     expect(result.current.isAskAiActive).toBe(true);
-    expect(result.current.extraAskAiProps.isAskAiActive).toBe(true);
 
     act(() => result.current.onAskAiToggle(false));
     expect(result.current.isAskAiActive).toBe(false);
