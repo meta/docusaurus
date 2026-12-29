@@ -10,7 +10,7 @@
 import {parseArgs} from 'node:util';
 import {x} from 'tinyexec';
 
-const CategoryTitles = {
+const CategoryTitles: {[label: string]: string | null} = {
   'pr: breaking change': ':boom: Breaking Change',
   'pr: new feature': ':rocket: New Feature',
   'pr: bug fix': ':bug: Bug Fix',
@@ -20,6 +20,9 @@ const CategoryTitles = {
   'pr: dependencies': ':robot: Dependencies',
   'pr: maintenance': ':wrench: Maintenance',
   'pr: translations': ':globe_with_meridians: Translations',
+  // Left out of the changelog
+  'pr: ignore': null,
+  'pr: showcase': null,
 };
 
 const PullRequestsPerQuery = 100;
@@ -146,6 +149,19 @@ function createPullRequestsQuery(numbers: number[]): string {
   return `{ repository(owner: "meta", name: "docusaurus") { ${fields.join('')} } }`;
 }
 
+function checkLabels(pullRequests: PullRequest[]) {
+  const errors = pullRequests.flatMap(({url, labels}) =>
+    labels.nodes
+      .filter(({name}) => name.startsWith('pr: ') && !(name in CategoryTitles))
+      .map(({name}) => `- "${name}" on ${url}`),
+  );
+  if (errors.length > 0) {
+    throw new Error(
+      `Unknown PR labels, add them to CategoryTitles:\n${errors.join('\n')}`,
+    );
+  }
+}
+
 function getChanges(commits: Commit[], pullRequests: PullRequest[]): Change[] {
   return commits.flatMap((commit) => {
     const pullRequest = findPullRequest(commit, pullRequests);
@@ -181,9 +197,10 @@ export function renderChangelog({
   pullRequests: PullRequest[];
   date: Date;
 }): string {
+  checkLabels(pullRequests);
   const changes = getChanges(commits, pullRequests);
   const categories = Object.entries(CategoryTitles).map(([label, title]) =>
-    renderCategory(title, filterByLabel(changes, label)),
+    title ? renderCategory(title, filterByLabel(changes, label)) : '',
   );
   const heading = `## Unreleased (${date.toISOString().slice(0, 10)})`;
   return [heading, ...categories, renderCommitters(changes)]
