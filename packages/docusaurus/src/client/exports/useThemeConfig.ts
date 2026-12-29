@@ -9,5 +9,5 @@ import useDocusaurusContext from './useDocusaurusContext';
 import type {ThemeConfig} from '@docusaurus/types';
 
 export default function useThemeConfig(): ThemeConfig {
-  return useDocusaurusContext().siteConfig.themeConfig;
+  return useDocusaurusContext().siteConfig.themeConfig as ThemeConfig;
 }

@@ -27,7 +27,6 @@ import type {
   MarkdownConfig,
   MarkdownHooks,
   StorageConfig,
-  ThemeConfig,
   VcsConfig,
   VcsPreset,
   WebpackConfig,
@@ -143,8 +142,7 @@ export const DEFAULT_CONFIG: Pick<
   scripts: [],
   clientModules: [],
   customFields: {},
-  // Themes add their own fields when validating the theme config
-  themeConfig: {} as ThemeConfig,
+  themeConfig: {},
   titleDelimiter: '|',
   noIndex: false,
   tagline: '',

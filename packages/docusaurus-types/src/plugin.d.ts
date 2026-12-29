@@ -10,7 +10,7 @@ import type {RuleSetRule, Configuration as WebpackConfiguration} from 'webpack';
 import type {CustomizeRuleString} from 'webpack-merge/dist/types';
 import type {Command} from 'commander';
 import type Joi from 'joi';
-import type {ThemeConfig} from './config';
+import type {DocusaurusConfig, ThemeConfig} from './config';
 import type {LoadContext, Props} from './context';
 import type {SwizzleConfig} from './swizzle';
 import type {RouteConfig} from './routing';
@@ -169,9 +169,9 @@ export type Plugin<Content = unknown> = {
     translationFiles: TranslationFile[];
   }) => Content;
   translateThemeConfig?: (args: {
-    themeConfig: ThemeConfig;
+    themeConfig: DocusaurusConfig['themeConfig'];
     translationFiles: TranslationFile[];
-  }) => ThemeConfig;
+  }) => Partial<ThemeConfig>;
 };
 
 /**

@@ -32,6 +32,7 @@
   "dependencies": {
     "@docusaurus/mdx-loader": "workspace:*",
     "@docusaurus/module-type-aliases": "workspace:*",
+    "@docusaurus/types": "workspace:*",
     "@docusaurus/utils": "workspace:*",
     "@docusaurus/utils-common": "workspace:*",
     "@types/history": "catalog:",
@@ -45,7 +46,6 @@
   },
   "devDependencies": {
     "@docusaurus/core": "workspace:*",
-    "@docusaurus/types": "workspace:*",
     "@total-typescript/shoehorn": "catalog:dev",
     "@types/react-router-dom": "catalog:",
     "lodash": "catalog:",

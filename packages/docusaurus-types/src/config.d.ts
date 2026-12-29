@@ -16,7 +16,8 @@ import type {MarkdownConfig} from './markdown';
 export type RouterType = 'browser' | 'hash';
 
 /**
- * Theme config, after validation and normalization by themes and plugins.
+ * Theme config, after validation and normalization by themes and plugins, as
+ * returned by the `@docusaurus/useThemeConfig` hook.
  *
  * Themes and plugins can declare their own fields with declaration merging:
  *
@@ -277,7 +278,9 @@ export type DocusaurusConfig = {
    * @see https://docusaurus.io/docs/api/docusaurus-config#themeConfig
    * @default {}
    */
-  themeConfig: ThemeConfig;
+  // Not ThemeConfig: plugins can read it before themes validate it
+  // See https://github.com/meta/docusaurus/pull/12723
+  themeConfig: {[key: string]: unknown};
   /**
    * List of plugins.
    *
