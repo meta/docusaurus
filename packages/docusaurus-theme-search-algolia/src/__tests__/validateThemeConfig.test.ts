@@ -392,7 +392,6 @@ describe('validateThemeConfig', () => {
         indices: ['index'],
         apiKey: 'apiKey',
         replaceSearchResultPathname: {
-          // @ts-expect-error: test regexp input
           from: /^\/docs\/(?:1\.0|next)/,
           to: '/abc',
         },
@@ -447,6 +446,7 @@ describe('validateThemeConfig', () => {
         appId: 'BH4D9OD16A',
         indices: ['index'],
         apiKey: 'apiKey',
+        // @ts-expect-error: expected type error
         replaceSearchResultPathname: {from: '/docs'},
       };
 
