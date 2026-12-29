@@ -66,38 +66,89 @@ describe('validateThemeConfig', () => {
     });
   });
 
-  it('other DocSearch options', () => {
-    const algolia: AlgoliaInput = {
+  describe('DocSearch options', () => {
+    const requiredOptions = {
       indices: ['index'],
       apiKey: 'apiKey',
       appId: 'BH4D9OD16A',
-      maxResultsPerGroup: 10,
-      disableUserPersonalization: true,
-      recentSearchesLimit: 3,
-      recentSearchesWithFavoritesLimit: 2,
-      keyboardShortcuts: {'/': false},
     };
-    expect(testValidateThemeConfig(algolia)).toEqual({
-      algolia: {
-        ...DEFAULT_CONFIG,
-        ...algolia,
-      },
-    });
-  });
 
-  it('rejects an invalid DocSearch option value', () => {
-    const algolia: AlgoliaInput = {
-      indices: ['index'],
-      apiKey: 'apiKey',
-      appId: 'BH4D9OD16A',
-      // @ts-expect-error: expected type error!
-      maxResultsPerGroup: 'many',
-    };
-    expect(() =>
-      testValidateThemeConfig(algolia),
-    ).toThrowErrorMatchingInlineSnapshot(
-      `[ValidationError: "algolia.maxResultsPerGroup" must be a number]`,
-    );
+    it.each<Partial<NonNullable<AlgoliaInput>>>([
+      {placeholder: 'Search the docs'},
+      {placeholder: ''},
+      {initialQuery: 'docusaurus'},
+      {initialQuery: ''},
+      {translations: {button: {buttonText: 'Search'}}},
+      {insights: true},
+      {insights: {}},
+      {maxResultsPerGroup: 1},
+      {disableUserPersonalization: true},
+      {recentSearchesLimit: 0},
+      {recentSearchesWithFavoritesLimit: 0},
+      {keyboardShortcuts: {}},
+      {keyboardShortcuts: {'/': false, 'Ctrl/Cmd+K': false}},
+    ])('accepts %j', (options) => {
+      expect(testValidateThemeConfig({...requiredOptions, ...options})).toEqual(
+        {algolia: {...DEFAULT_CONFIG, ...requiredOptions, ...options}},
+      );
+    });
+
+    it.each([
+      [{placeholder: 42}, '"algolia.placeholder" must be a string'],
+      [{initialQuery: 42}, '"algolia.initialQuery" must be a string'],
+      [{translations: 'fr'}, '"algolia.translations" must be of type object'],
+      [
+        {insights: 'yes'},
+        '"algolia.insights" must be one of [boolean, object]',
+      ],
+      [
+        {maxResultsPerGroup: 'many'},
+        '"algolia.maxResultsPerGroup" must be a number',
+      ],
+      [
+        {maxResultsPerGroup: 0},
+        '"algolia.maxResultsPerGroup" must be a positive number',
+      ],
+      [
+        {maxResultsPerGroup: 1.5},
+        '"algolia.maxResultsPerGroup" must be an integer',
+      ],
+      [
+        {disableUserPersonalization: 'yes'},
+        '"algolia.disableUserPersonalization" must be a boolean',
+      ],
+      [
+        {recentSearchesLimit: -1},
+        '"algolia.recentSearchesLimit" must be greater than or equal to 0',
+      ],
+      [
+        {recentSearchesLimit: 1.5},
+        '"algolia.recentSearchesLimit" must be an integer',
+      ],
+      [
+        {recentSearchesWithFavoritesLimit: -1},
+        '"algolia.recentSearchesWithFavoritesLimit" must be greater than or equal to 0',
+      ],
+      [
+        {recentSearchesWithFavoritesLimit: 1.5},
+        '"algolia.recentSearchesWithFavoritesLimit" must be an integer',
+      ],
+      [
+        {keyboardShortcuts: true},
+        '"algolia.keyboardShortcuts" must be of type object',
+      ],
+      [
+        {keyboardShortcuts: {'/': 'no'}},
+        '"algolia.keyboardShortcuts./" must be a boolean',
+      ],
+      [
+        {keyboardShortcuts: {'Ctrl/Cmd+K': 'no'}},
+        '"algolia.keyboardShortcuts.Ctrl/Cmd+K" must be a boolean',
+      ],
+    ])('rejects %j', (options, errorMessage) => {
+      const algolia = {...requiredOptions, ...options} as AlgoliaInput;
+      expect(() => testValidateThemeConfig(algolia)).toThrow(errorMessage);
+    });
   });
 
   it('accepts unknown options in nested DocSearch objects', () => {
