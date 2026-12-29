@@ -10,6 +10,7 @@ on:
       - pnpm-lock.yaml
       - vitest.config.ts
       - test/**
+      - admin/scripts/**
       - packages/**
       - tsconfig.*.json
       - .github/workflows/tests-windows.yml
