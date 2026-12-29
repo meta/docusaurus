@@ -4,7 +4,6 @@
 .idea
 *.iml
 *.code-workspace
-.changelog
 .history
 
 node_modules
