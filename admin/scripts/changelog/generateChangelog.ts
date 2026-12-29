@@ -5,8 +5,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// See https://github.com/meta/docusaurus/pull/13394
-
 import {parseArgs} from 'node:util';
 import {x} from 'tinyexec';
 
@@ -195,7 +193,7 @@ ${Object.keys(CategoryTitles)
   .map((label) => `- ${label}`)
   .join('\n')}
 
-To support a new label, add it to CategoryTitles in admin/scripts/generateChangelog.ts`;
+To support a new label, add it to CategoryTitles in admin/scripts/changelog/generateChangelog.ts`;
 }
 
 function getChanges(commits: Commit[], pullRequests: PullRequest[]): Change[] {
