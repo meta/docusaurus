@@ -28,6 +28,7 @@ import type {
   DocSearchModal as DocSearchModalType,
   DocSearchAskAiModal as DocSearchAskAiModalType,
   DocSearchModalProps,
+  DocSearchAskAiModalProps,
   StoredDocSearchHit,
   DocSearchTransformClient,
   DocSearchHit,
@@ -37,31 +38,36 @@ import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
 
-type ModalKind = 'askai' | 'search';
-type ModalComponentType =
-  | typeof DocSearchModalType
-  | typeof DocSearchAskAiModalType;
+type LoadedModules = {
+  askai?: typeof DocSearchAskAiModalType;
+  search?: typeof DocSearchModalType;
+};
+type ModalKind = keyof LoadedModules;
 
 // SearchBar props can override the askAi config:
 // 2 search bars of a site can need different modals
-const loadedModules: Partial<Record<ModalKind, ModalComponentType>> = {};
+let loadedModules: LoadedModules = {};
 
 function importDocSearchModalIfNeeded(kind: ModalKind) {
   if (loadedModules[kind]) {
     return Promise.resolve();
   }
 
-  const modalImport =
+  const modalImport: Promise<LoadedModules> =
     kind === 'askai'
-      ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
-      : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
+      ? import('@docsearch/react/askaiModal').then((m) => ({
+          askai: m.DocSearchAskAiModal,
+        }))
+      : import('@docsearch/react/modal').then((m) => ({
+          search: m.DocSearchModal,
+        }));
 
   return Promise.all([
     modalImport,
     import('@docsearch/react/style'),
     import('./styles.css'),
-  ]).then(([Modal]) => {
-    loadedModules[kind] = Modal;
+  ]).then(([loadedModule]) => {
+    loadedModules = {...loadedModules, ...loadedModule};
   });
 }
 
@@ -158,6 +164,29 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
   );
 }
 
+type ModalProps = Omit<DocSearchAskAiModalProps, 'askAi'> & {
+  askAi: DocSearchAskAiModalProps['askAi'] | undefined;
+};
+
+function Modal({askAi, isAskAiActive, onAskAiToggle, ...props}: ModalProps) {
+  const {askai: DocSearchAskAiModal, search: DocSearchModal} = loadedModules;
+
+  if (askAi) {
+    return (
+      DocSearchAskAiModal && (
+        <DocSearchAskAiModal
+          {...props}
+          askAi={askAi}
+          isAskAiActive={isAskAiActive}
+          onAskAiToggle={onAskAiToggle}
+        />
+      )
+    );
+  }
+
+  return DocSearchModal && <DocSearchModal {...props} />;
+}
+
 // Receives the theme config overridden by the SearchBar props
 function DocSearch({
   externalUrlRegex,
@@ -173,7 +202,7 @@ function DocSearch({
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
+  const {askAi, isAskAiActive, onAskAiToggle, canHandleAskAi} =
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
@@ -212,8 +241,6 @@ function DocSearch({
     keyboardShortcuts: props.keyboardShortcuts,
   });
 
-  const DocSearchModal = loadedModules[modalKind];
-
   return (
     <>
       <Head>
@@ -238,12 +265,11 @@ function DocSearch({
       />
 
       {isOpen &&
-        DocSearchModal &&
         // TODO fix this
         // eslint-disable-next-line react-hooks/refs
         searchContainer.current &&
         createPortal(
-          <DocSearchModal
+          <Modal
             onClose={closeModal}
             initialScrollY={window.scrollY}
             navigator={navigator}
@@ -253,10 +279,12 @@ function DocSearch({
             {...(props.searchPagePath && {
               resultsFooterComponent,
             })}
-            {...(props as any)}
+            {...props}
             translations={translations.modal}
             indices={indices}
-            {...extraAskAiProps}
+            askAi={askAi}
+            isAskAiActive={isAskAiActive}
+            onAskAiToggle={onAskAiToggle}
           />,
 
           // TODO fix this
