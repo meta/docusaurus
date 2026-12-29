@@ -150,7 +150,7 @@ function createPullRequestsQuery(numbers: number[]): string {
         title
         url
         author { __typename login url ... on User { name } }
-        labels(first: 20) { nodes { name } }
+        labels(first: 100) { nodes { name } }
       }`,
   );
   return `{ repository(owner: "meta", name: "docusaurus") { ${fields.join('')} } }`;
