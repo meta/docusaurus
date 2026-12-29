@@ -17,6 +17,11 @@
     var(--ifm-transition-timing-default);
 }
 
+/* DocSearch's `all: unset` removes the browser focus ring */
+.DocSearch-Button:focus-visible {
+  outline: revert;
+}
+
 .DocSearch-Container {
   z-index: calc(var(--ifm-z-index-fixed) + 1);
 }

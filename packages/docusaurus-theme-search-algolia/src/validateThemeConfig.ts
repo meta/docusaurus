@@ -78,14 +78,14 @@ function getIndexName(index: ThemeConfigAlgolia['indices'][number]): string {
   return typeof index === 'string' ? index : index.name;
 }
 
-function findSearchParametersIndexNotInIndices({
+function findSearchParametersIndicesNotInIndices({
   indices,
   searchParameters,
-}: Pick<AskAiConfig, 'indices' | 'searchParameters'>): string | undefined {
+}: Pick<AskAiConfig, 'indices' | 'searchParameters'>): string[] {
   if (!indices?.length) {
-    return undefined;
+    return [];
   }
-  return Object.keys(searchParameters ?? {}).find(
+  return Object.keys(searchParameters ?? {}).filter(
     (indexName) => !indices.includes(indexName),
   );
 }
@@ -116,14 +116,14 @@ const AskAiSchema = Joi.alternatives()
         hitsPerPage: Joi.number().positive().optional().default(3),
       }).optional(),
     }).custom((askAiInput: AskAiConfig, helpers) => {
-      const indexName = findSearchParametersIndexNotInIndices(askAiInput);
-      if (indexName) {
+      const indexNames = findSearchParametersIndicesNotInIndices(askAiInput);
+      if (indexNames.length) {
         return helpers.message(
           {
             custom:
-              '"algolia.askAi.searchParameters" contains the index "{#indexName}", missing from "algolia.askAi.indices": the agent only searches these indices.',
+              '"algolia.askAi.searchParameters" contains the indices {#indexNames}, missing from "algolia.askAi.indices": the agent only searches these indices.',
           },
-          {indexName},
+          {indexNames},
         );
       }
       return askAiInput;
