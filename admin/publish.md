@@ -29,7 +29,7 @@ However, we need a release branch to cut the new docs version, publish a release
 
 2. Make sure all the recent PRs have a `pr: ` GitHub label. This [link](https://github.com/meta/docusaurus/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc+-label%3A%22pr%3A+breaking+change%22%2C%22pr%3A+new+feature%22%2C%22pr%3A+bug+fix%22%2C%22pr%3A+performance%22%2C%22pr%3A+polish%22%2C%22pr%3A+documentation%22%2C%22pr%3A+maintenance%22%2C%22pr%3A+internal%22%2C%22pr%3A+dependencies%22%2C%22pr%3A+showcase%22%2C%22pr%3A+ignore%22%2C%22pr%3A+translations%22+) helps you find untagged PRs.
 
-3. Run `pnpm changelog --from v3.10.0` to generate a changelog from the tagged PRs since a given release/tag.
+3. Run `pnpm changelog --from v3.10.0` to generate a changelog from the tagged PRs since a given release/tag. It needs the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`. If some PRs have no `pr: ` label, it fails and explains how to label them.
 
 4. Copy that at the top of the `CHANGELOG.md` file with title `## 3.11.0 (date)`.
 
@@ -109,7 +109,7 @@ If you want to release `3.10.1` while `main` is already for `4.0.0`
 
 3. Rename the docs version from `3.10.0` to `3.10.1`
 
-4. Create the `3.10.1` changelog entry: `pnpm changelog --from v3.10.0 --to docusaurus-v3-maintenance`
+4. Create the `3.10.1` changelog entry: from the `docusaurus-v3-maintenance` branch, which has its own Yarn-based tooling, run `GITHUB_AUTH=$(gh auth token) yarn changelog --from v3.10.0`
 
 5. Create a release PR that targets `main` ([example](https://github.com/meta/docusaurus/pull/11983))
 

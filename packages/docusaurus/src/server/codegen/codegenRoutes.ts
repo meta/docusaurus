@@ -324,7 +324,7 @@ ${Object.entries(registry)
   .map(
     ([chunkName, modulePath]) =>
       // modulePath is already escaped by escapePath
-      `  "${chunkName}": [() => import(/* webpackChunkName: "${chunkName}" */ "${modulePath}"), "${modulePath}", require.resolveWeak("${modulePath}")],`,
+      `  "${chunkName}": [() => import(/* webpackChunkName: "${chunkName}" */ "${modulePath}"), require.resolveWeak("${modulePath}")],`,
   )
   .join('\n')}};
 `,

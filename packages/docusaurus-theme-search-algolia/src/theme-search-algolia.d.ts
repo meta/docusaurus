@@ -13,24 +13,26 @@ declare module '@docusaurus/theme-search-algolia' {
   // `tools` won't currently work as they require functions
   export type AskAiConfig = Omit<DocSearchAskAi, 'tools'>;
 
-  // DocSearch props that Docusaurus exposes directly through props forwarding
-  type DocusaurusDocSearchProps = Pick<
+  export type ThemeConfigAlgolia = Omit<
     DocSearchAIProps,
-    | 'appId'
-    | 'apiKey'
-    | 'placeholder'
-    | 'translations'
-    | 'insights'
-    | 'initialQuery'
-    | 'indices'
-    | 'facets'
-    | 'resultBadgeKey'
+    // Declared below
+    | 'askAi'
+    // Lost when the theme config is serialized: only work as SearchBar props
+    | 'footerAction'
+    | 'getMissingResultsUrl'
+    | 'hitComponent'
+    | 'interceptAskAiEvent'
+    | 'navigator'
+    | 'portalContainer'
+    | 'resultsFooterComponent'
+    | 'transformItems'
+    | 'transformSearchClient'
+    // Replaces the color mode of the whole site while the modal is open
+    | 'theme'
   > & {
     // Docusaurus normalizes the AskAI config to an object
     askAi?: AskAiConfig;
-  };
 
-  export type ThemeConfigAlgolia = DocusaurusDocSearchProps & {
     // Docusaurus custom options, not coming from DocSearch
     contextualSearch: boolean;
     externalUrlRegex?: string;
@@ -56,6 +58,10 @@ declare module '@docusaurus/theme-search-algolia' {
         facets?: ThemeConfigAlgolia['facets'];
         // askAi also accepts a shorter string form
         askAi?: string | AskAiConfig;
+        replaceSearchResultPathname?: {
+          from: string | RegExp;
+          to: string;
+        };
       }
     >;
   };
@@ -69,8 +75,11 @@ declare module '@theme/SearchPage' {
 
 declare module '@theme/SearchBar' {
   import type {ReactNode} from 'react';
+  import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
 
-  export default function SearchBar(): ReactNode;
+  export interface Props extends SearchBarProps {}
+
+  export default function SearchBar(props: Props): ReactNode;
 }
 
 declare module '@theme/SearchTranslations' {

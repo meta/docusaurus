@@ -9,12 +9,15 @@ import {useMemo} from 'react';
 import defaultTranslations, {
   type SearchTranslations,
 } from '@theme/SearchTranslations';
-import type {DocSearchProps} from './types';
+import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 export function useDocSearchTranslations({
   placeholder,
   translations,
-}: Pick<DocSearchProps, 'placeholder' | 'translations'>): SearchTranslations {
+}: Pick<
+  ThemeConfigAlgolia,
+  'placeholder' | 'translations'
+>): SearchTranslations {
   return useMemo(() => {
     const defaults = applyPlaceholder(defaultTranslations, placeholder);
     return mergeTranslations(defaults, translations);

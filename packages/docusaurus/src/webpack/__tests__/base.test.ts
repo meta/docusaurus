@@ -268,6 +268,13 @@ describe('base webpack config', () => {
       });
     });
 
+    it('is evicted when the React aliases change', async () => {
+      const reactAliasesVersion = await getCacheVersion();
+      vi.stubEnv('DOCUSAURUS_NO_REACT_ALIASES', 'true');
+      const noReactAliasesVersion = await getCacheVersion();
+      expect(reactAliasesVersion).not.toBe(noReactAliasesVersion);
+    });
+
     it('is evicted when a plugin package version changes', async () => {
       const oldPluginVersion = await getCacheVersion({
         siteMetadata: createSiteMetadata({pluginVersion: '1.0.0'}),

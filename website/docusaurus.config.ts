@@ -679,7 +679,7 @@ export default async function createConfigAsync() {
         replaceSearchResultPathname:
           isDev || isDeployPreview
             ? {
-                from: /^\/docs\/next/g.source,
+                from: /^\/docs\/next/,
                 to: '/docs',
               }
             : undefined,

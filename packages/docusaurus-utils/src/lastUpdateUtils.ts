@@ -6,7 +6,6 @@
  */
 
 import _ from 'lodash';
-import {getVcsPreset} from './vcs/vcs';
 
 import type {PluginOptions, VcsConfig} from '@docusaurus/types';
 
@@ -39,21 +38,12 @@ export type FrontMatterLastUpdate = {
   date?: Date | string;
 };
 
-// TODO Docusaurus v4: refactor/rename, make it clear this fn is only
-//  for Markdown files with front matter shared by content plugin
 export async function readLastUpdateData(
   filePath: string,
   options: LastUpdateOptions,
   lastUpdateFrontMatter: FrontMatterLastUpdate | undefined,
-  vcsParam: Pick<VcsConfig, 'getFileLastUpdateInfo'>,
+  vcs: Pick<VcsConfig, 'getFileLastUpdateInfo'>,
 ): Promise<LastUpdateData> {
-  // We fallback to the default VSC config at runtime on purpose
-  // It preserves retro-compatibility if a third-party plugin imports it
-  // This also ensures unit tests keep working without extra setup
-  // We still want to ensure type safety by requiring the VCS param
-  // TODO Docusaurus v4: refactor all these Git read APIs
-  const vcs = vcsParam ?? getVcsPreset('default-v3');
-
   const {showLastUpdateAuthor, showLastUpdateTime} = options;
 
   if (!showLastUpdateAuthor && !showLastUpdateTime) {

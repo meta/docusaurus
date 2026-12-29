@@ -1576,7 +1576,11 @@ declare module '@theme/PaginatorNavLink' {
 declare module '@theme/SearchBar' {
   import type {ReactNode} from 'react';
 
-  export default function SearchBar(): ReactNode;
+  // Search themes add their props with declaration merging
+  // eslint-disable-next-line @typescript-eslint/no-empty-interface
+  export interface Props {}
+
+  export default function SearchBar(props: Props): ReactNode;
 }
 
 declare module '@theme/Mermaid' {
