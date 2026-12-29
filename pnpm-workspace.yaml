@@ -160,6 +160,7 @@ catalogs:
   dev:
     '@crowdin/cli': ^5.0.2
     '@eslint/js': ^10.0.1
+    '@mdx-js/content-mapper': ^0.1.1
     '@svgr/core': ^8.1.0
     '@svgr/plugin-jsx': ^8.1.0
     '@svgr/plugin-svgo': ^8.1.0
@@ -247,6 +248,7 @@ minimumReleaseAgeExclude:
   - '@rspack/*'
   - cross-spawn@7.1.2
   - mermaid@12.4.0
+  - '@mdx-js/content-mapper@0.1.1'
 
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 525600 # ignore packages published 1+ year ago
