@@ -23,7 +23,7 @@ export const DEFAULT_CONFIG = {
 
 // Type checking fails when an option has no schema, or one of the wrong type:
 // DocSearch upgrades can't add or change an option without us noticing
-function strictObject<Options>(
+function exhaustiveObject<Options>(
   // Joi accepts a string schema for any optional property without Required
   schema: Joi.StrictSchemaMap<Required<NonNullable<Options>>>,
 ) {
@@ -106,7 +106,7 @@ const AskAiSchema = Joi.alternatives()
     // Simple string format (agentId only)
     AgentIdSchema,
     // Full configuration object
-    strictObject<AskAiConfig>({
+    exhaustiveObject<AskAiConfig>({
       ...RemovedAskAiOptionsSchema,
       agentId: AgentIdSchema.required(),
       // Optional Ask AI configuration
@@ -117,11 +117,11 @@ const AskAiSchema = Joi.alternatives()
         .pattern(Joi.string(), AskAiSearchParametersSchema)
         .optional(),
       suggestedQuestions: Joi.boolean().optional(),
-      memory: strictObject<AskAiConfig['memory']>({
+      memory: exhaustiveObject<AskAiConfig['memory']>({
         enabled: Joi.bool().optional().default(false),
         userToken: Joi.string().optional(),
       }).optional(),
-      promptSuggestions: strictObject<AskAiConfig['promptSuggestions']>({
+      promptSuggestions: exhaustiveObject<AskAiConfig['promptSuggestions']>({
         indexName: Joi.string().min(1).required(),
         hitsPerPage: Joi.number().positive().optional().default(3),
       }).optional(),
@@ -164,7 +164,7 @@ const AskAiSchema = Joi.alternatives()
   .optional();
 
 const Schema = Joi.object<ThemeConfig>({
-  algolia: strictObject<UserThemeConfig['algolia']>({
+  algolia: exhaustiveObject<UserThemeConfig['algolia']>({
     // Docusaurus attributes
     contextualSearch: Joi.boolean().default(DEFAULT_CONFIG.contextualSearch),
     externalUrlRegex: Joi.string().optional(),
@@ -179,7 +179,9 @@ const Schema = Joi.object<ThemeConfig>({
       .items(
         Joi.alternatives().try(
           Joi.string(),
-          strictObject<Exclude<ThemeConfigAlgolia['indices'][number], string>>({
+          exhaustiveObject<
+            Exclude<ThemeConfigAlgolia['indices'][number], string>
+          >({
             name: Joi.string().required(),
             searchParameters: SearchParametersSchema,
           }),
@@ -212,7 +214,7 @@ const Schema = Joi.object<ThemeConfig>({
     }).optional(),
     facets: Joi.array()
       .items(
-        strictObject<NonNullable<ThemeConfigAlgolia['facets']>[number]>({
+        exhaustiveObject<NonNullable<ThemeConfigAlgolia['facets']>[number]>({
           key: Joi.string().required(),
           label: Joi.string().optional(),
         }).unknown(false),
@@ -227,16 +229,21 @@ const Schema = Joi.object<ThemeConfig>({
     disableUserPersonalization: Joi.boolean().optional(),
     recentSearchesLimit: Joi.number().integer().min(0).optional(),
     recentSearchesWithFavoritesLimit: Joi.number().integer().min(0).optional(),
-    keyboardShortcuts: strictObject<ThemeConfigAlgolia['keyboardShortcuts']>({
+    keyboardShortcuts: exhaustiveObject<
+      ThemeConfigAlgolia['keyboardShortcuts']
+    >({
       'Ctrl/Cmd+K': Joi.boolean().optional(),
       '/': Joi.boolean().optional(),
-    }).optional(),
-    // Joi loses the error messages of alternatives without abortEarly
-    askAi: AskAiSchema.preferences({abortEarly: true}),
+    })
+      .unknown()
+      .optional(),
+    askAi: AskAiSchema,
   })
     .label('themeConfig.algolia')
     .required()
-    .preferences({abortEarly: false}),
+    // Sites can upgrade DocSearch and use its new options before we support them
+    // See https://github.com/meta/docusaurus/pull/13389
+    .unknown(),
 });
 
 export function validateThemeConfig({
