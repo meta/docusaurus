@@ -8,7 +8,7 @@ import * as fs from 'node:fs';
 import {test} from '@playwright/test';
 import {argosScreenshot} from '@argos-ci/playwright';
 import * as cheerio from 'cheerio';
-import type {ConsoleMessage, Page} from '@playwright/test';
+import type {Page} from '@playwright/test';
 
 const siteUrl = 'http://localhost:3000';
 const sitemapPath = '../website/build/sitemap.xml';
@@ -151,9 +151,6 @@ function throwOnConsole(page: Page) {
     if (!typesToCheck.includes(message.type())) {
       return;
     }
-    if (isThirdPartyMessage(message)) {
-      return;
-    }
     if (ignoreMessages.some((msg) => message.text().includes(msg))) {
       return;
     }
@@ -164,16 +161,16 @@ Location=${message.location().url}`);
   });
 }
 
-// Third-party iframes and resources fail for reasons the site doesn't control
+// The homepage star button logs CORS errors on some GitHub runners
 // See https://github.com/meta/docusaurus/pull/13387
-function isThirdPartyMessage(message: ConsoleMessage): boolean {
-  const {url} = message.location();
-  return URL.canParse(url) && new URL(url).origin !== siteUrl;
+async function blockGitHubStarButton(page: Page) {
+  await page.route('https://ghbtns.com/**', (route) => route.abort());
 }
 
 function createPathnameTest(pathname: string) {
   test(`pathname ${pathname}`, async ({page}) => {
     throwOnConsole(page);
+    await blockGitHubStarButton(page);
     const url = siteUrl + pathname;
     await page.goto(url);
     await page.waitForFunction(waitForDocusaurusHydration);
