@@ -174,7 +174,7 @@ function DocSearch({
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
+  const {askAi, isAskAiActive, onAskAiToggle, canHandleAskAi} =
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
@@ -208,8 +208,8 @@ function DocSearch({
     isOpen,
     onOpen: openModal,
     onClose: closeModal,
-    isAskAiActive: isAskAiActive ?? false,
-    onAskAiToggle: onAskAiToggle ?? (() => {}),
+    isAskAiActive,
+    onAskAiToggle,
     keyboardShortcuts: props.keyboardShortcuts,
   });
 
@@ -257,7 +257,9 @@ function DocSearch({
             {...(props as any)}
             translations={translations.modal}
             indices={indices}
-            {...extraAskAiProps}
+            askAi={askAi}
+            isAskAiActive={isAskAiActive}
+            onAskAiToggle={onAskAiToggle}
           />,
 
           // TODO fix this
