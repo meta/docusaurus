@@ -165,6 +165,7 @@ Location=${message.location().url}`);
 }
 
 // Third-party iframes and resources fail for reasons the site doesn't control
+// See https://github.com/meta/docusaurus/pull/13387
 function isThirdPartyMessage(message: ConsoleMessage): boolean {
   const {url} = message.location();
   return URL.canParse(url) && new URL(url).origin !== siteUrl;
