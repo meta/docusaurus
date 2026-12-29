@@ -50,13 +50,32 @@ describe('validateThemeConfig', () => {
     });
   });
 
-  it('unknown attributes', () => {
+  it('rejects all the unknown attributes', () => {
     const algolia: AlgoliaInput = {
       indices: ['index'],
       apiKey: 'apiKey',
       // @ts-expect-error: expected type error!
       unknownKey: 'unknownKey',
+      transformItems: () => [],
       appId: 'BH4D9OD16A',
+    };
+    expect(() =>
+      testValidateThemeConfig(algolia),
+    ).toThrowErrorMatchingInlineSnapshot(
+      `[ValidationError: "algolia.unknownKey" is not allowed. "algolia.transformItems" is not allowed]`,
+    );
+  });
+
+  it('other DocSearch options', () => {
+    const algolia: AlgoliaInput = {
+      indices: ['index'],
+      apiKey: 'apiKey',
+      appId: 'BH4D9OD16A',
+      maxResultsPerGroup: 10,
+      disableUserPersonalization: true,
+      recentSearchesLimit: 3,
+      recentSearchesWithFavoritesLimit: 2,
+      keyboardShortcuts: {'/': false},
     };
     expect(testValidateThemeConfig(algolia)).toEqual({
       algolia: {
@@ -64,6 +83,21 @@ describe('validateThemeConfig', () => {
         ...algolia,
       },
     });
+  });
+
+  it('rejects an invalid DocSearch option value', () => {
+    const algolia: AlgoliaInput = {
+      indices: ['index'],
+      apiKey: 'apiKey',
+      appId: 'BH4D9OD16A',
+      // @ts-expect-error: expected type error!
+      maxResultsPerGroup: 'many',
+    };
+    expect(() =>
+      testValidateThemeConfig(algolia),
+    ).toThrowErrorMatchingInlineSnapshot(
+      `[ValidationError: "algolia.maxResultsPerGroup" must be a number]`,
+    );
   });
 
   it('undefined config', () => {
@@ -82,7 +116,7 @@ describe('validateThemeConfig', () => {
         {},
       ),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[ValidationError: "algolia.appId" is required. If you haven't migrated to the new DocSearch infra, please refer to the blog post for instructions: https://docusaurus.io/blog/2021/11/21/algolia-docsearch-migration]`,
+      `[ValidationError: "algolia.appId" is required. If you haven't migrated to the new DocSearch infra, please refer to the blog post for instructions: https://docusaurus.io/blog/2021/11/21/algolia-docsearch-migration. "algolia.apiKey" is required. "algolia.indices" is required]`,
     );
   });
 
@@ -135,7 +169,7 @@ describe('validateThemeConfig', () => {
       expect(() =>
         testValidateThemeConfig(algolia),
       ).toThrowErrorMatchingInlineSnapshot(
-        `[ValidationError: "algolia.indexName" is not supported anymore. Use "algolia.indices" instead, for example: indices: ['YOUR_INDEX_NAME']]`,
+        `[ValidationError: "algolia.indexName" is not supported anymore. Use "algolia.indices" instead, for example: indices: ['YOUR_INDEX_NAME']. "algolia.indices" is required]`,
       );
     });
 

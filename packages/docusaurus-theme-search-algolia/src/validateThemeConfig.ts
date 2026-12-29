@@ -11,6 +11,7 @@ import type {
   AskAiConfig,
   ThemeConfig,
   ThemeConfigAlgolia,
+  UserThemeConfig,
 } from '@docusaurus/theme-search-algolia';
 
 export const DEFAULT_CONFIG = {
@@ -19,6 +20,15 @@ export const DEFAULT_CONFIG = {
   contextualSearch: true,
   searchPagePath: 'search',
 } satisfies Partial<ThemeConfigAlgolia>;
+
+// Type checking fails when an option has no schema, or one of the wrong type:
+// DocSearch upgrades can't add or change an option without us noticing
+function strictObject<Options>(
+  // Joi accepts a string schema for any optional property without Required
+  schema: Joi.StrictSchemaMap<Required<NonNullable<Options>>>,
+) {
+  return Joi.object<Required<NonNullable<Options>>, true>(schema);
+}
 
 const FacetFiltersSchema = Joi.alternatives().try(
   Joi.string(),
@@ -96,7 +106,7 @@ const AskAiSchema = Joi.alternatives()
     // Simple string format (agentId only)
     AgentIdSchema,
     // Full configuration object
-    Joi.object({
+    strictObject<AskAiConfig>({
       ...RemovedAskAiOptionsSchema,
       agentId: AgentIdSchema.required(),
       // Optional Ask AI configuration
@@ -107,11 +117,11 @@ const AskAiSchema = Joi.alternatives()
         .pattern(Joi.string(), AskAiSearchParametersSchema)
         .optional(),
       suggestedQuestions: Joi.boolean().optional(),
-      memory: Joi.object({
+      memory: strictObject<AskAiConfig['memory']>({
         enabled: Joi.bool().optional().default(false),
         userToken: Joi.string().optional(),
       }).optional(),
-      promptSuggestions: Joi.object({
+      promptSuggestions: strictObject<AskAiConfig['promptSuggestions']>({
         indexName: Joi.string().min(1).required(),
         hitsPerPage: Joi.number().positive().optional().default(3),
       }).optional(),
@@ -154,7 +164,7 @@ const AskAiSchema = Joi.alternatives()
   .optional();
 
 const Schema = Joi.object<ThemeConfig>({
-  algolia: Joi.object<ThemeConfigAlgolia>({
+  algolia: strictObject<UserThemeConfig['algolia']>({
     // Docusaurus attributes
     contextualSearch: Joi.boolean().default(DEFAULT_CONFIG.contextualSearch),
     externalUrlRegex: Joi.string().optional(),
@@ -169,7 +179,7 @@ const Schema = Joi.object<ThemeConfig>({
       .items(
         Joi.alternatives().try(
           Joi.string(),
-          Joi.object({
+          strictObject<Exclude<ThemeConfigAlgolia['indices'][number], string>>({
             name: Joi.string().required(),
             searchParameters: SearchParametersSchema,
           }),
@@ -202,18 +212,31 @@ const Schema = Joi.object<ThemeConfig>({
     }).optional(),
     facets: Joi.array()
       .items(
-        Joi.object({
+        strictObject<NonNullable<ThemeConfigAlgolia['facets']>[number]>({
           key: Joi.string().required(),
           label: Joi.string().optional(),
         }).unknown(false),
       )
       .optional(),
     resultBadgeKey: Joi.string().optional(),
-    askAi: AskAiSchema,
+    placeholder: Joi.string().allow('').optional(),
+    initialQuery: Joi.string().allow('').optional(),
+    translations: Joi.object().optional(),
+    insights: Joi.alternatives().try(Joi.boolean(), Joi.object()).optional(),
+    maxResultsPerGroup: Joi.number().integer().positive().optional(),
+    disableUserPersonalization: Joi.boolean().optional(),
+    recentSearchesLimit: Joi.number().integer().min(0).optional(),
+    recentSearchesWithFavoritesLimit: Joi.number().integer().min(0).optional(),
+    keyboardShortcuts: strictObject<ThemeConfigAlgolia['keyboardShortcuts']>({
+      'Ctrl/Cmd+K': Joi.boolean().optional(),
+      '/': Joi.boolean().optional(),
+    }).optional(),
+    // Joi loses the error messages of alternatives without abortEarly
+    askAi: AskAiSchema.preferences({abortEarly: true}),
   })
     .label('themeConfig.algolia')
     .required()
-    .unknown(),
+    .preferences({abortEarly: false}),
 });
 
 export function validateThemeConfig({
