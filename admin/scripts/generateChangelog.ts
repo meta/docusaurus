@@ -47,7 +47,6 @@ export type PullRequest = {
 type GraphQLResponse = {
   data?: {repository: {[alias: string]: PullRequest | null} | null} | null;
   errors?: {type?: string; message: string}[];
-  message?: string;
 };
 
 type Change = {pullRequest: PullRequest; packages: string[]};
@@ -120,17 +119,27 @@ async function fetchPullRequestsBatch(
     headers: {Authorization: `Bearer ${token}`},
     body: JSON.stringify({query: createPullRequestsQuery(numbers)}),
   });
-  return parsePullRequests((await response.json()) as GraphQLResponse);
+  return parsePullRequests(response);
 }
 
-export function parsePullRequests({
-  data,
-  ...failure
-}: GraphQLResponse): PullRequest[] {
+export async function parsePullRequests(
+  response: Response,
+): Promise<PullRequest[]> {
+  if (!response.ok) {
+    // GitHub can respond with a long HTML page
+    const body = (await response.text()).slice(0, 500);
+    throw new Error(
+      `GitHub API responded with HTTP ${response.status}:\n${body}`,
+    );
+  }
+
+  const {data, errors = []} = (await response.json()) as GraphQLResponse;
   // GitHub hides the PRs of suspended accounts, even merged ones
-  const isUnexpected = failure.errors?.some(({type}) => type !== 'NOT_FOUND');
-  if (!data?.repository || isUnexpected) {
-    throw new Error(`GitHub API error: ${JSON.stringify(failure)}`);
+  const unexpectedErrors = errors.filter(({type}) => type !== 'NOT_FOUND');
+  if (!data?.repository || unexpectedErrors.length > 0) {
+    throw new Error(
+      `GitHub API responded with errors:\n${JSON.stringify(errors, null, 2)}`,
+    );
   }
   return Object.values(data.repository).filter((pr) => pr !== null);
 }
@@ -150,16 +159,43 @@ function createPullRequestsQuery(numbers: number[]): string {
 }
 
 function checkLabels(pullRequests: PullRequest[]) {
-  const errors = pullRequests.flatMap(({url, labels}) =>
-    labels.nodes
-      .filter(({name}) => name.startsWith('pr: ') && !(name in CategoryTitles))
-      .map(({name}) => `- "${name}" on ${url}`),
-  );
-  if (errors.length > 0) {
-    throw new Error(
-      `Unknown PR labels, add them to CategoryTitles:\n${errors.join('\n')}`,
+  const invalidPullRequests = pullRequests.filter((pullRequest) => {
+    const labels = getChangelogLabels(pullRequest);
+    return (
+      labels.length === 0 || labels.some((label) => !(label in CategoryTitles))
     );
+  });
+  if (invalidPullRequests.length > 0) {
+    throw new Error(renderInvalidLabelsMessage(invalidPullRequests));
   }
+}
+
+function getChangelogLabels({labels}: PullRequest): string[] {
+  return labels.nodes
+    .map(({name}) => name)
+    .filter((name) => name.startsWith('pr: '));
+}
+
+function renderInvalidLabelsMessage(pullRequests: PullRequest[]): string {
+  const items = pullRequests.map((pullRequest) => {
+    const labels = getChangelogLabels(pullRequest).join(', ') || 'no label';
+    return `- ${pullRequest.url} ${pullRequest.title} (${labels})`;
+  });
+  return `These merged PRs have no "pr: " label, or one that the changelog doesn't know:
+
+${items.join('\n')}
+
+To fix it:
+1. Read each PR, and suggest a label for it to the maintainer, following the "Labels" section of .agents/skills/pull-requests/SKILL.md
+2. Once the maintainer agrees, run: gh pr edit <url> --add-label "<label>" (and --remove-label "<label>" for an unknown one)
+3. Generate the changelog again
+
+Known labels:
+${Object.keys(CategoryTitles)
+  .map((label) => `- ${label}`)
+  .join('\n')}
+
+To support a new label, add it to CategoryTitles in admin/scripts/generateChangelog.ts`;
 }
 
 function getChanges(commits: Commit[], pullRequests: PullRequest[]): Change[] {
