@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// See https://github.com/meta/docusaurus/pull/PR_NUMBER
+// See https://github.com/meta/docusaurus/pull/13394
 
 import {parseArgs} from 'node:util';
 import {x} from 'tinyexec';
