@@ -455,6 +455,58 @@ describe('validateThemeConfig', () => {
     ).toThrow();
   });
 
+  describe('facets config', () => {
+    it('accepts facets and a result badge key', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indices: ['index'],
+        apiKey: 'apiKey',
+        facets: [{key: 'language', label: 'Language'}, {key: 'version'}],
+        resultBadgeKey: 'language',
+      };
+
+      expect(testValidateThemeConfig(algolia)).toEqual({
+        algolia: {
+          ...DEFAULT_CONFIG,
+          ...algolia,
+        },
+      });
+    });
+
+    it('rejects a facet without a key', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indices: ['index'],
+        apiKey: 'apiKey',
+        // @ts-expect-error: expected type error: missing key
+        facets: [{label: 'Language'}],
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        '"algolia.facets[0].key" is required',
+      );
+    });
+
+    it('rejects unknown facet properties', () => {
+      const algolia: AlgoliaInput = {
+        appId: 'BH4D9OD16A',
+        indices: ['index'],
+        apiKey: 'apiKey',
+        facets: [
+          {
+            key: 'language',
+            // @ts-expect-error: expected type error
+            unknown: true,
+          },
+        ],
+      };
+
+      expect(() => testValidateThemeConfig(algolia)).toThrow(
+        '"algolia.facets[0].unknown" is not allowed',
+      );
+    });
+  });
+
   describe('askAi config validation', () => {
     it('accepts string format (agentId)', () => {
       const algolia: AlgoliaInput = {
