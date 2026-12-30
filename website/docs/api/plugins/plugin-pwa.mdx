@@ -74,6 +74,8 @@ App installation requires the HTTPS protocol and a valid manifest.
 
 :::
 
+Give your manifest an [`id`](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id): browsers use it to identify the installed app. Without it, they use the `start_url`, and changing the `start_url` turns your site into a different app. If users already installed your site, set the `id` to your current `start_url` resolved from the site root, query string included (like `/index.html` for `./index.html`), so that browsers still recognize their installed app.
+
 ## Offline mode (precaching) {/* #offline-mode-precaching */}
 
 We enable users to browse a Docusaurus site offline, by using service-worker precaching.
