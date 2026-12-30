@@ -11,18 +11,12 @@ import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualF
 import type {SearchBarProps} from './types';
 import type {FacetFilters} from 'algoliasearch/lite';
 import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
-import type {DocSearchModalProps} from '@docsearch/react';
 
 type UseAskAiResult = {
   canHandleAskAi: boolean;
   isAskAiActive: boolean;
   onAskAiToggle: (active: boolean) => void;
   askAi?: AskAiConfig;
-  extraAskAiProps: Partial<DocSearchModalProps> & {
-    askAi?: AskAiConfig;
-    isAskAiActive?: boolean;
-    onAskAiToggle?: (active: boolean) => void;
-  };
 };
 
 // Agent Studio only accepts search parameters keyed by index name:
@@ -80,17 +74,10 @@ export function useAlgoliaAskAi(
     setIsAskAiActive(askAiToggle);
   }, []);
 
-  const extraAskAiProps: UseAskAiResult['extraAskAiProps'] = {
-    askAi,
-    isAskAiActive,
-    onAskAiToggle,
-  };
-
   return {
     canHandleAskAi,
     isAskAiActive,
     onAskAiToggle,
     askAi,
-    extraAskAiProps,
   };
 }
