@@ -6,16 +6,12 @@
  */
 
 import type {ReactNode} from 'react';
-import {
-  SearchBarProvider,
-  useSearchBar,
-} from '@docusaurus/theme-search-algolia/client';
+import {useSearchBar} from '@docusaurus/theme-search-algolia/client';
 import SearchBarButton from '@theme/SearchBar/Button';
 import SearchBarMetadata from '@theme/SearchBar/Metadata';
 import SearchBarModal from '@theme/SearchBar/Modal';
+import SearchBarProvider from '@theme/SearchBar/Provider';
 import type {Props} from '@theme/SearchBar';
-
-const loadStyles = () => import('./styles.css');
 
 function SearchBarContent(): ReactNode {
   const {isOpen} = useSearchBar();
@@ -30,7 +26,7 @@ function SearchBarContent(): ReactNode {
 
 export default function SearchBar(props: Props): ReactNode {
   return (
-    <SearchBarProvider props={props} loadStyles={loadStyles}>
+    <SearchBarProvider searchBarProps={props}>
       <SearchBarContent />
     </SearchBarProvider>
   );

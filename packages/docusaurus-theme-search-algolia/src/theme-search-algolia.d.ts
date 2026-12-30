@@ -82,6 +82,18 @@ declare module '@theme/SearchBar' {
   export default function SearchBar(props: Props): ReactNode;
 }
 
+declare module '@theme/SearchBar/Provider' {
+  import type {ReactNode} from 'react';
+  import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
+
+  export interface Props {
+    readonly searchBarProps: SearchBarProps;
+    readonly children: ReactNode;
+  }
+
+  export default function SearchBarProvider(props: Props): ReactNode;
+}
+
 declare module '@theme/SearchBar/Button' {
   import type {ReactNode} from 'react';
 
