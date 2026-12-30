@@ -17,18 +17,19 @@ type TransformSearchClient = NonNullable<
   DocSearchModalProps['transformSearchClient']
 >;
 
-export function useDocSearchTransformSearchClient(
-  // Unused for now: lets us read a prop later without changing the callers
-  _props: Pick<SearchBarProps, never>,
-): TransformSearchClient {
+export function useDocSearchTransformSearchClient({
+  transformSearchClient,
+}: Pick<SearchBarProps, 'transformSearchClient'>): TransformSearchClient {
   const {
     siteMetadata: {docusaurusVersion},
   } = useDocusaurusContext();
   return useCallback(
     (searchClient: DocSearchTransformClient) => {
       searchClient.addAlgoliaAgent('docusaurus', docusaurusVersion);
-      return searchClient;
+      return transformSearchClient
+        ? transformSearchClient(searchClient)
+        : searchClient;
     },
-    [docusaurusVersion],
+    [docusaurusVersion, transformSearchClient],
   );
 }
