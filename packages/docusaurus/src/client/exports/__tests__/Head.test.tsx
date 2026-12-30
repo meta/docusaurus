@@ -81,37 +81,63 @@ describe('Head', () => {
   });
 
   // See https://github.com/meta/docusaurus/pull/13421
-  it('does not update the title during hydration', () => {
+  it('does not update any metadata during hydration', () => {
     // The Helmet snapshot serializer sets it to false for all tests
     HelmetProvider.canUseDOM = true;
-    // Helmet updates the title in an animation frame: run it immediately
+    // Helmet updates the document in an animation frame: run it immediately
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
       callback(0);
       return 0;
     });
 
-    let titleDuringHydration;
+    function getMetadata() {
+      return {
+        htmlClass: document.documentElement.className,
+        title: document.title,
+        description: document
+          .querySelector('meta[name="description"]')
+          ?.getAttribute('content'),
+      };
+    }
+
+    let metadataDuringHydration;
     function Page() {
-      titleDuringHydration = document.title;
+      metadataDuringHydration = getMetadata();
       return (
         <Head>
+          <html className="page-class" />
           <title>Page title</title>
+          <meta name="description" content="Page description" />
         </Head>
       );
     }
 
-    document.title = 'Static title';
+    document.documentElement.className = 'static-class';
+    document.head.innerHTML = `
+      <title>Static title</title>
+      <meta name="description" content="Static description" data-rh="true">
+    `;
     render(
       <HelmetProvider>
         <Head>
+          <html className="site-class" />
           <title>Site title</title>
+          <meta name="description" content="Site description" />
         </Head>
         <Page />
       </HelmetProvider>,
       {hydrate: true},
     );
 
-    expect(titleDuringHydration).toBe('Static title');
-    expect(document.title).toBe('Page title');
+    expect(metadataDuringHydration).toEqual({
+      htmlClass: 'static-class',
+      title: 'Static title',
+      description: 'Static description',
+    });
+    expect(getMetadata()).toEqual({
+      htmlClass: 'page-class',
+      title: 'Page title',
+      description: 'Page description',
+    });
   });
 });
