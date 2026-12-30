@@ -12,7 +12,11 @@ import type {
   DocSearchTransformClient,
 } from '@docsearch/react';
 
-export function useDocSearchTransformSearchClient(): DocSearchModalProps['transformSearchClient'] {
+type TransformSearchClient = NonNullable<
+  DocSearchModalProps['transformSearchClient']
+>;
+
+export function useDocSearchTransformSearchClient(): TransformSearchClient {
   const {
     siteMetadata: {docusaurusVersion},
   } = useDocusaurusContext();

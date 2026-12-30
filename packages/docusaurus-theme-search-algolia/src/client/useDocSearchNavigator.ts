@@ -11,14 +11,15 @@ import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 import type {DocSearchModalProps} from '@docsearch/react';
 
+type Navigator = Required<
+  Pick<NonNullable<DocSearchModalProps['navigator']>, 'navigate'>
+>;
+
 export function useDocSearchNavigator({
   externalUrlRegex,
-}: Pick<
-  ThemeConfigAlgolia,
-  'externalUrlRegex'
->): DocSearchModalProps['navigator'] {
+}: Pick<ThemeConfigAlgolia, 'externalUrlRegex'>): Navigator {
   const history = useHistory();
-  const [navigator] = useState<DocSearchModalProps['navigator']>(() => {
+  const [navigator] = useState<Navigator>(() => {
     return {
       navigate(params) {
         // Algolia results could contain URL's from other domains which cannot
