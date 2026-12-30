@@ -6,3 +6,4 @@
  */
 
 export {useHistory, useLocation, Redirect, matchPath} from 'react-router-dom';
+export {matchRoutes} from '../matchRoutes';

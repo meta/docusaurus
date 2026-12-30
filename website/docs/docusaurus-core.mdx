@@ -737,6 +737,30 @@ export default function Home() {
 }
 ```
 
+### `matchRoutes` {/* #matchRoutes */}
+
+Returns the branch of nested routes matching a pathname: the first matching route of each level, as the router renders them. Unlike calling `matchPath` on each route, it finds static routes in a map, even in long route lists.
+
+#### Signature {/* #signature-2 */}
+
+```ts
+function matchRoutes(
+  routes: RouteConfig[],
+  pathname: string,
+): {route: RouteConfig; match: Match}[];
+```
+
+#### Example {/* #example-3 */}
+
+```jsx
+import {matchRoutes, useLocation} from '@docusaurus/router';
+
+function useCurrentChildRoute(routes) {
+  const {pathname} = useLocation();
+  return matchRoutes(routes, pathname)[0]?.route;
+}
+```
+
 ## Modules {/* #modules */}
 
 ### `ExecutionEnvironment` {/* #executionenvironment */}

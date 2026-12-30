@@ -260,7 +260,18 @@ declare module '@docusaurus/Translate' {
 }
 
 declare module '@docusaurus/router' {
+  import type {RouteConfig, MatchedRoute} from 'react-router-config';
+
   export {useHistory, useLocation, Redirect, matchPath} from 'react-router-dom';
+
+  /**
+   * Returns the branch of nested routes matching the pathname: the first
+   * matching route of each level.
+   */
+  export function matchRoutes<TRouteConfig extends RouteConfig = RouteConfig>(
+    routes: readonly TRouteConfig[],
+    pathname: string,
+  ): MatchedRoute<{[key: string]: string}, TRouteConfig>[];
 }
 
 // TODO Docusaurus v5: remove this deprecated hook
