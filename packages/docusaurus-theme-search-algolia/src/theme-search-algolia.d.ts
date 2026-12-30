@@ -123,12 +123,9 @@ declare module '@theme/SearchBar/Modal/Hit' {
 
 declare module '@theme/SearchBar/Modal/ResultsFooter' {
   import type {ReactElement} from 'react';
-  import type {AutocompleteState} from '@algolia/autocomplete-core';
-  import type {InternalDocSearchHit} from '@docsearch/react';
+  import type {ResultsFooterComponentProps} from '@docsearch/react';
 
-  export interface Props {
-    readonly state: AutocompleteState<InternalDocSearchHit>;
-  }
+  export interface Props extends ResultsFooterComponentProps {}
 
   export default function SearchBarModalResultsFooter(
     props: Props,

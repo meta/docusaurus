@@ -1788,70 +1788,6 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ └── utility-types@3.11.0
 │ ├── @docusaurus/theme-common@link:../../../docusaurus-theme-common [deduped]
 │ ├─┬ @docusaurus/theme-search-algolia@link:../../../docusaurus-theme-search-algolia
-│ │ ├─┬ @algolia/autocomplete-core@1.19.10
-│ │ │ ├─┬ @algolia/autocomplete-plugin-algolia-insights@1.19.10
-│ │ │ │ ├─┬ @algolia/autocomplete-shared@1.19.10
-│ │ │ │ │ ├─┬ @algolia/client-search@5.57.0 peer
-│ │ │ │ │ │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │ │ ├─┬ @algolia/requester-browser-xhr@5.57.0
-│ │ │ │ │ │ │ └── @algolia/client-common@5.57.0
-│ │ │ │ │ │ ├─┬ @algolia/requester-fetch@5.57.0
-│ │ │ │ │ │ │ └── @algolia/client-common@5.57.0
-│ │ │ │ │ │ └─┬ @algolia/requester-node-http@5.57.0
-│ │ │ │ │ │   └── @algolia/client-common@5.57.0
-│ │ │ │ │ └─┬ algoliasearch@5.57.0 peer
-│ │ │ │ │   ├─┬ @algolia/abtesting@1.23.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/client-abtesting@5.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/client-analytics@5.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├── @algolia/client-common@5.57.0
-│ │ │ │ │   ├─┬ @algolia/client-insights@5.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/client-personalization@5.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/client-query-suggestions@5.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├── @algolia/client-search@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/ingestion@1.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/monitoring@1.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├─┬ @algolia/recommend@5.57.0
-│ │ │ │ │   │ ├── @algolia/client-common@5.57.0
-│ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ │   ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
-│ │ │ │ │   ├── @algolia/requester-fetch@5.57.0 [deduped]
-│ │ │ │ │   └── @algolia/requester-node-http@5.57.0 [deduped]
-│ │ │ │ └── search-insights@2.17.3 peer
-│ │ │ └── @algolia/autocomplete-shared@1.19.10 [deduped]
 │ │ ├─┬ @docsearch/react@5.3.0
 │ │ │ ├─┬ @ai-sdk/react@3.0.348
 │ │ │ │ ├─┬ @ai-sdk/provider-utils@4.0.69
@@ -1881,8 +1817,65 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ ├─┬ @algolia/autocomplete-core@1.19.2
 │ │ │ │ ├─┬ @algolia/autocomplete-plugin-algolia-insights@1.19.2
 │ │ │ │ │ ├─┬ @algolia/autocomplete-shared@1.19.2
-│ │ │ │ │ │ ├── @algolia/client-search@5.57.0 peer [deduped]
-│ │ │ │ │ │ └── algoliasearch@5.57.0 peer [deduped]
+│ │ │ │ │ │ ├─┬ @algolia/client-search@5.57.0 peer
+│ │ │ │ │ │ │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │ │ ├─┬ @algolia/requester-browser-xhr@5.57.0
+│ │ │ │ │ │ │ │ └── @algolia/client-common@5.57.0
+│ │ │ │ │ │ │ ├─┬ @algolia/requester-fetch@5.57.0
+│ │ │ │ │ │ │ │ └── @algolia/client-common@5.57.0
+│ │ │ │ │ │ │ └─┬ @algolia/requester-node-http@5.57.0
+│ │ │ │ │ │ │   └── @algolia/client-common@5.57.0
+│ │ │ │ │ │ └─┬ algoliasearch@5.57.0 peer
+│ │ │ │ │ │   ├─┬ @algolia/abtesting@1.23.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/client-abtesting@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/client-analytics@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   ├─┬ @algolia/client-insights@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/client-personalization@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/client-query-suggestions@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├── @algolia/client-search@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/ingestion@1.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/monitoring@1.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├─┬ @algolia/recommend@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/client-common@5.57.0
+│ │ │ │ │ │   │ ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   │ ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   │ └── @algolia/requester-node-http@5.57.0 [deduped]
+│ │ │ │ │ │   ├── @algolia/requester-browser-xhr@5.57.0 [deduped]
+│ │ │ │ │ │   ├── @algolia/requester-fetch@5.57.0 [deduped]
+│ │ │ │ │ │   └── @algolia/requester-node-http@5.57.0 [deduped]
 │ │ │ │ │ └── search-insights@2.17.3 peer
 │ │ │ │ └── @algolia/autocomplete-shared@1.19.2 [deduped]
 │ │ │ ├─┬ @base-ui/react@1.9.0
@@ -1940,4 +1933,4 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1936 packages
+1929 packages
