@@ -181,8 +181,8 @@ function DocSearch({
     isOpen,
     onOpen: openModal,
     onClose: closeModal,
-    isAskAiActive: isAskAiActive ?? false,
-    onAskAiToggle: onAskAiToggle ?? (() => {}),
+    isAskAiActive,
+    onAskAiToggle,
     keyboardShortcuts: props.keyboardShortcuts,
   });
 
