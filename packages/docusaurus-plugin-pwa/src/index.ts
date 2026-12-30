@@ -27,22 +27,21 @@ const PluginName = 'docusaurus-plugin-pwa';
 export default function pluginPWA(
   context: LoadContext,
   options: PluginOptions,
-): Plugin<void> | null {
+): Plugin<void> {
+  const themePlugin = createThemePlugin(context);
+
+  // Sites can render the theme components even without a service worker
   if (process.env.NODE_ENV !== 'production') {
-    return null;
+    return themePlugin;
   }
   if (context.siteConfig.future.experimental_router === 'hash') {
     logger.warn(
-      `${PluginName} does not support the Hash Router and will be disabled.`,
+      `${PluginName} does not support the Hash Router and will not register a service worker.`,
     );
-    return null;
+    return themePlugin;
   }
 
-  const {
-    outDir,
-    baseUrl,
-    i18n: {currentLocale},
-  } = context;
+  const {outDir, baseUrl} = context;
   const {
     debug,
     offlineModeActivationStrategies,
@@ -53,24 +52,10 @@ export default function pluginPWA(
   } = options;
 
   return {
-    name: PluginName,
-
-    getThemePath() {
-      return '../lib/theme';
-    },
-    getTypeScriptThemePath() {
-      return '../src/theme';
-    },
+    ...themePlugin,
 
     getClientModules() {
       return swRegister ? [swRegister] : [];
-    },
-
-    getDefaultCodeTranslationMessages() {
-      return readDefaultCodeTranslationMessages({
-        locale: currentLocale,
-        name: 'plugin-pwa',
-      });
     },
 
     configureWebpack(config, isServer, {currentBundler}) {
@@ -185,6 +170,26 @@ export default function pluginPWA(
         swDest,
         swSrc: swDest,
         globDirectory: props.outDir,
+      });
+    },
+  };
+}
+
+function createThemePlugin(context: LoadContext): Plugin<void> {
+  return {
+    name: PluginName,
+
+    getThemePath() {
+      return '../lib/theme';
+    },
+    getTypeScriptThemePath() {
+      return '../src/theme';
+    },
+
+    getDefaultCodeTranslationMessages() {
+      return readDefaultCodeTranslationMessages({
+        locale: context.i18n.currentLocale,
+        name: 'plugin-pwa',
       });
     },
   };
