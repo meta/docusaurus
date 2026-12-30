@@ -8,7 +8,7 @@
 import {useState} from 'react';
 import {useHistory} from '@docusaurus/router';
 import {isRegexpStringMatch} from '@docusaurus/theme-common';
-import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
+import type {SearchBarProps} from './types';
 import type {DocSearchModalProps} from '@docsearch/react';
 
 type Navigator = Required<
@@ -17,7 +17,7 @@ type Navigator = Required<
 
 export function useDocSearchNavigator({
   externalUrlRegex,
-}: Pick<ThemeConfigAlgolia, 'externalUrlRegex'>): Navigator {
+}: Pick<SearchBarProps, 'externalUrlRegex'>): Navigator {
   const history = useHistory();
   const [navigator] = useState<Navigator>(() => {
     return {
