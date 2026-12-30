@@ -1,3 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 # Note: this file's config overrides the Netlify UI admin config
 
@@ -11,7 +12,6 @@ publish = "website/build"
 [build.environment]
 NODE_VERSION = "26"
 NODE_OPTIONS = "--max_old_space_size=8192"
-
 
 # Note, we run build:packages and git backfill in parallel to speed up builds
 # We run "git backfill" here to ensure the full Git history is available fast

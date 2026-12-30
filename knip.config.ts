@@ -75,7 +75,6 @@ const config: KnipConfig = ({
   ],
   ignoreBinaries: [
     // System binaries
-    'awk',
     'openssl',
     // Not installed, expected to be run through npx
     'serve',
@@ -88,15 +87,12 @@ const config: KnipConfig = ({
       ],
       ignore: ['examples/**'],
       ignoreDependencies: [
-        // Only needed to typecheck DocSearch
-        '@ai-sdk/react',
         // Resolved by tests through Vitest aliases
         '@docusaurus/plugin-content-blog',
         '@docusaurus/plugin-content-pages',
       ],
       ignoreBinaries: [
         // False positives, not binaries
-        'create',
         'typecheck',
       ],
     },
@@ -107,7 +103,7 @@ const config: KnipConfig = ({
     },
     'admin/scripts': {
       // Run directly with node, or through the package bin commands
-      entry: ['*.js', 'claude/*.js'],
+      entry: ['*.{js,ts}', 'claude/*.js'],
     },
     'packages/create-docusaurus': {
       // Used to test the CLI package
@@ -122,6 +118,7 @@ const config: KnipConfig = ({
         'src/client/serverEntry.tsx!',
         'src/client/exports/*.{ts,tsx}!',
         'src/client/theme-fallback/**/*.tsx!',
+        'src/commands/utils/updateNotifierCheck.ts!',
         'src/ssg/ssgWorkerThread.ts!',
         // Ambient declarations with triple-slash directives
         'src/**/*.d.ts!',
@@ -132,16 +129,9 @@ const config: KnipConfig = ({
       ],
     },
     'packages/docusaurus-module-type-aliases': {
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: [/.*/],
-    },
-    'packages/docusaurus-plugin-content-blog': {
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: ['utility-types'],
-    },
-    'packages/docusaurus-plugin-content-docs': {
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: ['@types/react-router-config'],
+      // Used by the re-exported react-router-dom types, needed by Yarn PnP
+      // See https://github.com/facebook/docusaurus/pull/7521
+      ignoreDependencies: ['@types/history'],
     },
     'packages/docusaurus-plugin-debug': themePackageConfig(),
     // Client modules are resolved through getClientModules()
@@ -162,13 +152,6 @@ const config: KnipConfig = ({
     },
     'packages/docusaurus-theme-classic': themePackageConfig({
       entry: ['src/nprogress.ts!', 'src/prism-include-languages.ts!'],
-      ignoreDependencies: [
-        // Resolved with require.resolve(`infima/...`)
-        'infima',
-        // Knip doesn't detect imports in "declare module" blocks
-        '@docusaurus/mdx-loader',
-        'utility-types',
-      ],
     }),
     'packages/docusaurus-theme-live-codeblock': themePackageConfig(),
     'packages/docusaurus-theme-mermaid': themePackageConfig(),
@@ -176,10 +159,7 @@ const config: KnipConfig = ({
       // All types are public: this package has no exports field
       entry: ['src/*.d.ts!'],
     },
-    'packages/docusaurus-theme-search-algolia': themePackageConfig({
-      // Knip doesn't detect imports in "declare module" blocks
-      ignoreDependencies: ['utility-types'],
-    }),
+    'packages/docusaurus-theme-search-algolia': themePackageConfig(),
     website: {
       entry: [
         'docusaurus.config*.{js,ts}!',
@@ -205,11 +185,8 @@ const config: KnipConfig = ({
       ],
       ignoreDependencies: [
         // Plugins and themes referenced by short name in docusaurus.config.ts
-        '@docusaurus/plugin-pwa',
         '@docusaurus/plugin-rsdoctor',
         '@docusaurus/theme-mermaid',
-        // Netlify build plugin, see netlify.toml
-        'netlify-plugin-cache',
         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs
         '@docusaurus/utils-common',
         '@types/prismjs',

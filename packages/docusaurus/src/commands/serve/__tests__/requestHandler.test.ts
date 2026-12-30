@@ -38,11 +38,16 @@ const RequestPaths = [
   // Folders with a dot, like a docs version or a package name
   '/docs/2.x',
   '/docs/2.x/',
+  '/docs/2.x/index',
+  '/docs/2.x/index.html',
+  '/docs/2.x?query=1',
+  '/docs/2%2Ex', // Encoded dot
   '/docs/lodash.debounce',
   '/docs/lodash.debounce/',
   // A file with a dot
   '/docs/1.x',
   '/docs/1.x/',
+  '/docs/1.x.html',
 
   '/assets/css/styles.css',
   '/assets/css/styles.css?v=1',
@@ -57,8 +62,16 @@ const RequestPaths = [
   '/missing',
   '/missing/',
   '/missing.html',
-  // A client redirect file, from /legacy.html
-  '/legacy.html',
+  // A locale build, with its own 404 page
+  '/fr/missing',
+  '/fr/missing/',
+  '/fr/folder/missing',
+  // Client redirect files, for redirects from a .html path
+  // plugin-client-redirects writes a folder, or a file with trailingSlash false
+  '/redirect-folder.html',
+  '/redirect-folder.html/',
+  '/redirect-file.html',
+  '/redirect-file.html/',
 
   '/file?query=1',
   '/file/?query=1',
@@ -75,6 +88,7 @@ const RequestPaths = [
 
   '//file',
   '/%E0%A4%A', // Malformed percent-encoding
+  '/%00', // Null byte
   // cspell:ignore Fdocusaurus
   '/..%2Fdocusaurus.config.js', // Path traversal
 ];
@@ -125,10 +139,15 @@ describe('createServeRequestHandler', () => {
         /both/index.html            200 both/index.html
         /docs/2.x                   200 docs/2.x/index.html
         /docs/2.x/                  200 docs/2.x/index.html
+        /docs/2.x/index             301 /docs/2.x → 200 docs/2.x/index.html
+        /docs/2.x/index.html        200 docs/2.x/index.html
+        /docs/2.x?query=1           200 docs/2.x/index.html
+        /docs/2%2Ex                 200 docs/2.x/index.html
         /docs/lodash.debounce       200 docs/lodash.debounce/index.html
         /docs/lodash.debounce/      200 docs/lodash.debounce/index.html
         /docs/1.x                   200 docs/1.x.html
         /docs/1.x/                  200 docs/1.x.html
+        /docs/1.x.html              200 docs/1.x.html
         /assets/css/styles.css      200 assets/css/styles.css
         /assets/css/styles.css?v=1  200 assets/css/styles.css
         /assets/                    404 404.html
@@ -140,7 +159,13 @@ describe('createServeRequestHandler', () => {
         /missing                    404 404.html
         /missing/                   404 404.html
         /missing.html               301 /missing → 404 404.html
-        /legacy.html                301 /legacy → 404 404.html
+        /fr/missing                 404 fr/404.html
+        /fr/missing/                404 fr/404.html
+        /fr/folder/missing          404 fr/404.html
+        /redirect-folder.html       200 redirect-folder.html/index.html
+        /redirect-folder.html/      200 redirect-folder.html/index.html
+        /redirect-file.html         200 redirect-file.html.html
+        /redirect-file.html/        200 redirect-file.html.html
         /file?query=1               200 file.html
         /file/?query=1              200 file.html
         /file.html?query=1          200 file.html
@@ -154,6 +179,7 @@ describe('createServeRequestHandler', () => {
         /café                       200 café.html
         //file                      301 /file → 200 file.html
         /%E0%A4%A                   400 Bad Request
+        /%00                        400 Bad Request
         /..%2Fdocusaurus.config.js  400 Bad Request"
       `);
     });
@@ -180,10 +206,15 @@ describe('createServeRequestHandler', () => {
         /both/index.html            200 both/index.html
         /docs/2.x                   301 /docs/2.x/ → 200 docs/2.x/index.html
         /docs/2.x/                  200 docs/2.x/index.html
+        /docs/2.x/index             301 /docs/2.x → 301 /docs/2.x/ → 200 docs/2.x/index.html
+        /docs/2.x/index.html        200 docs/2.x/index.html
+        /docs/2.x?query=1           301 /docs/2.x/?query=1 → 200 docs/2.x/index.html
+        /docs/2%2Ex                 301 /docs/2%2Ex/ → 200 docs/2.x/index.html
         /docs/lodash.debounce       301 /docs/lodash.debounce/ → 200 docs/lodash.debounce/index.html
         /docs/lodash.debounce/      200 docs/lodash.debounce/index.html
         /docs/1.x                   301 /docs/1.x/ → 200 docs/1.x.html
         /docs/1.x/                  200 docs/1.x.html
+        /docs/1.x.html              200 docs/1.x.html
         /assets/css/styles.css      200 assets/css/styles.css
         /assets/css/styles.css?v=1  200 assets/css/styles.css
         /assets/                    404 404.html
@@ -195,7 +226,13 @@ describe('createServeRequestHandler', () => {
         /missing                    301 /missing/ → 404 404.html
         /missing/                   404 404.html
         /missing.html               301 /missing → 301 /missing/ → 404 404.html
-        /legacy.html                301 /legacy → 301 /legacy/ → 404 404.html
+        /fr/missing                 301 /fr/missing/ → 404 fr/404.html
+        /fr/missing/                404 fr/404.html
+        /fr/folder/missing          301 /fr/folder/missing/ → 404 fr/404.html
+        /redirect-folder.html       301 /redirect-folder.html/ → 200 redirect-folder.html/index.html
+        /redirect-folder.html/      200 redirect-folder.html/index.html
+        /redirect-file.html         301 /redirect-file.html/ → 200 redirect-file.html.html
+        /redirect-file.html/        200 redirect-file.html.html
         /file?query=1               301 /file/?query=1 → 200 file.html
         /file/?query=1              200 file.html
         /file.html?query=1          200 file.html
@@ -209,6 +246,7 @@ describe('createServeRequestHandler', () => {
         /café                       301 /caf%C3%A9/ → 200 café.html
         //file                      301 /file → 301 /file/ → 200 file.html
         /%E0%A4%A                   301 /%E0%A4%A/ → 400 Bad Request
+        /%00                        400 Bad Request
         /..%2Fdocusaurus.config.js  400 Bad Request"
       `);
     });
@@ -235,10 +273,15 @@ describe('createServeRequestHandler', () => {
         /both/index.html            200 both/index.html
         /docs/2.x                   200 docs/2.x/index.html
         /docs/2.x/                  301 /docs/2.x → 200 docs/2.x/index.html
+        /docs/2.x/index             301 /docs/2.x → 200 docs/2.x/index.html
+        /docs/2.x/index.html        200 docs/2.x/index.html
+        /docs/2.x?query=1           200 docs/2.x/index.html
+        /docs/2%2Ex                 200 docs/2.x/index.html
         /docs/lodash.debounce       200 docs/lodash.debounce/index.html
         /docs/lodash.debounce/      301 /docs/lodash.debounce → 200 docs/lodash.debounce/index.html
         /docs/1.x                   200 docs/1.x.html
         /docs/1.x/                  301 /docs/1.x → 200 docs/1.x.html
+        /docs/1.x.html              200 docs/1.x.html
         /assets/css/styles.css      200 assets/css/styles.css
         /assets/css/styles.css?v=1  200 assets/css/styles.css
         /assets/                    301 /assets → 404 404.html
@@ -250,7 +293,13 @@ describe('createServeRequestHandler', () => {
         /missing                    404 404.html
         /missing/                   301 /missing → 404 404.html
         /missing.html               301 /missing → 404 404.html
-        /legacy.html                301 /legacy → 404 404.html
+        /fr/missing                 404 fr/404.html
+        /fr/missing/                301 /fr/missing → 404 fr/404.html
+        /fr/folder/missing          404 fr/404.html
+        /redirect-folder.html       200 redirect-folder.html/index.html
+        /redirect-folder.html/      301 /redirect-folder.html → 200 redirect-folder.html/index.html
+        /redirect-file.html         200 redirect-file.html.html
+        /redirect-file.html/        301 /redirect-file.html → 200 redirect-file.html.html
         /file?query=1               200 file.html
         /file/?query=1              301 /file?query=1 → 200 file.html
         /file.html?query=1          200 file.html
@@ -264,6 +313,7 @@ describe('createServeRequestHandler', () => {
         /café                       200 café.html
         //file                      301 /file → 200 file.html
         /%E0%A4%A                   400 Bad Request
+        /%00                        400 Bad Request
         /..%2Fdocusaurus.config.js  400 Bad Request"
       `);
     });
@@ -292,10 +342,15 @@ describe('createServeRequestHandler', () => {
         /base/both/index.html            200 both/index.html
         /base/docs/2.x                   200 docs/2.x/index.html
         /base/docs/2.x/                  200 docs/2.x/index.html
+        /base/docs/2.x/index             301 /base/docs/2.x → 200 docs/2.x/index.html
+        /base/docs/2.x/index.html        200 docs/2.x/index.html
+        /base/docs/2.x?query=1           200 docs/2.x/index.html
+        /base/docs/2%2Ex                 200 docs/2.x/index.html
         /base/docs/lodash.debounce       200 docs/lodash.debounce/index.html
         /base/docs/lodash.debounce/      200 docs/lodash.debounce/index.html
         /base/docs/1.x                   200 docs/1.x.html
         /base/docs/1.x/                  200 docs/1.x.html
+        /base/docs/1.x.html              200 docs/1.x.html
         /base/assets/css/styles.css      200 assets/css/styles.css
         /base/assets/css/styles.css?v=1  200 assets/css/styles.css
         /base/assets/                    404 404.html
@@ -307,7 +362,13 @@ describe('createServeRequestHandler', () => {
         /base/missing                    404 404.html
         /base/missing/                   404 404.html
         /base/missing.html               301 /base/missing → 404 404.html
-        /base/legacy.html                301 /base/legacy → 404 404.html
+        /base/fr/missing                 404 fr/404.html
+        /base/fr/missing/                404 fr/404.html
+        /base/fr/folder/missing          404 fr/404.html
+        /base/redirect-folder.html       200 redirect-folder.html/index.html
+        /base/redirect-folder.html/      200 redirect-folder.html/index.html
+        /base/redirect-file.html         200 redirect-file.html.html
+        /base/redirect-file.html/        200 redirect-file.html.html
         /base/file?query=1               200 file.html
         /base/file/?query=1              200 file.html
         /base/file.html?query=1          200 file.html
@@ -321,6 +382,7 @@ describe('createServeRequestHandler', () => {
         /base/café                       200 café.html
         /base//file                      301 /base/file → 200 file.html
         /base/%E0%A4%A                   400 Bad Request
+        /base/%00                        400 Bad Request
         /base/..%2Fdocusaurus.config.js  400 Bad Request"
       `);
     });
@@ -347,10 +409,15 @@ describe('createServeRequestHandler', () => {
         /base/both/index.html            200 both/index.html
         /base/docs/2.x                   301 /base/docs/2.x/ → 200 docs/2.x/index.html
         /base/docs/2.x/                  200 docs/2.x/index.html
+        /base/docs/2.x/index             301 /base/docs/2.x → 301 /base/docs/2.x/ → 200 docs/2.x/index.html
+        /base/docs/2.x/index.html        200 docs/2.x/index.html
+        /base/docs/2.x?query=1           301 /base/docs/2.x/?query=1 → 200 docs/2.x/index.html
+        /base/docs/2%2Ex                 301 /base/docs/2%2Ex/ → 200 docs/2.x/index.html
         /base/docs/lodash.debounce       301 /base/docs/lodash.debounce/ → 200 docs/lodash.debounce/index.html
         /base/docs/lodash.debounce/      200 docs/lodash.debounce/index.html
         /base/docs/1.x                   301 /base/docs/1.x/ → 200 docs/1.x.html
         /base/docs/1.x/                  200 docs/1.x.html
+        /base/docs/1.x.html              200 docs/1.x.html
         /base/assets/css/styles.css      200 assets/css/styles.css
         /base/assets/css/styles.css?v=1  200 assets/css/styles.css
         /base/assets/                    404 404.html
@@ -362,7 +429,13 @@ describe('createServeRequestHandler', () => {
         /base/missing                    301 /base/missing/ → 404 404.html
         /base/missing/                   404 404.html
         /base/missing.html               301 /base/missing → 301 /base/missing/ → 404 404.html
-        /base/legacy.html                301 /base/legacy → 301 /base/legacy/ → 404 404.html
+        /base/fr/missing                 301 /base/fr/missing/ → 404 fr/404.html
+        /base/fr/missing/                404 fr/404.html
+        /base/fr/folder/missing          301 /base/fr/folder/missing/ → 404 fr/404.html
+        /base/redirect-folder.html       301 /base/redirect-folder.html/ → 200 redirect-folder.html/index.html
+        /base/redirect-folder.html/      200 redirect-folder.html/index.html
+        /base/redirect-file.html         301 /base/redirect-file.html/ → 200 redirect-file.html.html
+        /base/redirect-file.html/        200 redirect-file.html.html
         /base/file?query=1               301 /base/file/?query=1 → 200 file.html
         /base/file/?query=1              200 file.html
         /base/file.html?query=1          200 file.html
@@ -376,6 +449,7 @@ describe('createServeRequestHandler', () => {
         /base/café                       301 /base/caf%C3%A9/ → 200 café.html
         /base//file                      301 /base/file → 301 /base/file/ → 200 file.html
         /base/%E0%A4%A                   301 /base/%E0%A4%A/ → 400 Bad Request
+        /base/%00                        400 Bad Request
         /base/..%2Fdocusaurus.config.js  400 Bad Request"
       `);
     });
@@ -402,10 +476,15 @@ describe('createServeRequestHandler', () => {
         /base/both/index.html            200 both/index.html
         /base/docs/2.x                   200 docs/2.x/index.html
         /base/docs/2.x/                  301 /base/docs/2.x → 200 docs/2.x/index.html
+        /base/docs/2.x/index             301 /base/docs/2.x → 200 docs/2.x/index.html
+        /base/docs/2.x/index.html        200 docs/2.x/index.html
+        /base/docs/2.x?query=1           200 docs/2.x/index.html
+        /base/docs/2%2Ex                 200 docs/2.x/index.html
         /base/docs/lodash.debounce       200 docs/lodash.debounce/index.html
         /base/docs/lodash.debounce/      301 /base/docs/lodash.debounce → 200 docs/lodash.debounce/index.html
         /base/docs/1.x                   200 docs/1.x.html
         /base/docs/1.x/                  301 /base/docs/1.x → 200 docs/1.x.html
+        /base/docs/1.x.html              200 docs/1.x.html
         /base/assets/css/styles.css      200 assets/css/styles.css
         /base/assets/css/styles.css?v=1  200 assets/css/styles.css
         /base/assets/                    301 /base/assets → 404 404.html
@@ -417,7 +496,13 @@ describe('createServeRequestHandler', () => {
         /base/missing                    404 404.html
         /base/missing/                   301 /base/missing → 404 404.html
         /base/missing.html               301 /base/missing → 404 404.html
-        /base/legacy.html                301 /base/legacy → 404 404.html
+        /base/fr/missing                 404 fr/404.html
+        /base/fr/missing/                301 /base/fr/missing → 404 fr/404.html
+        /base/fr/folder/missing          404 fr/404.html
+        /base/redirect-folder.html       200 redirect-folder.html/index.html
+        /base/redirect-folder.html/      301 /base/redirect-folder.html → 200 redirect-folder.html/index.html
+        /base/redirect-file.html         200 redirect-file.html.html
+        /base/redirect-file.html/        301 /base/redirect-file.html → 200 redirect-file.html.html
         /base/file?query=1               200 file.html
         /base/file/?query=1              301 /base/file?query=1 → 200 file.html
         /base/file.html?query=1          200 file.html
@@ -431,6 +516,7 @@ describe('createServeRequestHandler', () => {
         /base/café                       200 café.html
         /base//file                      301 /base/file → 200 file.html
         /base/%E0%A4%A                   400 Bad Request
+        /base/%00                        400 Bad Request
         /base/..%2Fdocusaurus.config.js  400 Bad Request"
       `);
     });
@@ -559,6 +645,20 @@ describe('createServeRequestHandler', () => {
         '//example.com/file.html',
       ];
 
+      // Browsers read "\" as "/" in a Location header
+      // Not in a snapshot, which would print "\" as "/"
+      it('with a backslash', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/', trailingSlash: undefined},
+            '/\\example.com/file.html',
+            {asIs: true},
+          ),
+        ).resolves.toBe(
+          '301 /example.com/file.html → 301 /example.com/file → 404 404.html',
+        );
+      });
+
       // See https://github.com/meta/docusaurus/pull/12879#discussion_r4493075460
       describe('with a baseUrl', () => {
         it('trailingSlash undefined', async () => {
@@ -671,15 +771,27 @@ describe('createServeRequestHandler', () => {
       ).resolves.toBe('200 file.html');
     });
 
-    // TODO fix: keep the baseUrl, "301 /base/missing → 404 404.html"
-    // serve-handler decodes the path before its clean URL redirect
-    it('drops the baseUrl in clean URL redirects of encoded paths', async () => {
-      await expect(
-        serveRequest(
-          {baseUrl: '/base/', trailingSlash: undefined},
-          '/base/missing%2Ehtml',
-        ),
-      ).resolves.toBe('301 /missing → 302 /base/ → 200 index.html');
+    // serve-handler decodes the path before its clean URL redirect, which
+    // would drop the baseUrl
+    describe('answers 404 to encoded clean URL paths', () => {
+      it('with an encoded .html extension', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/base/', trailingSlash: undefined},
+            '/base/missing%2Ehtml',
+          ),
+        ).resolves.toBe('404 404.html');
+      });
+
+      // cspell:ignore Findex
+      it('with an encoded /index segment', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/base/', trailingSlash: undefined},
+            '/base/folder%2Findex',
+          ),
+        ).resolves.toBe('404 404.html');
+      });
     });
 
     it('keeps the query string in redirects without a baseUrl', async () => {
@@ -732,6 +844,117 @@ describe('createServeRequestHandler', () => {
         serveRequest({baseUrl: '/', trailingSlash: true}, '/docs/2.x'),
       ).resolves.toBe('301 /docs/2.x/ → 200 docs/2.x/index.html');
     });
+
+    // Not in a snapshot: Windows ignores the trailing slash of file paths
+    it('serves no asset with a trailing slash', async () => {
+      await expect(
+        serveRequest(
+          {baseUrl: '/base/', trailingSlash: true},
+          '/base/assets/css/styles.css/',
+        ),
+      ).resolves.toBe(
+        process.platform === 'win32'
+          ? '200 assets/css/styles.css'
+          : '404 404.html',
+      );
+    });
+
+    // plugin-client-redirects writes it for redirects from /redirect-folder.html
+    it('serves the client redirect folder of .html paths', async () => {
+      await expect(
+        serveRequest(
+          {baseUrl: '/base/', trailingSlash: undefined},
+          '/base/redirect-folder.html',
+        ),
+      ).resolves.toBe('200 redirect-folder.html/index.html');
+    });
+
+    // plugin-client-redirects writes it for redirects from /redirect-file.html,
+    // with trailingSlash false
+    it('serves the client redirect file of .html paths', async () => {
+      await expect(
+        serveRequest(
+          {baseUrl: '/base/', trailingSlash: false},
+          '/base/redirect-file.html',
+        ),
+      ).resolves.toBe('200 redirect-file.html.html');
+    });
+
+    // Like the malformed percent-encodings
+    it('answers 400 to null bytes', async () => {
+      await expect(
+        serveRequest(
+          {baseUrl: '/base/', trailingSlash: undefined},
+          '/base/%00',
+        ),
+      ).resolves.toBe('400 Bad Request');
+    });
+
+    it('keeps null bytes in the query string', async () => {
+      await expect(
+        serveRequest(
+          {baseUrl: '/base/', trailingSlash: undefined},
+          '/base/file?query=%00',
+        ),
+      ).resolves.toBe('200 file.html');
+    });
+
+    // Like other ".." segments going above the root
+    it('answers 400 to ".." segments that reach the name of the fake root', async () => {
+      await expect(
+        serveRequest(
+          {baseUrl: '/', trailingSlash: undefined},
+          '/../__docusaurus_root__/file.html',
+          {asIs: true},
+        ),
+      ).resolves.toBe('400 Bad Request');
+    });
+
+    // Browsers send the baseUrl percent-encoded: "/caf%C3%A9/"
+    describe('baseUrl with non-ASCII characters', () => {
+      it('serves the baseUrl', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/café/', trailingSlash: undefined},
+            '/caf%C3%A9/',
+          ),
+        ).resolves.toBe('200 index.html');
+      });
+
+      it('serves the baseUrl with characters outside of Latin-1', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/文档/', trailingSlash: undefined},
+            '/%E6%96%87%E6%A1%A3/',
+          ),
+        ).resolves.toBe('200 index.html');
+      });
+
+      // Characters outside of Latin-1 are invalid in a Location header
+      it('redirects to the percent-encoded baseUrl', async () => {
+        await expect(
+          serveRequest({baseUrl: '/文档/', trailingSlash: undefined}, '/'),
+        ).resolves.toBe('302 /%E6%96%87%E6%A1%A3/ → 200 index.html');
+      });
+
+      it('keeps the baseUrl in redirects', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/café/', trailingSlash: true},
+            '/caf%C3%A9/file',
+          ),
+        ).resolves.toBe('301 /caf%C3%A9/file/ → 200 file.html');
+      });
+
+      it('serves a baseUrl percent-encoded in the config', async () => {
+        await expect(
+          serveRequest(
+            {baseUrl: '/caf%C3%A9/', trailingSlash: undefined},
+            '/caf%C3%A9/',
+          ),
+        ).resolves.toBe('200 index.html');
+      });
+    });
   });
 
   describe('caching', () => {
@@ -760,9 +983,9 @@ describe('createServeRequestHandler', () => {
         /site.webmanifest          200 no-cache + ETag
         /assets/css/styles.css     200 public, max-age=31536000, immutable + ETag
         /assets/images/photo.jpeg  200 public, max-age=31536000, immutable + ETag
-        /assets/                   404 no-cache + ETag
-        /assets/missing.js         404 no-cache + ETag
-        /missing/                  404 no-cache + ETag
+        /assets/                   404 no-cache
+        /assets/missing.js         404 no-cache
+        /missing/                  404 no-cache
         /%E0%A4%A/                 400 no-cache"
       `);
     });
@@ -788,8 +1011,8 @@ describe('createServeRequestHandler', () => {
         /base/file                   301 no-cache
         /base/file.html              200 no-cache + ETag
         /base/assets/css/styles.css  200 public, max-age=31536000, immutable + ETag
-        /base/assets/missing.js      404 no-cache + ETag
-        /base/missing/               404 no-cache + ETag"
+        /base/assets/missing.js      404 no-cache
+        /base/missing/               404 no-cache"
       `);
     });
 

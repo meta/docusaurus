@@ -48,20 +48,12 @@ When clicking tabs above, they should stay under cursor and we should adjust the
 
 ## Tabs with wrappers
 
-export function Local(props) {
-  return (
-    <TabItem value="local" {...props}>
-      Local content
-    </TabItem>
-  );
+export function Local() {
+  return <TabItem value="local">Local content</TabItem>;
 }
 
-export function PaaS(props) {
-  return (
-    <TabItem value="paas" {...props}>
-      PaaS content
-    </TabItem>
-  );
+export function PaaS() {
+  return <TabItem value="paas">PaaS content</TabItem>;
 }
 
 export function InstallationTabs() {

@@ -6,103 +6,78 @@
  */
 
 import {useCallback, useMemo, useState} from 'react';
-import {version as docsearchVersion} from '@docsearch/react/version';
-import translations from '@theme/SearchTranslations';
+import {mergeFacetFilters} from '@docsearch/react/utils';
 import {useAlgoliaContextualFacetFiltersIfEnabled} from './useAlgoliaContextualFacetFilters';
-import {mergeFacetFilters} from './utils';
-import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
-import type {
-  DocSearchModalProps,
-  DocSearchTranslations,
-} from '@docsearch/react';
+import type {SearchBarProps} from './types';
 import type {FacetFilters} from 'algoliasearch/lite';
-
-// The minimal props the hook needs from DocSearch v4 props
-// TODO Docusaurus v4: cleanup after we drop support for DocSearch v3
-interface DocSearchV4PropsLite {
-  indexName: string;
-  apiKey: string;
-  appId: string;
-  placeholder?: string;
-  translations?: DocSearchTranslations;
-  searchParameters?: DocSearchModalProps['searchParameters'];
-  askAi?: AskAiConfig;
-}
-
-const isV4 = docsearchVersion.startsWith('4.');
+import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
 
 type UseAskAiResult = {
   canHandleAskAi: boolean;
   isAskAiActive: boolean;
-  currentPlaceholder: string | undefined;
   onAskAiToggle: (active: boolean) => void;
   askAi?: AskAiConfig;
-  extraAskAiProps: Partial<DocSearchModalProps> & {
-    askAi?: AskAiConfig;
-    canHandleAskAi?: boolean;
-    isAskAiActive?: boolean;
-    onAskAiToggle?: (active: boolean) => void;
-  };
 };
 
-// We need to apply contextualSearch facetFilters to AskAI filters
-// This can't be done at config normalization time because contextual filters
-// can only be determined at runtime
-function applyAskAiContextualSearch(
+// Agent Studio only accepts search parameters keyed by index name:
+// the contextual search filters are added to each index the config names
+// See https://github.com/meta/docusaurus/issues/13334
+export function buildAskAiSearchParameters(
   askAi: AskAiConfig | undefined,
   contextualSearchFilters: FacetFilters | undefined,
 ): AskAiConfig | undefined {
   if (!askAi) {
     return undefined;
   }
-  if (!contextualSearchFilters) {
+
+  const indices = new Set([
+    ...(askAi.indices ?? []),
+    ...Object.keys(askAi.searchParameters ?? {}),
+  ]);
+
+  if (!indices.size) {
     return askAi;
   }
-  const askAiFacetFilters = askAi.searchParameters?.facetFilters;
-  return {
-    ...askAi,
-    searchParameters: {
-      ...askAi.searchParameters,
-      facetFilters: mergeFacetFilters(
-        askAiFacetFilters,
-        contextualSearchFilters,
-      ),
-    },
-  };
+
+  const searchParameters = Object.fromEntries(
+    [...indices].map((indexName) => {
+      const params = askAi.searchParameters?.[indexName];
+      return [
+        indexName,
+        {
+          ...params,
+          facetFilters: mergeFacetFilters(
+            contextualSearchFilters,
+            params?.facetFilters,
+          ),
+        },
+      ];
+    }),
+  );
+
+  return {...askAi, searchParameters};
 }
 
-export function useAlgoliaAskAi(props: DocSearchV4PropsLite): UseAskAiResult {
+export function useAlgoliaAskAi(
+  props: Pick<SearchBarProps, 'askAi'>,
+): UseAskAiResult {
   const [isAskAiActive, setIsAskAiActive] = useState(false);
   const contextualSearchFilters = useAlgoliaContextualFacetFiltersIfEnabled();
 
   const askAi = useMemo(() => {
-    return applyAskAiContextualSearch(props.askAi, contextualSearchFilters);
+    return buildAskAiSearchParameters(props.askAi, contextualSearchFilters);
   }, [props.askAi, contextualSearchFilters]);
 
   const canHandleAskAi = Boolean(askAi);
-
-  const currentPlaceholder =
-    isAskAiActive && isV4
-      ? translations.modal?.searchBox?.placeholderTextAskAi
-      : translations.modal?.searchBox?.placeholderText || props?.placeholder;
 
   const onAskAiToggle = useCallback((askAiToggle: boolean) => {
     setIsAskAiActive(askAiToggle);
   }, []);
 
-  const extraAskAiProps: UseAskAiResult['extraAskAiProps'] = {
-    askAi: askAi as any,
-    canHandleAskAi,
-    isAskAiActive,
-    onAskAiToggle,
-  };
-
   return {
     canHandleAskAi,
     isAskAiActive,
-    currentPlaceholder,
     onAskAiToggle,
     askAi,
-    extraAskAiProps,
   };
 }

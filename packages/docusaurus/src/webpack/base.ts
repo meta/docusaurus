@@ -15,7 +15,7 @@ import {
 import {
   ASSET_INLINE_MAX_SIZE,
   getAssetRuleUtils,
-  md5Hash,
+  hashString,
 } from '@docusaurus/utils';
 import {realpath} from '@docusaurus/fs';
 import {loadDocusaurusAliases, loadThemeAliases} from './aliases';
@@ -93,6 +93,7 @@ export async function createBaseConfig({
   const name = isServer ? 'server' : 'client';
   const mode = isProd ? 'production' : 'development';
 
+  const reactAliases = getReactAliases(siteDir);
   const themeAliases = await loadThemeAliases({siteDir, plugins});
 
   const createJsLoader = await createJsLoaderFactory({siteDir, siteConfig});
@@ -114,11 +115,17 @@ export async function createBaseConfig({
       // Because Webpack does not evict the cache on alias/swizzle changes,
       // See https://github.com/webpack/webpack/issues/13627
       themeAliases,
+      // With pnpm, these paths change on any peer upgrade, even @types/react
+      reactAliases,
       // Loader and minimizer options are not part of the cache key
       // Changing the target browsers or Node.js version must evict the cache
       // The same Browserslist queries can match other browsers over time and
       // after data upgrades, for example "baseline widely available"
-      getTargets({isServer}),
+      // The client and server caches must be evicted together, or the MDX
+      // cross-compiler cache hangs the build
+      // See https://github.com/meta/docusaurus/pull/13035
+      getTargets({isServer: false}),
+      getTargets({isServer: true}),
       // The plugin code computing loader options is not a build dependency
       // Upgrading a third-party plugin must evict the cache
       siteMetadata.pluginVersions,
@@ -126,7 +133,7 @@ export async function createBaseConfig({
       // Changing the asset inline max size must evict the cache
       ASSET_INLINE_MAX_SIZE,
     ];
-    return md5Hash(JSON.stringify(versionParts));
+    return hashString(JSON.stringify(versionParts));
   }
 
   // When one of those modules/dependencies change (including transitive
@@ -134,7 +141,9 @@ export async function createBaseConfig({
   function getCacheBuildDependencies(): string[] {
     return [
       __filename,
-      path.join(__dirname, isServer ? 'server.js' : 'client.js'),
+      // Both: the client and server caches must be evicted together
+      path.join(__dirname, 'client.js'),
+      path.join(__dirname, 'server.js'),
       // Docusaurus config changes can affect MDX/JSX compilation, so we'd
       // rather evict the cache.
       // See https://github.com/questdb/questdb.io/issues/493
@@ -209,7 +218,7 @@ export async function createBaseConfig({
         process.cwd(),
       ],
       alias: {
-        ...getReactAliases(siteDir),
+        ...reactAliases,
         '@site': siteDir,
         '@generated': generatedFilesDir,
         ...(await loadDocusaurusAliases()),

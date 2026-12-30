@@ -70,7 +70,7 @@ Make sure to use the latest canary release and check the publication date (somet
 
 :::note
 
-Canary versions follow the naming convention `0.0.0-commitNumber`.
+Canary versions follow the naming convention `<version>-canary-<commitNumber>-<commitSha>`, like `4.0.0-canary-7214-abc1234`.
 
 :::
 
@@ -135,7 +135,9 @@ yarn config set --json npmPreapprovedPackages '["create-docusaurus","@docusaurus
 Here's a full example script to initialize a new Docusaurus site with our most recent canary release:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-docusaurus","@docusaurus/*"]' pnpm dlx create-docusaurus@canary my-canary-website classic --typescript
+PNPM_CONFIG_DLX_CACHE_MAX_AGE=0 \
+PNPM_CONFIG_MINIMUM_RELEASE_AGE_EXCLUDE='["create-docusaurus","@docusaurus/*"]' \
+pnpm dlx create-docusaurus@canary my-canary-website classic --typescript
 
 cd my-canary-website
 

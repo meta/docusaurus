@@ -29,7 +29,7 @@ However, we need a release branch to cut the new docs version, publish a release
 
 2. Make sure all the recent PRs have a `pr: ` GitHub label. This [link](https://github.com/meta/docusaurus/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc+-label%3A%22pr%3A+breaking+change%22%2C%22pr%3A+new+feature%22%2C%22pr%3A+bug+fix%22%2C%22pr%3A+performance%22%2C%22pr%3A+polish%22%2C%22pr%3A+documentation%22%2C%22pr%3A+maintenance%22%2C%22pr%3A+internal%22%2C%22pr%3A+dependencies%22%2C%22pr%3A+showcase%22%2C%22pr%3A+ignore%22%2C%22pr%3A+translations%22+) helps you find untagged PRs.
 
-3. Run `pnpm changelog --from v3.10.0` to generate a changelog from the tagged PRs since a given release/tag.
+3. Run `pnpm changelog --from v3.10.0` to generate a changelog from the tagged PRs since a given release/tag. It needs the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`. If some PRs have no `pr: ` label, it fails and explains how to label them.
 
 4. Copy that at the top of the `CHANGELOG.md` file with title `## 3.11.0 (date)`.
 
@@ -48,7 +48,7 @@ pnpm build:website
 
 8. Create a PR ([example](https://github.com/meta/docusaurus/pull/11825)). Make sure all CI checks pass. If useful, create it earlier to get a deploy preview to review.
 
-9. Upgrade the `package.json` versions: `pnpm lerna version 3.11.0 --exact --no-push --yes` (mostly useful for canary releases versions).
+9. Upgrade the `package.json` versions: `pnpm bumpVersion 3.11.0` (mostly useful for canary releases versions).
 
 10. Go to the [Publish workflow](https://github.com/meta/docusaurus/actions/workflows/publish.yml) and click the "Run workflow" button. Fill in the form with:
 
@@ -109,7 +109,7 @@ If you want to release `3.10.1` while `main` is already for `4.0.0`
 
 3. Rename the docs version from `3.10.0` to `3.10.1`
 
-4. Create the `3.10.1` changelog entry: `pnpm changelog --from v3.10.0 --to docusaurus-v3-maintenance`
+4. Create the `3.10.1` changelog entry: from the `docusaurus-v3-maintenance` branch, which has its own Yarn-based tooling, run `GITHUB_AUTH=$(gh auth token) yarn changelog --from v3.10.0`
 
 5. Create a release PR that targets `main` ([example](https://github.com/meta/docusaurus/pull/11983))
 
@@ -160,3 +160,40 @@ Post about the new release on:
 - Discord #announcements channel - [example](https://discord.com/channels/398180168688074762/867060988717301780/1491091672250191963)
 
 It's not always easy to get access to an official [@docusaurus](https://x.com/docusaurus) account, but marketing is important, so at least publish something under your own name/account.
+
+---
+
+## Add a new package
+
+The [Publish workflow](https://github.com/meta/docusaurus/actions/workflows/publish.yml) can only publish a package that has npm Trusted Publishing configured, and npm only lets us configure it on a package that already exists. A maintainer must set up each new monorepo package once, from their own npm account, before or right when the PR adding it merges. Otherwise, `pnpm --recursive publish` stops at the first 404 of the OIDC token exchange, and no package gets published.
+
+1. In an empty folder outside the repository, create a placeholder `package.json`:
+
+```json
+{
+  "name": "@docusaurus/new-package",
+  "version": "0.0.0",
+  "description": "Short description (placeholder, real versions are published from CI)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meta/docusaurus.git",
+    "directory": "packages/docusaurus-new-package"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
+```
+
+2. Run `npm publish` in that folder. npm also creates a `0.0.0-stage` version along the way.
+
+3. Configure the trusted publisher:
+
+```bash
+npm trust github @docusaurus/new-package --repo meta/docusaurus --file publish.yml --allow-publish --allow-stage-publish --yes
+```
+
+4. Check that `npm trust list @docusaurus/new-package` prints the same configuration as an existing package, like `npm trust list @docusaurus/fs`.
+
+`npm trust` requires npm 11.15 or later. If `npm` is wrapped by Socket Firewall (`sfw npm`), the wrapper can't parse the `/-/package/<name>/trust` URLs and returns a false 403: run `command npm trust …` to bypass it.

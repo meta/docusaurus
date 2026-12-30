@@ -17,9 +17,9 @@ const stylesheetPath = './tests/screenshot.css';
 // Use ONLY_PATH="/docs/installation" to debug a specific page
 const onlyPath: string | undefined = process.env.ONLY_PATH;
 
-// eslint-disable-next-line no-restricted-properties
+// eslint-disable-next-line no-restricted-syntax
 const sitemap = fs.readFileSync(sitemapPath).toString();
-// eslint-disable-next-line no-restricted-properties
+// eslint-disable-next-line no-restricted-syntax
 const stylesheet = fs.readFileSync(stylesheetPath).toString();
 
 function extractSitemapUrls() {
@@ -161,9 +161,16 @@ Location=${message.location().url}`);
   });
 }
 
+// The homepage star button logs CORS errors on some GitHub runners
+// See https://github.com/meta/docusaurus/pull/13387
+async function blockGitHubStarButton(page: Page) {
+  await page.route('https://ghbtns.com/**', (route) => route.abort());
+}
+
 function createPathnameTest(pathname: string) {
   test(`pathname ${pathname}`, async ({page}) => {
     throwOnConsole(page);
+    await blockGitHubStarButton(page);
     const url = siteUrl + pathname;
     await page.goto(url);
     await page.waitForFunction(waitForDocusaurusHydration);

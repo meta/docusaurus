@@ -135,6 +135,16 @@ describe('resolveMarkdownLinks remark plugin', () => {
     `);
   });
 
+  it('skips invalid URL', async () => {
+    /* language=markdown */
+    const content = `[link](http://www.example.com：/README.md)`;
+    const result = await process(content);
+    expect(result).toMatchInlineSnapshot(`
+      "[link](http://www.example.com：/README.md)
+      "
+    `);
+  });
+
   it('keeps regular Markdown unmodified', async () => {
     /* language=markdown */
     const content = `# Title

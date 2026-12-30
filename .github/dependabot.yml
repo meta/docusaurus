@@ -10,6 +10,10 @@ updates:
     open-pull-requests-limit: 99
     labels:
       - 'pr: dependencies'
+    # Leaves time to detect compromised releases, security updates ignore it
+    # See https://docs.zizmor.sh/audits/#dependabot-cooldown
+    cooldown:
+      default-days: 7
     groups:
       codeql-action:
         patterns:
@@ -52,7 +56,8 @@ updates:
         patterns:
           - 'react'
           - 'react-dom'
-      # @types/react-dom has a peer dependency on the same @types/react version
+      # @types/react-dom has a peer dependency on the same @types/react minor
+      # Their patch versions differ: DefinitelyTyped publishes them separately
       react-types:
         patterns:
           - '@types/react'

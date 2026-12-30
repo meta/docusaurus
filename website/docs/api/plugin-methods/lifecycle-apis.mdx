@@ -333,9 +333,11 @@ By default, `postcssOptions` looks like this:
 ```js
 const postcssOptions = {
   ident: 'postcss',
-  plugins: [require('autoprefixer')],
+  plugins: [],
 };
 ```
+
+Vendor prefixes and syntax lowering for your [browser list](../../browser-support.mdx) don't need a PostCSS plugin: Lightning CSS handles them when it minifies the CSS.
 
 Example:
 

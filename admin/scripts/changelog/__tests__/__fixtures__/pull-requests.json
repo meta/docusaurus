@@ -1,0 +1,257 @@
+{
+  "data": {
+    "repository": {
+      "pr12055": {
+        "number": 12055,
+        "title": "fix(bundler): do not import `@swc/html`, fix StackBlitz playground",
+        "url": "https://github.com/meta/docusaurus/pull/12055",
+        "author": {
+          "__typename": "User",
+          "login": "slorber",
+          "url": "https://github.com/slorber",
+          "name": "Sébastien Lorber"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: bug fix"
+            },
+            {
+              "name": "backported"
+            }
+          ]
+        }
+      },
+      "pr12040": {
+        "number": 12040,
+        "title": "chore(deps): bump webpack-dev-server from 5.2.3 to 5.2.4",
+        "url": "https://github.com/meta/docusaurus/pull/12040",
+        "author": {
+          "__typename": "Bot",
+          "login": "dependabot",
+          "url": "https://github.com/apps/dependabot"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: dependencies"
+            }
+          ]
+        }
+      },
+      "pr12041": {
+        "number": 12041,
+        "title": "chore(deps): bump ws from 7.5.10 to 8.20.1",
+        "url": "https://github.com/meta/docusaurus/pull/12041",
+        "author": {
+          "__typename": "Bot",
+          "login": "dependabot",
+          "url": "https://github.com/apps/dependabot"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: dependencies"
+            }
+          ]
+        }
+      },
+      "pr11987": {
+        "number": 11987,
+        "title": "chore(deps): bump github-slugger, remove useless `@types/github-slugger`",
+        "url": "https://github.com/meta/docusaurus/pull/11987",
+        "author": {
+          "__typename": "Bot",
+          "login": "dependabot",
+          "url": "https://github.com/apps/dependabot"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: dependencies"
+            },
+            {
+              "name": "Argos"
+            }
+          ]
+        }
+      },
+      "pr12051": {
+        "number": 12051,
+        "title": "chore(ci): add missing workflow permissions",
+        "url": "https://github.com/meta/docusaurus/pull/12051",
+        "author": {
+          "__typename": "User",
+          "login": "slorber",
+          "url": "https://github.com/slorber",
+          "name": "Sébastien Lorber"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "pr: ignore"
+            }
+          ]
+        }
+      },
+      "pr12050": {
+        "number": 12050,
+        "title": "refactor(create-docusaurus): simplify/refactor/split create-docusaurus internal logic",
+        "url": "https://github.com/meta/docusaurus/pull/12050",
+        "author": {
+          "__typename": "User",
+          "login": "slorber",
+          "url": "https://github.com/slorber",
+          "name": "Sébastien Lorber"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: ignore"
+            }
+          ]
+        }
+      },
+      "pr12029": {
+        "number": 12029,
+        "title": "Use cross-spawn types instead of raw types from Node",
+        "url": "https://github.com/meta/docusaurus/pull/12029",
+        "author": {
+          "__typename": "User",
+          "login": "zpao",
+          "url": "https://github.com/zpao",
+          "name": "Paul O’Shannessy"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: ignore"
+            }
+          ]
+        }
+      },
+      "pr12027": {
+        "number": 12027,
+        "title": "chore: Migrate CodeQL config to GitHub settings",
+        "url": "https://github.com/meta/docusaurus/pull/12027",
+        "author": {
+          "__typename": "User",
+          "login": "zpao",
+          "url": "https://github.com/zpao",
+          "name": "Paul O’Shannessy"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: ignore"
+            }
+          ]
+        }
+      },
+      "pr12038": null,
+      "pr12028": {
+        "number": 12028,
+        "title": "fix(utils): Make execa usage consistent in git utils",
+        "url": "https://github.com/meta/docusaurus/pull/12028",
+        "author": {
+          "__typename": "User",
+          "login": "zpao",
+          "url": "https://github.com/zpao",
+          "name": "Paul O’Shannessy"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: bug fix"
+            }
+          ]
+        }
+      },
+      "pr12032": {
+        "number": 12032,
+        "title": "docs: clarify where to add custom CSS files",
+        "url": "https://github.com/meta/docusaurus/pull/12032",
+        "author": {
+          "__typename": "User",
+          "login": "atharv96k",
+          "url": "https://github.com/atharv96k",
+          "name": "Atharv Mohite"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: ignore"
+            }
+          ]
+        }
+      },
+      "pr12045": {
+        "number": 12045,
+        "title": "feat(core): upgrade Jiti to v2",
+        "url": "https://github.com/meta/docusaurus/pull/12045",
+        "author": {
+          "__typename": "User",
+          "login": "slorber",
+          "url": "https://github.com/slorber",
+          "name": "Sébastien Lorber"
+        },
+        "labels": {
+          "nodes": [
+            {
+              "name": "CLA Signed"
+            },
+            {
+              "name": "pr: breaking change"
+            },
+            {
+              "name": "pr: maintenance"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "type": "NOT_FOUND",
+      "path": [
+        "repository",
+        "pr12038"
+      ],
+      "locations": [
+        {
+          "line": 58,
+          "column": 7
+        }
+      ],
+      "message": "Could not resolve to a PullRequest with the number of 12038."
+    }
+  ]
+}

@@ -107,7 +107,7 @@ Compiles your site for production.
 
 :::info
 
-CSS bundles are minified with [Lightning CSS](https://lightningcss.dev/), using your site's [Browserslist config](./browser-support.mdx) as targets. **Please [fill out an issue](https://github.com/meta/docusaurus/issues/new?labels=bug%2C+needs+triage&template=bug.md) if you experience CSS minification bugs.**
+CSS bundles are minified with [Lightning CSS](https://lightningcss.dev/), using your site's [Browserslist config](./browser-support.mdx) as targets: it also adds the vendor prefixes and lowers the CSS syntax that these browsers need, which `--no-minify` skips. **Please [fill out an issue](https://github.com/meta/docusaurus/issues/new?labels=bug%2C+needs+triage&template=bug.md) if you experience CSS minification bugs.**
 
 You can skip the HTML minification with the environment variable `SKIP_HTML_MINIFICATION=true`.
 
@@ -172,6 +172,10 @@ Serve your built website locally.
 | `--config` | `undefined` | Path to Docusaurus config file, default to `[siteDir]/docusaurus.config.js` |
 | `--host` | `localhost` | Specify a host to use. For example, if you want your server to be accessible externally, you can use `--host 0.0.0.0`. |
 | `--no-open` | `false` locally, `true` in CI | Do not open a browser window to the server location. |
+
+#### 404 pages {/* #serve-404-pages */}
+
+`docusaurus serve` answers unknown paths with the nearest `404.html`, looking up the folders of the path. Each locale gets its own [localized 404 page](./i18n/i18n-tutorial.mdx#single-domain-deployment): `/fr/unknown` serves `/fr/404.html`.
 
 #### HTTP caching {/* #serve-http-caching */}
 

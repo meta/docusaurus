@@ -18,13 +18,14 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@docusaurus/fs": "workspace:*",
     "chokidar": "catalog:",
     "picomatch": "catalog:",
     "tinyglobby": "catalog:",
     "tslib": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@types/picomatch": "catalog:dev"

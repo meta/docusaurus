@@ -13,4 +13,10 @@ export {
 export {useSearchResultUrlProcessor} from './useSearchResultUrlProcessor';
 export {useAlgoliaAskAi} from './useAlgoliaAskAi';
 export {useSearchQueryString, useSearchLinkCreator} from './searchPage';
-export {mergeFacetFilters} from './utils';
+export {useNormalizeIndices} from './useNormalizeIndices';
+export {useDocSearchTranslations} from './useDocSearchTranslations';
+export {useDocSearchNavigator} from './useDocSearchNavigator';
+export {useDocSearchTransformItems} from './useDocSearchTransformItems';
+export {useDocSearchTransformSearchClient} from './useDocSearchTransformSearchClient';
+export {loadDocSearchModal, DocSearchModal} from './docSearchModal';
+export type {SearchBarProps} from './types';

@@ -7,9 +7,6 @@
 
 import type {RcFile} from 'syncpack';
 
-// const lernaJson = await fs.readJSON('./lerna.json');
-// const CurrentDocusaurusVersion = lernaJson.version;
-
 export default {
   source: [
     'package.json',
@@ -44,17 +41,6 @@ export default {
     },
 
     {
-      label: 'Ignore the exact @types/react version in type-alias packages',
-      packages: [
-        '@docusaurus/module-type-aliases',
-        '@docusaurus/theme-common',
-        '@docusaurus/types',
-      ],
-      dependencies: ['@types/react'],
-      isIgnored: true,
-    },
-
-    {
       label: 'Ignore broad ESLint peerDep range in ESLint plugin',
       packages: ['@docusaurus/eslint-plugin'],
       dependencyTypes: ['peer'],
@@ -67,17 +53,6 @@ export default {
       packages: ['@docusaurus/tsconfig'],
       dependencyTypes: ['peer'],
       isIgnored: true,
-    },
-
-    {
-      label:
-        'Templates should use pinned versions, not the workspace:* protocol',
-      packages: [
-        'docusaurus-2-classic-template',
-        'docusaurus-2-classic-typescript-template',
-      ],
-      dependencies: ['@docusaurus/**'],
-      pinVersion: '4.0.0', // TODO make this dynamic
     },
 
     {
@@ -103,8 +78,8 @@ export default {
       label:
         "Templates can't use catalogs, lintCatalogs.js checks their versions against the catalogs",
       packages: [
-        'docusaurus-2-classic-template',
-        'docusaurus-2-classic-typescript-template',
+        'docusaurus-classic-template',
+        'docusaurus-classic-typescript-template',
       ],
       isIgnored: true,
     },

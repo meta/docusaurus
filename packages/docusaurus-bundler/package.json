@@ -33,11 +33,9 @@
     "minimizer-webpack-plugin": "catalog:",
     "postcss": "catalog:",
     "postcss-loader": "catalog:",
-    "postcss-preset-env": "catalog:",
     "semver": "catalog:",
     "tslib": "catalog:",
-    "webpack": "catalog:",
-    "webpackbar": "catalog:"
+    "webpack": "catalog:"
   },
   "devDependencies": {
     "@swc/core": "catalog:"
@@ -51,6 +49,6 @@
     }
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }

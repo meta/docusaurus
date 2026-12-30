@@ -8,7 +8,7 @@
 import path from 'node:path';
 import os from 'node:os';
 import logger from '@docusaurus/logger';
-import {execa} from 'execa';
+import {x} from 'tinyexec';
 import {hasSSHProtocol, buildSshUrl, buildHttpsUrl} from '@docusaurus/utils';
 import {fs, realpath} from '@docusaurus/fs';
 import {loadContext, type LoadContextParams} from '../../server/site';
@@ -39,7 +39,7 @@ async function exec(
   const failfast = options?.failfast ?? true;
   const cmd = [file, ...args].join(' ');
   try {
-    const result = await execa(file, args, {reject: false});
+    const result = await x(file, args);
     if (log || debugMode) {
       logger.info`code=${obfuscateGitPass(
         cmd,
@@ -67,7 +67,12 @@ In CWD code=${process.cwd()}`,
 }
 
 async function hasGit() {
-  return (await exec('git', ['--version'], {failfast: false})).exitCode === 0;
+  try {
+    const result = await exec('git', ['--version'], {failfast: false});
+    return result.exitCode === 0;
+  } catch {
+    return false;
+  }
 }
 
 export async function deploy(

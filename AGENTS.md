@@ -11,17 +11,15 @@ Overview:
 - Extensive plugin architecture
 - Uses itself to build its own sites & dogfood
 
-Monorepo based on:
-
-- Lerna
-- pnpm workspaces
+Monorepo based on pnpm workspaces.
 
 ### Monorepo
 
 - `packages/` - Core Docusaurus packages and plugins, published to npm
   - `docusaurus/` - Main CLI and core functionality
   - `docusaurus-plugin-*` - Official plugins, the main ones are `docs`, `blog`, `pages`
-  - `docusaurus-theme-classic/` - Default theme, based on the Infima.dev design system and CSS modules
+  - `docusaurus-theme-classic/` - Default theme, based on the Infima design system and CSS modules
+  - `docusaurus-infima/` - The Infima design system (`@docusaurus/infima`), loaded by the classic theme
   - `docusaurus-theme-common/` - Reusable headless theme components and utilities, unopinionated
   - `docusaurus-bundler/` - Webpack/Rspack bundler abstraction
   - `docusaurus-types/` - TypeScript definitions
@@ -32,8 +30,8 @@ Packages depend on each other.
 
 Use:
 
-- `pnpm lerna list --toposort` to know in which order to build them
 - `pnpm --filter <package-name> build` to build one in particular
+- `pnpm --filter "<package-name>..." build` to build one after the packages it depends on
 - `pnpm build:packages` to build them all in the correct order
 
 ### Website structure
@@ -66,7 +64,7 @@ The main CLI commands available
 - `pnpm build:packages` - Build all monorepo packages
 - `pnpm watch` - Incremental build of monorepo packages with file watchers
 - `pnpm format` - Format code with oxfmt
-- `pnpm lint` - Run all the lint checks that CI runs (ESLint + Stylelint + spell check + Syncpack + catalogs check + dedupe check + Knip + formatting check)
+- `pnpm lint` - Run all the lint checks that CI runs (ESLint + Stylelint + spell check + Syncpack + catalogs check + dedupe check + dependency trees check + Knip + formatting check)
 - `pnpm dedupe` - Deduplicate `pnpm-lock.yaml` dependencies, run it after any lockfile change
 - `pnpm test` - Run all tests using Vitest
 - `pnpm clear` - Clean all build artifacts and caches
@@ -108,11 +106,14 @@ Update Vitest failing snapshots with the `-u` option. Do not blindly update snap
 - `pnpm lint:knip:production` - Knip to find the exports and dependencies of published packages that only tests use
 - `pnpm lint:knip:public-api` - Knip to warn about the public API exports that the monorepo doesn't use, not part of `pnpm lint`
 - `pnpm lint:deps` - Check that `pnpm-lock.yaml` is deduplicated (`pnpm dedupe --check`)
+- `pnpm lint:dependency-trees` - Check that `admin/template-dependency-trees/` matches `pnpm-lock.yaml`: the dependency trees of a newly initialized site, committed to review dependency changes in PR diffs. The pre-commit hook updates them. Read their [README](admin/template-dependency-trees/README.md) before interpreting their diff
 - Add `:fix` suffix to auto-fix issues (e.g., `pnpm lint:js:fix`)
 
 Before pushing, run `pnpm lint`, `pnpm typecheck:tests` (and `pnpm --filter website typecheck` for website or package changes, after building the changed packages) and the tests of the code you changed, as CI does.
 
-The exports of package entry points (`package.json` `main` and `exports`) are public API, even when undocumented (see the comments in `packages/docusaurus-theme-common/src/index.ts`) or unused by the monorepo: third-party sites, plugins and themes use them. Never remove them as dead code: report them, and only remove one when the maintainer explicitly decides to, as a breaking change. `/internal` entry points (like `@docusaurus/theme-common/internal`) have no stability guarantee, but removing their exports is still a breaking change PR.
+The exports of package entry points (`package.json` `main` and `exports`) are public API, even when undocumented (see the comments in `packages/docusaurus-theme-common/src/index.ts`) or unused by the monorepo: third-party sites, plugins and themes use them. Never remove them as dead code: report them, and only remove one when the maintainer explicitly decides to, as a breaking change. `/internal` entry points (like `@docusaurus/theme-common/internal`) have no stability guarantee: changing their behavior is not a breaking change, but removing their exports is still a breaking change PR.
+
+Changing a theme component that the theme's swizzle config (`getSwizzleConfig()`) doesn't mark as `safe` to eject or wrap is not a breaking change: unsafe components are implementation details (see [What is safe to swizzle?](website/docs/swizzling.mdx#what-is-safe-to-swizzle)). Components missing from the config are unsafe.
 
 To fix CSpell unknown words, don't run `pnpm lint:spelling:fix`: it checks the whole repository and is slow. Instead:
 
@@ -124,12 +125,16 @@ To fix CSpell unknown words, don't run `pnpm lint:spelling:fix`: it checks the w
 
 Task-specific instructions live in skills, following the [Agent Skills](https://agentskills.io) format. Read the matching `SKILL.md` before starting one of these tasks:
 
-- [`code-style`](.agents/skills/code-style/SKILL.md) - Write or modify code that humans can easily review
-- [`dependencies`](.agents/skills/dependencies/SKILL.md) - Add, remove or upgrade npm dependencies, keep dependency groups in sync
-- [`pull-requests`](.agents/skills/pull-requests/SKILL.md) - Create, update, check the CI of, or merge a PR (maintainers only)
-- [`verification`](.agents/skills/verification/SKILL.md) - Prove how code behaves before reporting it, including on another platform (like Windows from macOS)
+- [`code-style`](.agents/skills/code-style/SKILL.md) - Write, modify or review code, keeping it easy for humans to review
+- [`dependencies`](.agents/skills/dependencies/SKILL.md) - Add, remove, replace or upgrade npm dependencies, keep dependency groups in sync
+- [`pull-requests`](.agents/skills/pull-requests/SKILL.md) - Create, update, check the CI of, or merge a PR, extract a preliminary PR from a larger one (maintainers only)
+- [`verification`](.agents/skills/verification/SKILL.md) - Prove how code behaves before reporting it, including on another platform (like Windows from macOS), reproduce a bug before fixing it, and post visual diffs in PRs
 
 ## Conventions
+
+### TypeScript
+
+- Unless asked otherwise, write new code in TypeScript, not in JS with or without JSDoc types. Existing JS code can stay as it is.
 
 ### Typechecking
 
@@ -141,6 +146,12 @@ Task-specific instructions live in skills, following the [Agent Skills](https://
 
 - Placeholder URLs and domains in tests, fixtures, docs and examples must use `example.com` or its subdomains, never invented domains
 - `test/snapshotPathNormalizer.ts` converts backslashes to `/` in snapshots: a Markdown escape `\` can show up as `/`
+- Test the behavior of the code, not its implementation details: tests shouldn't break when a refactor keeps the behavior
+- Don't re-test the internal logic of an external library, or of a lower-level function that is already well-tested: that's the job of its own tests. For the code calling it, a few basic tests proving that we wire it properly are enough, like one showing that an option we pass has an effect, not one per case it handles
+- When writing unit tests for a change, check that they fail without it: remove the new implementation code and run them. Tests that still pass don't test it properly
+  - When the change adds several independent pieces, remove them one at a time: a test failing without one piece proves nothing about the others
+  - Remove the code with an edit, never with `git stash`: all the worktrees, and the sessions working in them, share the stash stack
+- Don't be dogmatic about test coverage: 100% code coverage is not a goal, and is not worth a complex test setup with tons of mocks. When a test isn't worth the complexity it adds, only test what is easy to test, and tell the maintainer which other tests could be written and at what cost. Suggest a refactor when it would simplify the test setup
 
 ### Errors
 
@@ -155,6 +166,10 @@ After adding or changing `translate()` or `<Translate>` messages in a theme or p
 - For UI changes and bug fixes visible on the site, add a page to one of the plugin folders of `website/_dogfooding/` (like `_pages tests/`, see `dogfooding.config.ts`) so that the deploy preview and the Argos visual tests show it
 - Argos skips some pages (`isBlacklisted()` in `argos/tests/screenshot.spec.ts`, like `/tests/pages/markdown-tests-md`): check it before picking one
 - For a CommonMark repro, import a `_`-prefixed `.md` partial in an existing `.mdx` page of `website/_dogfooding/_docs tests/tests/` (like `_admonitions-md.md` in `admonitions.mdx`). `_` files get no route, while a new docs page changes the sidebar of every dogfood docs page screenshot
+
+### Git worktrees
+
+Start each new worktree from an up-to-date `origin/main`: `git fetch origin main`, then branch from `origin/main`, or merge it when the worktree already exists. Then run `pnpm install` if `pnpm-lock.yaml` changed, and rebuild the packages. Never pull, check out or edit `main` in the main checkout: it can hold the maintainer's local edits.
 
 ## Contributing, Issue and PR Guidelines
 
@@ -173,6 +188,10 @@ They can create pull-requests. Before creating, updating, checking the CI of, or
 Never use auto-merge (`gh pr merge --auto`), and never merge a PR before its CI checks are finished and green. The skill documents the only known exception.
 
 Their commits and PRs already disclose the usage of AI with the agent's co-author trailer and PR footer: don't add `(AI-assisted)` to them. Disclose it in the comments you post on their behalf (reviews, replies, issue comments…).
+
+When they correct you with a new agent rule while you work on a task, add it in a separate session and PR, never in the task's PR. Write it in general terms: the task only illustrates the wrong behavior. Several agent rules can share one PR.
+
+Only add an agent rule for what agents can't figure out when they need it (from an error message, a tool's docs…). Keep rules as high-level as possible, and avoid relying on the implementation details of third-party tools (like GitHub): they change over time.
 
 ### For all others (non-maintainers)
 

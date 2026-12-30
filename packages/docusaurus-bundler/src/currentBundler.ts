@@ -7,7 +7,6 @@
 
 import {rspack} from './rspack';
 import type webpack from 'webpack';
-import type WebpackBar from 'webpackbar';
 import type MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import type {CurrentBundler, DocusaurusConfig} from '@docusaurus/types';
 
@@ -62,14 +61,20 @@ export async function getCopyPlugin({
   return currentBundler.instance.CopyPlugin;
 }
 
+type ProgressBarPluginOptions = {name: string; color: string};
+
+type ProgressBarPlugin = new (
+  options: ProgressBarPluginOptions,
+) => webpack.ProgressPlugin;
+
 export async function getProgressBarPlugin({
   currentBundler,
 }: {
   currentBundler: CurrentBundler;
-}): Promise<typeof WebpackBar> {
+}): Promise<ProgressBarPlugin> {
   if (currentBundler.name === 'rspack') {
     class CustomRspackProgressPlugin extends rspack.ProgressPlugin {
-      constructor({name, color = 'green'}: {name?: string; color?: string}) {
+      constructor({name, color}: ProgressBarPluginOptions) {
         // Unfortunately rspack.ProgressPlugin does not have name/color options
         // See https://rspack.dev/plugins/webpack/progress-plugin
         super({
@@ -79,11 +84,24 @@ export async function getProgressBarPlugin({
         });
       }
     }
-    return CustomRspackProgressPlugin as unknown as typeof WebpackBar;
+    return CustomRspackProgressPlugin as unknown as ProgressBarPlugin;
   }
 
-  // Dynamic import resolves the ESM types, while "import type" resolves CJS
-  return (await import('webpackbar')).default as unknown as typeof WebpackBar;
+  class CustomWebpackProgressPlugin
+    extends currentBundler.instance.ProgressPlugin
+  {
+    constructor({name, color}: ProgressBarPluginOptions) {
+      super({progressBar: {name, color}});
+    }
+
+    // Without a TTY (CI), Webpack logs each progress step on a new line
+    override apply(compiler: webpack.Compiler) {
+      if (!compiler.options.infrastructureLogging.appendOnly) {
+        super.apply(compiler);
+      }
+    }
+  }
+  return CustomWebpackProgressPlugin;
 }
 
 export async function registerBundlerTracing({

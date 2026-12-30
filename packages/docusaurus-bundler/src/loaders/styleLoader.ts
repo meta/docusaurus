@@ -59,24 +59,17 @@ export async function createStyleLoadersFactory({
       // and is able to reuse the parsed AST from postcss-loader
       // See https://github.com/webpack-contrib/css-loader/blob/master/src/index.js#L159
       {
-        // Options for PostCSS as we reference these options twice
-        // Adds vendor prefixing based on your specified browser support in
-        // package.json
         loader: require.resolve('postcss-loader'),
         options: {
           postcssOptions: {
             // Necessary for external CSS imports to work
             // https://github.com/facebook/create-react-app/issues/2677
             ident: 'postcss',
-            plugins: [
-              [
-                require.resolve('postcss-preset-env'),
-                {
-                  // Keeping this empty options object on purpose
-                  // It could be more convenient for configurePostCss() usage
-                },
-              ],
-            ],
+            // We don't use postcss-preset-env anymore: the Lightning CSS
+            // minimizer adds the vendor prefixes and lowers the CSS syntax
+            // for the site's Browserslist targets, see ../minification.ts
+            // See https://github.com/meta/docusaurus/pull/13206
+            plugins: [],
           },
         },
       },

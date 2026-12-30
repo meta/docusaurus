@@ -22,18 +22,18 @@
     "@docusaurus/fs": "workspace:*",
     "@docusaurus/logger": "workspace:*",
     "@docusaurus/types": "workspace:*",
-    "execa": "catalog:",
     "github-slugger": "catalog:",
     "jiti": "catalog:",
     "js-yaml": "catalog:",
     "lodash": "catalog:",
     "p-queue": "catalog:",
     "resolve-pathname": "catalog:",
+    "tinyexec": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   },
   "devDependencies": {
     "@types/react-dom": "catalog:",

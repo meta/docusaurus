@@ -14,6 +14,7 @@ import {
   findAsyncSequential,
   createAssetRequest,
   parseURLOrPath,
+  canParseURLOrPath,
   parseLocalURLPath,
 } from '@docusaurus/utils';
 import {imageSizeFromFile} from 'image-size/fromFile';
@@ -56,7 +57,13 @@ function asFunction(
         : '';
     return ({sourceFilePath, url: imageUrl, node}) => {
       const relativePath = toMessageRelativeFilePath(sourceFilePath);
-      if (imageUrl) {
+      if (!canParseURLOrPath(imageUrl)) {
+        logger.report(
+          onBrokenMarkdownImages,
+        )`Markdown image with invalid URL code=${imageUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
+          node,
+        )}.${extraHelp}`;
+      } else if (imageUrl) {
         logger.report(
           onBrokenMarkdownImages,
         )`Markdown image with URL code=${imageUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
@@ -195,7 +202,7 @@ async function getLocalImageAbsolutePath(
 async function processImageNode(target: Target, context: Context) {
   const [node] = target;
 
-  if (!node.url) {
+  if (!node.url || !canParseURLOrPath(node.url)) {
     node.url =
       context.onBrokenMarkdownImages({
         url: node.url,

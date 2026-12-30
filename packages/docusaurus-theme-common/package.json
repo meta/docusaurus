@@ -35,7 +35,7 @@
     "@docusaurus/utils": "workspace:*",
     "@docusaurus/utils-common": "workspace:*",
     "@types/history": "catalog:",
-    "@types/react": "19.3.0",
+    "@types/react": "catalog:",
     "@types/react-router-config": "catalog:",
     "clsx": "catalog:",
     "parse-numeric-range": "catalog:",
@@ -56,6 +56,6 @@
     "react-dom": "catalog:"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.15.1"
   }
 }
