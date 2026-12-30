@@ -78,7 +78,12 @@ function useContextValue(
     useAlgoliaAskAi(props);
 
   const loadModal = useCallback(() => {
-    return Promise.all([loadDocSearchModal({canHandleAskAi}), loadStyles()]);
+    return Promise.all([
+      loadDocSearchModal({canHandleAskAi}),
+      // Without CSS cascade layers, order matters: ours override DocSearch
+      import('@docsearch/react/style'),
+      loadStyles(),
+    ]);
   }, [canHandleAskAi, loadStyles]);
 
   const openModal = useCallback(() => {

@@ -15,13 +15,7 @@ import SearchBarMetadata from '@theme/SearchBar/Metadata';
 import SearchBarModal from '@theme/SearchBar/Modal';
 import type {Props} from '@theme/SearchBar';
 
-function loadStyles() {
-  return Promise.all([
-    // Without CSS cascade layers, order matters: ours override DocSearch
-    import('@docsearch/react/style'),
-    import('./styles.css'),
-  ]);
-}
+const loadStyles = () => import('./styles.css');
 
 function SearchBarContent(): ReactNode {
   const {isOpen} = useSearchBar();
