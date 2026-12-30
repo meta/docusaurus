@@ -19,31 +19,21 @@ type LoadedModules = {
 
 // SearchBar props can override the askAi config:
 // 2 search bars of a site can need different modals
-let loadedModules: LoadedModules = {};
+const loadedModules: LoadedModules = {};
 
 export async function loadDocSearchModal({
   canHandleAskAi,
 }: {
   canHandleAskAi: boolean;
 }): Promise<void> {
-  if (loadedModules[canHandleAskAi ? 'askai' : 'search']) {
-    return;
+  if (canHandleAskAi) {
+    const {DocSearchAskAiModal} = await import('@docsearch/react/askaiModal');
+    loadedModules.askai = DocSearchAskAiModal;
+  } else {
+    const {DocSearchModal: KeywordSearchModal} =
+      await import('@docsearch/react/modal');
+    loadedModules.search = KeywordSearchModal;
   }
-
-  const modalImport: Promise<LoadedModules> = canHandleAskAi
-    ? import('@docsearch/react/askaiModal').then((m) => ({
-        askai: m.DocSearchAskAiModal,
-      }))
-    : import('@docsearch/react/modal').then((m) => ({
-        search: m.DocSearchModal,
-      }));
-
-  const [loadedModule] = await Promise.all([
-    modalImport,
-    import('@docsearch/react/style'),
-  ]);
-
-  loadedModules = {...loadedModules, ...loadedModule};
 }
 
 type DocSearchModalProps = Omit<DocSearchAskAiModalProps, 'askAi'> & {

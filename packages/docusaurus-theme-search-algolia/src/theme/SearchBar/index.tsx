@@ -106,6 +106,8 @@ function DocSearch({
   const loadModal = useCallback(() => {
     return Promise.all([
       loadDocSearchModal({canHandleAskAi}),
+      // Order matters: our styles override the DocSearch ones
+      import('@docsearch/react/style'),
       import('./styles.css'),
     ]);
   }, [canHandleAskAi]);
