@@ -22,15 +22,14 @@
     "@docusaurus/types": "workspace:*",
     "@docusaurus/utils": "workspace:*",
     "@docusaurus/utils-validation": "workspace:*",
-    "@svgr/webpack": "catalog:",
+    "@svgr/core": "catalog:",
+    "@svgr/plugin-jsx": "catalog:",
+    "@svgr/plugin-svgo": "catalog:",
     "tslib": "catalog:",
     "webpack": "catalog:"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "workspace:*",
-    "@svgr/core": "catalog:dev",
-    "@svgr/plugin-jsx": "catalog:dev",
-    "@svgr/plugin-svgo": "catalog:dev"
+    "@docusaurus/module-type-aliases": "workspace:*"
   },
   "peerDependencies": {
     "react": "catalog:",
