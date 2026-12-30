@@ -5,12 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import routesChunkNames from '@generated/routesChunkNames';
 import routes from '@generated/routes';
 import {matchRoutes} from './matchRoutes';
 import prefetchHelper from './prefetch';
 import preloadHelper from './preload';
-import {groupChunkNamesByRoutePath} from './routeChunkNames';
 
 const fetched = new Set<string>();
 const loaded = new Set<string>();
@@ -33,13 +31,6 @@ const canPrefetch = (routePath: string) =>
 const canPreload = (routePath: string) =>
   !isSlowConnection() && !loaded.has(routePath);
 
-let chunkNamesByRoutePath: Map<string, string[]> | undefined;
-
-const getChunkNamesToLoad = (path: string): string[] => {
-  chunkNamesByRoutePath ??= groupChunkNamesByRoutePath(routesChunkNames);
-  return chunkNamesByRoutePath.get(path) ?? [];
-};
-
 type Docusaurus = Window['docusaurus'];
 
 const prefetch: Docusaurus['prefetch'] = (
@@ -53,8 +44,8 @@ const prefetch: Docusaurus['prefetch'] = (
   // Find all webpack chunk names needed.
   const matches = matchRoutes(routes, routePath);
 
-  const chunkNamesNeeded = matches.flatMap((match) =>
-    getChunkNamesToLoad(match.route.path),
+  const chunkNamesNeeded = matches.flatMap(
+    (match) => match.route.component.chunkNames ?? [],
   );
 
   // Prefetch all webpack chunk assets file needed.

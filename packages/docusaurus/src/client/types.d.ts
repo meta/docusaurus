@@ -6,3 +6,4 @@
  */
 
 /// <reference types="@docusaurus/module-type-aliases" />
+/// <reference types="webpack-env" />
