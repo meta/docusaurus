@@ -33,7 +33,6 @@
     "copy:watch": "copy-untyped-files --watch"
   },
   "dependencies": {
-    "@algolia/autocomplete-core": "catalog:",
     "@docsearch/react": "catalog:",
     "@docusaurus/core": "workspace:*",
     "@docusaurus/fs": "workspace:*",
