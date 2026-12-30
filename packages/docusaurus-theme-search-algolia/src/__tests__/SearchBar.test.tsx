@@ -24,7 +24,7 @@ vi.mock('@docusaurus/useDocusaurusContext', () => ({
         },
       },
     },
-    siteMetadata: {},
+    siteMetadata: {docusaurusVersion: '4.0.0'},
     i18n: {},
   }),
 }));
@@ -35,8 +35,13 @@ vi.mock('@docusaurus/plugin-content-docs/client', () => ({
 
 vi.mock('@docusaurus/Head', () => ({default: () => null}));
 
+const searchClient = vi.hoisted(() => ({addAlgoliaAgent: vi.fn()}));
+
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: () => <div role="dialog" aria-label="Keyword search" />,
+  DocSearchModal: ({transformSearchClient}: any) => {
+    transformSearchClient(searchClient);
+    return <div role="dialog" aria-label="Keyword search" />;
+  },
 }));
 
 vi.mock('@docsearch/react/askaiModal', () => ({
@@ -132,5 +137,16 @@ describe('SearchBar modal', () => {
     render(<SearchBar askAi={{agentId: 'agent'}} />);
     await press({key: '/'});
     expect(screen.getByRole('dialog')).toHaveAccessibleName('Ask AI');
+  });
+
+  it('sends the Docusaurus agent with a custom transformSearchClient', async () => {
+    const transformSearchClient = vi.fn((client) => client);
+    render(<SearchBar transformSearchClient={transformSearchClient} />);
+    await press({key: '/'});
+    expect(transformSearchClient).toHaveBeenCalledWith(searchClient);
+    expect(searchClient.addAlgoliaAgent).toHaveBeenCalledWith(
+      'docusaurus',
+      '4.0.0',
+    );
   });
 });
