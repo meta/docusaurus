@@ -82,6 +82,60 @@ declare module '@theme/SearchBar' {
   export default function SearchBar(props: Props): ReactNode;
 }
 
+declare module '@theme/SearchBar/Button' {
+  import type {ReactNode, Ref} from 'react';
+  import type {ResolvedSearchBarProps} from '@docusaurus/theme-search-algolia/client';
+
+  export interface Props extends Pick<
+    ResolvedSearchBarProps,
+    'translations' | 'keyboardShortcuts'
+  > {
+    readonly ref: Ref<HTMLButtonElement>;
+    readonly onPreload: () => void;
+    readonly onClick: () => void;
+  }
+
+  export default function SearchBarButton(props: Props): ReactNode;
+}
+
+declare module '@theme/SearchBar/Metadata' {
+  import type {ReactNode} from 'react';
+
+  export interface Props {
+    readonly appId: string;
+  }
+
+  export default function SearchBarMetadata(props: Props): ReactNode;
+}
+
+declare module '@theme/SearchBar/Modal' {
+  import type {ReactNode} from 'react';
+  import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
+  import type {ResolvedSearchBarProps} from '@docusaurus/theme-search-algolia/client';
+
+  export interface Props extends Omit<ResolvedSearchBarProps, 'askAi'> {
+    readonly onClose: () => void;
+    readonly askAi: AskAiConfig | undefined;
+    readonly isAskAiActive: boolean;
+    readonly onAskAiToggle: (active: boolean) => void;
+  }
+
+  export default function SearchBarModal(props: Props): ReactNode;
+}
+
+declare module '@theme/SearchBar/ResultsFooter' {
+  import type {ReactNode} from 'react';
+  import type {AutocompleteState} from '@algolia/autocomplete-core';
+  import type {InternalDocSearchHit} from '@docsearch/react';
+
+  export interface Props {
+    readonly state: AutocompleteState<InternalDocSearchHit>;
+    readonly onClose: () => void;
+  }
+
+  export default function SearchBarResultsFooter(props: Props): ReactNode;
+}
+
 declare module '@theme/SearchTranslations' {
   import type {DocSearchAITranslations} from '@docsearch/react';
 

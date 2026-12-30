@@ -18,3 +18,6 @@ export type SearchBarProps = Partial<
       askAi?: DocSearchAskAi;
     }
 >;
+
+// The theme config, overridden by the SearchBar props
+export type ResolvedSearchBarProps = ThemeConfigAlgolia & SearchBarProps;
