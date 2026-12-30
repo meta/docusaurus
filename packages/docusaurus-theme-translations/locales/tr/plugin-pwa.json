@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "Kapat",
   "theme.PwaReloadPopup.info": "Yeni sürüm mevcut",
   "theme.PwaReloadPopup.refreshButtonText": "Yenile"

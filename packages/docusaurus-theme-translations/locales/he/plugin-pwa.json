@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "סגור",
   "theme.PwaReloadPopup.info": "קיימת גרסא חדשה",
   "theme.PwaReloadPopup.refreshButtonText": "רענן"

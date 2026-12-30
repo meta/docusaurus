@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "বন্ধ করুন",
   "theme.PwaReloadPopup.info": "নতুন সংস্করণ উপলব্ধ",
   "theme.PwaReloadPopup.refreshButtonText": "রিফ্রেশ"

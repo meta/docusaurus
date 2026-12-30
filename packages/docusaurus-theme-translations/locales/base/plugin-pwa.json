@@ -1,4 +1,6 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
+  "theme.PwaInstallButton.label___DESCRIPTION": "The label of the button to install the site as an app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "Close",
   "theme.PwaReloadPopup.closeButtonAriaLabel___DESCRIPTION": "The ARIA label for close button of PWA reload popup",
   "theme.PwaReloadPopup.info": "New version available",

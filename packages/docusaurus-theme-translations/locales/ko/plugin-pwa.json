@@ -1,4 +1,5 @@
 {
+  "theme.PwaInstallButton.label": "Install app",
   "theme.PwaReloadPopup.closeButtonAriaLabel": "닫기",
   "theme.PwaReloadPopup.info": "새로운 버전이 있습니다.",
   "theme.PwaReloadPopup.refreshButtonText": "새로 고침"
