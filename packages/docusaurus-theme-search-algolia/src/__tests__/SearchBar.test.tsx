@@ -9,9 +9,11 @@ import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
 import type {ComponentProps, ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
+import {liteClient} from 'algoliasearch/lite';
 import {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import SearchBar from '@theme/SearchBar';
 import type {WrapperProps} from '@docusaurus/types';
+import type {DocSearchModalProps} from '@docsearch/react';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
@@ -36,7 +38,14 @@ vi.mock('@docusaurus/plugin-content-docs/client', () => ({
 vi.mock('@docusaurus/Head', () => ({default: () => null}));
 
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: () => <div role="dialog" aria-label="Keyword search" />,
+  DocSearchModal: ({transformSearchClient}: DocSearchModalProps) => {
+    const client = transformSearchClient?.(liteClient('appId', 'apiKey'));
+    return (
+      <div role="dialog" aria-label="Keyword search">
+        {client?.transporter.algoliaAgent.value}
+      </div>
+    );
+  },
 }));
 
 vi.mock('@docsearch/react/askaiModal', () => ({
@@ -132,5 +141,11 @@ describe('SearchBar modal', () => {
     render(<SearchBar askAi={{agentId: 'agent'}} />);
     await press({key: '/'});
     expect(screen.getByRole('dialog')).toHaveAccessibleName('Ask AI');
+  });
+
+  it('keeps the Docusaurus agent with a custom transformSearchClient', async () => {
+    render(<SearchBar transformSearchClient={(client) => client} />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toHaveTextContent('docusaurus');
   });
 });

@@ -174,11 +174,11 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
             navigator={navigator}
             transformItems={transformItems}
             hitComponent={Hit}
-            transformSearchClient={transformSearchClient}
             {...(searchPagePath && {
               resultsFooterComponent,
             })}
             {...docSearchProps}
+            transformSearchClient={transformSearchClient}
             translations={translations.modal}
             indices={indices}
             askAi={askAi}

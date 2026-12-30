@@ -22,4 +22,19 @@ describe('useDocSearchTransformSearchClient', () => {
       'docusaurus (4.0.0)',
     );
   });
+
+  it('adds the Docusaurus agent before the custom transformSearchClient', () => {
+    const {result} = renderHook(() =>
+      useDocSearchTransformSearchClient({
+        transformSearchClient: (searchClient) => {
+          searchClient.addAlgoliaAgent('custom');
+          return searchClient;
+        },
+      }),
+    );
+    const searchClient = result.current(liteClient('appId', 'apiKey'));
+    expect(searchClient.transporter.algoliaAgent.value).toContain(
+      'docusaurus (4.0.0); custom',
+    );
+  });
 });
