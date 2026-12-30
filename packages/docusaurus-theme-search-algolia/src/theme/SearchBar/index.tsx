@@ -106,7 +106,7 @@ function DocSearch({
   const loadModal = useCallback(() => {
     return Promise.all([
       loadDocSearchModal({canHandleAskAi}),
-      // Order matters: our styles override the DocSearch ones
+      // Without CSS cascade layers, order matters: ours override DocSearch
       import('@docsearch/react/style'),
       import('./styles.css'),
     ]);
