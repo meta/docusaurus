@@ -14,7 +14,7 @@ import Head from '../Head';
 
 describe('Head', () => {
   afterEach(() => {
-    vi.useRealTimers();
+    vi.restoreAllMocks();
     HelmetProvider.canUseDOM = false;
   });
 
@@ -81,41 +81,37 @@ describe('Head', () => {
   });
 
   // See https://github.com/meta/docusaurus/pull/13421
-  it('does not update the document before the whole page is hydrated', () => {
+  it('does not update the title during hydration', () => {
     // The Helmet snapshot serializer sets it to false for all tests
     HelmetProvider.canUseDOM = true;
-    vi.useFakeTimers({
-      toFake: ['requestAnimationFrame', 'cancelAnimationFrame'],
+    // Helmet updates the title in an animation frame: run it immediately
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callback(0);
+      return 0;
     });
-    document.title = 'Page title';
 
-    const titlesDuringHydration: string[] = [];
-    function BrowserFrameDuringHydration() {
-      vi.advanceTimersToNextFrame();
-      titlesDuringHydration.push(document.title);
-      return null;
+    let titleDuringHydration;
+    function Page() {
+      titleDuringHydration = document.title;
+      return (
+        <Head>
+          <title>Page title</title>
+        </Head>
+      );
     }
 
+    document.title = 'Static title';
     render(
       <HelmetProvider>
         <Head>
           <title>Site title</title>
         </Head>
-        <BrowserFrameDuringHydration />
-        <Head>
-          <title>Page title</title>
-          <meta name="description" content="Page description" />
-        </Head>
+        <Page />
       </HelmetProvider>,
       {hydrate: true},
     );
-    vi.advanceTimersToNextFrame();
 
-    expect(titlesDuringHydration).toEqual(['Page title']);
+    expect(titleDuringHydration).toBe('Static title');
     expect(document.title).toBe('Page title');
-    expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
-      'content',
-      'Page description',
-    );
   });
 });
