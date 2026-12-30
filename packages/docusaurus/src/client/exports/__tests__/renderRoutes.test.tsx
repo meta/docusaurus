@@ -344,7 +344,10 @@ describe('renderRoutes and matchRoutes', () => {
   ];
 
   it('generates the same matches', () => {
-    expect(expectSameMatches(nestedRoutes, '/pepper/jalapeno')).toHaveLength(2);
+    expect(
+      expectSameMatches(nestedRoutes, '/pepper/jalapeno/scoville'),
+    ).toHaveLength(3);
+    expect(expectSameMatches(nestedRoutes, '/pepper/jalapeno')).toHaveLength(0);
   });
 
   it('generates the same matches with pathless routes', () => {
@@ -366,10 +369,32 @@ describe('renderRoutes and matchRoutes', () => {
         component: Comp,
         strict: true,
         exact: true,
-        routes: [{path: '/pepper', component: Comp, strict: true, exact: true}],
+        routes: [
+          {path: '/pepper', component: Comp, strict: true, exact: true},
+          {path: '/pepper/', component: Comp, strict: true, exact: true},
+        ],
       },
     ];
     expect(expectSameMatches(routes, '/pepper')).toHaveLength(0);
-    expect(expectSameMatches(routes, '/pepper/')).toHaveLength(1);
+    expect(expectSameMatches(routes, '/pepper/')).toHaveLength(2);
+  });
+
+  it('generates the same matches with parents sharing the same path', () => {
+    const routes = [
+      {
+        path: '/',
+        component: Comp,
+        routes: [{path: '/page1', component: Comp, exact: true}],
+      },
+      {
+        path: '/',
+        component: Comp,
+        routes: [{path: '/page2', component: Comp, exact: true}],
+      },
+      {path: '*', component: Comp},
+    ];
+    expect(expectSameMatches(routes, '/page1')).toHaveLength(2);
+    expect(expectSameMatches(routes, '/page2')).toHaveLength(2);
+    expect(expectSameMatches(routes, '/unknown')).toHaveLength(1);
   });
 });

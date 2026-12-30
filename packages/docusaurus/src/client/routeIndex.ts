@@ -9,9 +9,10 @@ import {matchPath} from 'react-router-dom';
 import type {RouteConfig} from 'react-router-config';
 
 type RouteIndex = {
-  // Normalized path -> index of the first static route with that path
+  // Normalized path -> index of the first static leaf route with that path
   staticRoutes: Map<string, number>;
-  // Indexes of the routes that need a real matchPath() call, in order
+  // Indexes of the parent routes, and of the routes that need a real matchPath()
+  // call, in order
   dynamicRoutes: number[];
 };
 
@@ -31,8 +32,9 @@ function toStaticKey(path: string): string {
   return (path.endsWith('/') ? path.slice(0, -1) : path).toLowerCase();
 }
 
-function isStaticRoute(route: RouteConfig): boolean {
+function isStaticLeafRoute(route: RouteConfig): boolean {
   return (
+    !route.routes &&
     typeof route.path === 'string' &&
     route.path !== '' &&
     route.exact === true &&
@@ -48,7 +50,7 @@ function getRouteIndex(routes: readonly RouteConfig[]): RouteIndex {
     routeIndex = {staticRoutes: new Map(), dynamicRoutes: []};
     for (let i = 0; i < routes.length; i += 1) {
       const route = routes[i]!;
-      if (isStaticRoute(route)) {
+      if (isStaticLeafRoute(route)) {
         const key = toStaticKey(route.path as string);
         if (!routeIndex.staticRoutes.has(key)) {
           routeIndex.staticRoutes.set(key, i);
@@ -64,8 +66,8 @@ function getRouteIndex(routes: readonly RouteConfig[]): RouteIndex {
 
 /**
  * Returns the index of the first route matching the pathname, or -1.
- * Same result as `routes.findIndex(r => !r.path || matchPath(pathname, r))`,
- * without scanning static routes one by one.
+ * Same result as `routes.findIndex(r => isMatchingRoute(r, pathname))`, without
+ * scanning static routes one by one.
  */
 export function findMatchingRouteIndex(
   routes: readonly RouteConfig[],
@@ -81,10 +83,20 @@ export function findMatchingRouteIndex(
     if (staticMatch !== undefined && i > staticMatch) {
       break;
     }
-    const route = routes[i]!;
-    if (!route.path || matchPath(pathname, route)) {
+    if (isMatchingRoute(routes[i]!, pathname)) {
       return i;
     }
   }
   return staticMatch ?? -1;
+}
+
+// Unlike in react-router-config, a parent route only matches if one of its
+// descendants does. Otherwise, it would hide its next siblings and the 404 route
+// See https://github.com/meta/docusaurus/issues/5651
+function isMatchingRoute(route: RouteConfig, pathname: string): boolean {
+  const isMatchingPath = !route.path || matchPath(pathname, route) !== null;
+  return (
+    isMatchingPath &&
+    (!route.routes || findMatchingRouteIndex(route.routes, pathname) >= 0)
+  );
 }

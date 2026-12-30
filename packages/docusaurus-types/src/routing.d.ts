@@ -96,7 +96,8 @@ export type RouteConfig = {
    */
   context?: RouteModules;
   /**
-   * Nested routes config, useful for "layout routes" having subroutes.
+   * Nested routes config, useful for "layout routes" having subroutes. The
+   * route only matches if one of its subroutes matches.
    */
   routes?: RouteConfig[];
   /**

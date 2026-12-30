@@ -54,8 +54,8 @@ export function sortRoutes<Route extends RouteConfig>(
     // We must order them carefully in case of overlapping paths
     if (a.routes && b.routes) {
       if (a.path === b.path) {
-        // We don't really support that kind of routing ATM
-        // React-Router by default will only "enter" a single parent route
+        // No need to order them: the client router enters the first parent route
+        // having a matching subroute
       } else {
         if (a.path.includes(b.path)) {
           return -1;

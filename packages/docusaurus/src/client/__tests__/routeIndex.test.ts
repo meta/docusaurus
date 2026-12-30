@@ -12,7 +12,9 @@ import type {RouteConfig} from 'react-router-config';
 
 function expectedIndex(routes: RouteConfig[], pathname: string): number {
   return routes.findIndex(
-    (route) => !route.path || matchPath(pathname, route) !== null,
+    (route) =>
+      (!route.path || matchPath(pathname, route) !== null) &&
+      (!route.routes || expectedIndex(route.routes, pathname) >= 0),
   );
 }
 
@@ -47,7 +49,10 @@ function randomPath(random: (max: number) => number): string {
   return `/${parts.join('/')}${random(4) === 0 ? '/' : ''}`;
 }
 
-function randomRoutes(random: (max: number) => number): RouteConfig[] {
+function randomRoutes(
+  random: (max: number) => number,
+  maxDepth = 2,
+): RouteConfig[] {
   return Array.from({length: 1 + random(12)}, () => {
     const kind = random(10);
     const route: RouteConfig = {
@@ -65,6 +70,11 @@ function randomRoutes(random: (max: number) => number): RouteConfig[] {
     }
     if (kind === 3) {
       route.sensitive = true;
+    }
+    if (maxDepth > 0 && random(3) === 0) {
+      route.path = ['/', '/docs', '/docs/:id', undefined][random(4)];
+      route.exact = random(4) === 0;
+      route.routes = random(8) === 0 ? [] : randomRoutes(random, maxDepth - 1);
     }
     return route;
   });
@@ -108,7 +118,7 @@ describe('findMatchingRouteIndex', () => {
     );
   });
 
-  it('finds the same route as react-router on generated route lists', () => {
+  it('finds the same route as a full scan on generated route lists', () => {
     const random = createRandom(42);
     for (let i = 0; i < 2000; i += 1) {
       const routes = randomRoutes(random);
