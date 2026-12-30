@@ -657,7 +657,7 @@ type OnBrokenMarkdownLinksFunction = (params: {
 type OnBrokenMarkdownImagesFunction = (params: {
   sourceFilePath: string; // MD/MDX source file relative to cwd
   url: string; // Image url
-  node: Image; // mdast node
+  node: Image | Definition; // mdast node
 }) => void | string;
 
 type OnUnusedMarkdownDirectivesFunction = (params: {

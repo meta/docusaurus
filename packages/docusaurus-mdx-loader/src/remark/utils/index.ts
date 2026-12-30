@@ -6,7 +6,9 @@
  */
 
 import logger from '@docusaurus/logger';
+import {visit} from 'unist-util-visit';
 import type {Node} from 'unist';
+import type {Definition, Root} from 'mdast';
 import type {MdxJsxAttributeValueExpression} from 'mdast-util-mdx';
 
 /**
@@ -87,4 +89,30 @@ function formatNodePosition(node: Node): string | undefined {
 export function formatNodePositionExtraMessage(node: Node): string {
   const position = formatNodePosition(node);
   return `${position ? ` (${position})` : ''}`;
+}
+
+/**
+ * Returns the definitions that reference-style links or images use, like
+ * `[ref]: url` for `[text][ref]`. Unused definitions don't render anything.
+ */
+export function getUsedDefinitions(
+  root: Root,
+  referenceType: 'linkReference' | 'imageReference',
+): Definition[] {
+  // CommonMark only uses the first definition of a duplicated identifier
+  const definitions = new Map<string, Definition>();
+  visit(root, 'definition', (definition) => {
+    if (!definitions.has(definition.identifier)) {
+      definitions.set(definition.identifier, definition);
+    }
+  });
+
+  const usedIdentifiers = new Set<string>();
+  visit(root, referenceType, (reference) => {
+    usedIdentifiers.add(reference.identifier);
+  });
+
+  return [...usedIdentifiers].flatMap(
+    (identifier) => definitions.get(identifier) ?? [],
+  );
 }

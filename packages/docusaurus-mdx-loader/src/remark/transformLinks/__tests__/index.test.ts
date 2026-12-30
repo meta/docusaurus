@@ -145,6 +145,9 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
     const fixtures = {
       urlEmpty: `[empty]()`,
       urlInvalid: `[link](http://www.example.com：)`,
+      urlInvalidReference: `[link][ref], [ref][] and [ref]
+
+[ref]: http://www.example.com：`,
       fileDoesNotExistSiteAlias: `[file](@site/file.zip)`,
       directoryWithDotSiteAlias: `[dir](@site/dotted-directory.whatever)`,
     };
@@ -162,6 +165,15 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
         await expect(processContent(fixtures.urlInvalid)).rejects
           .toThrowErrorMatchingInlineSnapshot(`
           [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
+        `);
+      });
+
+      it('if reference definition url is invalid', async () => {
+        await expect(processContent(fixtures.urlInvalidReference)).rejects
+          .toThrowErrorMatchingInlineSnapshot(`
+          [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (3:1).
           If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
         `);
@@ -216,6 +228,25 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
           [
             [
               "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
+            ],
+          ]
+        `);
+      });
+
+      it('if reference definition url is invalid', async () => {
+        using warn = vi.spyOn(console, 'warn');
+        const result = await processWarn(fixtures.urlInvalidReference);
+        expect(result).toMatchInlineSnapshot(`
+          "[link][ref], [ref][] and [ref]
+
+          [ref]: http://www.example.com："
+        `);
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(warn.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (3:1).
           If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
             ],
           ]
@@ -433,6 +464,56 @@ See http://www.example.com：literal and [link](http://www.example.com：link)`;
           ]
         `);
       });
+
+      it('if reference definition url is invalid', async () => {
+        using log = vi.spyOn(console, 'log');
+        const result = await processWarn(fixtures.urlInvalidReference);
+        expect(result).toMatchInlineSnapshot(`
+          "[link][ref], [ref][] and [ref]
+
+          [ref]: /404 "fixed link title""
+        `);
+        expect(log).toHaveBeenCalledTimes(1);
+        expect(log.mock.calls).toMatchInlineSnapshot(`
+          [
+            [
+              "onBrokenMarkdownLinks called with",
+              {
+                "node": {
+                  "identifier": "ref",
+                  "label": "ref",
+                  "position": {
+                    "end": {
+                      "column": 31,
+                      "line": 3,
+                      "offset": 62,
+                    },
+                    "start": {
+                      "column": 1,
+                      "line": 3,
+                      "offset": 32,
+                    },
+                  },
+                  "title": "fixed link title",
+                  "type": "definition",
+                  "url": "/404",
+                },
+                "sourceFilePath": "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx",
+                "url": "http://www.example.com：",
+              },
+            ],
+          ]
+        `);
+      });
+    });
+
+    it('ignores unused definitions', async () => {
+      const result = await processContent(
+        `[unused]: http://www.example.com：/unused`,
+      );
+      expect(result).toMatchInlineSnapshot(
+        `"[unused]: http://www.example.com：/unused"`,
+      );
     });
   });
 });
