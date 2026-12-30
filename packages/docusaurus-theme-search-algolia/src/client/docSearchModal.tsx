@@ -11,6 +11,8 @@ import type {
   DocSearchAskAiModal as DocSearchAskAiModalType,
   DocSearchAskAiModalProps,
 } from '@docsearch/react';
+import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
+import type {SearchBarProps} from './types';
 
 type LoadedModules = {
   askai?: typeof DocSearchAskAiModalType;
@@ -36,8 +38,16 @@ export async function loadDocSearchModal({
   }
 }
 
+type DocusaurusOptionName = Exclude<
+  keyof ThemeConfigAlgolia | keyof SearchBarProps,
+  keyof DocSearchAskAiModalProps
+>;
+
 type DocSearchModalProps = Omit<DocSearchAskAiModalProps, 'askAi'> & {
   askAi: DocSearchAskAiModalProps['askAi'] | undefined;
+} & {
+  // TypeScript accepts unknown props in a JSX spread, unless they are "never"
+  [optionName in DocusaurusOptionName]?: never;
 };
 
 /**

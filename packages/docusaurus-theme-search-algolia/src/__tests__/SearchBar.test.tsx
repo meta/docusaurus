@@ -6,10 +6,11 @@
  */
 // @vitest-environment jsdom
 import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
-import type {ReactNode} from 'react';
+import type {ComponentProps, ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import SearchBar from '@theme/SearchBar';
+import type {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import type {WrapperProps} from '@docusaurus/types';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
@@ -113,6 +114,11 @@ describe('@theme/SearchBar type', () => {
 
 describe('SearchBar modal', () => {
   afterEach(cleanup);
+
+  it('rejects the Docusaurus options, unknown to DocSearch', () => {
+    type ModalProps = ComponentProps<typeof DocSearchModal>;
+    expectTypeOf<ModalProps['contextualSearch']>().toEqualTypeOf<undefined>();
+  });
 
   it('is the keyword search modal without askAi', async () => {
     render(<SearchBar />);
