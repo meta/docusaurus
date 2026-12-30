@@ -1572,6 +1572,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ ├─┬ @docusaurus/theme-common@link:../../../docusaurus-theme-common
 │ │ │ ├── @docusaurus/mdx-loader@link:../../../docusaurus-mdx-loader [deduped]
 │ │ │ ├── @docusaurus/module-type-aliases@link:../../../docusaurus-module-type-aliases [deduped]
+│ │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
 │ │ │ ├── @types/history@4.7.11
@@ -1918,6 +1919,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ ├── @docusaurus/theme-classic@link:../../../docusaurus-theme-classic [deduped]
 │ │ ├── @docusaurus/theme-common@link:../../../docusaurus-theme-common [deduped]
 │ │ ├── @docusaurus/theme-translations@link:../../../docusaurus-theme-translations [deduped]
+│ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
 │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
 │ │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
 │ │ ├── algoliasearch@5.57.0 [deduped]
@@ -1940,4 +1942,4 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 ├── react@19.3.1
 └── react-dom@19.3.1 [deduped]
 
-1936 packages
+1938 packages

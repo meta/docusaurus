@@ -2399,6 +2399,9 @@ importers:
       '@docusaurus/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
+      '@docusaurus/types':
+        specifier: workspace:*
+        version: link:../docusaurus-types
       '@docusaurus/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
@@ -2439,9 +2442,6 @@ importers:
       '@docusaurus/core':
         specifier: workspace:*
         version: link:../docusaurus
-      '@docusaurus/types':
-        specifier: workspace:*
-        version: link:../docusaurus-types
       '@total-typescript/shoehorn':
         specifier: catalog:dev
         version: 0.1.2
@@ -2469,6 +2469,9 @@ importers:
       '@docusaurus/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
+      '@docusaurus/types':
+        specifier: workspace:*
+        version: link:../docusaurus-types
       '@docusaurus/utils-validation':
         specifier: workspace:*
         version: link:../docusaurus-utils-validation
@@ -2491,9 +2494,6 @@ importers:
       '@docusaurus/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
-        specifier: workspace:*
-        version: link:../docusaurus-types
 
   packages/docusaurus-theme-mermaid:
     dependencies:
@@ -2554,6 +2554,9 @@ importers:
       '@docusaurus/theme-translations':
         specifier: workspace:*
         version: link:../docusaurus-theme-translations
+      '@docusaurus/types':
+        specifier: workspace:*
+        version: link:../docusaurus-types
       '@docusaurus/utils':
         specifier: workspace:*
         version: link:../docusaurus-utils
@@ -2591,9 +2594,6 @@ importers:
       '@docusaurus/module-type-aliases':
         specifier: workspace:*
         version: link:../docusaurus-module-type-aliases
-      '@docusaurus/types':
-        specifier: workspace:*
-        version: link:../docusaurus-types
       '@types/react-dom':
         specifier: 'catalog:'
         version: 19.3.0(@types/react@19.3.4)

@@ -11,11 +11,26 @@
 declare module '@docusaurus/theme-live-codeblock' {
   import type {PlaygroundPosition} from '@theme/Playground';
 
-  export type ThemeConfig = {
-    liveCodeBlock: {
-      playgroundPosition: PlaygroundPosition;
-    };
+  export type ThemeConfigLiveCodeBlock = {
+    playgroundPosition: PlaygroundPosition;
   };
+
+  export type ThemeConfig = {
+    liveCodeBlock: ThemeConfigLiveCodeBlock;
+  };
+
+  // Nested on purpose: at the top level, it would replace @docusaurus/types
+  // See https://github.com/meta/docusaurus/pull/12723
+  /* eslint-disable @typescript-eslint/no-shadow */
+  module '@docusaurus/types' {
+    interface ThemeConfig {
+      liveCodeBlock: ThemeConfigLiveCodeBlock;
+    }
+    interface UserThemeConfig {
+      liveCodeBlock?: Partial<ThemeConfigLiveCodeBlock>;
+    }
+  }
+  /* eslint-enable @typescript-eslint/no-shadow */
 }
 
 declare module '@theme/LiveCodeBlock' {

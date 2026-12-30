@@ -43,28 +43,45 @@ declare module '@docusaurus/theme-search-algolia' {
     };
   };
 
+  export type UserThemeConfigAlgolia = Overwrite<
+    DeepPartial<ThemeConfigAlgolia>,
+    {
+      // Required fields:
+      appId: ThemeConfigAlgolia['appId'];
+      apiKey: ThemeConfigAlgolia['apiKey'];
+      indices: ThemeConfigAlgolia['indices'];
+      facets?: ThemeConfigAlgolia['facets'];
+      // askAi also accepts a shorter string form
+      askAi?: string | AskAiConfig;
+      replaceSearchResultPathname?: {
+        from: string | RegExp;
+        to: string;
+      };
+    }
+  >;
+
   export type ThemeConfig = {
     algolia: ThemeConfigAlgolia;
   };
 
   export type UserThemeConfig = {
-    algolia?: Overwrite<
-      DeepPartial<ThemeConfigAlgolia>,
-      {
-        // Required fields:
-        appId: ThemeConfigAlgolia['appId'];
-        apiKey: ThemeConfigAlgolia['apiKey'];
-        indices: ThemeConfigAlgolia['indices'];
-        facets?: ThemeConfigAlgolia['facets'];
-        // askAi also accepts a shorter string form
-        askAi?: string | AskAiConfig;
-        replaceSearchResultPathname?: {
-          from: string | RegExp;
-          to: string;
-        };
-      }
-    >;
+    algolia?: UserThemeConfigAlgolia;
   };
+
+  // Nested on purpose: at the top level, it would replace @docusaurus/types
+  // See https://github.com/meta/docusaurus/pull/12723
+  /* eslint-disable @typescript-eslint/no-shadow */
+  module '@docusaurus/types' {
+    interface ThemeConfig {
+      // Optional: the classic preset only enables this theme when the
+      // "algolia" field is provided
+      algolia?: ThemeConfigAlgolia;
+    }
+    interface UserThemeConfig {
+      algolia?: UserThemeConfigAlgolia;
+    }
+  }
+  /* eslint-enable @typescript-eslint/no-shadow */
 }
 
 declare module '@theme/SearchPage' {

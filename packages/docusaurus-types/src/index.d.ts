@@ -8,6 +8,8 @@
 export {
   RouterType,
   ThemeConfig,
+  StrictThemeConfig,
+  UserThemeConfig,
   DocusaurusConfig,
   FutureConfig,
   WebpackConfig,

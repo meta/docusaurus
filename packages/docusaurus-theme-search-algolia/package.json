@@ -41,6 +41,7 @@
     "@docusaurus/theme-classic": "workspace:*",
     "@docusaurus/theme-common": "workspace:*",
     "@docusaurus/theme-translations": "workspace:*",
+    "@docusaurus/types": "workspace:*",
     "@docusaurus/utils": "workspace:*",
     "@docusaurus/utils-validation": "workspace:*",
     "algoliasearch": "catalog:",
@@ -53,7 +54,6 @@
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "workspace:*",
-    "@docusaurus/types": "workspace:*",
     "@types/react-dom": "catalog:"
   },
   "peerDependencies": {

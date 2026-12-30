@@ -15,9 +15,43 @@ import type {MarkdownConfig} from './markdown';
 
 export type RouterType = 'browser' | 'hash';
 
-export type ThemeConfig = {
+/**
+ * Theme config, after validation and normalization by themes and plugins, as
+ * returned by the `@docusaurus/useThemeConfig` hook.
+ *
+ * Themes and plugins can declare their own fields with declaration merging:
+ *
+ * ```ts
+ * declare module '@docusaurus/types' {
+ *   interface ThemeConfig {
+ *     myTheme: {position: 'top' | 'bottom'};
+ *   }
+ * }
+ * ```
+ */
+export interface ThemeConfig {
   [key: string]: unknown;
+}
+
+/**
+ * {@link ThemeConfig} without its index signature: reading a field that no
+ * loaded theme or plugin declares is a type error, which catches typos.
+ */
+export type StrictThemeConfig = {
+  [
+    Key in keyof ThemeConfig as string extends Key ? never : Key
+  ]: ThemeConfig[Key];
 };
+
+/**
+ * Theme config, as written by users in their site config, before validation.
+ *
+ * Themes and plugins can declare their own fields with declaration merging,
+ * like for {@link ThemeConfig}.
+ */
+export interface UserThemeConfig {
+  [key: string]: unknown;
+}
 
 export type StorageConfig = {
   type: SiteStorage['type'];
@@ -254,7 +288,9 @@ export type DocusaurusConfig = {
    * @see https://docusaurus.io/docs/api/docusaurus-config#themeConfig
    * @default {}
    */
-  themeConfig: ThemeConfig;
+  // Not ThemeConfig: plugins can read it before themes validate it
+  // See https://github.com/meta/docusaurus/pull/12723
+  themeConfig: {[key: string]: unknown};
   /**
    * List of plugins.
    *
@@ -401,5 +437,6 @@ export type Config = Overwrite<
      */
     webpack?: boolean | WebpackConfig;
     future?: DeepPartial<FutureConfig>;
+    themeConfig?: UserThemeConfig;
   }
 >;
