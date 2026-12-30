@@ -9,11 +9,8 @@ import {useMemo} from 'react';
 import {useHistory} from '@docusaurus/router';
 import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import type {SearchBarProps} from './types';
-import type {DocSearchModalProps} from '@docsearch/react';
 
-type Navigator = Required<
-  Pick<NonNullable<DocSearchModalProps['navigator']>, 'navigate'>
->;
+type Navigator = {navigate: (params: {itemUrl: string}) => void};
 
 export function useDocSearchNavigator({
   externalUrlRegex,

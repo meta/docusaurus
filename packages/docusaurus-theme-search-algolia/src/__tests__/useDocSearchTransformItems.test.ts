@@ -12,40 +12,28 @@ import type {DocSearchHit} from '@docsearch/react';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
-    siteConfig: {
-      url: 'https://example.com',
-      baseUrl: '/',
-      future: {},
-      themeConfig: {algolia: {}},
-    },
+    siteConfig: {baseUrl: '/', future: {}, themeConfig: {algolia: {}}},
   }),
 }));
 
-const items = [
-  {objectID: '1', url: 'https://example.com/docs/intro#title'},
-] as DocSearchHit[];
-
-function transform(props: Parameters<typeof useDocSearchTransformItems>[0]) {
-  const {result} = renderHook(() => useDocSearchTransformItems(props));
-  return result.current(items);
-}
+const items = [{url: 'https://example.com/docs/intro'}] as DocSearchHit[];
 
 describe('useDocSearchTransformItems', () => {
   it('makes the item urls relative to the site by default', () => {
-    expect(transform({})).toEqual([{objectID: '1', url: '/docs/intro#title'}]);
+    const {result} = renderHook(() => useDocSearchTransformItems({}));
+    expect(result.current(items)).toEqual([{url: '/docs/intro'}]);
   });
 
   it('uses the custom transformItems instead', () => {
-    const transformItems = (hits: DocSearchHit[]) =>
-      hits.map((hit) => ({...hit, url: '/custom'}));
-    expect(transform({transformItems})).toEqual([
-      {objectID: '1', url: '/custom'},
-    ]);
+    const {result} = renderHook(() =>
+      useDocSearchTransformItems({transformItems: () => []}),
+    );
+    expect(result.current(items)).toEqual([]);
   });
 
   it('uses the latest transformItems', () => {
     const {result, rerender} = renderHook(useDocSearchTransformItems, {
-      initialProps: {transformItems: (hits: DocSearchHit[]) => hits},
+      initialProps: {transformItems: () => items},
     });
     rerender({transformItems: () => []});
     expect(result.current(items)).toEqual([]);

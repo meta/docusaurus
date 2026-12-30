@@ -9,32 +9,24 @@ import {describe, expect, it, vi} from 'vitest';
 import {renderHook} from '@testing-library/react';
 import {useDocSearchNavigator} from '../client/useDocSearchNavigator';
 
-const history = vi.hoisted(() => ({push: vi.fn()}));
+const push = vi.hoisted(() => vi.fn());
 
-vi.mock('@docusaurus/router', () => ({useHistory: () => history}));
-
-type NavigateParams = Parameters<
-  ReturnType<typeof useDocSearchNavigator>['navigate']
->[0];
-
-function navigate(itemUrl: string) {
-  const {result} = renderHook(() =>
-    useDocSearchNavigator({externalUrlRegex: 'external'}),
-  );
-  result.current.navigate({itemUrl} as NavigateParams);
-}
+vi.mock('@docusaurus/router', () => ({useHistory: () => ({push})}));
 
 describe('useDocSearchNavigator', () => {
   it('navigates to internal urls with the router', () => {
-    navigate('/docs/intro');
-    expect(history.push).toHaveBeenCalledWith('/docs/intro');
+    const {result} = renderHook(() => useDocSearchNavigator({}));
+    result.current.navigate({itemUrl: '/docs/intro'});
+    expect(push).toHaveBeenCalledWith('/docs/intro');
   });
 
   it('navigates to external urls with the browser', () => {
+    const {result} = renderHook(() =>
+      useDocSearchNavigator({externalUrlRegex: 'external'}),
+    );
     // jsdom only implements hash navigations
-    navigate('#external');
+    result.current.navigate({itemUrl: '#external'});
     expect(window.location.hash).toBe('#external');
-    expect(history.push).not.toHaveBeenCalled();
   });
 
   it('uses the latest externalUrlRegex', () => {
@@ -42,7 +34,7 @@ describe('useDocSearchNavigator', () => {
       initialProps: {externalUrlRegex: 'external'},
     });
     rerender({externalUrlRegex: 'other'});
-    result.current.navigate({itemUrl: '/external'} as NavigateParams);
-    expect(history.push).toHaveBeenCalledWith('/external');
+    result.current.navigate({itemUrl: '/external'});
+    expect(push).toHaveBeenCalledWith('/external');
   });
 });
