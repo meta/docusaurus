@@ -68,4 +68,5 @@ export default function themeSearchAlgolia(context: LoadContext): Plugin<void> {
   };
 }
 
+export {default as getSwizzleConfig} from './getSwizzleConfig';
 export {validateThemeConfig} from './validateThemeConfig';

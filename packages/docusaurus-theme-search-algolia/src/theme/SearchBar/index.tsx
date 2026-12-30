@@ -5,117 +5,42 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useCallback, useMemo, useRef, useState, type ReactNode} from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {createPortal} from 'react-dom';
 import {DocSearchButton} from '@docsearch/react/button';
 import {useDocSearchKeyboardEvents} from '@docsearch/react/useDocSearchKeyboardEvents';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import {useHistory} from '@docusaurus/router';
-import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import {
-  useSearchResultUrlProcessor,
   useAlgoliaAskAi,
   useSearchLinkCreator,
   useNormalizeIndices,
   useDocSearchTranslations,
+  useDocSearchNavigator,
+  useDocSearchTransformItems,
+  useDocSearchTransformSearchClient,
   useAlgoliaThemeConfig,
+  loadDocSearchModal,
+  DocSearchModal,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import type {Props} from '@theme/SearchBar';
 import type {
   InternalDocSearchHit,
-  DocSearchModal as DocSearchModalType,
-  DocSearchAskAiModal as DocSearchAskAiModalType,
   DocSearchModalProps,
   StoredDocSearchHit,
-  DocSearchTransformClient,
-  DocSearchHit,
 } from '@docsearch/react';
 import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
 import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
-
-type ModalKind = 'askai' | 'search';
-type ModalComponentType =
-  | typeof DocSearchModalType
-  | typeof DocSearchAskAiModalType;
-
-// SearchBar props can override the askAi config:
-// 2 search bars of a site can need different modals
-const loadedModules: Partial<Record<ModalKind, ModalComponentType>> = {};
-
-function importDocSearchModalIfNeeded(kind: ModalKind) {
-  if (loadedModules[kind]) {
-    return Promise.resolve();
-  }
-
-  const modalImport =
-    kind === 'askai'
-      ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
-      : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
-
-  return Promise.all([
-    modalImport,
-    import('@docsearch/react/style'),
-    import('./styles.css'),
-  ]).then(([Modal]) => {
-    loadedModules[kind] = Modal;
-  });
-}
-
-function useNavigator({
-  externalUrlRegex,
-}: Pick<ThemeConfigAlgolia, 'externalUrlRegex'>) {
-  const history = useHistory();
-  const [navigator] = useState<DocSearchModalProps['navigator']>(() => {
-    return {
-      navigate(params) {
-        // Algolia results could contain URL's from other domains which cannot
-        // be served through history and should navigate with window.location
-        if (isRegexpStringMatch(externalUrlRegex, params.itemUrl)) {
-          window.location.href = params.itemUrl;
-        } else {
-          history.push(params.itemUrl);
-        }
-      },
-    };
-  });
-  return navigator;
-}
-
-function useTransformSearchClient(): DocSearchModalProps['transformSearchClient'] {
-  const {
-    siteMetadata: {docusaurusVersion},
-  } = useDocusaurusContext();
-  return useCallback(
-    (searchClient: DocSearchTransformClient) => {
-      searchClient.addAlgoliaAgent('docusaurus', docusaurusVersion);
-      return searchClient;
-    },
-    [docusaurusVersion],
-  );
-}
-
-function useTransformItems(props: Pick<SearchBarProps, 'transformItems'>) {
-  const processSearchResultUrl = useSearchResultUrlProcessor();
-  const [transformItems] = useState<DocSearchModalProps['transformItems']>(
-    () => {
-      return (items: DocSearchHit[]) =>
-        props.transformItems
-          ? // Custom transformItems
-            props.transformItems(items)
-          : // Default transformItems
-            items.map((item) => ({
-              ...item,
-              url: processSearchResultUrl(item.url),
-            }));
-    },
-  );
-  return transformItems;
-}
 
 function useResultsFooterComponent({
   closeModal,
@@ -160,36 +85,53 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
 }
 
 // Receives the theme config overridden by the SearchBar props
-function DocSearch({
-  externalUrlRegex,
-  ...props
-}: ThemeConfigAlgolia & SearchBarProps) {
-  const navigator = useNavigator({externalUrlRegex});
+function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
+  const {
+    // Docusaurus options, unknown to DocSearch
+    contextualSearch,
+    externalUrlRegex,
+    replaceSearchResultPathname,
+    searchPagePath,
+    ...docSearchProps
+  } = props;
+
+  const navigator = useDocSearchNavigator(props);
   const indices = useNormalizeIndices(props);
-  const transformItems = useTransformItems(props);
-  const transformSearchClient = useTransformSearchClient();
+  const transformItems = useDocSearchTransformItems(props);
+  const transformSearchClient = useDocSearchTransformSearchClient(props);
   const translations = useDocSearchTranslations(props);
 
-  const searchContainer = useRef<HTMLDivElement | null>(null);
+  const [searchContainer, setSearchContainer] = useState<HTMLDivElement | null>(
+    null,
+  );
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  const {isAskAiActive, onAskAiToggle, extraAskAiProps, canHandleAskAi} =
+  const {askAi, isAskAiActive, onAskAiToggle, canHandleAskAi} =
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
-    if (!searchContainer.current) {
-      const divElement = document.createElement('div');
-      searchContainer.current = divElement;
-      document.body.insertBefore(divElement, document.body.firstChild);
+    if (!searchContainer) {
+      setSearchContainer(document.createElement('div'));
     }
-  }, []);
+  }, [searchContainer]);
 
-  const modalKind: ModalKind = canHandleAskAi ? 'askai' : 'search';
+  useEffect(() => {
+    if (!searchContainer) {
+      return undefined;
+    }
+    document.body.insertBefore(searchContainer, document.body.firstChild);
+    return () => searchContainer.remove();
+  }, [searchContainer]);
 
   const loadModal = useCallback(() => {
-    return importDocSearchModalIfNeeded(modalKind);
-  }, [modalKind]);
+    return Promise.all([
+      loadDocSearchModal({canHandleAskAi}),
+      // Without CSS cascade layers, order matters: ours override DocSearch
+      import('@docsearch/react/style'),
+      import('./styles.css'),
+    ]);
+  }, [canHandleAskAi]);
 
   const openModal = useCallback(() => {
     prepareSearchContainer();
@@ -208,12 +150,10 @@ function DocSearch({
     isOpen,
     onOpen: openModal,
     onClose: closeModal,
-    isAskAiActive: isAskAiActive ?? false,
-    onAskAiToggle: onAskAiToggle ?? (() => {}),
+    isAskAiActive,
+    onAskAiToggle,
     keyboardShortcuts: props.keyboardShortcuts,
   });
-
-  const DocSearchModal = loadedModules[modalKind];
 
   return (
     <>
@@ -239,30 +179,26 @@ function DocSearch({
       />
 
       {isOpen &&
-        DocSearchModal &&
-        // TODO fix this
-        // eslint-disable-next-line react-hooks/refs
-        searchContainer.current &&
+        searchContainer &&
         createPortal(
           <DocSearchModal
             onClose={closeModal}
             initialScrollY={window.scrollY}
             navigator={navigator}
-            transformItems={transformItems}
             hitComponent={Hit}
-            transformSearchClient={transformSearchClient}
-            {...(props.searchPagePath && {
+            {...(searchPagePath && {
               resultsFooterComponent,
             })}
-            {...(props as any)}
+            {...docSearchProps}
+            transformItems={transformItems}
+            transformSearchClient={transformSearchClient}
             translations={translations.modal}
             indices={indices}
-            {...extraAskAiProps}
+            askAi={askAi}
+            isAskAiActive={isAskAiActive}
+            onAskAiToggle={onAskAiToggle}
           />,
-
-          // TODO fix this
-          // eslint-disable-next-line react-hooks/refs
-          searchContainer.current,
+          searchContainer,
         )}
     </>
   );
