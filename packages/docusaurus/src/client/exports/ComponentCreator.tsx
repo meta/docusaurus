@@ -12,12 +12,13 @@ import registry from '@generated/registry';
 import Loading from '@theme/Loading';
 import flat from '../flat';
 import {RouteContextProvider} from '../routeContext';
+import type {RouteComponent} from '@docusaurus/ComponentCreator';
 import type {RouteContext} from '@docusaurus/types';
 
 export default function ComponentCreator(
   path: string,
   hash: string,
-): ReturnType<typeof Loadable> {
+): RouteComponent {
   // 404 page
   if (path === '*') {
     return Loadable({
@@ -58,7 +59,7 @@ export default function ComponentCreator(
     }
   });
 
-  return Loadable.Map({
+  const LoadableComponent = Loadable.Map({
     loading: Loading,
     loader,
     webpack: () => optsWebpack,
@@ -131,5 +132,9 @@ export default function ComponentCreator(
         </RouteContextProvider>
       );
     },
+  });
+
+  return Object.assign(LoadableComponent, {
+    chunkNames: Object.values(flatChunkNames),
   });
 }

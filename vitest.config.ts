@@ -59,6 +59,12 @@ const resolveAliases: AliasOptions = [
     replacement: `${rootDir}packages/docusaurus-theme-search-algolia/src/theme/$1`,
   },
 
+  // Resolve `@theme/*` components only provided by the core fallback theme
+  {
+    find: /^@theme\/Loading$/,
+    replacement: `${rootDir}packages/docusaurus/src/client/theme-fallback/Loading`,
+  },
+
   // Resolve `@theme/*` aliases to theme-classic components
   // This won't always be true, but good enough for now
   {

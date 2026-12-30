@@ -42,11 +42,11 @@ declare module '@generated/registry' {
 
 declare module '@generated/routes' {
   import type {RouteConfig as RRRouteConfig} from 'react-router-config';
-  import type Loadable from 'react-loadable';
+  import type {RouteComponent} from '@docusaurus/ComponentCreator';
 
   type RouteConfig = RRRouteConfig & {
     path: string;
-    component: ReturnType<typeof Loadable>;
+    component: RouteComponent;
   };
   const routes: RouteConfig[];
   export default routes;
@@ -330,10 +330,15 @@ declare module '@docusaurus/ExecutionEnvironment' {
 declare module '@docusaurus/ComponentCreator' {
   import type Loadable from 'react-loadable';
 
+  export type RouteComponent = ReturnType<typeof Loadable> & {
+    /** Not set on the 404 route. */
+    chunkNames?: string[];
+  };
+
   export default function ComponentCreator(
     path: string,
     hash: string,
-  ): ReturnType<typeof Loadable>;
+  ): RouteComponent;
 }
 
 declare module '@docusaurus/BrowserOnly' {
