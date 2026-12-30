@@ -10,6 +10,10 @@ import registry from '@generated/registry';
 import DebugLayout from '@theme/DebugLayout';
 import styles from './styles.module.css';
 
+// In production, they are module ids: the server and client ones can differ
+// See https://github.com/meta/docusaurus/pull/13410
+const showResolvedPaths = process.env.NODE_ENV === 'development';
+
 export default function DebugRegistry(): ReactNode {
   return (
     <DebugLayout>
@@ -20,9 +24,11 @@ export default function DebugRegistry(): ReactNode {
             <div style={{marginBottom: '10px'}}>
               Chunk Name: <code>{chunkName}</code>
             </div>
-            <div>
-              Resolved Path: <code>{resolved}</code>
-            </div>
+            {showResolvedPaths && (
+              <div>
+                Resolved Path: <code>{resolved}</code>
+              </div>
+            )}
           </li>
         ))}
       </ul>
