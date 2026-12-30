@@ -27,9 +27,7 @@ You can configure this plugin through the [preset options](../../using-plugins.m
 
 Accepted fields:
 
-```mdx-code-block
 <APITable>
-```
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -48,9 +46,7 @@ Accepted fields:
 | `showLastUpdateAuthor` | `boolean` | `false` | **Only for Markdown pages**. Whether to display the author who last updated the page. |
 | `showLastUpdateTime` | `boolean` | `false` | **Only for Markdown pages**. Whether to display the last date the page post was updated. This requires access to git history during the build, so will not work correctly with shallow clones (a common default for CI systems). With GitHub `actions/checkout`, use `fetch-depth: 0`. When deploying to Vercel, set the environment variable `VERCEL_DEEP_CLONE=true`. |
 
-```mdx-code-block
 </APITable>
-```
 
 ### Types {/* #types */}
 
@@ -103,9 +99,7 @@ Markdown pages can use the following Markdown [front matter](../../guides/markdo
 
 Accepted fields:
 
-```mdx-code-block
 <APITable>
-```
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -119,9 +113,7 @@ Accepted fields:
 | `draft` | `boolean` | `false` | Draft pages will only be available during development. |
 | `unlisted` | `boolean` | `false` | Unlisted pages will be available in both development and production. They will be "hidden" in production, not indexed, excluded from sitemaps, and can only be accessed by users having a direct link. |
 
-```mdx-code-block
 </APITable>
-```
 
 Example:
 

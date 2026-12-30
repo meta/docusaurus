@@ -1,6 +1,5 @@
 # Canary releases
 
-```mdx-code-block
 import {
   VersionsProvider,
   CanaryVersion,
@@ -9,10 +8,9 @@ import {
   InsertIfCanaryVersionKnown,
   PackageJSONDiff,
   PublishTime,
-} from "@site/src/components/Versions";
+} from '@site/src/components/Versions';
 
 <VersionsProvider>
-```
 
 Docusaurus has a canary releases system.
 
@@ -28,9 +26,7 @@ A canary release passes all automated tests and is used in production by the Doc
 
 :::
 
-```mdx-code-block
 <InsertIfCanaryVersionUnknown>
-```
 
 :::warning
 
@@ -38,10 +34,8 @@ The canary version shown below **may not be up-to-date**. Please go to the [npm 
 
 :::
 
-```mdx-code-block
 </InsertIfCanaryVersionUnknown>
 <InsertIfCanaryVersionKnown>
-```
 
 :::tip
 
@@ -49,9 +43,7 @@ The canary version shown below is directly fetched from npm and **is up-to-date*
 
 :::
 
-```mdx-code-block
 </InsertIfCanaryVersionKnown>
-```
 
 ## Canary npm dist tag {/* #canary-npm-dist-tag */}
 
@@ -80,9 +72,7 @@ Take the latest version published under the [canary npm dist tag](https://www.np
 
 Use it for all the `@docusaurus/*` dependencies in your `package.json`:
 
-```mdx-code-block
 <PackageJSONDiff />
-```
 
 Then, install the dependencies again and start your site:
 
@@ -105,9 +95,7 @@ For canary releases, prefer using an exact version instead of a semver range (av
 
 :::
 
-```mdx-code-block
 </VersionsProvider>
-```
 
 :::warning package manager security
 

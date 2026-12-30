@@ -193,8 +193,6 @@ const config: KnipConfig = ({
         'copy-text-to-clipboard',
         'prismjs',
         'utility-types',
-        // Imported in ```mdx-code-block fences
-        'react-medium-image-zoom',
         // Used by versioned docs through !!raw-loader! imports
         'raw-loader',
         // Peer dependency of raw-loader

@@ -27,10 +27,8 @@ Let's imagine the following file structure:
 
 You can display images in four different ways: Markdown syntax, CJS require, ES imports syntax, or the standard `new URL()` syntax.
 
-```mdx-code-block
 <Tabs>
 <TabItem value="Markdown syntax">
-```
 
 Display images using simple Markdown syntax:
 
@@ -38,10 +36,8 @@ Display images using simple Markdown syntax:
 ![Example banner](./assets/docusaurus-asset-example-banner.png)
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="CommonJS require">
-```
 
 Display images using inline CommonJS `require` in JSX image tag:
 
@@ -52,10 +48,8 @@ Display images using inline CommonJS `require` in JSX image tag:
 />
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="Import statement">
-```
 
 Display images using ES `import` syntax and JSX image tag:
 
@@ -65,10 +59,8 @@ import myImageUrl from './assets/docusaurus-asset-example-banner.png';
 <img src={myImageUrl} alt="Example banner" />;
 ```
 
-```mdx-code-block
 </TabItem>
 <TabItem value="URL syntax">
-```
 
 Display images using the standard [`new URL()` syntax](https://developer.mozilla.org/en-US/docs/Web/API/URL/URL) relative to [`import.meta.url`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta), inline in a JSX image tag:
 
@@ -84,10 +76,8 @@ Display images using the standard [`new URL()` syntax](https://developer.mozilla
 
 This syntax is portable: it also works natively in browsers, Node.js and other bundlers. It always returns the asset URL, even if a plugin such as [ideal-image](../../api/plugins/plugin-ideal-image.mdx) or [SVGR](../../api/plugins/plugin-svgr.mdx) transforms imported images.
 
-```mdx-code-block
 </TabItem>
 </Tabs>
-```
 
 All of the above result in displaying the image:
 
@@ -198,20 +188,18 @@ import ThemedImage from '@theme/ThemedImage';
 />;
 ```
 
-```mdx-code-block
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 
 <BrowserWindow>
-<ThemedImage
-  alt="Docusaurus themed image"
-  sources={{
-    light: useBaseUrl('/img/docusaurus_keytar.svg'),
-    dark: useBaseUrl('/img/docusaurus_speed.svg'),
-  }}
-/>
+  <ThemedImage
+    alt="Docusaurus themed image"
+    sources={{
+      light: useBaseUrl('/img/docusaurus_keytar.svg'),
+      dark: useBaseUrl('/img/docusaurus_speed.svg'),
+    }}
+  />
 </BrowserWindow>
-```
 
 ### GitHub-style themed images {/* #github-style-themed-images */}
 
