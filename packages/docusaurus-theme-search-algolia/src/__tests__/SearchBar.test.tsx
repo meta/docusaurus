@@ -155,6 +155,15 @@ describe('SearchBar modal', () => {
     expect(container).toContainElement(screen.getByRole('dialog'));
   });
 
+  it('leaves nothing in the body when unmounted while open', async () => {
+    const {container, unmount} = render(<SearchBar />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    unmount();
+    expect([...document.body.children]).toEqual([container]);
+  });
+
   it('keeps the Docusaurus agent with a custom transformSearchClient', async () => {
     render(<SearchBar transformSearchClient={(client) => client} />);
     await press({key: '/'});
