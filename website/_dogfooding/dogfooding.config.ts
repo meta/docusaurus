@@ -173,6 +173,10 @@ export const dogfoodingRedirects: {from: string[]; to: string}[] = [
     to: '/?a=1&b=2',
   },
   {
+    from: ['/home/qs/encoded'],
+    to: '/?a=1%262',
+  },
+  {
     from: ['/home/anchor'],
     to: '/#anchor',
   },

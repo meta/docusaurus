@@ -25,6 +25,22 @@ describe('createRedirectPageContent', () => {
     expect(result).toMatchSnapshot();
   });
 
+  it('does not encode twice urls that are already encoded', () => {
+    const toUrl = 'https://example.com/a%20b/caf%C3%A9?q=x%26y#c%20d';
+    expect(createRedirectPageContent({toUrl})).toContain(
+      `window.location.href = "${toUrl}";`,
+    );
+  });
+
+  it('encodes a literal % that is not part of an escape', () => {
+    const result = createRedirectPageContent({
+      toUrl: 'https://example.com/?q=100%&r=a%20b',
+    });
+    expect(result).toContain(
+      `window.location.href = "https://example.com/?q=100%25&r=a%20b";`,
+    );
+  });
+
   it('does not escape HTML special chars in the script', () => {
     const result = createRedirectPageContent({
       toUrl: "/beginner's-guide?a=1&b=2",
