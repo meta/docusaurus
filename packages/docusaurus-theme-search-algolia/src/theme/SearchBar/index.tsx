@@ -132,11 +132,17 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
 }
 
 // Receives the theme config overridden by the SearchBar props
-function DocSearch({
-  externalUrlRegex,
-  ...props
-}: ThemeConfigAlgolia & SearchBarProps) {
-  const navigator = useNavigator({externalUrlRegex});
+function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
+  const {
+    // Docusaurus options, unknown to DocSearch
+    contextualSearch,
+    externalUrlRegex,
+    replaceSearchResultPathname,
+    searchPagePath,
+    ...docSearchProps
+  } = props;
+
+  const navigator = useNavigator(props);
   const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
@@ -223,10 +229,10 @@ function DocSearch({
             transformItems={transformItems}
             hitComponent={Hit}
             transformSearchClient={transformSearchClient}
-            {...(props.searchPagePath && {
+            {...(searchPagePath && {
               resultsFooterComponent,
             })}
-            {...props}
+            {...docSearchProps}
             translations={translations.modal}
             indices={indices}
             askAi={askAi}
