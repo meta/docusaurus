@@ -34,6 +34,16 @@ export interface ThemeConfig {
 }
 
 /**
+ * {@link ThemeConfig} without its index signature: reading a field that no
+ * loaded theme or plugin declares is a type error, which catches typos.
+ */
+export type StrictThemeConfig = {
+  [
+    Key in keyof ThemeConfig as string extends Key ? never : Key
+  ]: ThemeConfig[Key];
+};
+
+/**
  * Theme config, as written by users in their site config, before validation.
  *
  * Themes and plugins can declare their own fields with declaration merging,

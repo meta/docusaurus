@@ -8,7 +8,7 @@
 import useCoreThemeConfig from '@docusaurus/useThemeConfig';
 import type {PrismTheme} from 'prism-react-renderer';
 import type {DeepPartial} from 'utility-types';
-import type {ThemeConfig, UserThemeConfig} from '@docusaurus/types';
+import type {StrictThemeConfig, UserThemeConfig} from '@docusaurus/types';
 import type {MagicCommentConfig} from './codeBlockUtils';
 import type {ColorMode} from '../contexts/colorMode';
 
@@ -142,11 +142,11 @@ declare module '@docusaurus/types' {
   interface UserThemeConfig extends DeepPartial<ClassicThemeConfig> {}
 }
 
-export type {ThemeConfig, UserThemeConfig};
+export type {StrictThemeConfig as ThemeConfig, UserThemeConfig};
 
 /**
  * Same as the `@docusaurus/useThemeConfig` hook of Docusaurus core.
  */
-export function useThemeConfig(): ThemeConfig {
+export function useThemeConfig(): StrictThemeConfig {
   return useCoreThemeConfig();
 }

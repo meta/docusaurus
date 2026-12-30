@@ -281,9 +281,9 @@ declare module '@docusaurus/useDocusaurusContext' {
 }
 
 declare module '@docusaurus/useThemeConfig' {
-  import type {ThemeConfig} from '@docusaurus/types';
+  import type {StrictThemeConfig} from '@docusaurus/types';
 
-  export default function useThemeConfig(): ThemeConfig;
+  export default function useThemeConfig(): StrictThemeConfig;
 }
 
 declare module '@docusaurus/useRouteContext' {

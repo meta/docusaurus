@@ -6,8 +6,8 @@
  */
 
 import useDocusaurusContext from './useDocusaurusContext';
-import type {ThemeConfig} from '@docusaurus/types';
+import type {StrictThemeConfig} from '@docusaurus/types';
 
-export default function useThemeConfig(): ThemeConfig {
-  return useDocusaurusContext().siteConfig.themeConfig as ThemeConfig;
+export default function useThemeConfig(): StrictThemeConfig {
+  return useDocusaurusContext().siteConfig.themeConfig as StrictThemeConfig;
 }
