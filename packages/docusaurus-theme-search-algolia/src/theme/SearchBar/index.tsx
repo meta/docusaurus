@@ -94,7 +94,9 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
   const transformSearchClient = useDocSearchTransformSearchClient(props);
   const translations = useDocSearchTranslations(props);
 
-  const searchContainer = useRef<HTMLDivElement | null>(null);
+  const [searchContainer, setSearchContainer] = useState<HTMLDivElement | null>(
+    null,
+  );
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -102,12 +104,12 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
     useAlgoliaAskAi(props);
 
   const prepareSearchContainer = useCallback(() => {
-    if (!searchContainer.current) {
+    if (!searchContainer) {
       const divElement = document.createElement('div');
-      searchContainer.current = divElement;
+      setSearchContainer(divElement);
       document.body.insertBefore(divElement, document.body.firstChild);
     }
-  }, []);
+  }, [searchContainer]);
 
   const loadModal = useCallback(() => {
     return Promise.all([
@@ -164,9 +166,7 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
       />
 
       {isOpen &&
-        // TODO fix this
-        // eslint-disable-next-line react-hooks/refs
-        searchContainer.current &&
+        searchContainer &&
         createPortal(
           <DocSearchModal
             onClose={closeModal}
@@ -185,10 +185,7 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
             isAskAiActive={isAskAiActive}
             onAskAiToggle={onAskAiToggle}
           />,
-
-          // TODO fix this
-          // eslint-disable-next-line react-hooks/refs
-          searchContainer.current,
+          searchContainer,
         )}
     </>
   );
