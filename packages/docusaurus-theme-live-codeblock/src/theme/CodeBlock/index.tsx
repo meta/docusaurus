@@ -5,10 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ReactNode} from 'react';
+import {lazy, type ReactNode} from 'react';
 import type {Props as CodeBlockProps} from '@theme/CodeBlock';
 import OriginalCodeBlock from '@theme-init/CodeBlock';
-import LiveCodeBlock from '@theme/LiveCodeBlock';
+
+// No <Suspense> on purpose: it would change the SSR HTML and flash a fallback
+const LiveCodeBlock = lazy(() => import('@theme/LiveCodeBlock'));
 
 function isLiveCodeBlock(
   props: CodeBlockProps,
