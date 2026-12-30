@@ -31,9 +31,8 @@ function transformJsxHead(root: Root) {
 }
 
 // With the CommonMark format, <head> is a raw HTML block
-// rehype-raw parses raw HTML in body context, where the <head> tag is dropped
-// We wrap its content in a <Head> JSX element, that rehype-raw passes through
-// The content remains raw HTML that rehype-raw parses inside <Head>
+// rehype-raw drops <head> tags, but keeps <Head> and parses the HTML inside it
+// See https://github.com/meta/docusaurus/pull/12736
 function transformHtmlHead(root: Root) {
   visit(root, 'html', (node) => {
     const headContent = getHeadContent(node.value);

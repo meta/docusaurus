@@ -16,6 +16,13 @@ async function process(content: string) {
   return result.value;
 }
 
+// Uses remark-mdx only to print the result: it disables HTML when parsing
+async function processCommonMark(content: string) {
+  const tree = await remark().use(head).run(remark().parse(content));
+
+  return remark().use(mdx).stringify(tree);
+}
+
 describe('head remark plugin', () => {
   it("does nothing if there's no details", async () => {
     const input = `# Heading
@@ -71,5 +78,51 @@ Some content;`;
       Some content;
       "
     `);
+  });
+
+  it('can convert a CommonMark HTML head', async () => {
+    const input = `# Heading
+
+<head>
+  <title>Head Metadata customized title!</title>
+  <meta charset="utf-8">
+</head>
+
+Some content`;
+
+    const result = await processCommonMark(input);
+
+    expect(result).toMatchInlineSnapshot(`
+      "# Heading
+
+      <Head>
+
+          <title>Head Metadata customized title!</title>
+          <meta charset="utf-8">
+
+      </Head>
+
+      Some content
+      "
+    `);
+  });
+
+  it('can convert an indented CommonMark HTML head', async () => {
+    const result = await processCommonMark(
+      '  <head><title>Title</title></head>  ',
+    );
+
+    expect(result).toMatchInlineSnapshot(`
+      "<Head>
+        <title>Title</title>
+      </Head>
+      "
+    `);
+  });
+
+  it('does not convert other CommonMark HTML elements', async () => {
+    const input = '<header><title>Title</title></header>\n';
+
+    await expect(processCommonMark(input)).resolves.toBe(input);
   });
 });
