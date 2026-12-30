@@ -12,12 +12,20 @@ import type {Location} from 'history';
 // Memoize previously normalized pathnames.
 const pathnames = new Map<string, string>();
 
+function matchesExactRoute(pathname: string): boolean {
+  return matchRoutes(routes, pathname).some(({route}) => route.exact === true);
+}
+
 function computeNormalizedPathname(pathname: string): string {
   // If the location was registered with an `.html` extension, we don't strip it
   // away, or it will render to a 404 page.
-  const matchedRoutes = matchRoutes(routes, pathname);
-  if (matchedRoutes.some(({route}) => route.exact === true)) {
+  if (matchesExactRoute(pathname)) {
     return pathname;
+  }
+  // Static hosts also serve /page.html at /page
+  const htmlPathname = `${pathname}.html`;
+  if (matchesExactRoute(htmlPathname)) {
+    return htmlPathname;
   }
   return pathname.trim().replace(/(?:\/index)?\.html$/, '') || '/';
 }
