@@ -24,4 +24,13 @@ describe('createRedirectPageContent', () => {
     );
     expect(result).toMatchSnapshot();
   });
+
+  it('does not escape HTML special chars in the script', () => {
+    const result = createRedirectPageContent({
+      toUrl: "/beginner's-guide?a=1&b=2",
+    });
+    expect(result).toContain(
+      `window.location.href = "/beginner's-guide?a=1&b=2";`,
+    );
+  });
 });

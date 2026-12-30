@@ -10,7 +10,7 @@ exports[`toRedirectFiles > creates appropriate metadata absolute url > fileConte
     <link rel="canonical" href="https://docusaurus.io/" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -21,7 +21,7 @@ exports[`toRedirectFiles > creates appropriate metadata absolute url > fileConte
     <link rel="canonical" href="https://docusaurus.io/docs/intro?a=1" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/docs/intro?a=1';
+    window.location.href = "https://docusaurus.io/docs/intro?a=1";
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -32,7 +32,7 @@ exports[`toRedirectFiles > creates appropriate metadata absolute url > fileConte
     <link rel="canonical" href="https://docusaurus.io/docs/intro#anchor" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/docs/intro#anchor';
+    window.location.href = "https://docusaurus.io/docs/intro#anchor";
   </script>
 </html>",
 ]
@@ -48,7 +48,7 @@ exports[`toRedirectFiles > creates appropriate metadata for empty baseUrl > file
     <link rel="canonical" href="/abc" />
   </head>
   <script>
-    window.location.href = '/abc' + window.location.search + window.location.hash;
+    window.location.href = "/abc" + window.location.search + window.location.hash;
   </script>
 </html>",
 ]
@@ -64,7 +64,7 @@ exports[`toRedirectFiles > creates appropriate metadata for root baseUrl > fileC
     <link rel="canonical" href="/abc" />
   </head>
   <script>
-    window.location.href = '/abc' + window.location.search + window.location.hash;
+    window.location.href = "/abc" + window.location.search + window.location.hash;
   </script>
 </html>",
 ]
@@ -80,7 +80,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=false > fi
     <link rel="canonical" href="https://docusaurus.io/abc" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/abc' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/abc" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -91,7 +91,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=false > fi
     <link rel="canonical" href="https://docusaurus.io/def.html" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/def.html' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/def.html" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -102,7 +102,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=false > fi
     <link rel="canonical" href="https://docusaurus.io/" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/" + window.location.search + window.location.hash;
   </script>
 </html>",
 ]
@@ -118,7 +118,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=true > fil
     <link rel="canonical" href="https://docusaurus.io/abc" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/abc' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/abc" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -129,7 +129,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=true > fil
     <link rel="canonical" href="https://docusaurus.io/def.html" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/def.html' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/def.html" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -140,7 +140,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=true > fil
     <link rel="canonical" href="https://docusaurus.io/" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/" + window.location.search + window.location.hash;
   </script>
 </html>",
 ]
@@ -156,7 +156,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=undefined 
     <link rel="canonical" href="https://docusaurus.io/abc" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/abc' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/abc" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -167,7 +167,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=undefined 
     <link rel="canonical" href="https://docusaurus.io/def.html" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/def.html' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/def.html" + window.location.search + window.location.hash;
   </script>
 </html>",
   "<!DOCTYPE html>
@@ -178,7 +178,7 @@ exports[`toRedirectFiles > creates appropriate metadata trailingSlash=undefined 
     <link rel="canonical" href="https://docusaurus.io/" />
   </head>
   <script>
-    window.location.href = 'https://docusaurus.io/' + window.location.search + window.location.hash;
+    window.location.href = "https://docusaurus.io/" + window.location.search + window.location.hash;
   </script>
 </html>",
 ]
