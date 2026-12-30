@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {render} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import {HelmetProvider} from 'react-helmet-async';
@@ -13,6 +13,11 @@ import {HelmetProvider} from 'react-helmet-async';
 import Head from '../Head';
 
 describe('Head', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    HelmetProvider.canUseDOM = false;
+  });
+
   it('does exactly what Helmet does', () => {
     const helmetContext = {};
 
@@ -73,5 +78,66 @@ describe('Head', () => {
         </html>,
       }
     `);
+  });
+
+  // See https://github.com/meta/docusaurus/pull/13421
+  it('does not update any metadata during hydration', () => {
+    // The Helmet snapshot serializer sets it to false for all tests
+    HelmetProvider.canUseDOM = true;
+    // Helmet updates the document in an animation frame: run it immediately
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      callback(0);
+      return 0;
+    });
+
+    function getMetadata() {
+      return {
+        htmlClass: document.documentElement.className,
+        title: document.title,
+        description: document
+          .querySelector('meta[name="description"]')
+          ?.getAttribute('content'),
+      };
+    }
+
+    let metadataDuringHydration;
+    function Page() {
+      metadataDuringHydration = getMetadata();
+      return (
+        <Head>
+          <html className="page-class" />
+          <title>Page title</title>
+          <meta name="description" content="Page description" />
+        </Head>
+      );
+    }
+
+    document.documentElement.className = 'static-class';
+    document.head.innerHTML = `
+      <title>Static title</title>
+      <meta name="description" content="Static description" data-rh="true">
+    `;
+    render(
+      <HelmetProvider>
+        <Head>
+          <html className="site-class" />
+          <title>Site title</title>
+          <meta name="description" content="Site description" />
+        </Head>
+        <Page />
+      </HelmetProvider>,
+      {hydrate: true},
+    );
+
+    expect(metadataDuringHydration).toEqual({
+      htmlClass: 'static-class',
+      title: 'Static title',
+      description: 'Static description',
+    });
+    expect(getMetadata()).toEqual({
+      htmlClass: 'page-class',
+      title: 'Page title',
+      description: 'Page description',
+    });
   });
 });

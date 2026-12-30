@@ -5,10 +5,24 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ReactNode} from 'react';
+import {useSyncExternalStore, type ReactNode} from 'react';
 import {Helmet} from 'react-helmet-async';
+import ExecutionEnvironment from './ExecutionEnvironment';
 import type {Props} from '@docusaurus/Head';
 
+const subscribe = () => () => {};
+
+// TODO workaround: Helmet can apply the <head> of a partially hydrated page
+// See https://github.com/meta/docusaurus/pull/13421
+function useCanRenderHelmet(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => !ExecutionEnvironment.canUseDOM,
+  );
+}
+
 export default function Head(props: Props): ReactNode {
-  return <Helmet {...props} />;
+  const canRenderHelmet = useCanRenderHelmet();
+  return canRenderHelmet ? <Helmet {...props} /> : null;
 }
