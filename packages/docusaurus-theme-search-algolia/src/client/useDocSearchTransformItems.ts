@@ -19,10 +19,8 @@ export function useDocSearchTransformItems(
   const [transformItems] = useState<TransformItems>(() => {
     return (items: DocSearchHit[]) =>
       props.transformItems
-        ? // Custom transformItems
-          props.transformItems(items)
-        : // Default transformItems
-          items.map((item) => ({
+        ? props.transformItems(items)
+        : items.map((item) => ({
             ...item,
             url: processSearchResultUrl(item.url),
           }));
