@@ -6,7 +6,7 @@
  */
 
 import type {ReactNode} from 'react';
-import lazyChunk from '@docusaurus/lazyChunk';
+import {experimental_lazyChunk as lazyChunk} from '@docusaurus/lazyChunk';
 import type {Props as CodeBlockProps} from '@theme/CodeBlock';
 import OriginalCodeBlock from '@theme-init/CodeBlock';
 

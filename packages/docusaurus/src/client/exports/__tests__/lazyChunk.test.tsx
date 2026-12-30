@@ -6,11 +6,11 @@
  */
 
 import {describe, expect, it} from 'vitest';
-import lazyChunk from '../lazyChunk';
+import {experimental_lazyChunk as lazyChunk} from '../lazyChunk';
 import {ChunksCollectorProvider} from '../../ChunksCollectorContext';
 import {renderToHtml} from '../../renderToHtml';
 
-describe('lazyChunk', () => {
+describe('experimental_lazyChunk', () => {
   const Hello = lazyChunk('hello-chunk', async () => ({
     default: ({name}: {name: string}) => <p>Hello {name}</p>,
   }));

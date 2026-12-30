@@ -8,7 +8,7 @@
 import {lazy, type ComponentType, type ReactNode} from 'react';
 import {useCollectChunk} from '../ChunksCollectorContext';
 
-export default function lazyChunk<Props extends object>(
+export function experimental_lazyChunk<Props extends object>(
   chunkName: string,
   load: () => Promise<{default: ComponentType<Props>}>,
 ): ComponentType<Props> {
