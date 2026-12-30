@@ -11,83 +11,29 @@ import {DocSearchButton} from '@docsearch/react/button';
 import {useDocSearchKeyboardEvents} from '@docsearch/react/useDocSearchKeyboardEvents';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
-import {useHistory} from '@docusaurus/router';
-import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import {
-  useSearchResultUrlProcessor,
   useAlgoliaAskAi,
   useSearchLinkCreator,
   useNormalizeIndices,
   useDocSearchTranslations,
+  useDocSearchNavigator,
+  useDocSearchTransformItems,
+  useDocSearchTransformSearchClient,
   useAlgoliaThemeConfig,
   loadDocSearchModal,
   DocSearchModal,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import type {Props} from '@theme/SearchBar';
 import type {
   InternalDocSearchHit,
   DocSearchModalProps,
   StoredDocSearchHit,
-  DocSearchTransformClient,
-  DocSearchHit,
 } from '@docsearch/react';
 import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
 import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
-
-function useNavigator({
-  externalUrlRegex,
-}: Pick<ThemeConfigAlgolia, 'externalUrlRegex'>) {
-  const history = useHistory();
-  const [navigator] = useState<DocSearchModalProps['navigator']>(() => {
-    return {
-      navigate(params) {
-        // Algolia results could contain URL's from other domains which cannot
-        // be served through history and should navigate with window.location
-        if (isRegexpStringMatch(externalUrlRegex, params.itemUrl)) {
-          window.location.href = params.itemUrl;
-        } else {
-          history.push(params.itemUrl);
-        }
-      },
-    };
-  });
-  return navigator;
-}
-
-function useTransformSearchClient(): DocSearchModalProps['transformSearchClient'] {
-  const {
-    siteMetadata: {docusaurusVersion},
-  } = useDocusaurusContext();
-  return useCallback(
-    (searchClient: DocSearchTransformClient) => {
-      searchClient.addAlgoliaAgent('docusaurus', docusaurusVersion);
-      return searchClient;
-    },
-    [docusaurusVersion],
-  );
-}
-
-function useTransformItems(props: Pick<SearchBarProps, 'transformItems'>) {
-  const processSearchResultUrl = useSearchResultUrlProcessor();
-  const [transformItems] = useState<DocSearchModalProps['transformItems']>(
-    () => {
-      return (items: DocSearchHit[]) =>
-        props.transformItems
-          ? // Custom transformItems
-            props.transformItems(items)
-          : // Default transformItems
-            items.map((item) => ({
-              ...item,
-              url: processSearchResultUrl(item.url),
-            }));
-    },
-  );
-  return transformItems;
-}
 
 function useResultsFooterComponent({
   closeModal,
@@ -142,10 +88,10 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
     ...docSearchProps
   } = props;
 
-  const navigator = useNavigator(props);
+  const navigator = useDocSearchNavigator(props);
   const indices = useNormalizeIndices(props);
-  const transformItems = useTransformItems(props);
-  const transformSearchClient = useTransformSearchClient();
+  const transformItems = useDocSearchTransformItems(props);
+  const transformSearchClient = useDocSearchTransformSearchClient(props);
   const translations = useDocSearchTranslations(props);
 
   const searchContainer = useRef<HTMLDivElement | null>(null);
