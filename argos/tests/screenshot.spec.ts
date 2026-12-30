@@ -82,7 +82,7 @@ function isBlacklisted(pathname: string) {
 // Static hosts like Netlify also serve pages at their .html URL, and pages with
 // a .html slug at their URL without .html
 // See https://github.com/meta/docusaurus/pull/10059
-const ExtraPathnames = ['/tests.html', '/tests/docs/dummy'];
+const ExtraPathnames = ['/tests.html', '/tests/docs/html-slug'];
 
 function getPathnames(): string[] {
   const urls = extractSitemapUrls();
