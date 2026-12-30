@@ -402,6 +402,188 @@ declare module '*.svg' {
   export default ReactComponent;
 }
 
+// Asset URLs, see getAssetRuleUtils() in @docusaurus/utils
+// The ideal-image plugin turns PNG and JPEG imports into objects in production
+declare module '*.ico' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.jpg' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.jpeg' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.png' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.gif' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.webp' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.avif' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.woff' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.woff2' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.eot' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.ttf' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.otf' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.mp4' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.avi' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.mov' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.mkv' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.mpg' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.mpeg' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.vob' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.wmv' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.m4v' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.webm' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.ogv' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.wav' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.mp3' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.m4a' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.aac' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.oga' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.flac' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.pdf' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.doc' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.docx' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.xls' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.xlsx' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.zip' {
+  const src: string;
+  export = src;
+}
+
+declare module '*.rar' {
+  const src: string;
+  export = src;
+}
+
 declare module '*.module.css' {
   const classes: {readonly [key: string]: string};
   export default classes;
@@ -409,7 +591,7 @@ declare module '*.module.css' {
 
 declare module '*.css' {
   const src: string;
-  export default src;
+  export = src;
 }
 
 declare module '*.md' {
