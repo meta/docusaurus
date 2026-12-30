@@ -13,13 +13,15 @@ const history = vi.hoisted(() => ({push: vi.fn()}));
 
 vi.mock('@docusaurus/router', () => ({useHistory: () => history}));
 
+type NavigateParams = Parameters<
+  ReturnType<typeof useDocSearchNavigator>['navigate']
+>[0];
+
 function navigate(itemUrl: string) {
   const {result} = renderHook(() =>
     useDocSearchNavigator({externalUrlRegex: 'external'}),
   );
-  result.current.navigate({itemUrl} as Parameters<
-    typeof result.current.navigate
-  >[0]);
+  result.current.navigate({itemUrl} as NavigateParams);
 }
 
 describe('useDocSearchNavigator', () => {
@@ -33,5 +35,14 @@ describe('useDocSearchNavigator', () => {
     navigate('#external');
     expect(window.location.hash).toBe('#external');
     expect(history.push).not.toHaveBeenCalled();
+  });
+
+  it('uses the latest externalUrlRegex', () => {
+    const {result, rerender} = renderHook(useDocSearchNavigator, {
+      initialProps: {externalUrlRegex: 'external'},
+    });
+    rerender({externalUrlRegex: 'other'});
+    result.current.navigate({itemUrl: '/external'} as NavigateParams);
+    expect(history.push).toHaveBeenCalledWith('/external');
   });
 });

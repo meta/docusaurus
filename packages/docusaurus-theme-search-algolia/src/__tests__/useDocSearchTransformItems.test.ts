@@ -42,4 +42,12 @@ describe('useDocSearchTransformItems', () => {
       {objectID: '1', url: '/custom'},
     ]);
   });
+
+  it('uses the latest transformItems', () => {
+    const {result, rerender} = renderHook(useDocSearchTransformItems, {
+      initialProps: {transformItems: (hits: DocSearchHit[]) => hits},
+    });
+    rerender({transformItems: () => []});
+    expect(result.current(items)).toEqual([]);
+  });
 });
