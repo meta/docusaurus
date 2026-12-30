@@ -8,6 +8,8 @@
 import {getCSSExtractPlugin} from '../currentBundler';
 import type {ConfigureWebpackUtils, CurrentBundler} from '@docusaurus/types';
 
+type Loader = {loader: string; options?: {[key: string]: unknown}};
+
 export async function createStyleLoadersFactory({
   currentBundler,
 }: {
@@ -38,7 +40,7 @@ export async function createStyleLoadersFactory({
             },
           ]
         : // Ignore regular CSS files
-          [{loader: require.resolve('./nullLoader')}];
+          [getNullLoader()];
     }
 
     return [
@@ -58,21 +60,47 @@ export async function createStyleLoadersFactory({
       // But in practice, it's not a big deal because css-loader also uses postcss
       // and is able to reuse the parsed AST from postcss-loader
       // See https://github.com/webpack-contrib/css-loader/blob/master/src/index.js#L159
-      {
-        loader: require.resolve('postcss-loader'),
-        options: {
-          postcssOptions: {
-            // Necessary for external CSS imports to work
-            // https://github.com/facebook/create-react-app/issues/2677
-            ident: 'postcss',
-            // We don't use postcss-preset-env anymore: the Lightning CSS
-            // minimizer adds the vendor prefixes and lowers the CSS syntax
-            // for the site's Browserslist targets, see ../minification.ts
-            // See https://github.com/meta/docusaurus/pull/13206
-            plugins: [],
-          },
-        },
-      },
+      getPostCssLoader(),
     ];
+  };
+}
+
+/**
+ * The loaders to use with the Rspack native CSS rule types ("css" and
+ * "css/module"), which replace css-loader and CssExtractRspackPlugin.
+ */
+export function getNativeStyleLoaders({
+  isServer,
+  isCssModule,
+}: {
+  isServer: boolean;
+  isCssModule: boolean;
+}): Loader[] {
+  // On the server we don't need to emit CSS, only CSS module class names
+  if (isServer) {
+    return isCssModule ? [] : [getNullLoader()];
+  }
+  return [getPostCssLoader()];
+}
+
+function getNullLoader(): Loader {
+  return {loader: require.resolve('./nullLoader')};
+}
+
+function getPostCssLoader(): Loader {
+  return {
+    loader: require.resolve('postcss-loader'),
+    options: {
+      postcssOptions: {
+        // Necessary for external CSS imports to work
+        // https://github.com/facebook/create-react-app/issues/2677
+        ident: 'postcss',
+        // We don't use postcss-preset-env anymore: the Lightning CSS
+        // minimizer adds the vendor prefixes and lowers the CSS syntax
+        // for the site's Browserslist targets, see ../minification.ts
+        // See https://github.com/meta/docusaurus/pull/13206
+        plugins: [],
+      },
+    },
   };
 }
