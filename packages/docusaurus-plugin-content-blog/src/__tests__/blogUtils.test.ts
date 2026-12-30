@@ -16,9 +16,10 @@ import {
   paginateBlogPosts,
   applyProcessBlogPosts,
   reportUntruncatedBlogPosts,
+  ignoreMarkdownHooksReporting,
 } from '../blogUtils';
 import type {BlogPost} from '@docusaurus/plugin-content-blog';
-import type {VcsConfig} from '@docusaurus/types';
+import type {MarkdownConfig, VcsConfig} from '@docusaurus/types';
 
 describe('truncate', () => {
   it('truncates texts', () => {
@@ -135,6 +136,29 @@ describe('reportUntruncatedBlogPosts', () => {
     expect(() =>
       reportUntruncatedBlogPosts({blogPosts, onUntruncatedBlogPosts: 'throw'}),
     ).not.toThrow();
+  });
+});
+
+describe('ignoreMarkdownHooksReporting', () => {
+  it('ignores the reporting severities and keeps the hook functions', () => {
+    const onUnusedMarkdownDirectives = () => {};
+    const markdownConfig = fromPartial<MarkdownConfig>({
+      format: 'mdx',
+      hooks: {
+        onBrokenMarkdownLinks: 'throw',
+        onBrokenMarkdownImages: 'warn',
+        onUnusedMarkdownDirectives,
+      },
+    });
+
+    expect(ignoreMarkdownHooksReporting(markdownConfig)).toEqual({
+      format: 'mdx',
+      hooks: {
+        onBrokenMarkdownLinks: 'ignore',
+        onBrokenMarkdownImages: 'ignore',
+        onUnusedMarkdownDirectives,
+      },
+    });
   });
 });
 

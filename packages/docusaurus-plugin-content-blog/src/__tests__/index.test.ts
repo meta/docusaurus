@@ -21,6 +21,8 @@ import type {
   MarkdownConfig,
   I18nLocaleConfig,
 } from '@docusaurus/types';
+import type {Options as MDXLoaderOptions} from '@docusaurus/mdx-loader';
+import type {RuleSetRule} from 'webpack';
 import type {
   BlogPost,
   Options,
@@ -49,6 +51,11 @@ const markdown = {
     return result;
   },
   remarkRehypeOptions: undefined,
+  hooks: {
+    onBrokenMarkdownLinks: 'warn',
+    onBrokenMarkdownImages: 'throw',
+    onUnusedMarkdownDirectives: 'warn',
+  },
 } as MarkdownConfig;
 
 function findByTitle(
@@ -164,6 +171,40 @@ const getBlogTags = async (
 };
 
 describe('blog plugin', () => {
+  describe('configureWebpack', () => {
+    async function getMarkdownHooks(resourceQuery: string) {
+      const siteDir = path.join(__dirname, '__fixtures__', 'website');
+      const plugin = await getPlugin(siteDir);
+      const config = plugin.configureWebpack!(
+        fromPartial({}),
+        false,
+        fromPartial({}),
+        fromPartial({}),
+      ) as {module: {rules: RuleSetRule[]}};
+      const [blogRule] = config.module.rules;
+      const oneOfRules = blogRule!.oneOf as RuleSetRule[];
+      const matchedRule = oneOfRules.find(
+        (rule) =>
+          !rule.resourceQuery ||
+          (rule.resourceQuery as RegExp).test(resourceQuery),
+      )!;
+      const [mdxLoader] = matchedRule.use as {options: MDXLoaderOptions}[];
+      return mdxLoader!.options.markdownConfig.hooks;
+    }
+
+    it('reports the Markdown problems of blog post pages', async () => {
+      await expect(getMarkdownHooks('')).resolves.toEqual(markdown.hooks);
+    });
+
+    it('ignores the Markdown problems of truncated blog posts', async () => {
+      await expect(getMarkdownHooks('?truncated=true')).resolves.toEqual({
+        onBrokenMarkdownLinks: 'ignore',
+        onBrokenMarkdownImages: 'ignore',
+        onUnusedMarkdownDirectives: 'ignore',
+      });
+    });
+  });
+
   describe('getPathsToWatch', () => {
     async function runTest({translate}: {translate: boolean}) {
       const siteDir = path.join(__dirname, '__fixtures__', 'website');
