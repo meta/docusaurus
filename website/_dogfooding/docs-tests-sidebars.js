@@ -175,7 +175,7 @@ const sidebars = {
       ],
     },
   ],
-  anotherSidebar: ['dummy'],
+  anotherSidebar: ['html-slug'],
 };
 module.exports = sidebars;
 
