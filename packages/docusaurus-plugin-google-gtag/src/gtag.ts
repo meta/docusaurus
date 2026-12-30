@@ -30,7 +30,7 @@ const clientModule: ClientModule = {
 };
 
 // react-helmet-async updates the title in an animation frame, requested before
-// this one. See https://github.com/meta/docusaurus/issues/7420
+// this one. See https://github.com/meta/docusaurus/pull/13423
 function onDocumentTitleUpdated(callback: () => void) {
   // Animation frames don't run in hidden tabs: the event could be lost
   if (document.hidden) {
