@@ -20,14 +20,14 @@ import {
   useNormalizeIndices,
   useDocSearchTranslations,
   useAlgoliaThemeConfig,
+  loadDocSearchModal,
+  DocSearchModal,
 } from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import type {Props} from '@theme/SearchBar';
 import type {
   InternalDocSearchHit,
-  DocSearchModal as DocSearchModalType,
-  DocSearchAskAiModal as DocSearchAskAiModalType,
   DocSearchModalProps,
   StoredDocSearchHit,
   DocSearchTransformClient,
@@ -37,34 +37,6 @@ import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
 import type {ThemeConfigAlgolia} from '@docusaurus/theme-search-algolia';
 
 import type {AutocompleteState} from '@algolia/autocomplete-core';
-
-type ModalKind = 'askai' | 'search';
-type ModalComponentType =
-  | typeof DocSearchModalType
-  | typeof DocSearchAskAiModalType;
-
-// SearchBar props can override the askAi config:
-// 2 search bars of a site can need different modals
-const loadedModules: Partial<Record<ModalKind, ModalComponentType>> = {};
-
-function importDocSearchModalIfNeeded(kind: ModalKind) {
-  if (loadedModules[kind]) {
-    return Promise.resolve();
-  }
-
-  const modalImport =
-    kind === 'askai'
-      ? import('@docsearch/react/askaiModal').then((m) => m.DocSearchAskAiModal)
-      : import('@docsearch/react/modal').then((m) => m.DocSearchModal);
-
-  return Promise.all([
-    modalImport,
-    import('@docsearch/react/style'),
-    import('./styles.css'),
-  ]).then(([Modal]) => {
-    loadedModules[kind] = Modal;
-  });
-}
 
 function useNavigator({
   externalUrlRegex,
@@ -160,11 +132,17 @@ function ResultsFooter({state, onClose}: ResultsFooterProps) {
 }
 
 // Receives the theme config overridden by the SearchBar props
-function DocSearch({
-  externalUrlRegex,
-  ...props
-}: ThemeConfigAlgolia & SearchBarProps) {
-  const navigator = useNavigator({externalUrlRegex});
+function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
+  const {
+    // Docusaurus options, unknown to DocSearch
+    contextualSearch,
+    externalUrlRegex,
+    replaceSearchResultPathname,
+    searchPagePath,
+    ...docSearchProps
+  } = props;
+
+  const navigator = useNavigator(props);
   const indices = useNormalizeIndices(props);
   const transformItems = useTransformItems(props);
   const transformSearchClient = useTransformSearchClient();
@@ -185,11 +163,14 @@ function DocSearch({
     }
   }, []);
 
-  const modalKind: ModalKind = canHandleAskAi ? 'askai' : 'search';
-
   const loadModal = useCallback(() => {
-    return importDocSearchModalIfNeeded(modalKind);
-  }, [modalKind]);
+    return Promise.all([
+      loadDocSearchModal({canHandleAskAi}),
+      // Without CSS cascade layers, order matters: ours override DocSearch
+      import('@docsearch/react/style'),
+      import('./styles.css'),
+    ]);
+  }, [canHandleAskAi]);
 
   const openModal = useCallback(() => {
     prepareSearchContainer();
@@ -212,8 +193,6 @@ function DocSearch({
     onAskAiToggle,
     keyboardShortcuts: props.keyboardShortcuts,
   });
-
-  const DocSearchModal = loadedModules[modalKind];
 
   return (
     <>
@@ -239,7 +218,6 @@ function DocSearch({
       />
 
       {isOpen &&
-        DocSearchModal &&
         // TODO fix this
         // eslint-disable-next-line react-hooks/refs
         searchContainer.current &&
@@ -251,10 +229,10 @@ function DocSearch({
             transformItems={transformItems}
             hitComponent={Hit}
             transformSearchClient={transformSearchClient}
-            {...(props.searchPagePath && {
+            {...(searchPagePath && {
               resultsFooterComponent,
             })}
-            {...(props as any)}
+            {...docSearchProps}
             translations={translations.modal}
             indices={indices}
             askAi={askAi}

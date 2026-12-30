@@ -6,10 +6,11 @@
  */
 // @vitest-environment jsdom
 import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
-import type {ReactNode} from 'react';
+import type {ComponentProps, ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import SearchBar from '@theme/SearchBar';
+import type {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import type {WrapperProps} from '@docusaurus/types';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
@@ -35,7 +36,11 @@ vi.mock('@docusaurus/plugin-content-docs/client', () => ({
 vi.mock('@docusaurus/Head', () => ({default: () => null}));
 
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: () => <div role="dialog" />,
+  DocSearchModal: () => <div role="dialog" aria-label="Keyword search" />,
+}));
+
+vi.mock('@docsearch/react/askaiModal', () => ({
+  DocSearchAskAiModal: () => <div role="dialog" aria-label="Ask AI" />,
 }));
 
 async function press(key: KeyboardEventInit) {
@@ -104,5 +109,26 @@ describe('@theme/SearchBar type', () => {
   it('has props in the declarations of both themes', () => {
     type SearchBarWithoutProps = () => ReactNode;
     expectTypeOf(SearchBar).not.toExtend<SearchBarWithoutProps>();
+  });
+});
+
+describe('SearchBar modal', () => {
+  afterEach(cleanup);
+
+  it('rejects the Docusaurus options, unknown to DocSearch', () => {
+    type ModalProps = ComponentProps<typeof DocSearchModal>;
+    expectTypeOf<ModalProps['contextualSearch']>().toEqualTypeOf<undefined>();
+  });
+
+  it('is the keyword search modal without askAi', async () => {
+    render(<SearchBar />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Keyword search');
+  });
+
+  it('is the Ask AI modal with askAi', async () => {
+    render(<SearchBar askAi={{agentId: 'agent'}} />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Ask AI');
   });
 });

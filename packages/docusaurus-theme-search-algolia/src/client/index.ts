@@ -15,4 +15,5 @@ export {useAlgoliaAskAi} from './useAlgoliaAskAi';
 export {useSearchQueryString, useSearchLinkCreator} from './searchPage';
 export {useNormalizeIndices} from './useNormalizeIndices';
 export {useDocSearchTranslations} from './useDocSearchTranslations';
+export {loadDocSearchModal, DocSearchModal} from './docSearchModal';
 export type {SearchBarProps} from './types';
