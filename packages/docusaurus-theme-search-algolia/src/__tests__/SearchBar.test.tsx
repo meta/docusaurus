@@ -9,9 +9,11 @@ import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
 import type {ComponentProps, ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
+import {liteClient} from 'algoliasearch/lite';
+import {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import SearchBar from '@theme/SearchBar';
-import type {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import type {WrapperProps} from '@docusaurus/types';
+import type {DocSearchModalProps} from '@docsearch/react';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
@@ -36,7 +38,14 @@ vi.mock('@docusaurus/plugin-content-docs/client', () => ({
 vi.mock('@docusaurus/Head', () => ({default: () => null}));
 
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: () => <div role="dialog" aria-label="Keyword search" />,
+  DocSearchModal: ({transformSearchClient}: DocSearchModalProps) => {
+    const client = transformSearchClient?.(liteClient('appId', 'apiKey'));
+    return (
+      <div role="dialog" aria-label="Keyword search">
+        {client?.transporter.algoliaAgent.value}
+      </div>
+    );
+  },
 }));
 
 vi.mock('@docsearch/react/askaiModal', () => ({
@@ -116,8 +125,10 @@ describe('SearchBar modal', () => {
   afterEach(cleanup);
 
   it('rejects the Docusaurus options, unknown to DocSearch', () => {
-    type ModalProps = ComponentProps<typeof DocSearchModal>;
-    expectTypeOf<ModalProps['contextualSearch']>().toEqualTypeOf<undefined>();
+    const modalProps = {} as ComponentProps<typeof DocSearchModal>;
+    const options = {externalUrlRegex: 'regex'};
+    // @ts-expect-error: externalUrlRegex is a Docusaurus option
+    expect(<DocSearchModal {...modalProps} {...options} />).toBeDefined();
   });
 
   it('is the keyword search modal without askAi', async () => {
@@ -130,5 +141,32 @@ describe('SearchBar modal', () => {
     render(<SearchBar askAi={{agentId: 'agent'}} />);
     await press({key: '/'});
     expect(screen.getByRole('dialog')).toHaveAccessibleName('Ask AI');
+  });
+
+  it('reuses the same container, first in the body, when reopened', async () => {
+    render(<SearchBar />);
+    await press({key: '/'});
+    const container = document.body.firstElementChild;
+    expect(container).toContainElement(screen.getByRole('dialog'));
+
+    await press({key: 'k', ctrlKey: true});
+    await press({key: '/'});
+    expect(document.body.firstElementChild).toBe(container);
+    expect(container).toContainElement(screen.getByRole('dialog'));
+  });
+
+  it('leaves nothing in the body when unmounted while open', async () => {
+    const {container, unmount} = render(<SearchBar />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    unmount();
+    expect([...document.body.children]).toEqual([container]);
+  });
+
+  it('keeps the Docusaurus agent with a custom transformSearchClient', async () => {
+    render(<SearchBar transformSearchClient={(client) => client} />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toHaveTextContent('docusaurus');
   });
 });
