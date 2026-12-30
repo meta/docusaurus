@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {render} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import {HelmetProvider} from 'react-helmet-async';
@@ -13,6 +13,11 @@ import {HelmetProvider} from 'react-helmet-async';
 import Head from '../Head';
 
 describe('Head', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    HelmetProvider.canUseDOM = false;
+  });
+
   it('does exactly what Helmet does', () => {
     const helmetContext = {};
 
@@ -73,5 +78,44 @@ describe('Head', () => {
         </html>,
       }
     `);
+  });
+
+  // See https://github.com/meta/docusaurus/pull/PRNUMBER
+  it('does not update the document before the whole page is hydrated', () => {
+    // The Helmet snapshot serializer sets it to false for all tests
+    HelmetProvider.canUseDOM = true;
+    vi.useFakeTimers({
+      toFake: ['requestAnimationFrame', 'cancelAnimationFrame'],
+    });
+    document.title = 'Page title';
+
+    const titlesDuringHydration: string[] = [];
+    function BrowserFrameDuringHydration() {
+      vi.advanceTimersToNextFrame();
+      titlesDuringHydration.push(document.title);
+      return null;
+    }
+
+    render(
+      <HelmetProvider>
+        <Head>
+          <title>Site title</title>
+        </Head>
+        <BrowserFrameDuringHydration />
+        <Head>
+          <title>Page title</title>
+          <meta name="description" content="Page description" />
+        </Head>
+      </HelmetProvider>,
+      {hydrate: true},
+    );
+    vi.advanceTimersToNextFrame();
+
+    expect(titlesDuringHydration).toEqual(['Page title']);
+    expect(document.title).toBe('Page title');
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
+      'content',
+      'Page description',
+    );
   });
 });
