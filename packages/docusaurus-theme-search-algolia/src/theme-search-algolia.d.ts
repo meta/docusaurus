@@ -123,7 +123,16 @@ declare module '@theme/SearchBar/Modal' {
   export default function SearchBarModal(props: Props): ReactNode;
 }
 
-declare module '@theme/SearchBar/ResultsFooter' {
+declare module '@theme/SearchBar/Modal/Hit' {
+  import type {ReactElement} from 'react';
+  import type {HitComponentProps} from '@docsearch/react';
+
+  export interface Props extends HitComponentProps {}
+
+  export default function SearchBarModalHit(props: Props): ReactElement;
+}
+
+declare module '@theme/SearchBar/Modal/ResultsFooter' {
   import type {ReactNode} from 'react';
   import type {AutocompleteState} from '@algolia/autocomplete-core';
   import type {InternalDocSearchHit} from '@docsearch/react';
@@ -133,7 +142,7 @@ declare module '@theme/SearchBar/ResultsFooter' {
     readonly onClose: () => void;
   }
 
-  export default function SearchBarResultsFooter(props: Props): ReactNode;
+  export default function SearchBarModalResultsFooter(props: Props): ReactNode;
 }
 
 declare module '@theme/SearchTranslations' {

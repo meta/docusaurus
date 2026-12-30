@@ -5,9 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useMemo, type ReactNode} from 'react';
+import {useCallback, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import Link from '@docusaurus/Link';
 import {
   DocSearchModal,
   useDocSearchNavigator,
@@ -16,13 +15,10 @@ import {
   useDocSearchTranslations,
   useNormalizeIndices,
 } from '@docusaurus/theme-search-algolia/client';
-import SearchBarResultsFooter from '@theme/SearchBar/ResultsFooter';
+import SearchBarModalHit from '@theme/SearchBar/Modal/Hit';
+import SearchBarModalResultsFooter from '@theme/SearchBar/Modal/ResultsFooter';
 import type {Props} from '@theme/SearchBar/Modal';
-import type {
-  DocSearchModalProps,
-  InternalDocSearchHit,
-  StoredDocSearchHit,
-} from '@docsearch/react';
+import type {ResultsFooterComponentProps} from '@docsearch/react';
 
 export default function SearchBarModal(props: Props): ReactNode {
   const {
@@ -45,10 +41,10 @@ export default function SearchBarModal(props: Props): ReactNode {
     <DocSearchModal
       initialScrollY={window.scrollY}
       navigator={navigator}
-      hitComponent={Hit}
-      {...(searchPagePath && {
-        resultsFooterComponent,
-      })}
+      hitComponent={SearchBarModalHit}
+      resultsFooterComponent={
+        searchPagePath ? resultsFooterComponent : undefined
+      }
       {...docSearchProps}
       transformItems={transformItems}
       transformSearchClient={transformSearchClient}
@@ -59,23 +55,13 @@ export default function SearchBarModal(props: Props): ReactNode {
   );
 }
 
-function useResultsFooterComponent({
-  onClose,
-}: Pick<Props, 'onClose'>): DocSearchModalProps['resultsFooterComponent'] {
-  return useMemo(
-    () =>
-      // eslint-disable-next-line react/display-name
-      ({state}) => <SearchBarResultsFooter state={state} onClose={onClose} />,
+function useResultsFooterComponent({onClose}: Pick<Props, 'onClose'>) {
+  // DocSearch renders this function as a component: a new function on each
+  // render would remount the footer
+  return useCallback(
+    ({state}: ResultsFooterComponentProps) => (
+      <SearchBarModalResultsFooter state={state} onClose={onClose} />
+    ),
     [onClose],
   );
-}
-
-function Hit({
-  hit,
-  children,
-}: {
-  hit: InternalDocSearchHit | StoredDocSearchHit;
-  children: ReactNode;
-}) {
-  return <Link to={hit.url}>{children}</Link>;
 }

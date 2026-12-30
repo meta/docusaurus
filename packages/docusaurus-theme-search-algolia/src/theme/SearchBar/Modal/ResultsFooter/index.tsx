@@ -9,9 +9,9 @@ import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {useSearchLinkCreator} from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
-import type {Props} from '@theme/SearchBar/ResultsFooter';
+import type {Props} from '@theme/SearchBar/Modal/ResultsFooter';
 
-export default function SearchBarResultsFooter({
+export default function SearchBarModalResultsFooter({
   state,
   onClose,
 }: Props): ReactNode {
