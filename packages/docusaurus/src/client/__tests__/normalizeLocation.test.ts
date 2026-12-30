@@ -75,6 +75,24 @@ describe('normalizeLocation', () => {
     });
   });
 
+  it('adds the extension if only the route location has one', () => {
+    expect(
+      normalizeLocation({
+        pathname: '/page',
+        search: '?search=foo',
+        hash: '#bar',
+      } as Location),
+    ).toEqual({
+      pathname: '/page.html',
+      search: '?search=foo',
+      hash: '#bar',
+    });
+
+    expect(normalizeLocation({pathname: '/page/'} as Location)).toEqual({
+      pathname: '/page.html',
+    });
+  });
+
   it('leaves pathnames untouched', () => {
     const replaceMock = vi.spyOn(String.prototype, 'replace');
 
@@ -121,6 +139,7 @@ describe('normalizeBrowserPathname', () => {
       '/docs/installation',
     );
     expect(normalizeBrowserPathname('/caf%C3%A9.html')).toBe('/caf%C3%A9.html');
+    expect(normalizeBrowserPathname('/caf%C3%A9')).toBe('/caf%C3%A9.html');
   });
 
   it('returns a pathname that can be decoded', () => {
