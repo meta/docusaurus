@@ -143,6 +143,27 @@ describe('SearchBar modal', () => {
     expect(screen.getByRole('dialog')).toHaveAccessibleName('Ask AI');
   });
 
+  it('reuses the same container, first in the body, when reopened', async () => {
+    render(<SearchBar />);
+    await press({key: '/'});
+    const container = document.body.firstElementChild;
+    expect(container).toContainElement(screen.getByRole('dialog'));
+
+    await press({key: 'k', ctrlKey: true});
+    await press({key: '/'});
+    expect(document.body.firstElementChild).toBe(container);
+    expect(container).toContainElement(screen.getByRole('dialog'));
+  });
+
+  it('leaves nothing in the body when unmounted while open', async () => {
+    const {container, unmount} = render(<SearchBar />);
+    await press({key: '/'});
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    unmount();
+    expect([...document.body.children]).toEqual([container]);
+  });
+
   it('keeps the Docusaurus agent with a custom transformSearchClient', async () => {
     render(<SearchBar transformSearchClient={(client) => client} />);
     await press({key: '/'});
