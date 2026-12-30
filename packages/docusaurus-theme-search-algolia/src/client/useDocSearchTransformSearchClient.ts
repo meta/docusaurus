@@ -7,6 +7,7 @@
 
 import {useCallback} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import type {SearchBarProps} from './types';
 import type {
   DocSearchModalProps,
   DocSearchTransformClient,
@@ -16,7 +17,10 @@ type TransformSearchClient = NonNullable<
   DocSearchModalProps['transformSearchClient']
 >;
 
-export function useDocSearchTransformSearchClient(): TransformSearchClient {
+export function useDocSearchTransformSearchClient(
+  // Unused for now: lets us read a prop later without changing the callers
+  _props: Pick<SearchBarProps, never>,
+): TransformSearchClient {
   const {
     siteMetadata: {docusaurusVersion},
   } = useDocusaurusContext();

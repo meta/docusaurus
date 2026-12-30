@@ -91,7 +91,7 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
   const navigator = useDocSearchNavigator(props);
   const indices = useNormalizeIndices(props);
   const transformItems = useDocSearchTransformItems(props);
-  const transformSearchClient = useDocSearchTransformSearchClient();
+  const transformSearchClient = useDocSearchTransformSearchClient(props);
   const translations = useDocSearchTranslations(props);
 
   const searchContainer = useRef<HTMLDivElement | null>(null);
