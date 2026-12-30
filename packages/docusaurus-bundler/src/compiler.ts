@@ -19,11 +19,26 @@ export function formatStatsErrorMessage(
     // Also the error causal chain is lost here
     // We log the stacktrace inside serverEntry.tsx for now (not ideal)
     const {errors} = formatWebpackMessages(statsJson);
-    return errors
-      .map((str) => logger.red(str))
-      .join(`\n\n${logger.yellow('--------------------------')}\n\n`);
+    const removedAliasesHint = getRemovedAliasesHint(errors);
+    return [
+      ...errors.map((str) => logger.red(str)),
+      ...(removedAliasesHint ? [removedAliasesHint] : []),
+    ].join(`\n\n${logger.yellow('--------------------------')}\n\n`);
   }
   return undefined;
+}
+
+// TODO Docusaurus v5: remove this migration hint
+function getRemovedAliasesHint(errors: string[]): string | undefined {
+  const isRemovedAliasError = errors.some((error) =>
+    /resolve '~(?:blog|docs)\//.test(error),
+  );
+  if (!isRemovedAliasError) {
+    return undefined;
+  }
+  return logger.interpolate`The code=${'~blog'} and code=${'~docs'} aliases have been removed in Docusaurus v4.
+If one of your plugins uses them in code=${'addRoute()'}, pass the path returned by code=${'createData()'} directly: Docusaurus now aliases it for you.
+See url=${'https://github.com/meta/docusaurus/pull/12729'}`;
 }
 
 export function printStatsWarnings(
