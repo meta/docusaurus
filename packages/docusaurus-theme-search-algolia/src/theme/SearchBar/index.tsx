@@ -177,7 +177,6 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
               resultsFooterComponent,
             })}
             {...docSearchProps}
-            // Already take the props into account
             transformItems={transformItems}
             transformSearchClient={transformSearchClient}
             translations={translations.modal}
