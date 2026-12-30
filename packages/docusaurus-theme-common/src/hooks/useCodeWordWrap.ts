@@ -14,15 +14,15 @@ function useTabBecameVisibleCallback(
   codeBlockRef: RefObject<HTMLPreElement | null>,
   callback: () => void,
 ) {
-  const [hiddenTabElement, setHiddenTabElement] = useState<
-    Element | null | undefined
-  >();
+  const [hiddenTabElement, setHiddenTabElement] = useState<Element | null>(
+    null,
+  );
 
   const updateHiddenTabElement = useCallback(() => {
     // No need to observe non-hidden tabs
     // + we want to force a re-render when a tab becomes visible
     setHiddenTabElement(
-      codeBlockRef.current?.closest('[role=tabpanel][hidden]'),
+      codeBlockRef.current?.closest('[role=tabpanel][hidden]') ?? null,
     );
   }, [codeBlockRef, setHiddenTabElement]);
 
