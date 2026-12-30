@@ -12,16 +12,23 @@ import '@testing-library/jest-dom/vitest';
 import {liteClient} from 'algoliasearch/lite';
 import {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import SearchBar from '@theme/SearchBar';
+import type {Props as LinkProps} from '@docusaurus/Link';
 import type {WrapperProps} from '@docusaurus/types';
-import type {DocSearchModalProps} from '@docsearch/react';
+import type {
+  DocSearchModalProps,
+  HitComponentProps,
+  ResultsFooterComponentProps,
+} from '@docsearch/react';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
   default: () => ({
     siteConfig: {
+      baseUrl: '/',
       future: {},
       themeConfig: {
         algolia: {
           indices: [],
+          searchPagePath: 'search',
           translations: {button: {buttonText: 'Theme config text'}},
         },
       },
@@ -37,12 +44,44 @@ vi.mock('@docusaurus/plugin-content-docs/client', () => ({
 
 vi.mock('@docusaurus/Head', () => ({default: () => null}));
 
+vi.mock('@docusaurus/Link', () => ({
+  default: ({to, onClick, children}: LinkProps) => (
+    // eslint-disable-next-line @docusaurus/no-html-links
+    <a
+      href={to}
+      onClick={(event) => {
+        // jsdom doesn't implement navigation
+        event.preventDefault();
+        onClick?.(event);
+      }}>
+      {children}
+    </a>
+  ),
+}));
+
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: ({transformSearchClient}: DocSearchModalProps) => {
+  DocSearchModal: ({
+    transformSearchClient,
+    initialQuery: query = '',
+    hitComponent: Hit,
+    resultsFooterComponent: ResultsFooter,
+  }: DocSearchModalProps) => {
     const client = transformSearchClient?.(liteClient('appId', 'apiKey'));
+    const hit = {url: '/docs/hit'} as HitComponentProps['hit'];
+    const state: ResultsFooterComponentProps['state'] = {
+      query,
+      context: {nbHits: 42},
+      collections: [],
+      completion: null,
+      activeItemId: null,
+      isOpen: true,
+      status: 'idle',
+    };
     return (
       <div role="dialog" aria-label="Keyword search">
         {client?.transporter.algoliaAgent.value}
+        {query && Hit && <Hit hit={hit}>Hit</Hit>}
+        {query && ResultsFooter && <ResultsFooter state={state} />}
       </div>
     );
   },
@@ -111,6 +150,21 @@ describe('SearchBar props', () => {
   });
 });
 
+describe('SearchBar removed props', () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it.each(['indexName', 'searchParameters'])('reject %s', (propName) => {
+    // React logs the render errors
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() => render(<SearchBar {...{[propName]: 'value'}} />)).toThrow(
+      `The SearchBar "${propName}" prop is not supported anymore`,
+    );
+  });
+});
+
 describe('@theme/SearchBar type', () => {
   // The classic and Algolia themes both declare the @theme/SearchBar module.
   // If one declares it without props, swizzle wrappers can lose their props
@@ -156,5 +210,60 @@ describe('SearchBar modal', () => {
     render(<SearchBar transformSearchClient={(client) => client} />);
     await press({key: '/'});
     expect(screen.getByRole('dialog')).toHaveTextContent('docusaurus');
+  });
+});
+
+describe('SearchBar modal results', () => {
+  afterEach(cleanup);
+
+  function SearchBarWithQuery(props: ComponentProps<typeof SearchBar>) {
+    return <SearchBar initialQuery="hello world" {...props} />;
+  }
+
+  async function renderResults(props?: ComponentProps<typeof SearchBar>) {
+    const result = render(<SearchBarWithQuery {...props} />);
+    await press({key: '/'});
+    return result;
+  }
+
+  it('link to the hits', async () => {
+    await renderResults();
+    expect(screen.getByRole('link', {name: 'Hit'})).toHaveAttribute(
+      'href',
+      '/docs/hit',
+    );
+  });
+
+  it('link to the search page, and close the modal on click', async () => {
+    await renderResults();
+    const footerLink = screen.getByRole('link', {name: 'See all 42 results'});
+    expect(footerLink).toHaveAttribute('href', '/search?q=hello%20world');
+
+    fireEvent.click(footerLink);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button')).toHaveFocus();
+  });
+
+  it('have no footer without a search page', async () => {
+    await renderResults({searchPagePath: false});
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('do not remount the footer when the search bar rerenders', async () => {
+    const {rerender} = await renderResults();
+    const footerLink = screen.getByRole('link', {name: 'See all 42 results'});
+
+    rerender(<SearchBarWithQuery />);
+    expect(footerLink).toBeInTheDocument();
+  });
+
+  it('accept custom components', async () => {
+    await renderResults({
+      hitComponent: () => <p>Custom hit</p>,
+      resultsFooterComponent: () => <p>Custom footer</p>,
+    });
+    expect(screen.getByText('Custom hit')).toBeInTheDocument();
+    expect(screen.getByText('Custom footer')).toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 });

@@ -82,6 +82,59 @@ declare module '@theme/SearchBar' {
   export default function SearchBar(props: Props): ReactNode;
 }
 
+declare module '@theme/SearchBar/Provider' {
+  import type {ReactNode} from 'react';
+  import type {SearchBarProps} from '@docusaurus/theme-search-algolia/client';
+
+  export interface Props {
+    readonly searchBarProps: SearchBarProps;
+    readonly children: ReactNode;
+  }
+
+  export default function SearchBarProvider(props: Props): ReactNode;
+}
+
+declare module '@theme/SearchBar/Button' {
+  import type {ReactNode} from 'react';
+
+  export default function SearchBarButton(): ReactNode;
+}
+
+declare module '@theme/SearchBar/Metadata' {
+  import type {ReactNode} from 'react';
+
+  export default function SearchBarMetadata(): ReactNode;
+}
+
+declare module '@theme/SearchBar/Modal' {
+  import type {ReactNode} from 'react';
+
+  export default function SearchBarModal(): ReactNode;
+}
+
+declare module '@theme/SearchBar/Modal/Hit' {
+  import type {ReactElement} from 'react';
+  import type {HitComponentProps} from '@docsearch/react';
+
+  export interface Props extends HitComponentProps {}
+
+  export default function SearchBarModalHit(props: Props): ReactElement;
+}
+
+declare module '@theme/SearchBar/Modal/ResultsFooter' {
+  import type {ReactElement} from 'react';
+  import type {AutocompleteState} from '@algolia/autocomplete-core';
+  import type {InternalDocSearchHit} from '@docsearch/react';
+
+  export interface Props {
+    readonly state: AutocompleteState<InternalDocSearchHit>;
+  }
+
+  export default function SearchBarModalResultsFooter(
+    props: Props,
+  ): ReactElement;
+}
+
 declare module '@theme/SearchTranslations' {
   import type {DocSearchAITranslations} from '@docsearch/react';
 
