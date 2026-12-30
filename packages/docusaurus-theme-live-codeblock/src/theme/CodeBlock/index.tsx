@@ -11,7 +11,9 @@ import OriginalCodeBlock from '@theme-init/CodeBlock';
 
 // No <Suspense> on purpose: it would change the SSR HTML and flash a fallback
 // See https://github.com/meta/docusaurus/pull/13405
-const LiveCodeBlock = lazy(() => import('@theme/LiveCodeBlock'));
+const LiveCodeBlock = lazy(
+  () => import(/* webpackPrefetch: true */ '@theme/LiveCodeBlock'),
+);
 
 function isLiveCodeBlock(
   props: CodeBlockProps,
