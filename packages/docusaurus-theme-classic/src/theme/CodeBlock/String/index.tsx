@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ReactNode} from 'react';
+import {useMemo, type ReactNode} from 'react';
 import {useThemeConfig} from '@docusaurus/theme-common';
 import {
   CodeBlockContextProvider,
@@ -16,18 +16,40 @@ import {
 import type {Props} from '@theme/CodeBlock/String';
 import CodeBlockLayout from '@theme/CodeBlock/Layout';
 
-function useCodeBlockMetadata(props: Props): CodeBlockMetadata {
-  const {prism} = useThemeConfig();
-  return createCodeBlockMetadata({
-    code: props.children,
-    className: props.className,
-    metastring: props.metastring,
-    magicComments: prism.magicComments,
-    defaultLanguage: prism.defaultLanguage,
-    language: props.language,
-    title: props.title,
-    showLineNumbers: props.showLineNumbers,
-  });
+function useCodeBlockMetadata({
+  children: code,
+  className,
+  metastring,
+  language,
+  title,
+  showLineNumbers,
+}: Props): CodeBlockMetadata {
+  const {
+    prism: {magicComments, defaultLanguage},
+  } = useThemeConfig();
+  return useMemo(
+    () =>
+      createCodeBlockMetadata({
+        code,
+        className,
+        metastring,
+        magicComments,
+        defaultLanguage,
+        language,
+        title,
+        showLineNumbers,
+      }),
+    [
+      code,
+      className,
+      metastring,
+      magicComments,
+      defaultLanguage,
+      language,
+      title,
+      showLineNumbers,
+    ],
+  );
 }
 
 export default function CodeBlockString(props: Props): ReactNode {

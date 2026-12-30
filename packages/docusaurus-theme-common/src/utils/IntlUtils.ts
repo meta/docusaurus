@@ -4,7 +4,9 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+import {useMemo} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {useShallowMemoObject} from './reactUtils';
 
 function useCalendar(): string {
   const {
@@ -20,8 +22,14 @@ export function useDateTimeFormat(
     i18n: {currentLocale},
   } = useDocusaurusContext();
   const calendar = useCalendar();
-  return new Intl.DateTimeFormat(currentLocale, {
-    calendar,
-    ...options,
-  });
+  // Callers usually pass inline options objects
+  const stableOptions = useShallowMemoObject(options);
+  return useMemo(
+    () =>
+      new Intl.DateTimeFormat(currentLocale, {
+        calendar,
+        ...stableOptions,
+      }),
+    [currentLocale, calendar, stableOptions],
+  );
 }
