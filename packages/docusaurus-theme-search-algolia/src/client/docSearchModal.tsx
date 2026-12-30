@@ -46,11 +46,8 @@ type DocusaurusOptionName = Exclude<
 type DocSearchModalProps = Omit<DocSearchAskAiModalProps, 'askAi'> & {
   askAi: DocSearchAskAiModalProps['askAi'] | undefined;
 } & {
-  // TypeScript accepts unknown props in a JSX spread: this rejects ours,
-  // and shows the string in the error
-  [
-    optionName in DocusaurusOptionName
-  ]?: 'Docusaurus option: do not pass it to DocSearch';
+  // Rejects our options in JSX spreads, where TypeScript accepts unknown props
+  [name in DocusaurusOptionName]?: 'Docusaurus option, unknown to DocSearch';
 };
 
 /**
