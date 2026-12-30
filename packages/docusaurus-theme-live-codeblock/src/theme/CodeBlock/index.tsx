@@ -5,14 +5,19 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {lazy, type ReactNode} from 'react';
+import type {ReactNode} from 'react';
+import lazyChunk from '@docusaurus/lazyChunk';
 import type {Props as CodeBlockProps} from '@theme/CodeBlock';
 import OriginalCodeBlock from '@theme-init/CodeBlock';
 
 // No <Suspense> on purpose: it would change the SSR HTML and flash a fallback
 // See https://github.com/meta/docusaurus/pull/13405
-const LiveCodeBlock = lazy(
-  () => import(/* webpackPrefetch: true */ '@theme/LiveCodeBlock'),
+const LiveCodeBlock = lazyChunk(
+  'live-codeblock',
+  () =>
+    import(
+      /* webpackChunkName: 'live-codeblock', webpackPrefetch: true */ '@theme/LiveCodeBlock'
+    ),
 );
 
 function isLiveCodeBlock(

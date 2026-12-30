@@ -346,6 +346,21 @@ declare module '@docusaurus/BrowserOnly' {
   export default function BrowserOnly(props: Props): ReactNode | null;
 }
 
+declare module '@docusaurus/lazyChunk' {
+  import type {ComponentType} from 'react';
+
+  /**
+   * Like `React.lazy()`, but the HTML of the pages rendering the component
+   * references its chunk, so that browsers download it earlier.
+   *
+   * @param chunkName must be the `webpackChunkName` of the `import()`
+   */
+  export default function lazyChunk<Props extends object>(
+    chunkName: string,
+    load: () => Promise<{default: ComponentType<Props>}>,
+  ): ComponentType<Props>;
+}
+
 declare module '@docusaurus/isInternalUrl' {
   export function hasProtocol(url: string): boolean;
   export default function isInternalUrl(url?: string): boolean;
