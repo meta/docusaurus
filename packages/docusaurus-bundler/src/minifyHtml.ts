@@ -50,7 +50,7 @@ async function getSwcMinifier(): Promise<HtmlMinifier> {
           // Keep <head> tag: important for social image crawlers like LinkedIn
           // See https://github.com/swc-project/swc/issues/10994
           // Omitting </p> can lead to React hydration errors
-          // See https://github.com/meta/docusaurus/pull/PRNUM
+          // See https://github.com/meta/docusaurus/pull/13409
           tagOmission: false,
 
           // Keep attribute quotes. WhatsApp and some RDFa parsers ignore
