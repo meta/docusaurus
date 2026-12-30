@@ -737,6 +737,56 @@ export default function Home() {
 }
 ```
 
+### `experimental_lazyChunk` {/* #lazyChunk */}
+
+Like [`React.lazy()`](https://react.dev/reference/react/lazy), but pages rendering the component reference its chunk in their static HTML. Browsers download it in parallel with the main bundle, instead of discovering it when React hydrates the page.
+
+Use it for components that are expensive to load, rendered on the server, and only used by some of your pages.
+
+:::warning
+
+This API is **experimental**: it can change in **minor versions**.
+
+:::
+
+#### Signature {/* #lazyChunk-signature */}
+
+```ts
+function experimental_lazyChunk<Props extends object>(
+  chunkName: string,
+  load: () => Promise<{default: ComponentType<Props>}>,
+): ComponentType<Props>;
+```
+
+- `chunkName`: must be the same as the `webpackChunkName` comment of the `import()`. Otherwise, the component works, but the HTML doesn't reference its chunk.
+- `load`: function importing a module with a React component as default export.
+
+#### Example {/* #lazyChunk-example */}
+
+```jsx title="src/components/Chart/index.js"
+// highlight-next-line
+import {experimental_lazyChunk as lazyChunk} from '@docusaurus/lazyChunk';
+
+// highlight-start
+const HeavyChart = lazyChunk(
+  'heavy-chart',
+  () => import(/* webpackChunkName: 'heavy-chart' */ './HeavyChart'),
+);
+// highlight-end
+
+export default function Chart(props) {
+  return <HeavyChart {...props} />;
+}
+```
+
+:::tip
+
+You don't need a `<Suspense>` boundary: until the chunk is loaded, React keeps the static HTML on screen, but the page isn't interactive yet.
+
+If the component can't render on the server, use [`<BrowserOnly>`](#browseronly) with `React.lazy()` instead.
+
+:::
+
 ## Modules {/* #modules */}
 
 ### `ExecutionEnvironment` {/* #executionenvironment */}

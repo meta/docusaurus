@@ -65,7 +65,7 @@ const config: KnipConfig = ({
   ignoreDependencies: [
     // Docusaurus client API aliases, see packages/docusaurus/src/client/exports
     // Plugins and themes depend on @docusaurus/core for these aliases
-    /^@docusaurus\/(?:BrowserOnly|ComponentCreator|constants|ErrorBoundary|ExecutionEnvironment|Head|Interpolate|isInternalUrl|Link|Noop|renderRoutes|router|Translate|use[A-Z]\w*)$/,
+    /^@docusaurus\/(?:BrowserOnly|ComponentCreator|constants|ErrorBoundary|ExecutionEnvironment|Head|Interpolate|isInternalUrl|lazyChunk|Link|Noop|renderRoutes|router|Translate|use[A-Z]\w*)$/,
     '@docusaurus/core',
     // Docusaurus theme aliases and generated modules
     /^@(?:theme|theme-init|theme-original|generated)\//,
