@@ -7,6 +7,7 @@
 
 import {matchRoutes} from 'react-router-config';
 import routes from '@generated/routes';
+import {removeTrailingSlash} from '@docusaurus/utils-common';
 import type {Location} from 'history';
 
 // Memoize previously normalized pathnames.
@@ -22,8 +23,8 @@ function computeNormalizedPathname(pathname: string): string {
   if (matchesExactRoute(pathname)) {
     return pathname;
   }
-  // Static hosts also serve /page.html at /page
-  const htmlPathname = `${pathname}.html`;
+  // Static hosts also serve /page.html at /page, and some of them at /page/
+  const htmlPathname = `${removeTrailingSlash(pathname)}.html`;
   if (matchesExactRoute(htmlPathname)) {
     return htmlPathname;
   }

@@ -87,6 +87,10 @@ describe('normalizeLocation', () => {
       search: '?search=foo',
       hash: '#bar',
     });
+
+    expect(normalizeLocation({pathname: '/page/'} as Location)).toEqual({
+      pathname: '/page.html',
+    });
   });
 
   it('leaves pathnames untouched', () => {
