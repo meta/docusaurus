@@ -19,7 +19,7 @@ import type {Manifest} from 'react-loadable-ssr-addon-v5-slorber';
 // The Manifest type of deps.d.ts doesn't match the runtime data structure
 const manifest = {
   entrypoints: ['main'],
-  origins: {main: [1], './src/pages/index.js': [2]},
+  origins: {main: [1], c4f5d8e4: [2]},
   assets: {
     1: {
       js: [{file: 'assets/js/main.js'}],
@@ -59,7 +59,7 @@ const result: AppRenderResult = {
         script: '',
       },
     },
-    modules: ['./src/pages/index.js'],
+    modules: ['c4f5d8e4'],
     links: [],
     anchors: [],
   },
