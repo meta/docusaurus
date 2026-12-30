@@ -13,7 +13,8 @@ Copyright (c) React Training 2016-2018
  */
 
 import type {ReactNode} from 'react';
-import {Route, Switch} from 'react-router-dom';
+import {Route, Switch, useLocation} from 'react-router-dom';
+import {findMatchingRouteIndex} from '../routeIndex';
 import type {SwitchProps} from 'react-router-dom';
 import type {RouteConfig, RouteConfigComponentProps} from 'react-router-config';
 
@@ -28,10 +29,34 @@ export default function renderRoutes(
     return null;
   }
   return (
+    <IndexedSwitch
+      routes={routes}
+      extraProps={extraProps}
+      switchProps={switchProps}
+    />
+  );
+}
+
+// Same output as a <Switch> of all the routes, but only creates the <Route> of
+// the matching route instead of one per route for <Switch> to scan
+function IndexedSwitch({
+  routes,
+  extraProps,
+  switchProps,
+}: {
+  routes: RouteConfig[];
+  extraProps: ExtraProps;
+  switchProps: SwitchProps;
+}): ReactNode {
+  const contextLocation = useLocation();
+  const location = switchProps.location ?? contextLocation;
+  const index = findMatchingRouteIndex(routes, location.pathname);
+  const route = index >= 0 ? routes[index]! : undefined;
+  return (
     <Switch {...switchProps}>
-      {routes.map((route, i) => (
+      {route && (
         <Route
-          key={route.key || i}
+          key={route.key || index}
           path={route.path}
           exact={route.exact}
           strict={route.strict}
@@ -39,7 +64,7 @@ export default function renderRoutes(
             renderRouteElement(route, {...props, ...extraProps, route})
           }
         />
-      ))}
+      )}
     </Switch>
   );
 }
