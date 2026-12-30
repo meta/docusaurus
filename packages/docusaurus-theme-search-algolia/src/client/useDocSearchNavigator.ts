@@ -19,8 +19,6 @@ export function useDocSearchNavigator({
   return useMemo(() => {
     return {
       navigate(params) {
-        // Algolia results could contain URL's from other domains which cannot
-        // be served through history and should navigate with window.location
         if (isRegexpStringMatch(externalUrlRegex, params.itemUrl)) {
           window.location.href = params.itemUrl;
         } else {

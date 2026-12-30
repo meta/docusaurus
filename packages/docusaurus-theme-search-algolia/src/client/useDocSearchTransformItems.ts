@@ -19,10 +19,8 @@ export function useDocSearchTransformItems({
   return useCallback(
     (items: DocSearchHit[]) =>
       transformItems
-        ? // Custom transformItems
-          transformItems(items)
-        : // Default transformItems
-          items.map((item) => ({
+        ? transformItems(items)
+        : items.map((item) => ({
             ...item,
             url: processSearchResultUrl(item.url),
           })),
