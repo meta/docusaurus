@@ -80,7 +80,7 @@ describe('Head', () => {
     `);
   });
 
-  // See https://github.com/meta/docusaurus/pull/PRNUMBER
+  // See https://github.com/meta/docusaurus/pull/13421
   it('does not update the document before the whole page is hydrated', () => {
     // The Helmet snapshot serializer sets it to false for all tests
     HelmetProvider.canUseDOM = true;

@@ -13,7 +13,7 @@ import type {Props} from '@docusaurus/Head';
 const subscribe = () => () => {};
 
 // TODO workaround: Helmet can apply the <head> of a partially hydrated page
-// See https://github.com/meta/docusaurus/pull/PRNUMBER
+// See https://github.com/meta/docusaurus/pull/13421
 function useCanRenderHelmet(): boolean {
   return useSyncExternalStore(
     subscribe,
