@@ -62,16 +62,21 @@ vi.mock('@docusaurus/Link', () => ({
 vi.mock('@docsearch/react/modal', () => ({
   DocSearchModal: ({
     transformSearchClient,
-    initialQuery: query,
+    initialQuery: query = '',
     hitComponent: Hit,
     resultsFooterComponent: ResultsFooter,
   }: DocSearchModalProps) => {
     const client = transformSearchClient?.(liteClient('appId', 'apiKey'));
     const hit = {url: '/docs/hit'} as HitComponentProps['hit'];
-    const state = {
+    const state: ResultsFooterComponentProps['state'] = {
       query,
       context: {nbHits: 42},
-    } as ResultsFooterComponentProps['state'];
+      collections: [],
+      completion: null,
+      activeItemId: null,
+      isOpen: true,
+      status: 'idle',
+    };
     return (
       <div role="dialog" aria-label="Keyword search">
         {client?.transporter.algoliaAgent.value}
