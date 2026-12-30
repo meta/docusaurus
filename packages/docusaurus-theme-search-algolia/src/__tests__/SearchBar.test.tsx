@@ -9,8 +9,8 @@ import {afterEach, describe, expect, expectTypeOf, it, vi} from 'vitest';
 import type {ComponentProps, ReactNode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
+import {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import SearchBar from '@theme/SearchBar';
-import type {DocSearchModal} from '@docusaurus/theme-search-algolia/client';
 import type {WrapperProps} from '@docusaurus/types';
 
 vi.mock('@docusaurus/useDocusaurusContext', () => ({
@@ -116,8 +116,10 @@ describe('SearchBar modal', () => {
   afterEach(cleanup);
 
   it('rejects the Docusaurus options, unknown to DocSearch', () => {
-    type ModalProps = ComponentProps<typeof DocSearchModal>;
-    expectTypeOf<ModalProps['contextualSearch']>().toEqualTypeOf<undefined>();
+    const modalProps = {} as ComponentProps<typeof DocSearchModal>;
+    const options = {externalUrlRegex: 'regex'};
+    // @ts-expect-error: externalUrlRegex is a Docusaurus option
+    expect(<DocSearchModal {...modalProps} {...options} />).toBeDefined();
   });
 
   it('is the keyword search modal without askAi', async () => {
