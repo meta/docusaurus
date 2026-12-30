@@ -15,12 +15,7 @@ const clientModule: ClientModule = {
         location.search !== previousLocation.search ||
         location.hash !== previousLocation.hash)
     ) {
-      // Normally, the document title is updated in the next tick due to how
-      // `react-helmet-async` updates it. We want to send the current document's
-      // title to gtag instead of the old one's, so we use `setTimeout` to defer
-      // execution to the next tick.
-      // See: https://github.com/meta/docusaurus/issues/7420
-      setTimeout(() => {
+      onDocumentTitleUpdated(() => {
         // Always refer to the variable on window in case it gets overridden
         // elsewhere.
         window.gtag(
@@ -33,5 +28,16 @@ const clientModule: ClientModule = {
     }
   },
 };
+
+// react-helmet-async updates the title in an animation frame, requested before
+// this one. See https://github.com/meta/docusaurus/issues/7420
+function onDocumentTitleUpdated(callback: () => void) {
+  // Animation frames don't run in hidden tabs: the event could be lost
+  if (document.hidden) {
+    setTimeout(callback);
+  } else {
+    requestAnimationFrame(callback);
+  }
+}
 
 export default clientModule;
