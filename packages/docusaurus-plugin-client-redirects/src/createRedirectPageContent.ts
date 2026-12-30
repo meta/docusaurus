@@ -34,13 +34,18 @@ function searchAnchorForwarding(toUrl: string): boolean {
   return !containsSearchOrAnchor;
 }
 
+// Like encodeURI(), but doesn't encode existing %XX escapes a second time
+function encodeUrl(url: string): string {
+  return encodeURI(url).replace(/%25([\da-f]{2})/gi, '%$1');
+}
+
 export default function createRedirectPageContent({
   toUrl,
 }: {
   toUrl: string;
 }): string {
   return renderRedirectPageTemplate({
-    toUrl: encodeURI(toUrl),
+    toUrl: encodeUrl(toUrl),
     searchAnchorForwarding: searchAnchorForwarding(toUrl),
   });
 }
