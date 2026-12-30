@@ -5,14 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import {useCallback, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {DocSearchButton} from '@docsearch/react/button';
 import {useDocSearchKeyboardEvents} from '@docsearch/react/useDocSearchKeyboardEvents';
@@ -101,28 +94,11 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
   const transformSearchClient = useDocSearchTransformSearchClient(props);
   const translations = useDocSearchTranslations(props);
 
-  const [searchContainer, setSearchContainer] = useState<HTMLDivElement | null>(
-    null,
-  );
   const searchButtonRef = useRef<HTMLButtonElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const {askAi, isAskAiActive, onAskAiToggle, canHandleAskAi} =
     useAlgoliaAskAi(props);
-
-  const prepareSearchContainer = useCallback(() => {
-    if (!searchContainer) {
-      setSearchContainer(document.createElement('div'));
-    }
-  }, [searchContainer]);
-
-  useEffect(() => {
-    if (!searchContainer) {
-      return undefined;
-    }
-    document.body.insertBefore(searchContainer, document.body.firstChild);
-    return () => searchContainer.remove();
-  }, [searchContainer]);
 
   const loadModal = useCallback(() => {
     return Promise.all([
@@ -134,9 +110,8 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
   }, [canHandleAskAi]);
 
   const openModal = useCallback(() => {
-    prepareSearchContainer();
     loadModal().then(() => setIsOpen(true));
-  }, [prepareSearchContainer, loadModal]);
+  }, [loadModal]);
 
   const closeModal = useCallback(() => {
     setIsOpen(false);
@@ -179,7 +154,6 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
       />
 
       {isOpen &&
-        searchContainer &&
         createPortal(
           <DocSearchModal
             onClose={closeModal}
@@ -198,7 +172,7 @@ function DocSearch(props: ThemeConfigAlgolia & SearchBarProps) {
             isAskAiActive={isAskAiActive}
             onAskAiToggle={onAskAiToggle}
           />,
-          searchContainer,
+          document.body,
         )}
     </>
   );
