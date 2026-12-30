@@ -55,7 +55,6 @@ function isBlacklisted(pathname: string) {
     '/tests/pages/suspense-tests',
     // Flaky because of hydration error
     '/tests/blog/archive',
-    '/tests/pages/code-block-tests',
     '/tests/pages/embeds',
     // Cause weird docusaurus serve errors:
     '/tests/docs/tests/ascii/%C3%A6%C3%B8%C3%A5',
