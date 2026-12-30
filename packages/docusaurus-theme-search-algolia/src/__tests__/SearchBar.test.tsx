@@ -38,7 +38,11 @@ vi.mock('@docusaurus/Head', () => ({default: () => null}));
 const searchClient = vi.hoisted(() => ({addAlgoliaAgent: vi.fn()}));
 
 vi.mock('@docsearch/react/modal', () => ({
-  DocSearchModal: ({transformSearchClient}: any) => {
+  DocSearchModal: ({
+    transformSearchClient,
+  }: {
+    transformSearchClient: (client: unknown) => unknown;
+  }) => {
     transformSearchClient(searchClient);
     return <div role="dialog" aria-label="Keyword search" />;
   },
