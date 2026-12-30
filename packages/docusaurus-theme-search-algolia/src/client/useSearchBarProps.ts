@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import {useMemo} from 'react';
 import {useAlgoliaThemeConfig} from './useAlgoliaThemeConfig';
 import type {ResolvedSearchBarProps, SearchBarProps} from './types';
 
@@ -20,7 +21,7 @@ export function useSearchBarProps(
 
   const {algolia} = useAlgoliaThemeConfig();
 
-  return {...algolia, ...props};
+  return useMemo(() => ({...algolia, ...props}), [algolia, props]);
 }
 
 // TODO Docusaurus v5: remove these migration errors

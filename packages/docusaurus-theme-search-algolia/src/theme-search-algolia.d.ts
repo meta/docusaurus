@@ -83,44 +83,21 @@ declare module '@theme/SearchBar' {
 }
 
 declare module '@theme/SearchBar/Button' {
-  import type {ReactNode, Ref} from 'react';
-  import type {ResolvedSearchBarProps} from '@docusaurus/theme-search-algolia/client';
+  import type {ReactNode} from 'react';
 
-  export interface Props extends Pick<
-    ResolvedSearchBarProps,
-    'translations' | 'keyboardShortcuts'
-  > {
-    readonly ref: Ref<HTMLButtonElement>;
-    readonly onPreload: () => void;
-    readonly onClick: () => void;
-  }
-
-  export default function SearchBarButton(props: Props): ReactNode;
+  export default function SearchBarButton(): ReactNode;
 }
 
 declare module '@theme/SearchBar/Metadata' {
   import type {ReactNode} from 'react';
 
-  export interface Props {
-    readonly appId: string;
-  }
-
-  export default function SearchBarMetadata(props: Props): ReactNode;
+  export default function SearchBarMetadata(): ReactNode;
 }
 
 declare module '@theme/SearchBar/Modal' {
   import type {ReactNode} from 'react';
-  import type {AskAiConfig} from '@docusaurus/theme-search-algolia';
-  import type {ResolvedSearchBarProps} from '@docusaurus/theme-search-algolia/client';
 
-  export interface Props extends Omit<ResolvedSearchBarProps, 'askAi'> {
-    readonly onClose: () => void;
-    readonly askAi: AskAiConfig | undefined;
-    readonly isAskAiActive: boolean;
-    readonly onAskAiToggle: (active: boolean) => void;
-  }
-
-  export default function SearchBarModal(props: Props): ReactNode;
+  export default function SearchBarModal(): ReactNode;
 }
 
 declare module '@theme/SearchBar/Modal/Hit' {
@@ -133,16 +110,17 @@ declare module '@theme/SearchBar/Modal/Hit' {
 }
 
 declare module '@theme/SearchBar/Modal/ResultsFooter' {
-  import type {ReactNode} from 'react';
+  import type {ReactElement} from 'react';
   import type {AutocompleteState} from '@algolia/autocomplete-core';
   import type {InternalDocSearchHit} from '@docsearch/react';
 
   export interface Props {
     readonly state: AutocompleteState<InternalDocSearchHit>;
-    readonly onClose: () => void;
   }
 
-  export default function SearchBarModalResultsFooter(props: Props): ReactNode;
+  export default function SearchBarModalResultsFooter(
+    props: Props,
+  ): ReactElement;
 }
 
 declare module '@theme/SearchTranslations' {

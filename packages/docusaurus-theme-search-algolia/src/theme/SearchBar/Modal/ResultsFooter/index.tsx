@@ -5,20 +5,23 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import type {ReactNode} from 'react';
+import type {ReactElement} from 'react';
 import Link from '@docusaurus/Link';
-import {useSearchLinkCreator} from '@docusaurus/theme-search-algolia/client';
+import {
+  useSearchBar,
+  useSearchLinkCreator,
+} from '@docusaurus/theme-search-algolia/client';
 import Translate from '@docusaurus/Translate';
 import type {Props} from '@theme/SearchBar/Modal/ResultsFooter';
 
 export default function SearchBarModalResultsFooter({
   state,
-  onClose,
-}: Props): ReactNode {
+}: Props): ReactElement {
+  const {closeModal} = useSearchBar();
   const createSearchLink = useSearchLinkCreator();
 
   return (
-    <Link to={createSearchLink(state.query)} onClick={onClose}>
+    <Link to={createSearchLink(state.query)} onClick={closeModal}>
       <Translate
         id="theme.SearchBar.seeAll"
         values={{count: state.context.nbHits}}>

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useCallback, type ReactNode} from 'react';
+import type {ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {
   DocSearchModal,
@@ -14,13 +14,15 @@ import {
   useDocSearchTransformSearchClient,
   useDocSearchTranslations,
   useNormalizeIndices,
+  useSearchBar,
 } from '@docusaurus/theme-search-algolia/client';
 import SearchBarModalHit from '@theme/SearchBar/Modal/Hit';
 import SearchBarModalResultsFooter from '@theme/SearchBar/Modal/ResultsFooter';
-import type {Props} from '@theme/SearchBar/Modal';
-import type {ResultsFooterComponentProps} from '@docsearch/react';
 
-export default function SearchBarModal(props: Props): ReactNode {
+export default function SearchBarModal(): ReactNode {
+  const {props, closeModal, askAi, isAskAiActive, onAskAiToggle} =
+    useSearchBar();
+
   const {
     // Docusaurus options, unknown to DocSearch
     contextualSearch,
@@ -35,7 +37,6 @@ export default function SearchBarModal(props: Props): ReactNode {
   const transformItems = useDocSearchTransformItems(props);
   const transformSearchClient = useDocSearchTransformSearchClient(props);
   const translations = useDocSearchTranslations(props);
-  const resultsFooterComponent = useResultsFooterComponent(props);
 
   return createPortal(
     <DocSearchModal
@@ -43,25 +44,18 @@ export default function SearchBarModal(props: Props): ReactNode {
       navigator={navigator}
       hitComponent={SearchBarModalHit}
       resultsFooterComponent={
-        searchPagePath ? resultsFooterComponent : undefined
+        searchPagePath ? SearchBarModalResultsFooter : undefined
       }
       {...docSearchProps}
+      onClose={closeModal}
       transformItems={transformItems}
       transformSearchClient={transformSearchClient}
       translations={translations.modal}
       indices={indices}
+      askAi={askAi}
+      isAskAiActive={isAskAiActive}
+      onAskAiToggle={onAskAiToggle}
     />,
     document.body,
-  );
-}
-
-function useResultsFooterComponent({onClose}: Pick<Props, 'onClose'>) {
-  // DocSearch renders this function as a component: a new function on each
-  // render would remount the footer
-  return useCallback(
-    ({state}: ResultsFooterComponentProps) => (
-      <SearchBarModalResultsFooter state={state} onClose={onClose} />
-    ),
-    [onClose],
   );
 }

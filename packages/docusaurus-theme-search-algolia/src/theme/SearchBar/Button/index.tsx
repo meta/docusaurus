@@ -7,27 +7,24 @@
 
 import type {ReactNode} from 'react';
 import {DocSearchButton} from '@docsearch/react/button';
-import {useDocSearchTranslations} from '@docusaurus/theme-search-algolia/client';
-import type {Props} from '@theme/SearchBar/Button';
+import {
+  useDocSearchTranslations,
+  useSearchBar,
+} from '@docusaurus/theme-search-algolia/client';
 
-export default function SearchBarButton({
-  ref,
-  onPreload,
-  onClick,
-  translations,
-  keyboardShortcuts,
-}: Props): ReactNode {
-  const {button} = useDocSearchTranslations({translations});
+export default function SearchBarButton(): ReactNode {
+  const {props, buttonRef, loadModal, openModal} = useSearchBar();
+  const translations = useDocSearchTranslations(props);
 
   return (
     <DocSearchButton
-      onTouchStart={onPreload}
-      onFocus={onPreload}
-      onMouseOver={onPreload}
-      onClick={onClick}
-      ref={ref}
-      translations={button}
-      keyboardShortcuts={keyboardShortcuts}
+      onTouchStart={loadModal}
+      onFocus={loadModal}
+      onMouseOver={loadModal}
+      onClick={openModal}
+      ref={buttonRef}
+      translations={translations.button}
+      keyboardShortcuts={props.keyboardShortcuts}
     />
   );
 }

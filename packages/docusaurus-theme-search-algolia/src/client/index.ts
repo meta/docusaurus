@@ -19,5 +19,5 @@ export {useDocSearchNavigator} from './useDocSearchNavigator';
 export {useDocSearchTransformItems} from './useDocSearchTransformItems';
 export {useDocSearchTransformSearchClient} from './useDocSearchTransformSearchClient';
 export {loadDocSearchModal, DocSearchModal} from './docSearchModal';
-export {useSearchBarProps} from './useSearchBarProps';
-export type {ResolvedSearchBarProps, SearchBarProps} from './types';
+export {SearchBarProvider, useSearchBar} from './searchBarContext';
+export type {SearchBarProps} from './types';

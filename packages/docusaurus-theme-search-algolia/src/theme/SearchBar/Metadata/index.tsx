@@ -7,9 +7,10 @@
 
 import type {ReactNode} from 'react';
 import Head from '@docusaurus/Head';
-import type {Props} from '@theme/SearchBar/Metadata';
+import {useSearchBar} from '@docusaurus/theme-search-algolia/client';
 
-export default function SearchBarMetadata({appId}: Props): ReactNode {
+export default function SearchBarMetadata(): ReactNode {
+  const {props} = useSearchBar();
   return (
     <Head>
       {/* This hints the browser that the website will load data from Algolia,
@@ -17,7 +18,7 @@ export default function SearchBarMetadata({appId}: Props): ReactNode {
       query faster, especially on mobile. */}
       <link
         rel="preconnect"
-        href={`https://${appId}-dsn.algolia.net`}
+        href={`https://${props.appId}-dsn.algolia.net`}
         crossOrigin="anonymous"
       />
     </Head>
