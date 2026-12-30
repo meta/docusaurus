@@ -28,4 +28,13 @@ describe('useDocSearchNavigator', () => {
     result.current.navigate({itemUrl: '#external'});
     expect(window.location.hash).toBe('#external');
   });
+
+  it('uses the latest externalUrlRegex', () => {
+    const {result, rerender} = renderHook(useDocSearchNavigator, {
+      initialProps: {externalUrlRegex: 'external'},
+    });
+    rerender({externalUrlRegex: 'other'});
+    result.current.navigate({itemUrl: '/external'});
+    expect(push).toHaveBeenCalledWith('/external');
+  });
 });

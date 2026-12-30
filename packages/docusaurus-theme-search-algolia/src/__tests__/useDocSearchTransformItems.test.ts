@@ -30,4 +30,12 @@ describe('useDocSearchTransformItems', () => {
     );
     expect(result.current(items)).toEqual([]);
   });
+
+  it('uses the latest transformItems', () => {
+    const {result, rerender} = renderHook(useDocSearchTransformItems, {
+      initialProps: {transformItems: () => items},
+    });
+    rerender({transformItems: () => []});
+    expect(result.current(items)).toEqual([]);
+  });
 });

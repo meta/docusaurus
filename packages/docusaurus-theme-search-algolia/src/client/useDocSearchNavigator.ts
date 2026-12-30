@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useState} from 'react';
+import {useMemo} from 'react';
 import {useHistory} from '@docusaurus/router';
 import {isRegexpStringMatch} from '@docusaurus/theme-common';
 import type {SearchBarProps} from './types';
@@ -16,7 +16,7 @@ export function useDocSearchNavigator({
   externalUrlRegex,
 }: Pick<SearchBarProps, 'externalUrlRegex'>): Navigator {
   const history = useHistory();
-  const [navigator] = useState<Navigator>(() => {
+  return useMemo(() => {
     return {
       navigate(params) {
         if (isRegexpStringMatch(externalUrlRegex, params.itemUrl)) {
@@ -26,6 +26,5 @@ export function useDocSearchNavigator({
         }
       },
     };
-  });
-  return navigator;
+  }, [externalUrlRegex, history]);
 }

@@ -5,25 +5,25 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import {useState} from 'react';
+import {useCallback} from 'react';
 import {useSearchResultUrlProcessor} from './useSearchResultUrlProcessor';
 import type {SearchBarProps} from './types';
 import type {DocSearchHit, DocSearchModalProps} from '@docsearch/react';
 
 type TransformItems = NonNullable<DocSearchModalProps['transformItems']>;
 
-export function useDocSearchTransformItems(
-  props: Pick<SearchBarProps, 'transformItems'>,
-): TransformItems {
+export function useDocSearchTransformItems({
+  transformItems,
+}: Pick<SearchBarProps, 'transformItems'>): TransformItems {
   const processSearchResultUrl = useSearchResultUrlProcessor();
-  const [transformItems] = useState<TransformItems>(() => {
-    return (items: DocSearchHit[]) =>
-      props.transformItems
-        ? props.transformItems(items)
+  return useCallback(
+    (items: DocSearchHit[]) =>
+      transformItems
+        ? transformItems(items)
         : items.map((item) => ({
             ...item,
             url: processSearchResultUrl(item.url),
-          }));
-  });
-  return transformItems;
+          })),
+    [transformItems, processSearchResultUrl],
+  );
 }
