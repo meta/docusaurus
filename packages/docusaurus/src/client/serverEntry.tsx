@@ -15,6 +15,7 @@ import {
   createStatefulBrokenLinks,
   BrokenLinksProvider,
 } from './BrokenLinksContext';
+import {ChunksCollectorProvider} from './ChunksCollectorContext';
 import {toPageCollectedMetadataInternal} from './serverHelmetUtils';
 import type {AppRenderer, PageCollectedDataInternal} from '../common';
 
@@ -22,6 +23,7 @@ const render: AppRenderer['render'] = async ({pathname}) => {
   await preload(pathname);
 
   const modules = new Set<string>();
+  const collectChunk = (chunkName: string) => modules.add(chunkName);
   const routerContext = {};
   const helmetContext = {};
   const statefulBrokenLinks = createStatefulBrokenLinks();
@@ -32,7 +34,9 @@ const render: AppRenderer['render'] = async ({pathname}) => {
       <HelmetProvider context={helmetContext}>
         <StaticRouter location={pathname} context={routerContext}>
           <BrokenLinksProvider brokenLinks={statefulBrokenLinks}>
-            <App />
+            <ChunksCollectorProvider value={collectChunk}>
+              <App />
+            </ChunksCollectorProvider>
           </BrokenLinksProvider>
         </StaticRouter>
       </HelmetProvider>
