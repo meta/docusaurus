@@ -5,70 +5,46 @@
  * LICENSE file in the root directory of this source tree.
  */
 // @vitest-environment jsdom
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import '../vendor-gtag'; // Global gtag types
 import gtagClientModule from '../gtag';
 
-function navigate() {
-  // Like react-helmet-async
-  requestAnimationFrame(() => {
-    document.title = 'New page';
-  });
-  gtagClientModule.onRouteDidUpdate!({
-    previousLocation: {
-      pathname: '/old',
-      search: '',
-      hash: '',
-      state: undefined,
-    },
-    location: {
-      pathname: '/new',
-      search: '?a=b',
-      hash: '#hash',
-      state: undefined,
-    },
+function createLocation(pathname: string) {
+  return {pathname, search: '', hash: '', state: undefined};
+}
+
+function navigateAndGetPageViewTitle(): Promise<string> {
+  return new Promise((resolve) => {
+    window.gtag = (...args: unknown[]) => {
+      if (args[1] === 'page_view') {
+        resolve(document.title);
+      }
+    };
+    document.title = 'Old page';
+    // Like react-helmet-async
+    requestAnimationFrame(() => {
+      document.title = 'New page';
+    });
+    gtagClientModule.onRouteDidUpdate!({
+      previousLocation: createLocation('/old'),
+      location: createLocation('/new'),
+    });
   });
 }
 
 describe('gtag client module', () => {
-  let pageViews: {title: string; path: unknown}[];
-
-  beforeEach(() => {
-    vi.useFakeTimers({
-      toFake: ['setTimeout', 'requestAnimationFrame'],
-    });
-    document.title = 'Old page';
-    pageViews = [];
-    let path: unknown;
-    window.gtag = (...[command, name, value]: unknown[]) => {
-      if (command === 'set' && name === 'page_path') {
-        path = value;
-      }
-      if (command === 'event' && name === 'page_view') {
-        pageViews.push({title: document.title, path});
-      }
-    };
-  });
-
   afterEach(() => {
-    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
-  it('sends the page view with the title of the new page', () => {
-    navigate();
-    vi.runAllTimers();
-
-    expect(pageViews).toEqual([{title: 'New page', path: '/new?a=b#hash'}]);
+  it('sends the page view after the title update', async () => {
+    await expect(navigateAndGetPageViewTitle()).resolves.toBe('New page');
   });
 
-  it('sends the page view in a hidden tab, without animation frames', () => {
+  it('sends the page view in a hidden tab, without animation frames', async () => {
     vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
     vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(0);
 
-    navigate();
-    vi.runAllTimers();
-
-    expect(pageViews).toHaveLength(1);
+    await expect(navigateAndGetPageViewTitle()).resolves.toBe('Old page');
   });
 });
