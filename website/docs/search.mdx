@@ -371,11 +371,24 @@ export default {
 
 ### Editing the Algolia search component {/* #editing-the-algolia-search-component */}
 
-If you prefer to edit the Algolia search React component, [swizzle](swizzling.mdx) the `SearchBar` component in `@docusaurus/theme-search-algolia`:
+To customize the search with React code, [wrap](swizzling.mdx#wrapping) the `SearchBar` component:
 
 ```bash npm2yarn
-npm run swizzle @docusaurus/theme-search-algolia SearchBar
+npm run swizzle @docusaurus/theme-search-algolia SearchBar -- --wrap
 ```
+
+Its props accept the [DocSearch options](https://docsearch.algolia.com/docs/packages/react/api-reference), including React elements and functions, and override your `algolia` theme config:
+
+```jsx title="src/theme/SearchBar/index.js"
+import React from 'react';
+import SearchBar from '@theme-original/SearchBar';
+
+export default function SearchBarWrapper(props) {
+  return <SearchBar {...props} footerAction={<a href="/help">Get help</a>} />;
+}
+```
+
+Only [eject](swizzling.mdx#ejecting) it as a last resort: it is [unsafe](swizzling.mdx#what-is-safe-to-swizzle).
 
 ### Troubleshooting {/* #algolia-troubleshooting */}
 

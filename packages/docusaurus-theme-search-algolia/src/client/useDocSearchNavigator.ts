@@ -1,0 +1,30 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import {useMemo} from 'react';
+import {useHistory} from '@docusaurus/router';
+import {isRegexpStringMatch} from '@docusaurus/theme-common';
+import type {SearchBarProps} from './types';
+
+type Navigator = {navigate: (params: {itemUrl: string}) => void};
+
+export function useDocSearchNavigator({
+  externalUrlRegex,
+}: Pick<SearchBarProps, 'externalUrlRegex'>): Navigator {
+  const history = useHistory();
+  return useMemo(() => {
+    return {
+      navigate(params) {
+        if (isRegexpStringMatch(externalUrlRegex, params.itemUrl)) {
+          window.location.href = params.itemUrl;
+        } else {
+          history.push(params.itemUrl);
+        }
+      },
+    };
+  }, [externalUrlRegex, history]);
+}
