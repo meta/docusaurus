@@ -58,8 +58,6 @@
     "react-helmet-async": "catalog:",
     "react-loadable": "catalog:",
     "react-loadable-ssr-addon-v5-slorber": "catalog:",
-    "react-router": "catalog:",
-    "react-router-config": "catalog:",
     "react-router-dom": "catalog:",
     "semver": "catalog:",
     "serve-handler": "catalog:",
