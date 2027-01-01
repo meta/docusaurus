@@ -208,7 +208,7 @@ catalogs:
     jest-serializer-react-helmet-async: ^1.0.21
     jsdom: ^31.1.0
     knip: ^6.56.0
-    lint-staged: ^17.7.0
+    lint-staged: ^17.7.1
     npm-run-all2: ^9.0.3
     pkg-pr-new: ^0.0.95
     rehype-stringify: ^10.0.1
