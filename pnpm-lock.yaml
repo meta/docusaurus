@@ -731,8 +731,8 @@ catalogs:
       specifier: ^6.56.0
       version: 6.56.0
     lint-staged:
-      specifier: ^17.7.0
-      version: 17.7.0
+      specifier: ^17.7.1
+      version: 17.7.1
     npm-run-all2:
       specifier: ^9.0.3
       version: 9.1.0
@@ -900,7 +900,7 @@ importers:
         version: 6.56.0
       lint-staged:
         specifier: catalog:dev
-        version: 17.7.0
+        version: 17.7.1
       lodash:
         specifier: 'catalog:'
         version: 4.18.1
@@ -8808,8 +8808,8 @@ packages:
     resolution: {integrity: sha512-wM1+Z03eypVAVUCE7QdSqpVIvelbOakn1M0bPDoA4SGWPx3sNDVUiMo3L6To6WWGClB7VyXnhQ4Sn7gxiJbE6A==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  lint-staged@17.7.0:
-    resolution: {integrity: sha512-Sd6NxkMgy7tSRicpCTSUWxnE6gIdAdaZvHGqo/AVlhkosx5YbN+TGAY5Vz8qMn/4KKTceXRQidrkYd6paMybRw==}
+  lint-staged@17.7.1:
+    resolution: {integrity: sha512-JdwpDBcnWeHQY1XLVQVErxcpt5ty2s0u4gAEQ36n8GuJIa32R6w9FDg6uRJlPHt9jPigKHpM/TQkpWqkTvxj5Q==}
     engines: {node: '>=22.22.1'}
     hasBin: true
 
@@ -17377,7 +17377,7 @@ snapshots:
 
   lines-and-columns@2.0.4: {}
 
-  lint-staged@17.7.0:
+  lint-staged@17.7.1:
     dependencies:
       picomatch: 4.0.7
       string-argv: 0.4.0
