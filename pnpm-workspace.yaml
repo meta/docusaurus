@@ -136,7 +136,7 @@ catalog:
   sharp: ^0.35.1
   sitemap: ^10.0.0
   srcset: ^5.0.3
-  stylelint: ^17.15.0
+  stylelint: ^18.2.0
   tinyexec: ^1.4.0
   tinyglobby: ^0.2.17
   tinypool: ^2.1.2
