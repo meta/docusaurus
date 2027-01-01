@@ -1183,7 +1183,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
 │ │ │ └── webpack@5.111.0 peer [deduped]
 │ │ ├── minimizer-webpack-plugin@5.13.0 [deduped]
 │ │ ├── postcss@8.5.34 [deduped]
-│ │ ├─┬ postcss-loader@8.2.1
+│ │ ├─┬ postcss-loader@8.2.2
 │ │ │ ├─┬ cosmiconfig@9.0.2
 │ │ │ │ ├── env-paths@2.2.1
 │ │ │ │ ├─┬ import-fresh@3.3.1
